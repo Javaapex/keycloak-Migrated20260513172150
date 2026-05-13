@@ -28,8 +28,7 @@ import org.keycloak.testsuite.AssertEvents;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
 
 /**

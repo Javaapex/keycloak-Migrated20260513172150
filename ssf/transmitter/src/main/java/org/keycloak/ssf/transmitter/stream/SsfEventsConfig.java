@@ -8,4 +8,7 @@ import java.util.Set;
  * @param eventsDelivered
  */
 public record SsfEventsConfig(Set<String> eventsSupported, Set<String> eventsRequested, Set<String> eventsDelivered) {
+        Objects.requireNonNull(eventsDelivered, "eventsDelivered cannot be null");
+        Objects.requireNonNull(eventsRequested, "eventsRequested cannot be null");
+        Objects.requireNonNull(eventsSupported, "eventsSupported cannot be null");
 }

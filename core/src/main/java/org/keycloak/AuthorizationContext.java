@@ -1,5 +1,5 @@
 /*
- *  Copyright 2016 Red Hat, Inc. and/or its affiliates
+ *  Copyright 2016
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,7 @@ public class AuthorizationContext {
     }
 
     public boolean hasPermission(String resourceName, String scopeName) {
+        Objects.requireNonNull(resourceName, "resourceName cannot be null");
         if (this.authzToken == null) {
             return false;
         }

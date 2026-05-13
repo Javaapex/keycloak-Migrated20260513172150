@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,9 +20,7 @@ package org.keycloak.quarkus.runtime.configuration;
 import org.keycloak.common.Profile.Feature;
 import org.keycloak.quarkus.runtime.cli.PropertyException;
 import org.keycloak.quarkus.runtime.configuration.mappers.FeaturePropertyMappers;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertThrows;
 
 public class FeaturePropertyMappersTest {

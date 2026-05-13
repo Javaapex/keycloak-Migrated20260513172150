@@ -65,9 +65,8 @@ import org.keycloak.testframework.realm.ManagedRealm;
 import org.keycloak.testsuite.admin.AdminApiUtil;
 import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -85,7 +84,7 @@ public class ClientRegistrationPoliciesTest extends AbstractClientRegistrationTe
         testRealms.get(0).setId(REALM_NAME);
     }
 
-    @After
+    @AfterEach
     @Override
     public void after() throws Exception {
         super.after();

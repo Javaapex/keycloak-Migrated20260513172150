@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,7 +24,7 @@ import java.security.AccessController;
 import java.security.PrivilegedAction;
 import java.security.PrivilegedActionException;
 import java.security.PrivilegedExceptionAction;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.List;
 
 /**
@@ -70,7 +70,7 @@ final class SecurityActions {
             try {
                 return Class.forName(className, true, SecurityActions.class.getClassLoader());
             } catch (ClassNotFoundException e2) {
-                throw new RuntimeException("Could not load class " + className, e2);
+                throw new RuntimeException
             }
         }
     }
@@ -86,13 +86,13 @@ final class SecurityActions {
         try {
             clazz = Class.forName(className, false, classLoader);
         } catch (Exception e) {
-            throw new RuntimeException("Could not load class " + className, e);
+            throw new RuntimeException
         }
         Object obj = newInstance(clazz, argumentTypes, arguments);
         try {
             return expectedType.cast(obj);
         } catch (Exception e) {
-            throw new RuntimeException("Loaded class " + className + " is not of expected type " + expectedType, e);
+            throw new RuntimeException
         }
     }
 
@@ -128,7 +128,7 @@ final class SecurityActions {
             }
             obj = constructor.newInstance(arguments);
         } catch (Exception e) {
-            throw new RuntimeException("Could not create new instance of " + implClass, e);
+            throw new RuntimeException
         }
 
         return obj;
@@ -163,7 +163,7 @@ final class SecurityActions {
                     throw (RuntimeException) t;
                 } // Just in case we've really messed up
                 catch (final ClassCastException cce) {
-                    throw new RuntimeException("Obtained unchecked Exception; this code should never be reached", t);
+                    throw new RuntimeException
                 }
             }
         }
@@ -187,7 +187,7 @@ final class SecurityActions {
                         field.setAccessible(true);
                     }
                     field.set(target, value);
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 }
             });
         } // Unwrap
@@ -202,7 +202,7 @@ final class SecurityActions {
                     throw (RuntimeException) t;
                 } // Just in case we've really messed up
                 catch (final ClassCastException cce) {
-                    throw new RuntimeException("Obtained unchecked Exception; this code should never be reached", t);
+                    throw new RuntimeException
                 }
             }
         }
@@ -213,7 +213,7 @@ final class SecurityActions {
         List<Field> declaredAccessableFields = AccessController.doPrivileged(new PrivilegedAction<List<Field>>() {
             @Override
             public List<Field> run() {
-                List<Field> foundFields = new ArrayList<Field>();
+                List<Field> foundFields = new ArrayList
                 Class<?> nextSource = source;
                 while (nextSource != Object.class) {
                     for (Field field : nextSource.getDeclaredFields()) {
@@ -237,7 +237,7 @@ final class SecurityActions {
         List<Method> declaredAccessableMethods = AccessController.doPrivileged(new PrivilegedAction<List<Method>>() {
             @Override
             public List<Method> run() {
-                List<Method> foundMethods = new ArrayList<Method>();
+                List<Method> foundMethods = new ArrayList
                 Class<?> nextSource = source;
                 while (nextSource != Object.class) {
                     for (Method method : nextSource.getDeclaredMethods()) {
@@ -282,7 +282,7 @@ final class SecurityActions {
                     throw (RuntimeException) t;
                 } // Just in case we've really messed up
                 catch (final ClassCastException cce) {
-                    throw new RuntimeException("Obtained unchecked Exception; this code should never be reached", t);
+                    throw new RuntimeException
                 }
             }
         }

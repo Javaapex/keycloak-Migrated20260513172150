@@ -9,8 +9,7 @@ import org.keycloak.client.admin.cli.v2.KcAdmV2DescriptorBuilder;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.eclipse.microprofile.openapi.models.OpenAPI;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;

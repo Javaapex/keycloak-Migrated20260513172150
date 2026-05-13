@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,8 +33,7 @@ import org.keycloak.testframework.annotations.InjectRealm;
 import org.keycloak.testframework.annotations.KeycloakIntegrationTest;
 import org.keycloak.testframework.realm.ManagedRealm;
 import org.keycloak.testframework.realm.RealmBuilder;
-
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -113,6 +112,7 @@ public class ServerInfoPermissionsTest extends AbstractPermissionsTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             // configure with permissions enable to test view-system assignment
             return super.configure(realm).adminPermissionsEnabled(true);
         }

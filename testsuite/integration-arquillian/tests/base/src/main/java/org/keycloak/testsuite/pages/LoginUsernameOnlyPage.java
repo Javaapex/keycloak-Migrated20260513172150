@@ -18,7 +18,9 @@ public class LoginUsernameOnlyPage extends LoginPage {
     private WebElement usernameError;
 
     @Override
-    public void login(String username) {
+    public void login(String username, String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(username, "username cannot be null");
         usernameInput.clear();
         usernameInput.sendKeys(username);
 
@@ -29,7 +31,7 @@ public class LoginUsernameOnlyPage extends LoginPage {
         try {
             return UIUtils.getTextFromElement(usernameError);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -74,6 +76,7 @@ public class LoginUsernameOnlyPage extends LoginPage {
 
     @Override
     public boolean isCurrent(String realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         if (!super.isCurrent(realm)) {
             return false;
         }

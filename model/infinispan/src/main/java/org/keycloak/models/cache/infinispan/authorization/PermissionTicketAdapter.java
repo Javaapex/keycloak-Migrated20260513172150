@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -115,6 +115,7 @@ public class PermissionTicketAdapter implements PermissionTicket, CachedModel<Pe
 
     @Override
     public void setGrantedTimestamp(Long millis) {
+        Objects.requireNonNull(millis, "millis cannot be null");
         getDelegateForUpdate();
         cacheSession.registerPermissionTicketInvalidation(cached.getId(), cached.getOwner(), cached.getRequester(), cached.getResourceId(), updated.getResource().getName(), cached.getScopeId(), cached.getResourceServerId());
         updated.setGrantedTimestamp(millis);
@@ -133,6 +134,7 @@ public class PermissionTicketAdapter implements PermissionTicket, CachedModel<Pe
 
     @Override
     public void setPolicy(Policy policy) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         getDelegateForUpdate();
         cacheSession.registerPermissionTicketInvalidation(cached.getId(), cached.getOwner(), cached.getRequester(), cached.getResourceId(), updated.getResource().getName(), cached.getScopeId(), cached.getResourceServerId());
         updated.setPolicy(policy);

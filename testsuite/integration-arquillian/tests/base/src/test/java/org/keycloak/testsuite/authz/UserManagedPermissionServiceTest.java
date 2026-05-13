@@ -63,9 +63,7 @@ import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testframework.remote.providers.runonserver.RunOnServer;
 import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
 import org.keycloak.testsuite.arquillian.annotation.UncaughtServerErrorExpected;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.authorization.model.Policy.FilterOption.OWNER;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

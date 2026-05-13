@@ -34,9 +34,8 @@ import org.keycloak.testsuite.util.userprofile.UserProfileUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.shrinkwrap.api.spec.WebArchive;
-import org.junit.AfterClass;
-import org.junit.Before;
-
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.arquillian.AppServerTestEnricher.APP_SERVER_SSL_REQUIRED;
 import static org.keycloak.testsuite.arquillian.AppServerTestEnricher.CURRENT_APP_SERVER;
 import static org.keycloak.testsuite.arquillian.AppServerTestEnricher.enableHTTPSForAppServer;
@@ -64,7 +63,7 @@ public abstract class AbstractAdapterTest extends AbstractAuthTest {
 
     protected static boolean sslConfigured = false;
 
-    @Before
+    @BeforeEach
     public void setUpAppServer() throws Exception {
         if (!sslConfigured && shouldConfigureSSL()) { // Other containers need some external configuraiton to run SSL tests
             enableHTTPSForAppServer();
@@ -73,7 +72,7 @@ public abstract class AbstractAdapterTest extends AbstractAuthTest {
         }
     }
 
-    @AfterClass
+    @AfterAll
     public static void resetSSLConfig() {
         sslConfigured = false;
     }
@@ -116,7 +115,7 @@ public abstract class AbstractAdapterTest extends AbstractAuthTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void enableUnmanagedAttributes() {
         for (RealmRepresentation realm : adminClient.realms().findAll()) {
             UserProfileResource upResource = adminClient.realm(realm.getRealm()).users().userProfile();
@@ -124,7 +123,7 @@ public abstract class AbstractAdapterTest extends AbstractAuthTest {
         }
     }
 
-    // TODO: Fix to not require re-import
+
     @Override
     protected boolean isImportAfterEachMethod() {
         return true;

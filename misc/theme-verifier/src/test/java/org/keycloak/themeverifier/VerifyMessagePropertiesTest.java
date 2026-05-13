@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -133,7 +133,7 @@ class VerifyMessagePropertiesTest {
     private static VerifyMessageProperties getFile(String fixture) {
         URL resource = VerifyMessageProperties.class.getResource("/" + fixture);
         if (resource == null) {
-            throw new RuntimeException("Resource not found: " + fixture);
+            throw new RuntimeException
         }
         return new VerifyMessageProperties(new File(resource.getFile()));
     }

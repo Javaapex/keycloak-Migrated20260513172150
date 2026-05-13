@@ -28,6 +28,7 @@ public abstract class WorkflowTransactionalTask implements Runnable, KeycloakSes
     }
 
     public void cancel(Throwable error) {
+        Objects.requireNonNull(error, "error cannot be null");
         futureCancelled.compareAndSet(null, error);
     }
 }

@@ -145,15 +145,15 @@ public interface SubjectCredentialManager {
      */
     boolean isConfiguredFor(String type);
 
-    // TODO: not needed for new store? -> no, will be removed without replacement
+
     @Deprecated
     boolean isConfiguredLocally(String type);
 
-    // TODO: not needed for new store? -> no, will be removed without replacement
+
     @Deprecated
     Stream<String> getConfiguredUserStorageCredentialTypesStream();
 
-    // TODO: not needed for new store? -> no, will be removed without replacement
+
     @Deprecated
     CredentialModel createCredentialThroughProvider(CredentialModel model);
 }

@@ -43,10 +43,8 @@ import org.keycloak.testsuite.ProfileAssume;
 import org.keycloak.testsuite.admin.AdminApiUtil;
 import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.common.Profile.Feature.DYNAMIC_SCOPES;
 
 
@@ -96,7 +94,7 @@ public class OIDCDynamicScopeTest extends OIDCScopeTest {
         userId = adminClient.realm("test").users().search("john", true).get(0).getId();
     }
 
-    @Before
+    @BeforeEach
     public void assertDynamicScopesFeatureEnabled() {
         ProfileAssume.assumeFeatureEnabled(DYNAMIC_SCOPES);
     }

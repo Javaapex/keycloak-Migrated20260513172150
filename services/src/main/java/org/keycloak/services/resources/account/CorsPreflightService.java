@@ -7,7 +7,7 @@ import jakarta.ws.rs.core.Response;
 import org.keycloak.services.cors.Cors;
 
 /**
- * Created by st on 21/03/17.
+ * Created by st on 21
  */
 public class CorsPreflightService {
 

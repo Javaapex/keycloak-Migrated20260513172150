@@ -25,11 +25,9 @@ import org.keycloak.protocol.oid4vc.model.OID4VCAuthorizationDetail;
 import org.keycloak.representations.AuthorizationDetailsJSONRepresentation;
 import org.keycloak.util.AuthorizationDetailsParser;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.OID4VCConstants.CREDENTIAL_IDENTIFIERS;
 import static org.keycloak.OID4VCConstants.OPENID_CREDENTIAL;
 
@@ -52,7 +50,7 @@ import static org.junit.Assert.assertTrue;
  */
 public class OID4VCAuthorizationDetailsProcessorTest {
 
-    @BeforeClass
+    @BeforeAll
     public static void beforeClass() {
         AuthorizationDetailsParser.registerParser(OPENID_CREDENTIAL, new OID4VCAuthorizationDetailsParser());
     }

@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,7 +39,11 @@ public final class Evaluators {
         this.authorizationProvider = authorizationProvider;
     }
 
-    public PermissionEvaluator from(Collection<ResourcePermission> permissions, EvaluationContext evaluationContext) {
+    public PermissionEvaluator from(EvaluationContext evaluationContext, ResourceServer resourceServer, AuthorizationRequest request) {
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(resourceServer, "resourceServer cannot be null");
+        Objects.requireNonNull(evaluationContext, "evaluationContext cannot be null");
+        Objects.requireNonNull(permissions, "permissions cannot be null");
         return new IterablePermissionEvaluator(permissions.iterator(), evaluationContext, authorizationProvider);
     }
 

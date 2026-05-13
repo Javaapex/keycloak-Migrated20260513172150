@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,10 +25,8 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.util.KerberosUtils;
 import org.keycloak.testsuite.utils.io.IOUtil;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 /**
  * Tests that we can import json file from previous version.  MigrationTest only tests DB.
  *
@@ -37,7 +35,7 @@ import org.junit.Test;
  */
 public class JsonFileImport198MigrationTest extends AbstractJsonFileImportMigrationTest {
 
-    @BeforeClass
+    @BeforeAll
     public static void checkKerberosSupportedByAuthServer() {
         // Requires 'KERBEROS' feature on the server, due some kerberos provider present in the JSON
         KerberosUtils.assumeKerberosSupportExpected();
@@ -45,12 +43,13 @@ public class JsonFileImport198MigrationTest extends AbstractJsonFileImportMigrat
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         Map<String, RealmRepresentation> reps = null;
         try {
             reps = ImportUtils.getRealmsFromStream(JsonSerialization.mapper, IOUtil.class.getResourceAsStream("/migration-test/migration-realm-1.9.8.Final.json"));
             masterRep = reps.remove("master");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         for (RealmRepresentation rep : reps.values()) {
             testRealms.add(rep);

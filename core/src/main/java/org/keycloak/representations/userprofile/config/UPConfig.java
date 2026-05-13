@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -66,6 +66,7 @@ public class UPConfig implements Cloneable {
     }
 
     public UPConfig addOrReplaceAttribute(UPAttribute attribute) {
+        Objects.requireNonNull(attribute, "attribute cannot be null");
         if (attributes == null) {
             attributes = new ArrayList<>();
         }
@@ -77,6 +78,7 @@ public class UPConfig implements Cloneable {
     }
 
     public boolean removeAttribute(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return attributes != null && attributes.removeIf(attribute -> attribute.getName().equals(name));
     }
 
@@ -92,6 +94,7 @@ public class UPConfig implements Cloneable {
     }
 
     public UPConfig addGroup(UPGroup group) {
+        Objects.requireNonNull(group, "group cannot be null");
         if (groups == null) {
             groups = new ArrayList<>();
         }
@@ -108,7 +111,7 @@ public class UPConfig implements Cloneable {
                 return attribute;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public UnmanagedAttributePolicy getUnmanagedAttributePolicy() {
@@ -116,6 +119,7 @@ public class UPConfig implements Cloneable {
     }
 
     public void setUnmanagedAttributePolicy(UnmanagedAttributePolicy unmanagedAttributePolicy) {
+        Objects.requireNonNull(unmanagedAttributePolicy, "unmanagedAttributePolicy cannot be null");
         this.unmanagedAttributePolicy = unmanagedAttributePolicy;
     }
 
@@ -146,6 +150,7 @@ public class UPConfig implements Cloneable {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (this == obj) {
             return true;
         }

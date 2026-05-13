@@ -7,9 +7,7 @@ import org.keycloak.protocol.oidc.mappers.OIDCAttributeMapperHelper;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.ProtocolMapperRepresentation;
 import org.keycloak.testframework.realm.ClientBuilder;
-
-import org.junit.Ignore;
-
+import org.junit.jupiter.api.Disabled;
 import static org.keycloak.testsuite.broker.BrokerTestTools.getConsumerRoot;
 import static org.keycloak.testsuite.broker.BrokerTestTools.waitForPage;
 import static org.keycloak.testsuite.util.ProtocolMapperUtil.createHardcodedClaim;
@@ -67,7 +65,7 @@ public class KcOidcBrokerSubMatchIntrospectionTest extends AbstractBrokerTest {
         errorPage.assertCurrent();
     }
 
-    @Ignore
+    @Disabled
     @Override
     public void loginWithExistingUser() {
     }

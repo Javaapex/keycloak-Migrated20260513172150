@@ -38,6 +38,7 @@ public class ScimSchemasClient extends AbstractScimResourceClient<Schema> {
      */
     @Override
     public Schema create(Schema resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
         throw new UnsupportedOperationException("Schemas are read-only and cannot be created");
     }
 
@@ -58,6 +59,7 @@ public class ScimSchemasClient extends AbstractScimResourceClient<Schema> {
      */
     @Override
     public void delete(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         throw new UnsupportedOperationException("Schemas are read-only and cannot be deleted");
     }
 }

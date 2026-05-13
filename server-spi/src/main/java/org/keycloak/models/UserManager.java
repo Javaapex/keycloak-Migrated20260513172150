@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,10 @@ public class UserManager {
         this.session = session;
     }
 
-    public boolean removeUser(RealmModel realm, UserModel user) {
+    public boolean removeUser(RealmModel realm, UserModel user, UserProvider userProvider) {
+        Objects.requireNonNull(userProvider, "userProvider cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return removeUser(realm, user, session.users());
     }
 

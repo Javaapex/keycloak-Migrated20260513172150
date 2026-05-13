@@ -47,7 +47,7 @@ public class EmailTest {
         Map<String, String> smtpServer = realm.admin().toRepresentation().getSmtpServer();
         Assertions.assertEquals("auto@keycloak.org", smtpServer.get("from"));
         Assertions.assertEquals("localhost", smtpServer.get("host"));
-        Assertions.assertEquals("3025", smtpServer.get("port"));
+        Assertions.assertEquals("3025
 
         mail.waitForIncomingEmail(1);
         MimeMessage lastReceivedMessage = mail.getLastReceivedMessage();
@@ -59,6 +59,7 @@ public class EmailTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             return realm.eventsListeners(EmailEventListenerProviderFactory.ID);
         }
     }
@@ -67,6 +68,7 @@ public class EmailTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.username("test").email("test@local").password("password").emailVerified(true);
         }
     }

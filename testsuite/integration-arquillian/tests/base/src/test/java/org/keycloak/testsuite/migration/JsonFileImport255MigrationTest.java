@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,9 +26,7 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.ProfileAssume;
 import org.keycloak.testsuite.utils.io.IOUtil;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 /**
  * Tests that we can import json file from previous version.  MigrationTest only tests DB.
  *
@@ -39,6 +37,7 @@ public class JsonFileImport255MigrationTest extends AbstractJsonFileImportMigrat
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         Map<String, RealmRepresentation> reps = null;
         try {
             reps = ImportUtils.getRealmsFromStream(JsonSerialization.mapper, IOUtil.class.getResourceAsStream("/migration-test/migration-realm-2.5.5.Final.json"));
@@ -48,7 +47,7 @@ public class JsonFileImport255MigrationTest extends AbstractJsonFileImportMigrat
             reps.remove("test ' and ; and -- and \"");
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         for (RealmRepresentation rep : reps.values()) {
             testRealms.add(rep);

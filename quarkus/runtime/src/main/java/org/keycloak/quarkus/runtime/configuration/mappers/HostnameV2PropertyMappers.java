@@ -89,7 +89,7 @@ public final class HostnameV2PropertyMappers implements PropertyMapperGrouping {
                     if (!SecureContextResolver.isLocal(url.getHost())) {
                         warn.accept("Likely misconfiguration detected. `hostname` is configured to use HTTP instead of HTTPS, " + CONTEXT_WARNING);
 
-                        // TODO: any hostname-admin specific validation?
+
 
                     } // else warn on prod?
                     if (httpsEnabled) {

@@ -34,5 +34,5 @@ public interface UserVerifiableCredentialResource {
     @Path("credentials/{credentialScopeName}")
     void revokeCredential(@PathParam("credentialScopeName") String credentialScopeName);
 
-    // TODO: Issued credentials
+
 }

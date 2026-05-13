@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -67,6 +67,7 @@ import org.keycloak.representations.idm.authorization.AbstractPolicyRepresentati
  *     evaluator.evaluate(new Decision() {
  *
  *         public void onDecision(Evaluation evaluation) {
+        Objects.requireNonNull(evaluation, "evaluation cannot be null");
  *              // do something on grant
  *         }
  *
@@ -142,6 +143,7 @@ public final class AuthorizationProvider implements Provider {
      * @return a {@link PolicyProviderFactory} with the given <code>type</code>
      */
     public PolicyProviderFactory getProviderFactory(String type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return (PolicyProviderFactory) keycloakSession.getKeycloakSessionFactory().getProviderFactory(PolicyProvider.class, type);
     }
 
@@ -171,6 +173,7 @@ public final class AuthorizationProvider implements Provider {
     }
 
     public PolicyEvaluator getPolicyEvaluator(ResourceServer resourceServer) {
+        Objects.requireNonNull(resourceServer, "resourceServer cannot be null");
         PolicyEvaluator schemaPolicyEvaluator = AdminPermissionsSchema.SCHEMA.getPolicyEvaluator(keycloakSession, resourceServer);
         return schemaPolicyEvaluator == null ? policyEvaluator : schemaPolicyEvaluator;
     }
@@ -244,7 +247,9 @@ public final class AuthorizationProvider implements Provider {
             ScopeStore delegate = storeFactory.getScopeStore();
 
             @Override
-            public Scope create(ResourceServer resourceServer, String name) {
+            public Scope create(ResourceServer resourceServer, String id, String name) {
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
                 return delegate.create(resourceServer, name);
             }
 
@@ -295,6 +300,7 @@ public final class AuthorizationProvider implements Provider {
 
             @Override
             public Policy create(ResourceServer resourceServer, AbstractPolicyRepresentation representation) {
+        Objects.requireNonNull(representation, "representation cannot be null");
                 AdminPermissionsSchema.SCHEMA.throwExceptionIfResourceTypeOrScopesNotProvided(keycloakSession, resourceServer, representation);
                 Set<String> resources = representation.getResources();
 
@@ -310,7 +316,7 @@ public final class AuthorizationProvider implements Provider {
                             }
 
                             if (resource == null) {
-                                throw new RuntimeException("Resource [" + id + "] does not exist or is not owned by the resource server.");
+                                throw new RuntimeException
                             }
 
                             return resource.getId();
@@ -339,7 +345,7 @@ public final class AuthorizationProvider implements Provider {
                         }
 
                         if (policy == null) {
-                            throw new RuntimeException("Policy [" + id + "] does not exist");
+                            throw new RuntimeException
                         }
 
                         return policy.getId();
@@ -409,6 +415,7 @@ public final class AuthorizationProvider implements Provider {
 
             @Override
             public void findByResource(ResourceServer resourceServer, Resource resource, Consumer<Policy> consumer) {
+        Objects.requireNonNull(consumer, "consumer cannot be null");
                 policyStore.findByResource(resourceServer, resource, consumer);
             }
 
@@ -429,6 +436,7 @@ public final class AuthorizationProvider implements Provider {
 
             @Override
             public void findByScopes(ResourceServer resourceServer, Resource resource, List<Scope> scopes, Consumer<Policy> consumer) {
+        Objects.requireNonNull(scopes, "scopes cannot be null");
                 policyStore.findByScopes(resourceServer, resource, scopes, consumer);
             }
 
@@ -454,6 +462,7 @@ public final class AuthorizationProvider implements Provider {
 
             @Override
             public void findByResourceType(ResourceServer resourceServer, String type, Consumer<Policy> policyConsumer) {
+        Objects.requireNonNull(policyConsumer, "policyConsumer cannot be null");
                 policyStore.findByResourceType(resourceServer, type, policyConsumer);
             }
         };
@@ -465,6 +474,7 @@ public final class AuthorizationProvider implements Provider {
 
             @Override
             public Resource create(ResourceServer resourceServer, String name, String owner) {
+        Objects.requireNonNull(owner, "owner cannot be null");
                 return delegate.create(resourceServer, name, owner);
             }
 
@@ -511,6 +521,7 @@ public final class AuthorizationProvider implements Provider {
 
             @Override
             public void findByOwner(ResourceServer resourceServer, String ownerId, Consumer<Resource> consumer) {
+        Objects.requireNonNull(ownerId, "ownerId cannot be null");
                 delegate.findByOwner(resourceServer, ownerId, consumer);
             }
 

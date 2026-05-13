@@ -35,8 +35,7 @@ import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.cli.AbstractCliTest;
 import org.keycloak.testsuite.cli.KcRegExec;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
@@ -48,7 +47,7 @@ import static org.keycloak.testsuite.cli.KcRegExec.execute;
  */
 public abstract class AbstractRegCliTest extends AbstractCliTest {
 
-    @Before
+    @BeforeEach
     public void deleteDefaultConfig() {
         getDefaultConfigFilePath().delete();
     }

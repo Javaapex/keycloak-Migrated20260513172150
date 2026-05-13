@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,6 +41,7 @@ public class ConsentRepresentation {
     }
 
     public void setGrantedScopes(List<ConsentScopeRepresentation> grantedScopes) {
+        Objects.requireNonNull(grantedScopes, "grantedScopes cannot be null");
         this.grantedScopes = grantedScopes;
     }
 
@@ -49,6 +50,7 @@ public class ConsentRepresentation {
     }
 
     public void setCreatedDate(Long createdDate) {
+        Objects.requireNonNull(createdDate, "createdDate cannot be null");
         this.createdDate = createdDate;
     }
 
@@ -57,6 +59,7 @@ public class ConsentRepresentation {
     }
 
     public void setLastUpdatedDate(Long lastUpdatedDate) {
+        Objects.requireNonNull(lastUpdatedDate, "lastUpdatedDate cannot be null");
         this.lastUpdatedDate = lastUpdatedDate;
     }
 }

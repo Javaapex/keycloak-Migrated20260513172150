@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import java.math.BigInteger;
  * <pre>
  * &lt;complexType name="PrincipalAuthenticationMechanismType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:ac:classes:AuthenticatedTelephony}Password" minOccurs="0"/>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:ac:classes:AuthenticatedTelephony}RestrictedPassword"
@@ -71,6 +71,7 @@ public class PrincipalAuthenticationMechanismType extends ExtensionListType {
      * @param value allowed object is {@link PasswordType }
      */
     public void setPassword(PasswordType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.password = value;
     }
 

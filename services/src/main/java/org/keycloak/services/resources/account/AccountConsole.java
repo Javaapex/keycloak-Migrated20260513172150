@@ -128,7 +128,7 @@ public class AccountConsole implements AccountResourceProvider {
 
         map.put("isSecureContext", isSecureContext);
         map.put("serverBaseUrl", serverBaseUrl);
-        // TODO: Some variables are deprecated and only exist to provide backwards compatibility for older themes, they should be removed in a future version.
+
         // Note that these should be removed from the template of the Account Console as well.
         map.put("authUrl", serverBaseUrl + "/"); // Superseded by 'serverBaseUrl', remove in the future.
         map.put("authServerUrl", serverBaseUrl + "/"); // Superseded by 'serverBaseUrl', remove in the future.

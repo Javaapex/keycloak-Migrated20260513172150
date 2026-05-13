@@ -32,10 +32,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.BooleanNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.services.clientpolicy.executor.SecureRedirectUrisEnforcerExecutorFactory.ALLOW_HTTP_SCHEME;
 import static org.keycloak.services.clientpolicy.executor.SecureRedirectUrisEnforcerExecutorFactory.ALLOW_IPV4_LOOPBACK_ADDRESS;
 import static org.keycloak.services.clientpolicy.executor.SecureRedirectUrisEnforcerExecutorFactory.ALLOW_IPV6_LOOPBACK_ADDRESS;
@@ -57,12 +56,12 @@ public class SecureRedirectUrisEnforcerExecutorTest {
     private static SecureRedirectUrisEnforcerExecutor executor;
     private ObjectNode configuration;
 
-    @BeforeClass
+    @BeforeAll
     public static void setupAll() {
         executor = new SecureRedirectUrisEnforcerExecutor(null);
     }
 
-    @Before
+    @BeforeEach
     public void setup() {
         configuration = JsonSerialization.createObjectNode();
     }

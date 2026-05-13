@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,12 +40,12 @@ public class ExternalInfinispanTest {
             "start-dev",
             "--features=multi-site",
             "--cache=ispn",
-            "--cache-remote-host=127.0.0.1",
+            "--cache-remote-host=127
             "--cache-remote-username=keycloak",
             "--cache-remote-password=Password1!",
             "--cache-remote-tls-enabled=false",
             "--spi-cache-embedded-default-site-name=ISPN",
-            "--spi-load-balancer-check-remote-poll-interval=500",
+            "--spi-load-balancer-check-remote-poll-interval=500
             "--verbose"
     })
     void testLoadBalancerCheckFailureWithMultiSite() {

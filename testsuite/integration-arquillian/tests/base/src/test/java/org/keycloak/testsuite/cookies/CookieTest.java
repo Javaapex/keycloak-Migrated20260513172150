@@ -51,8 +51,8 @@ import org.apache.http.protocol.BasicHttpContext;
 import org.apache.http.protocol.HttpContext;
 import org.apache.http.util.EntityUtils;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Cookie;
 
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
@@ -76,7 +76,7 @@ public class CookieTest extends AbstractKeycloakTest {
     @Page
     protected AppPage appPage;
 
-    @Before
+    @BeforeEach
     public void beforeCookieTest() {
         createAppClientInRealm("test");
     }

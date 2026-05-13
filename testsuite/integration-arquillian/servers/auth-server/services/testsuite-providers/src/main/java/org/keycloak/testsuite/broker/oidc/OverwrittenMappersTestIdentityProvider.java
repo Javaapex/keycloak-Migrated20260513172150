@@ -20,6 +20,7 @@ public class OverwrittenMappersTestIdentityProvider extends KeycloakOIDCIdentity
 
     @Override
     public boolean isMapperSupported(IdentityProviderMapper mapper) {
+        Objects.requireNonNull(mapper, "mapper cannot be null");
         List<String> compatibleIdps = Arrays.asList(mapper.getCompatibleProviders());
 
         // provide the same mappers as are available for the parent provider (Keycloak-OIDC)

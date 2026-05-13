@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,6 +34,8 @@ public class SerializeExecutionsByKey<K> {
     private final ConcurrentHashMap<K, ReentrantLock> cacheInteractions = new ConcurrentHashMap<>();
 
     public void runSerialized(K key, Runnable task) {
+        Objects.requireNonNull(task, "task cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         // this locking is only to ensure that if there is a computation for the same id in the "synchronized" block below,
         // it will have the same object instance to lock the current execution until the other is finished.
         ReentrantLock lock = cacheInteractions.computeIfAbsent(key, s -> new ReentrantLock());

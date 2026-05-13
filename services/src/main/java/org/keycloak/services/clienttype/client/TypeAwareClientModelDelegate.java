@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -150,6 +150,7 @@ public class TypeAwareClientModelDelegate extends ClientModelLazyDelegate {
 
     @Override
     public void setProtocol(String protocol) {
+        Objects.requireNonNull(protocol, "protocol cannot be null");
         TypedClientSimpleAttribute.PROTOCOL
                 .setClientAttribute(clientType, protocol, super::setProtocol, String.class);
     }
@@ -174,6 +175,7 @@ public class TypeAwareClientModelDelegate extends ClientModelLazyDelegate {
 
     @Override
     public void setWebOrigins(Set<String> webOrigins) {
+        Objects.requireNonNull(webOrigins, "webOrigins cannot be null");
         TypedClientSimpleAttribute.WEB_ORIGINS
                 .setClientAttribute(clientType, webOrigins, super::setWebOrigins, Set.class);
     }
@@ -198,6 +200,7 @@ public class TypeAwareClientModelDelegate extends ClientModelLazyDelegate {
 
     @Override
     public void setRedirectUris(Set<String> redirectUris) {
+        Objects.requireNonNull(redirectUris, "redirectUris cannot be null");
         TypedClientSimpleAttribute.REDIRECT_URIS
                 .setClientAttribute(clientType, redirectUris, super::setRedirectUris, Set.class);
     }
@@ -216,6 +219,8 @@ public class TypeAwareClientModelDelegate extends ClientModelLazyDelegate {
 
     @Override
     public void setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         TypedClientExtendedAttribute attribute = TypedClientExtendedAttribute.getAttributesByName().get(name);
         if (attribute != null) {
             attribute.setClientAttribute(clientType, value, (newValue) -> super.setAttribute(name, newValue), String.class);

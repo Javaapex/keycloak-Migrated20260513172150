@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,9 +34,9 @@ import org.w3c.dom.Element;
  * <pre>
  * &lt;complexType name="KeyDescriptorType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
- *         &lt;element ref="{http://www.w3.org/2000/09/xmldsig#}KeyInfo"/>
+ *         &lt;element ref="{http://www.w3.org/2000
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:metadata}EncryptionMethod" maxOccurs="unbounded"
  * minOccurs="0"/>
  *       &lt;/sequence>
@@ -69,6 +69,7 @@ public class KeyDescriptorType {
      * @param value allowed object is {@link org.keycloak.dom.xmlsec.w3.xmldsig.KeyInfoType }
      */
     public void setKeyInfo(Element value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.keyInfo = value;
     }
 
@@ -78,6 +79,7 @@ public class KeyDescriptorType {
      * @param e
      */
     public void addEncryptionMethod(EncryptionMethodType e) {
+        Objects.requireNonNull(e, "e cannot be null");
         this.encryptionMethod.add(e);
     }
 

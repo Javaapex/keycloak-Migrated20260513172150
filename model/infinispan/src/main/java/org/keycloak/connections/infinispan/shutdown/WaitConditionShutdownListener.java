@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,6 +46,8 @@ public class WaitConditionShutdownListener implements ShutdownListener {
 
     @Override
     public void onShutdown(Instant shutdownTime, Date deadline) {
+        Objects.requireNonNull(deadline, "deadline cannot be null");
+        Objects.requireNonNull(shutdownTime, "shutdownTime cannot be null");
         try {
             lock.lockInterruptibly();
             try {

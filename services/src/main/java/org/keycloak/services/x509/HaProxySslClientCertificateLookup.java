@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Analytical Graphics, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,12 +26,12 @@ import org.keycloak.common.util.PemUtils;
 import org.jboss.logging.Logger;
 
 /**
- * The provider allows to extract X.509 client certificate forwarded
+ * The provider allows to extract X.509
  * to the keycloak middleware configured behind the haproxy reverse proxy.
  *
  * @author <a href="mailto:brat000012001@gmail.com">Peter Nalyvayko</a>
  * @version $Revision: 1 $
- * @since 3/27/2017
+ * @since 3/27
  */
 
 public class HaProxySslClientCertificateLookup extends AbstractClientCertificateFromHttpHeadersLookup {
@@ -48,7 +48,7 @@ public class HaProxySslClientCertificateLookup extends AbstractClientCertificate
     protected X509Certificate decodeCertificateFromPem(String pem) throws PemException {
 
         if (pem == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return PemUtils.decodeCertificate(pem);
     }

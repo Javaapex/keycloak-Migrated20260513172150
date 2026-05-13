@@ -20,12 +20,15 @@ public class TestAppSupplier implements Supplier<TestApp, InjectTestApp> {
 
     @Override
     public TestApp getValue(InstanceContext<TestApp, InjectTestApp> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         HttpServer httpServer = instanceContext.getDependency(HttpServer.class);
         return new TestApp(httpServer);
     }
 
     @Override
     public boolean compatible(InstanceContext<TestApp, InjectTestApp> a, RequestedInstance<TestApp, InjectTestApp> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 

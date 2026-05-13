@@ -540,7 +540,7 @@ public class LDAPStorageProviderFactory implements UserStorageProviderFactory<LD
         try (LDAPQuery userQuery = createQuery(sessionFactory, realmId, model)) {
             SynchronizationResult syncResult = syncImpl(sessionFactory, userQuery, realmId, model);
 
-            // TODO: Remove all existing keycloak users, which have federation links, but are not in LDAP. Perhaps don't check users, which were just added or updated during this sync?
+
 
             logger.infof("Sync all users finished: %s", syncResult.getStatus());
             return syncResult;

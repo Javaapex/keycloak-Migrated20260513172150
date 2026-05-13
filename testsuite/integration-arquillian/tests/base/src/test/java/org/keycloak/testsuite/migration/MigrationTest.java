@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,10 +23,8 @@ import jakarta.ws.rs.NotFoundException;
 import org.keycloak.admin.client.resource.RealmResource;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.arquillian.migration.Migration;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.auth.page.AuthRealm.MASTER;
 
 /**
@@ -38,10 +36,11 @@ public class MigrationTest extends AbstractMigrationTest {
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         log.info("Adding no test realms for migration test. Test realm should be migrated from previous version.");
     }
 
-    @Before
+    @BeforeEach
     public void beforeMigrationTest() {
         migrationRealm = adminClient.realms().realm(MIGRATION);
         migrationRealm2 = adminClient.realms().realm(MIGRATION2);
@@ -59,7 +58,7 @@ public class MigrationTest extends AbstractMigrationTest {
     }
 
     @Test
-    @Migration(versionPrefix = "19.")
+    @Migration(versionPrefix = "19
     public void migration19_xTest() throws Exception{
         testMigratedData(false);
 
@@ -80,7 +79,7 @@ public class MigrationTest extends AbstractMigrationTest {
     }
 
     @Test
-    @Migration(versionPrefix = "24.")
+    @Migration(versionPrefix = "24
     public void migration24_xTest() throws Exception{
         testMigratedData(false);
 

@@ -32,6 +32,7 @@ public class SsfEventStatsRepresentation {
     }
 
     public void setStatuses(Map<String, StatusEntry> statuses) {
+        Objects.requireNonNull(statuses, "statuses cannot be null");
         this.statuses = statuses;
     }
 
@@ -67,6 +68,7 @@ public class SsfEventStatsRepresentation {
         }
 
         public void setOldestCreatedAt(Instant oldestCreatedAt) {
+        Objects.requireNonNull(oldestCreatedAt, "oldestCreatedAt cannot be null");
             this.oldestCreatedAt = oldestCreatedAt;
         }
     }

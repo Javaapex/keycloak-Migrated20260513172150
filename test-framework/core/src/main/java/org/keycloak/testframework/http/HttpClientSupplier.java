@@ -27,6 +27,7 @@ public class HttpClientSupplier implements Supplier<HttpClient, InjectHttpClient
 
     @Override
     public HttpClient getValue(InstanceContext<HttpClient, InjectHttpClient> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         HttpClientBuilder builder = HttpClientBuilder.create();
 
         ManagedCertificates managedCerts = instanceContext.getDependency(ManagedCertificates.class);
@@ -53,7 +54,7 @@ public class HttpClientSupplier implements Supplier<HttpClient, InjectHttpClient
         try {
             ((CloseableHttpClient) instanceContext.getValue()).close();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -64,6 +65,8 @@ public class HttpClientSupplier implements Supplier<HttpClient, InjectHttpClient
 
     @Override
     public boolean compatible(InstanceContext<HttpClient, InjectHttpClient> a, RequestedInstance<HttpClient, InjectHttpClient> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().followRedirects() == b.getAnnotation().followRedirects();
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ package org.keycloak.dom.xmlsec.w3.xmlenc;
  * <pre>
  * &lt;complexType name="CipherDataType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;choice>
  *         &lt;element name="CipherValue" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/>
  *         &lt;element ref="{http://www.w3.org/2001/04/xmlenc#}CipherReference"/>
@@ -56,6 +56,7 @@ public class CipherDataType {
      * @param value allowed object is byte[]
      */
     public void setCipherValue(byte[] value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.cipherValue = ((byte[]) value);
     }
 

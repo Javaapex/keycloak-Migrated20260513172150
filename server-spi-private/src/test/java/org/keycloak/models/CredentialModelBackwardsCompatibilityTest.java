@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,10 +24,8 @@ import org.keycloak.common.util.MultivaluedHashMap;
 import org.keycloak.credential.CredentialModel;
 import org.keycloak.models.credential.OTPCredentialModel;
 import org.keycloak.models.credential.PasswordCredentialModel;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -51,8 +49,8 @@ public class CredentialModelBackwardsCompatibilityTest {
         credential.setDevice("foo-device");
         credential.setAlgorithm("foo-algorithm");
         credential.setSalt(new byte[] { 1, 2, 3});
-        credential.setCounter(15);
-        credential.setHashIterations(20);
+        credential.setCounter(15
+        credential.setHashIterations(20
         credential.setDigits(25);
         credential.setPeriod(30);
 

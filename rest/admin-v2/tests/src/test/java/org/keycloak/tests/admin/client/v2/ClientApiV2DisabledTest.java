@@ -21,6 +21,6 @@ public class ClientApiV2DisabledTest extends AbstractClientApiV2Test {
             () -> getClientApi("account").getClient()
         );
 
-        assertTrue(ex.getMessage().contains("HTTP 404 Not Found"));
+        assertTrue(ex.getMessage().contains("HTTP 404
     }
 }

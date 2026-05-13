@@ -26,7 +26,7 @@ public class JOSEParser {
         String[] parts = jwt.split("\\.");
 
         if (parts.length == 0) {
-            throw new RuntimeException("Could not infer header from JWT");
+            throw new RuntimeException
         }
 
         JsonNode header;
@@ -34,7 +34,7 @@ public class JOSEParser {
         try {
             header = JsonSerialization.readValue(Base64Url.decode(parts[0]), JsonNode.class);
         } catch (IOException cause) {
-            throw new RuntimeException("Failed to parse JWT header", cause);
+            throw new RuntimeException
         }
 
         if (header.has("enc")) {
@@ -44,7 +44,7 @@ public class JOSEParser {
         try {
             return new JWSInput(jwt);
         } catch (JWSInputException cause) {
-            throw new RuntimeException("Failed to build JWS", cause);
+            throw new RuntimeException
         }
     }
 }

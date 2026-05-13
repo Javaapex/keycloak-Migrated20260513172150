@@ -18,6 +18,7 @@ public class CertificatesConfigBuilder {
      * @return
      */
     public CertificatesConfigBuilder keystoreFormat(KeystoreUtil.KeystoreFormat keystoreFormat) {
+        Objects.requireNonNull(keystoreFormat, "keystoreFormat cannot be null");
         this.keystoreFormat = keystoreFormat;
         return this;
     }

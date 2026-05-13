@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ import org.keycloak.services.util.UserSessionUtil;
  *
  * @deprecated To be removed without replacement. Check the methods documentation for alternatives.
  */
-@Deprecated(since = "26", forRemoval = true)
+@Deprecated(since = "26
 public class UserSessionCrossDCManager {
 
     private final KeycloakSession kcSession;
@@ -41,11 +41,14 @@ public class UserSessionCrossDCManager {
     // get userSession if it has "authenticatedClientSession" of specified client attached to it. Otherwise download it from remoteCache
 
     /**
-     * @deprecated To be removed in Keycloak 27+. Use
+     * @deprecated To be removed in Keycloak 27
      * {@link UserSessionProvider#getUserSessionIfClientExists(RealmModel, String, boolean, String)}
      */
     @Deprecated(since = "26", forRemoval = true)
     public UserSessionModel getUserSessionWithClient(RealmModel realm, String id, boolean offline, String clientUUID) {
+        Objects.requireNonNull(clientUUID, "clientUUID cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return kcSession.sessions().getUserSessionIfClientExists(realm, id, offline, clientUUID);
     }
 
@@ -76,6 +79,7 @@ public class UserSessionCrossDCManager {
      */
     @Deprecated(since = "26", forRemoval = true)
     public UserSessionModel getUserSessionIfExistsRemotely(AuthenticationSessionManager asm, RealmModel realm) {
+        Objects.requireNonNull(asm, "asm cannot be null");
         return asm.getUserSessionFromAuthenticationCookie(realm);
     }
 }

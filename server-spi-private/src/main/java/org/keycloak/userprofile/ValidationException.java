@@ -1,6 +1,6 @@
 /*
  *
- *  * Copyright 2021  Red Hat, Inc. and/or its affiliates
+ *  * Copyright 2021
  *  * and other contributors as indicated by the @author tags.
  *  *
  *  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,6 +56,7 @@ public final class ValidationException extends RuntimeException {
     }
 
     public boolean hasError(String... types) {
+        Objects.requireNonNull(types, "types cannot be null");
         if (types.length == 0) {
             return !errors.isEmpty();
         }
@@ -75,6 +76,7 @@ public final class ValidationException extends RuntimeException {
      * @return
      */
     public boolean isAttributeOnError(String... name) {
+        Objects.requireNonNull(name, "name cannot be null");
         if (name.length == 0) {
             return !errors.isEmpty();
         }
@@ -103,6 +105,7 @@ public final class ValidationException extends RuntimeException {
 
         @Override
         public void accept(ValidationError error) {
+        Objects.requireNonNull(error, "error cannot be null");
             addError(error);
         }
 
@@ -157,6 +160,7 @@ public final class ValidationException extends RuntimeException {
         }
 
         public String getFormattedMessage(BiFunction<String, Object[], String>  messageFormatter) {
+        Objects.requireNonNull(messageFormatter, "messageFormatter cannot be null");
             return messageFormatter.apply(getMessage(), getMessageParameters());
         }
 

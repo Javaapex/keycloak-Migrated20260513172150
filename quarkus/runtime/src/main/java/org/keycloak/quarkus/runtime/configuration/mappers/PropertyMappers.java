@@ -292,7 +292,7 @@ public final class PropertyMappers {
                 return ret;
             }
 
-            // TODO: we may want to introduce a prefix tree here as we add more wildcardMappers
+
             // for now we'll just limit ourselves to searching wildcards when we see a quarkus or
             // keycloak key
             ret = wildcardConfig.get(strKey);
@@ -418,7 +418,7 @@ public final class PropertyMappers {
         }
 
         public List<WildcardPropertyMapper<?>> get(String key) {
-            // TODO: we may want to introduce a prefix tree here as we add more wildcardMappers
+
             // for now we'll just limit ourselves to searching wildcards when we see a quarkus or
             // keycloak key
             if (key.startsWith(MicroProfileConfigProvider.NS_KEYCLOAK_PREFIX) || key.startsWith(MicroProfileConfigProvider.NS_QUARKUS_PREFIX)) {

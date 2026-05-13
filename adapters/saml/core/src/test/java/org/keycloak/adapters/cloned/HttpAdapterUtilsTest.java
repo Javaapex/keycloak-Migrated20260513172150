@@ -8,10 +8,10 @@ package org.keycloak.adapters.cloned;
 import java.io.InputStream;
 import java.security.cert.X509Certificate;
 import java.util.List;
-import javax.xml.crypto.XMLStructure;
-import javax.xml.crypto.dsig.keyinfo.KeyInfo;
-import javax.xml.crypto.dsig.keyinfo.KeyName;
-import javax.xml.crypto.dsig.keyinfo.X509Data;
+import jakarta.xml.crypto.XMLStructure;
+import jakarta.xml.crypto.dsig.keyinfo.KeyInfo;
+import jakarta.xml.crypto.dsig.keyinfo.KeyName;
+import jakarta.xml.crypto.dsig.keyinfo.X509Data;
 
 import org.keycloak.adapters.saml.config.parsers.KeycloakSamlAdapterV1QNames;
 import org.keycloak.common.util.MultivaluedHashMap;
@@ -19,8 +19,7 @@ import org.keycloak.dom.saml.v2.metadata.KeyTypes;
 import org.keycloak.saml.common.exceptions.ParsingException;
 
 import org.hamcrest.Matcher;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.hasItem;
 import static org.hamcrest.CoreMatchers.hasItems;

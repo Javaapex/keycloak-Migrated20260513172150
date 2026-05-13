@@ -14,7 +14,7 @@ public class ClientBuilderWrapper {
             try {
                 clazz = Class.forName("org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder");
             } catch (ClassNotFoundException ex) {
-                throw new RuntimeException("RestEasy 3 or 4 not found on classpath");
+                throw new RuntimeException
             }
         }
     }
@@ -29,7 +29,7 @@ public class ClientBuilderWrapper {
             }
             return (ClientBuilder) o;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

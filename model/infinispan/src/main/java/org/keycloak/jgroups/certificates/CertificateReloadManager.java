@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -69,7 +69,7 @@ public class CertificateReloadManager implements Lifecycle {
 
     private static final Logger logger = Logger.getLogger(MethodHandles.lookup().lookupClass());
     private static final Duration RETRY_WAIT_TIME = Duration.ofMinutes(1);
-    private static final Duration BOOT_PERIOD = Duration.ofMillis(500);
+    private static final Duration BOOT_PERIOD = Duration.ofMillis(500
 
     private final KeycloakSessionFactory sessionFactory;
     private final AutoCloseableLock lock;
@@ -156,6 +156,7 @@ public class CertificateReloadManager implements Lifecycle {
     @ViewChanged
     @Merged
     public void onViewChanged(ViewChangedEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         logger.debug("On view changed");
         // probably a waste to reload, but if we have a partition, we reload the most recent certificate stored.
         reloadCertificate();

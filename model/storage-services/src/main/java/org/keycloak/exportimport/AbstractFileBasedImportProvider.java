@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,6 +33,7 @@ public abstract class AbstractFileBasedImportProvider implements ImportProvider 
     private static final StringPropertyReplacer.PropertyResolver ENV_VAR_PROPERTY_RESOLVER = new StringPropertyReplacer.PropertyResolver() {
         @Override
         public String resolve(String property) {
+        Objects.requireNonNull(property, "property cannot be null");
             return Optional.ofNullable(property).map(System::getenv).orElse(null);
         }
     };

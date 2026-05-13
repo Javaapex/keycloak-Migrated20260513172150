@@ -14,6 +14,7 @@ public abstract class AbstractDatabaseSupplier implements Supplier<TestDatabase,
 
     @Override
     public TestDatabase getValue(InstanceContext<TestDatabase, InjectTestDatabase> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         DatabaseConfigBuilder builder = DatabaseConfigBuilder
               .create()
               .preventReuse(instanceContext.getLifeCycle() != LifeCycle.GLOBAL);
@@ -28,6 +29,8 @@ public abstract class AbstractDatabaseSupplier implements Supplier<TestDatabase,
 
     @Override
     public boolean compatible(InstanceContext<TestDatabase, InjectTestDatabase> a, RequestedInstance<TestDatabase, InjectTestDatabase> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().config().equals(b.getAnnotation().config());
     }
 
@@ -45,6 +48,7 @@ public abstract class AbstractDatabaseSupplier implements Supplier<TestDatabase,
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder serverConfig, InstanceContext<TestDatabase, InjectTestDatabase> instanceContext) {
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
         return serverConfig.options(instanceContext.getValue().serverConfig());
     }
 

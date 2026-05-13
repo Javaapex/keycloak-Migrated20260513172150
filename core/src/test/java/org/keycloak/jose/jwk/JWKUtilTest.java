@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,10 +17,8 @@
 package org.keycloak.jose.jwk;
 
 import java.math.BigInteger;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * <p>Test class for <em>JWKUtil.toIntegerBytes</em> methods.</p>
  *
@@ -30,8 +28,8 @@ public class JWKUtilTest {
 
     @Test
     public void testBigInteger256bit33bytes() {
-        // big integer that is 256b/32B (P-256) but positive sign adds one more byte
-        BigInteger bi = new BigInteger("106978455244904118504029146852168092303170743300495577837424194202315290288011");
+        // big integer that is 256b/32B (P-256
+        BigInteger bi = new BigInteger("106978455244904118504029146852168092303170743300495577837424194202315290288011
         Assert.assertEquals(256, bi.bitLength());
         Assert.assertEquals(33, bi.toByteArray().length);
         byte[] bytes = JWKUtil.toIntegerBytes(bi, 256);

@@ -55,16 +55,19 @@ public class ClientPolicyBuilder extends Builder<ClientPolicyRepresentation> {
     }
 
     public ClientPolicyBuilder name(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         rep.setName(name);
         return this;
     }
 
     public ClientPolicyBuilder description(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         rep.setDescription(description);
         return this;
     }
 
     public ClientPolicyBuilder condition(String providerId, ClientPolicyConditionConfigurationRepresentation config) {
+        Objects.requireNonNull(providerId, "providerId cannot be null");
         ClientPolicyConditionRepresentation condition = new ClientPolicyConditionRepresentation();
         condition.setConditionProviderId(providerId);
         if (config == null) {
@@ -85,6 +88,7 @@ public class ClientPolicyBuilder extends Builder<ClientPolicyRepresentation> {
     }
 
     public ClientPolicyBuilder profile(String... profile) {
+        Objects.requireNonNull(profile, "profile cannot be null");
         List<String> profiles = rep.getProfiles();
         if (profiles == null) {
             profiles = new LinkedList<>();

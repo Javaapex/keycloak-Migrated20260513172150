@@ -39,11 +39,10 @@ import org.keycloak.rule.CryptoInitRule;
 import org.keycloak.util.TokenUtil;
 
 import org.jboss.logging.Logger;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.ClassRule;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 /**
  * Simple test just to test how long it takes to generate keys of specific size, Sign+Verify with keys of specific size etc.
  *
@@ -51,7 +50,7 @@ import org.junit.Test;
  *
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
-@Ignore
+@Disabled
 public class CryptoPerfTest {
 
     private static final int COUNT_ITERATIONS = 100;

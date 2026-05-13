@@ -11,6 +11,7 @@ public class OpenIDProviderConfigurationRequest extends AbstractHttpGetRequest<O
     }
 
     public OpenIDProviderConfigurationRequest url(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return endpoint(url + (url.endsWith("/") ? "" : "/") + ".well-known/openid-configuration");
     }
 

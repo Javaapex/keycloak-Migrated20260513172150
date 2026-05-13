@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
- * RFC 8936 §2.1 polling request body.
+ * RFC 8936
  *
  * <p>All fields are optional; defaults applied by {@link PollDeliveryService} are
  * {@code maxEvents=100}, {@code returnImmediately=true}, {@code ack=[]},
@@ -51,6 +51,7 @@ public class PollRequest {
     }
 
     public void setMaxEvents(Integer maxEvents) {
+        Objects.requireNonNull(maxEvents, "maxEvents cannot be null");
         this.maxEvents = maxEvents;
     }
 
@@ -59,6 +60,7 @@ public class PollRequest {
     }
 
     public void setReturnImmediately(Boolean returnImmediately) {
+        Objects.requireNonNull(returnImmediately, "returnImmediately cannot be null");
         this.returnImmediately = returnImmediately;
     }
 
@@ -67,6 +69,7 @@ public class PollRequest {
     }
 
     public void setAck(List<String> ack) {
+        Objects.requireNonNull(ack, "ack cannot be null");
         this.ack = ack;
     }
 
@@ -75,6 +78,7 @@ public class PollRequest {
     }
 
     public void setSetErrs(Map<String, Map<String, Object>> setErrs) {
+        Objects.requireNonNull(setErrs, "setErrs cannot be null");
         this.setErrs = setErrs;
     }
 }

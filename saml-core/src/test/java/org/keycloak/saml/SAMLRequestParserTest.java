@@ -17,9 +17,7 @@
 package org.keycloak.saml;
 
 import org.keycloak.saml.processing.core.saml.v2.common.SAMLDocumentHolder;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertNull;
 
 /**

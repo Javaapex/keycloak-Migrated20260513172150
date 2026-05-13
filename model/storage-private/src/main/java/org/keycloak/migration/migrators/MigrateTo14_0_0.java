@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,10 +31,11 @@ import org.keycloak.services.clientpolicy.ClientPolicyException;
  */
 public class MigrateTo14_0_0 implements Migration {
 
-    public static final ModelVersion VERSION = new ModelVersion("14.0.0");
+    public static final ModelVersion VERSION = new ModelVersion("14
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         session.realms()
                 .getRealmsStream()
                 .forEach(realm -> migrateRealm(session, realm));

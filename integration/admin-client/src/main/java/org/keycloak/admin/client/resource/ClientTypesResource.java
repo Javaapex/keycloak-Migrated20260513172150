@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ import jakarta.ws.rs.core.MediaType;
 import org.keycloak.representations.idm.ClientTypesRepresentation;
 
 /**
- *  @since Keycloak 25. All the child endpoints are also available since that version<p>
+ *  @since Keycloak 25
  *
  *  This endpoint including all the child endpoints requires feature {@link org.keycloak.common.Profile.Feature#CLIENT_TYPES} to be enabled<p>
  *

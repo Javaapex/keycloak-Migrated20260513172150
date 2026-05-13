@@ -19,8 +19,7 @@ import org.keycloak.testsuite.util.AccountHelper;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.broker.KcSamlBrokerConfiguration.ATTRIBUTE_TO_MAP_FRIENDLY_NAME;
 
 /**

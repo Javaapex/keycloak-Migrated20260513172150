@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,8 +18,7 @@ package org.keycloak.sdjwt;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 
 /**
@@ -30,7 +29,7 @@ public class JsonNodeComparisonTest {
     public void testJsonNodeEquality() throws Exception {
         ObjectMapper mapper = new ObjectMapper();
 
-        JsonNode node1 = mapper.readTree("{\"name\":\"John\", \"age\":30}");
+        JsonNode node1 = mapper.readTree("{\"name\":\"John\", \"age\":30
         JsonNode node2 = mapper.readTree("{\"age\":30, \"name\":\"John\"}");
 
         assertEquals("JsonNode objects should be equal", node1, node2);

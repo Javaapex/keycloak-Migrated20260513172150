@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -61,6 +61,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setSystemInfo(SystemInfoRepresentation systemInfo) {
+        Objects.requireNonNull(systemInfo, "systemInfo cannot be null");
         this.systemInfo = systemInfo;
     }
 
@@ -69,6 +70,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setMemoryInfo(MemoryInfoRepresentation memoryInfo) {
+        Objects.requireNonNull(memoryInfo, "memoryInfo cannot be null");
         this.memoryInfo = memoryInfo;
     }
 
@@ -77,6 +79,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setCpuInfo(CpuInfoRepresentation cpuInfo) {
+        Objects.requireNonNull(cpuInfo, "cpuInfo cannot be null");
         this.cpuInfo = cpuInfo;
     }
 
@@ -85,6 +88,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setProfileInfo(ProfileInfoRepresentation profileInfo) {
+        Objects.requireNonNull(profileInfo, "profileInfo cannot be null");
         this.profileInfo = profileInfo;
     }
 
@@ -93,6 +97,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setFeatures(List<FeatureRepresentation> features) {
+        Objects.requireNonNull(features, "features cannot be null");
         this.features = features;
     }
 
@@ -101,6 +106,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setCryptoInfo(CryptoInfoRepresentation cryptoInfo) {
+        Objects.requireNonNull(cryptoInfo, "cryptoInfo cannot be null");
         this.cryptoInfo = cryptoInfo;
     }
 
@@ -109,6 +115,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setThemes(Map<String, List<ThemeInfoRepresentation>> themes) {
+        Objects.requireNonNull(themes, "themes cannot be null");
         this.themes = themes;
     }
 
@@ -117,6 +124,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setSocialProviders(List<Map<String, String>> socialProviders) {
+        Objects.requireNonNull(socialProviders, "socialProviders cannot be null");
         this.socialProviders = socialProviders;
     }
 
@@ -125,6 +133,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setIdentityProviders(List<Map<String, String>> identityProviders) {
+        Objects.requireNonNull(identityProviders, "identityProviders cannot be null");
         this.identityProviders = identityProviders;
     }
 
@@ -133,6 +142,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setClientImporters(List<Map<String, String>> clientImporters) {
+        Objects.requireNonNull(clientImporters, "clientImporters cannot be null");
         this.clientImporters = clientImporters;
     }
 
@@ -141,6 +151,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setProviders(Map<String, SpiInfoRepresentation> providers) {
+        Objects.requireNonNull(providers, "providers cannot be null");
         this.providers = providers;
     }
 
@@ -149,6 +160,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setProtocolMapperTypes(Map<String, List<ProtocolMapperTypeRepresentation>> protocolMapperTypes) {
+        Objects.requireNonNull(protocolMapperTypes, "protocolMapperTypes cannot be null");
         this.protocolMapperTypes = protocolMapperTypes;
     }
 
@@ -157,6 +169,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setBuiltinProtocolMappers(Map<String, List<ProtocolMapperRepresentation>> builtinProtocolMappers) {
+        Objects.requireNonNull(builtinProtocolMappers, "builtinProtocolMappers cannot be null");
         this.builtinProtocolMappers = builtinProtocolMappers;
     }
 
@@ -165,6 +178,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setEnums(Map<String, List<String>> enums) {
+        Objects.requireNonNull(enums, "enums cannot be null");
         this.enums = enums;
     }
 
@@ -173,6 +187,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setClientInstallations(Map<String, List<ClientInstallationRepresentation>> clientInstallations) {
+        Objects.requireNonNull(clientInstallations, "clientInstallations cannot be null");
         this.clientInstallations = clientInstallations;
     }
 
@@ -181,6 +196,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setPasswordPolicies(List<PasswordPolicyTypeRepresentation> passwordPolicies) {
+        Objects.requireNonNull(passwordPolicies, "passwordPolicies cannot be null");
         this.passwordPolicies = passwordPolicies;
     }
 
@@ -189,6 +205,7 @@ public class ServerInfoRepresentation {
     }
 
     public void setComponentTypes(Map<String, List<ComponentTypeRepresentation>> componentTypes) {
+        Objects.requireNonNull(componentTypes, "componentTypes cannot be null");
         this.componentTypes = componentTypes;
     }
 }

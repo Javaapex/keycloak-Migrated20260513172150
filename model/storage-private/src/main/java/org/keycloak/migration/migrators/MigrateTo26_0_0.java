@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ import org.keycloak.models.UserSessionProvider;
 
 public class MigrateTo26_0_0 extends RealmMigration {
 
-    public static final ModelVersion VERSION = new ModelVersion("26.0.0");
+    public static final ModelVersion VERSION = new ModelVersion("26
 
     @Override
     public ModelVersion getVersion() {
@@ -36,6 +36,7 @@ public class MigrateTo26_0_0 extends RealmMigration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         // migrate jboss-marshalling to infinispan protostream - do this only on upgrade, not on import
         UserSessionProvider userSessions = session.sessions();
         if (userSessions != null) { // can be null in the test suite.
@@ -47,6 +48,7 @@ public class MigrateTo26_0_0 extends RealmMigration {
 
     @Override
     public void migrateRealm(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         ClientModel adminConsoleClient = realm.getClientByClientId(Constants.ADMIN_CONSOLE_CLIENT_ID);
         if (adminConsoleClient != null) {
             adminConsoleClient.setFullScopeAllowed(true);

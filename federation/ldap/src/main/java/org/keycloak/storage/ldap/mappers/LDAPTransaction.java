@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -73,6 +73,7 @@ public class LDAPTransaction extends AbstractKeycloakTransaction {
      * @param attributeName model attribute name (For example "firstName", "lastName", "street")
      */
     public void addUpdatedAttribute(String attributeName) {
+        Objects.requireNonNull(attributeName, "attributeName cannot be null");
         if (ldapUser.getDn() != null) {
             // only add the attribute if the ldapObject is created, it has a DN
             updatedAttributes.add(attributeName);
@@ -93,6 +94,7 @@ public class LDAPTransaction extends AbstractKeycloakTransaction {
      * @param requiredActionName
      */
     public void addUpdatedRequiredAction(String requiredActionName) {
+        Objects.requireNonNull(requiredActionName, "requiredActionName cannot be null");
         updatedAttributes.add("requiredAction(" + requiredActionName + ")");
     }
 

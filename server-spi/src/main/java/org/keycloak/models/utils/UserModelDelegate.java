@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -52,6 +52,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         delegate.setUsername(username);
     }
 
@@ -67,11 +68,14 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         delegate.setSingleAttribute(name, value);
     }
 
     @Override
     public void setAttribute(String name, List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         delegate.setAttribute(name, values);
     }
 
@@ -102,6 +106,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void addRequiredAction(String action) {
+        Objects.requireNonNull(action, "action cannot be null");
         delegate.addRequiredAction(action);
     }
 
@@ -127,6 +132,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void setFirstName(String firstName) {
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         delegate.setFirstName(firstName);
     }
 
@@ -137,6 +143,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         delegate.setLastName(lastName);
     }
 
@@ -147,6 +154,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         delegate.setEmail(email);
     }
 
@@ -172,6 +180,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public boolean hasRole(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         return delegate.hasRole(role);
     }
 
@@ -197,6 +206,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void setFederationLink(String link) {
+        Objects.requireNonNull(link, "link cannot be null");
         delegate.setFederationLink(link);
     }
 
@@ -207,6 +217,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void setServiceAccountClientLink(String clientInternalId) {
+        Objects.requireNonNull(clientInternalId, "clientInternalId cannot be null");
         delegate.setServiceAccountClientLink(clientInternalId);
     }
 
@@ -225,7 +236,8 @@ public class UserModelDelegate implements UserModel {
     }
     
     @Override
-    public void setCreatedTimestamp(Long timestamp){
+    public void setCreatedTimestamp(Long timestamp) {
+        Objects.requireNonNull(timestamp, "timestamp cannot be null");
         delegate.setCreatedTimestamp(timestamp);
     }
 
@@ -236,6 +248,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public void joinGroup(GroupModel group) {
+        Objects.requireNonNull(group, "group cannot be null");
         delegate.joinGroup(group);
 
     }
@@ -253,6 +266,7 @@ public class UserModelDelegate implements UserModel {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof UserModel)) return false;
 

@@ -26,6 +26,8 @@ public class RegistrationWebOriginsPolicy implements ClientRegistrationPolicy {
 
     @Override
     public void afterRegister(ClientRegistrationContext context, ClientModel clientModel) {
+        Objects.requireNonNull(clientModel, "clientModel cannot be null");
+        Objects.requireNonNull(context, "context cannot be null");
     }
 
     @Override

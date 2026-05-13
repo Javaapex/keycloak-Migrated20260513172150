@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,7 +40,7 @@ public class QuarkusJtaTransactionManagerLookup implements JtaTransactionManager
                     tm = CDI.current().select(TransactionManager.class).get();
                     logger.tracev("TransactionManager = {0}", tm);
                     if (tm == null) {
-                        throw new RuntimeException("You must provide JTA TransactionManager as the default transaction type is JTA");
+                        throw new RuntimeException
                     }
                 }
             }
@@ -50,10 +50,12 @@ public class QuarkusJtaTransactionManagerLookup implements JtaTransactionManager
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 

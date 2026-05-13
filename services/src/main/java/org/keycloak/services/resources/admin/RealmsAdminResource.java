@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -115,8 +115,8 @@ public class RealmsAdminResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.REALMS_ADMIN)
     @Operation(summary = "Get accessible realms Returns a list of accessible realms. The list is filtered based on what realms the caller is allowed to view.")
     @APIResponses(value = {
-        @APIResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = RealmRepresentation.class, type = SchemaType.ARRAY))),
-        @APIResponse(responseCode = "403", description = "Forbidden")
+        @APIResponse(responseCode = "200
+        @APIResponse(responseCode = "403
     })
     public Stream<RealmRepresentation> getRealms(@DefaultValue("false") @QueryParam("briefRepresentation") boolean briefRepresentation) {
         Stream<RealmRepresentation> realms = session.realms().getRealmsStream()
@@ -133,7 +133,7 @@ public class RealmsAdminResource {
             rep.setRealm(realm.getName());
             return rep;
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -154,6 +154,7 @@ public class RealmsAdminResource {
         @APIResponse(responseCode = "500", description = "Internal Server Error")
     })
     public Response importRealm(InputStream requestBody) {
+        Objects.requireNonNull(requestBody, "requestBody cannot be null");
         AdminPermissions.realms(session, auth).requireCreateRealm();
 
         ExportImportManager exportImportManager = session.getProvider(DatastoreProvider.class).getExportImportManager();

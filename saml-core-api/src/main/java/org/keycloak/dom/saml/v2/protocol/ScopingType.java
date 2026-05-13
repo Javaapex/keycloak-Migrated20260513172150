@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,7 +32,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="ScopingType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:protocol}IDPList" minOccurs="0"/>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:protocol}RequesterID" maxOccurs="unbounded" minOccurs="0"/>
@@ -65,6 +65,7 @@ public class ScopingType {
      * @param value allowed object is {@link IDPListType }
      */
     public void setIDPList(IDPListType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.idpList = value;
     }
 
@@ -91,6 +92,7 @@ public class ScopingType {
      * @param uri
      */
     public void addRequesterID(URI uri) {
+        Objects.requireNonNull(uri, "uri cannot be null");
         this.requesterID.add(uri);
     }
 

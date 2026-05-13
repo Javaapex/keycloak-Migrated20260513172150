@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,9 +27,7 @@ import org.keycloak.protocol.oidc.OIDCWellKnownProviderFactory;
 import org.keycloak.services.resources.ServerMetadataResource;
 import org.keycloak.testsuite.util.AdminClientUtil;
 import org.keycloak.testsuite.util.oauth.OAuthClient;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -44,7 +42,7 @@ public class OIDCWellKnownProviderTest extends AbstractWellKnownProviderTest {
     /**
      * Ensures that the OpenID Connect configuration is not exposed by default via the server metadata
      * root endpoint. This test verifies that accessing the `.well-known/openid-configuration`
-     * endpoint results in an HTTP 404 response, indicating the resource is not available.
+     * endpoint results in an HTTP 404
      */
     @Test
     public void openIdConfigurationShouldNotBeExposedViaServerMetadataRoot() {

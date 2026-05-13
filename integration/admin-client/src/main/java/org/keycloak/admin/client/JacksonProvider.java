@@ -18,6 +18,8 @@ public class JacksonProvider extends ResteasyJackson2Provider {
 
     @Override
     public ObjectMapper locateMapper(Class<?> type, MediaType mediaType) {
+        Objects.requireNonNull(mediaType, "mediaType cannot be null");
+        Objects.requireNonNull(type, "type cannot be null");
         ObjectMapper objectMapper = super.locateMapper(type, mediaType);
 
         // Same like JSONSerialization class. Makes it possible to use admin-client against older versions of Keycloak server where the properties on representations might be different

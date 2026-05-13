@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -77,11 +77,13 @@ record ImmutableClientSession(
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return notes.get(name);
     }
 
     @Override
     public void setNote(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         readOnly();
     }
 
@@ -102,6 +104,7 @@ record ImmutableClientSession(
 
     @Override
     public void setRedirectUri(String uri) {
+        Objects.requireNonNull(uri, "uri cannot be null");
         readOnly();
     }
 
@@ -122,6 +125,7 @@ record ImmutableClientSession(
 
     @Override
     public void setAction(String action) {
+        Objects.requireNonNull(action, "action cannot be null");
         readOnly();
     }
 
@@ -132,6 +136,7 @@ record ImmutableClientSession(
 
     @Override
     public void setProtocol(String method) {
+        Objects.requireNonNull(method, "method cannot be null");
         readOnly();
     }
 }

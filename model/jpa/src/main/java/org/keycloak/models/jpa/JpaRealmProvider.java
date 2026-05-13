@@ -556,7 +556,7 @@ public class JpaRealmProvider implements RealmProvider, ClientProvider, ClientSc
         if (toParent != null) toParent.addChild(group);
         else session.groups().addTopLevelGroup(realm, group);
 
-        // TODO: Remove em.flush(), currently this needs to be there to translate ConstraintViolationException to
+
         //  DuplicateModelException {@link PersistenceExceptionConverter} is not called if the
         //  ConstraintViolationException is not thrown in method called directly from EntityManager
         em.flush();

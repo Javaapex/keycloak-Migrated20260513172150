@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,10 +42,12 @@ public class UserSessionQueryConditionalRemover extends MultipleConditionQueryRe
     }
 
     public void removeByRealmId(String realmId) {
+        Objects.requireNonNull(realmId, "realmId cannot be null");
         add(new RemoveByRealm(nextParameter(), realmId));
     }
 
     public void removeByUserId(String realmId, String userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
         add(new RemoveUser(nextParameter(), userId, nextParameter(), realmId));
     }
 
@@ -59,12 +61,15 @@ public class UserSessionQueryConditionalRemover extends MultipleConditionQueryRe
 
         @Override
         public void addParameters(Map<String, Object> parameters) {
+        Objects.requireNonNull(parameters, "parameters cannot be null");
             parameters.put(userParameter, userId);
             parameters.put(realmParameter, realmId);
         }
 
         @Override
         public boolean willRemove(String key, RemoteUserSessionEntity value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
             return Objects.equals(value.getUserId(), userId) && Objects.equals(value.getRealmId(), realmId);
         }
     }

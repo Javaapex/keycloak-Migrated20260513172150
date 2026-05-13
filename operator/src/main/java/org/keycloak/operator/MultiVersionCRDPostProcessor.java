@@ -8,6 +8,8 @@ public class MultiVersionCRDPostProcessor implements CRDPostProcessor {
 
     @Override
     public HasMetadata process(HasMetadata crd, String crdSpecVersion) {
+        Objects.requireNonNull(crdSpecVersion, "crdSpecVersion cannot be null");
+        Objects.requireNonNull(crd, "crd cannot be null");
         CustomResourceDefinition v1crd = (CustomResourceDefinition) crd;
         var mainVersion = v1crd.getSpec().getVersions().get(0);
         if (!Constants.CRDS_VERSION_ALPHA.equals(mainVersion.getName())) {

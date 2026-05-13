@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,6 +39,7 @@ public class AdapterTestExecutionDecider implements TestExecutionDecider {
 
     @Override
     public ExecutionDecision decide(Method method) {
+        Objects.requireNonNull(method, "method cannot be null");
         TestContext testContext = testContextInstance.get();
         if (!testContext.isAdapterTest()) {
             return ExecutionDecision.execute();

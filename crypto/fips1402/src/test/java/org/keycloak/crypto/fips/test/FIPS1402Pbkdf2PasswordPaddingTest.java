@@ -13,14 +13,13 @@ import org.keycloak.rule.RunInThreadRule;
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.bouncycastle.crypto.fips.FipsUnapprovedOperationError;
 import org.jboss.logging.Logger;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -43,12 +42,12 @@ public class FIPS1402Pbkdf2PasswordPaddingTest {
 
     private static boolean defaultBcFipsApprovedMode;
 
-    @BeforeClass
+    @BeforeAll
     public static void checkBcFipsApproved() {
         defaultBcFipsApprovedMode = CryptoServicesRegistrar.isInApprovedOnlyMode();
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is in FIPS mode
         Assume.assumeTrue("Java is not in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());

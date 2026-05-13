@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,12 +34,15 @@ import org.keycloak.representations.idm.OAuth2ErrorRepresentation;
  */
 public abstract class AbstractDirectGrantAuthenticator implements Authenticator, AuthenticatorFactory {
     public Response errorResponse(int status, String error, String errorDescription) {
+        Objects.requireNonNull(errorDescription, "errorDescription cannot be null");
+        Objects.requireNonNull(error, "error cannot be null");
         OAuth2ErrorRepresentation errorRep = new OAuth2ErrorRepresentation(error, errorDescription);
         return Response.status(status).entity(errorRep).type(MediaType.APPLICATION_JSON_TYPE).build();
     }
 
     @Override
     public void action(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
 
     }
 
@@ -50,16 +53,19 @@ public abstract class AbstractDirectGrantAuthenticator implements Authenticator,
 
     @Override
     public Authenticator create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return this;
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 }

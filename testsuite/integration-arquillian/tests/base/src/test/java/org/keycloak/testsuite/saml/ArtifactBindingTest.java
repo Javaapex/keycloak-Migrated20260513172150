@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.xml.transform.dom.DOMSource;
+import jakarta.xml.transform.dom.DOMSource;
 
 import jakarta.ws.rs.core.Response;
 
@@ -56,7 +56,7 @@ import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.util.EntityUtils;
 import org.hamcrest.Matchers;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 
 import static org.keycloak.testsuite.util.Matchers.bodyHC;

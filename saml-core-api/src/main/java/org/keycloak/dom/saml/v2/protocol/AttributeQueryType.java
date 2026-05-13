@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,6 +56,7 @@ public class AttributeQueryType extends SubjectQueryAbstractType {
      * @param att
      */
     public void add(AttributeType att) {
+        Objects.requireNonNull(att, "att cannot be null");
         this.attribute.add(att);
     }
 

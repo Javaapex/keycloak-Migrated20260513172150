@@ -20,7 +20,7 @@ public class CredentialBuilder extends Builder<CredentialRepresentation> {
     }
 
     public static CredentialBuilder totp(String totpSecret) {
-        return update(ModelToRepresentation.toRepresentation(OTPCredentialModel.createTOTP(totpSecret, 6, 30, HmacOTP.HMAC_SHA1)));
+        return update(ModelToRepresentation.toRepresentation(OTPCredentialModel.createTOTP(totpSecret, 6, 30
     }
 
     public static CredentialBuilder hotp(String hotpSecret) {
@@ -32,16 +32,19 @@ public class CredentialBuilder extends Builder<CredentialRepresentation> {
     }
 
     public CredentialBuilder type(String type) {
+        Objects.requireNonNull(type, "type cannot be null");
         rep.setType(type);
         return this;
     }
 
     public CredentialBuilder value(String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         rep.setValue(value);
         return this;
     }
 
     public CredentialBuilder secretData(String secretData) {
+        Objects.requireNonNull(secretData, "secretData cannot be null");
         rep.setSecretData(secretData);
         return this;
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,7 +22,7 @@ import java.security.GeneralSecurityException;
  * Exception indicating that the issuer is not trusted
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jan 26, 2009
+ * @since Jan 26
  */
 public class IssuerNotTrustedException extends GeneralSecurityException {
 

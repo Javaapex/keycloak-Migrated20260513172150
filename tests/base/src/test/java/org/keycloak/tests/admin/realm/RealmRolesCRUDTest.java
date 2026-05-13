@@ -111,7 +111,7 @@ public class RealmRolesCRUDTest extends AbstractRealmRolesTest {
 
         try {
             managedRealm.admin().roles().get("role-a").toRepresentation();
-            fail("Expected 404");
+            fail("Expected 404
         } catch (NotFoundException e) {
             // expected
         }

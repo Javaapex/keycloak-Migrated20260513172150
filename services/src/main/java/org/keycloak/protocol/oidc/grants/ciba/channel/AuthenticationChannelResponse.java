@@ -1,6 +1,6 @@
 /*
  *
- *  * Copyright 2021  Red Hat, Inc. and/or its affiliates
+ *  * Copyright 2021
  *  * and other contributors as indicated by the @author tags.
  *  *
  *  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,6 +53,7 @@ public class AuthenticationChannelResponse {
     }
 
     public void setStatus(Status status) {
+        Objects.requireNonNull(status, "status cannot be null");
         this.status = status;
     }
 
@@ -63,6 +64,8 @@ public class AuthenticationChannelResponse {
 
     @JsonAnySetter
     public void setAdditionalParams(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         this.additionalParams.put(name, value);
     }
 }

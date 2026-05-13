@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,15 +21,13 @@ import org.keycloak.testsuite.util.BrowserDriverUtil;
 import org.keycloak.testsuite.webauthn.AbstractWebAuthnVirtualTest;
 import org.keycloak.testsuite.webauthn.AppInitiatedActionWebAuthnSkipIfExistsTest;
 import org.keycloak.testsuite.webauthn.authenticators.DefaultVirtualAuthOptions;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * @author rmartinc
  */
 public class AppInitiatedActionPwdLessSkipIfExistsTest extends AppInitiatedActionWebAuthnSkipIfExistsTest {
 
-    @Before
+    @BeforeEach
     @Override
     public void setUpVirtualAuthenticator() {
         if (!BrowserDriverUtil.isDriverFirefox(driver)) {

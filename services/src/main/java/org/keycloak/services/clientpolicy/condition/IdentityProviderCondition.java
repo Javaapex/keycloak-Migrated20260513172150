@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,6 +44,7 @@ public class IdentityProviderCondition extends AbstractClientPolicyConditionProv
         }
 
         public void setIdentityProviderAliases(List<String> identityProviderAliases) {
+        Objects.requireNonNull(identityProviderAliases, "identityProviderAliases cannot be null");
             this.identityProviderAliases = identityProviderAliases;
         }
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,7 +25,7 @@ import java.util.List;
  * SAML Advice Type
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class CommonAdviceType implements Serializable {
 
@@ -37,6 +37,7 @@ public class CommonAdviceType implements Serializable {
      * @param obj
      */
     public void addAdvice(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         advices.add(obj);
     }
 
@@ -48,6 +49,7 @@ public class CommonAdviceType implements Serializable {
      * @return
      */
     public boolean remove(Object advice) {
+        Objects.requireNonNull(advice, "advice cannot be null");
         return this.advices.remove(advice);
     }
 

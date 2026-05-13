@@ -29,10 +29,8 @@ import org.keycloak.representations.idm.OrganizationInvitationRepresentation;
 import org.keycloak.representations.idm.OrganizationRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.updaters.OrganizationAttributeUpdater;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.representations.idm.OrganizationInvitationRepresentation.Status.PENDING;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -55,7 +53,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
     private OrganizationResource organization;
     private String organizationId;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         OrganizationRepresentation orgRep = createOrganization("test-org", "test-org.com");
         organizationId = orgRep.getId();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,9 +18,7 @@
 package org.keycloak.sdjwt.sdjwtvp;
 
 import org.keycloak.sdjwt.vp.KeyBindingJwtVerificationOpts;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class KeyBindingJwtVerificationOptsTest {
 
     @Test(expected = IllegalArgumentException.class)
@@ -42,7 +40,7 @@ public class KeyBindingJwtVerificationOptsTest {
     public void buildShouldFail_IfKeyBindingRequired_AndAudNotSpecified() {
         KeyBindingJwtVerificationOpts.builder()
                 .withKeyBindingRequired(true)
-                .withNonceCheck("12345678")
+                .withNonceCheck("12345678
                 .build();
     }
 

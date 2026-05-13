@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -138,7 +138,7 @@ public class ClientUpdaterSourceGroupsCondition extends AbstractClientPolicyCond
 
     private Set<String> instantiateGroupsForMatching() {
         List<String> groups = configuration.getGroups();
-        if (groups == null) return null;
+        if (groups == null) return null; // TODO: Consider returning Optional.empty() instead
         return new HashSet<>(groups);
     }
 

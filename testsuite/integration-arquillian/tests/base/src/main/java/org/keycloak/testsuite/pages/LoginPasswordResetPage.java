@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,7 +51,8 @@ public class LoginPasswordResetPage extends LanguageComboboxAwarePage {
     @FindBy(id = "kc-reset-password-form")
     private WebElement formResetPassword;
 
-    public void changePassword() {
+    public void changePassword(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         UIUtils.clickLink(submitButton);
     }
 
@@ -74,7 +75,7 @@ public class LoginPasswordResetPage extends LanguageComboboxAwarePage {
         try {
             return UIUtils.getTextFromElement(usernameError);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -82,7 +83,7 @@ public class LoginPasswordResetPage extends LanguageComboboxAwarePage {
         try {
             return UIUtils.getTextFromElement(emailErrorMessage);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -98,7 +99,7 @@ public class LoginPasswordResetPage extends LanguageComboboxAwarePage {
         try {
             return UIUtils.getTextFromElement(infoWrapper);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

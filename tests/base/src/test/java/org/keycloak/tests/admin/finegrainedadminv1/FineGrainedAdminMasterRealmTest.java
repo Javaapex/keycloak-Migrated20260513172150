@@ -116,7 +116,7 @@ public class FineGrainedAdminMasterRealmTest extends AbstractFineGrainedAdminTes
             newClient.setPublicClient(false);
             newClient.setEnabled(true);
             Response response = realmClient.realm("anotherRealm").clients().create(newClient);
-            Assertions.assertEquals(403, response.getStatus());
+            Assertions.assertEquals(403
             response.close();
 
             realmClient.close();

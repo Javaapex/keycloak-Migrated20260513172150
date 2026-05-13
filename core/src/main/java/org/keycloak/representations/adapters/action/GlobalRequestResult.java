@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,6 +31,7 @@ public class GlobalRequestResult {
     private List<String> failedRequests;
 
     public void addSuccessRequest(String reqUri) {
+        Objects.requireNonNull(reqUri, "reqUri cannot be null");
         if (successRequests == null) {
             successRequests = new ArrayList<>();
         }
@@ -45,6 +46,7 @@ public class GlobalRequestResult {
     }
 
     public void addAllSuccessRequests(List<String> reqUris) {
+        Objects.requireNonNull(reqUris, "reqUris cannot be null");
         if (successRequests == null) {
             successRequests = new ArrayList<>();
         }
@@ -59,6 +61,7 @@ public class GlobalRequestResult {
     }
 
     public void addAll(GlobalRequestResult merged) {
+        Objects.requireNonNull(merged, "merged cannot be null");
         if (merged.getSuccessRequests() != null && merged.getSuccessRequests().size() > 0) {
             addAllSuccessRequests(merged.getSuccessRequests());
         }

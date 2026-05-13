@@ -1,7 +1,5 @@
 package org.keycloak.testsuite.broker;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 /**
  * Test of various scenarios related to the use of default IdP option
  * in the Identity Provider Redirector authenticator

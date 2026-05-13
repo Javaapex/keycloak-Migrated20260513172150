@@ -783,7 +783,7 @@ public class RealmManager {
             }
         }
 
-        // TODO: Just for compatibility with old versions. Should be removed later...
+
         if (rep.getApplications() != null) {
             for (ApplicationRepresentation clientRep : rep.getApplications()) {
                 if (clientRep.getName().equals(clientId)) {

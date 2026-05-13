@@ -12,7 +12,7 @@ import org.keycloak.quarkus.runtime.configuration.PersistedConfigSource;
 
 import io.smallrye.config.SmallRyeConfig;
 
-// TODO: could utilize CLIResult
+
 class NonRunningPicocli extends Picocli {
 
     final StringWriter err = new StringWriter();

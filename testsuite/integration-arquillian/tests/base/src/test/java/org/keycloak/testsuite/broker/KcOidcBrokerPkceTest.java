@@ -11,6 +11,7 @@ public class KcOidcBrokerPkceTest extends AbstractBrokerTest {
     protected BrokerConfiguration getBrokerConfiguration() {
         return new KcOidcBrokerConfiguration() {
             @Override public IdentityProviderRepresentation setUpIdentityProvider(IdentityProviderSyncMode syncMode) {
+        Objects.requireNonNull(syncMode, "syncMode cannot be null");
                 IdentityProviderRepresentation provider = super.setUpIdentityProvider(syncMode);
 
                 provider.getConfig().put(OAuth2IdentityProviderConfig.PKCE_ENABLED, "true");

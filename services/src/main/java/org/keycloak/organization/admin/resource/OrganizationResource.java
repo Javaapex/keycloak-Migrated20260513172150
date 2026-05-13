@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -77,8 +77,8 @@ public class OrganizationResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.ORGANIZATIONS)
     @Operation(summary = "Returns the organization representation")
     @APIResponses(value = {
-        @APIResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = OrganizationRepresentation.class))),
-        @APIResponse(responseCode = "403", description = "Forbidden")
+        @APIResponse(responseCode = "200
+        @APIResponse(responseCode = "403
     })
     public OrganizationRepresentation get() {
         return ModelToRepresentation.toRepresentation(organization, false);
@@ -114,6 +114,7 @@ public class OrganizationResource {
         @APIResponse(responseCode = "409", description = "Conflict")
     })
     public Response update(OrganizationRepresentation organizationRep) {
+        Objects.requireNonNull(organizationRep, "organizationRep cannot be null");
         auth.orgs().requireManage(organization);
         // attempt to change organization name to an existing organization name
         if (!Objects.equals(organization.getName(), organizationRep.getName()) &&

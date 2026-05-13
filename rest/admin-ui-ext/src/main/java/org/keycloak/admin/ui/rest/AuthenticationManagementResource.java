@@ -56,7 +56,7 @@ public class AuthenticationManagementResource extends RoleMappingResource {
             description = "This endpoint returns all the authentication flows and lists if there they are used."
     )
     @APIResponse(
-            responseCode = "200",
+            responseCode = "200
             description = "",
             content = {@Content(
                     schema = @Schema(
@@ -137,6 +137,7 @@ public class AuthenticationManagementResource extends RoleMappingResource {
     }
 
     public ConfigurableRequiredActionProviderRepresentation toRepresentation(RequiredActionProviderModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         ConfigurableRequiredActionProviderRepresentation rep = new ConfigurableRequiredActionProviderRepresentation();
         rep.setAlias(model.getAlias());
         rep.setProviderId(model.getProviderId());

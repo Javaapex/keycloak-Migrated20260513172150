@@ -44,6 +44,7 @@ public class MultisiteTestSuite {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.MULTI_SITE)
                     .featuresDisabled(Profile.Feature.PERSISTENT_USER_SESSIONS)
                     .externalInfinispanEnabled(true);

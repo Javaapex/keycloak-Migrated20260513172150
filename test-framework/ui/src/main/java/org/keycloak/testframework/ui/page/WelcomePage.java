@@ -44,7 +44,12 @@ public class WelcomePage extends AbstractPage {
         super(driver);
     }
 
-    public void fillRegistration(String username, String password) {
+    public void fillRegistration(String username, String firstName, String lastName, String email, String password) {
+        Objects.requireNonNull(email, "email cannot be null");
+        Objects.requireNonNull(lastName, "lastName cannot be null");
+        Objects.requireNonNull(firstName, "firstName cannot be null");
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(username, "username cannot be null");
         fillRegistration(username, null, null, null, password);
     }
 

@@ -107,9 +107,9 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.hamcrest.MatcherAssert;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.OAuth2Constants.DPOP_HTTP_HEADER;
@@ -157,7 +157,7 @@ public class DPoPTest extends AbstractTestRealmKeycloakTest {
 
     private HttpGet get;
 
-    @Before
+    @BeforeEach
     public void beforeDPoPTest() throws Exception {
         rsaKeyPair = KeyUtils.generateRsaKeyPair(2048);
         jwkRsa = createRsaJwk(rsaKeyPair.getPublic());

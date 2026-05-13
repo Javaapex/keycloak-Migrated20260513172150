@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,12 +36,14 @@ public class JPAAuthorizationStoreFactory implements AuthorizationStoreFactory {
 
     @Override
     public StoreFactory create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         AuthorizationProvider provider = session.getProvider(AuthorizationProvider.class);
         return new JPAStoreFactory(getEntityManager(session), provider);
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 

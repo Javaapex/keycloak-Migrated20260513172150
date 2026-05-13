@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,8 +24,7 @@ import org.keycloak.config.LoggingOptions;
 import org.keycloak.config.TracingOptions;
 
 import io.quarkus.opentelemetry.runtime.config.build.SamplerType;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class TracingConfigurationTest extends AbstractConfigurationTest {
 
     @Test
@@ -34,7 +33,7 @@ public class TracingConfigurationTest extends AbstractConfigurationTest {
 
         assertConfig(Map.of(
                 "tracing-enabled", "false",
-                "tracing-endpoint", "http://localhost:4317",
+                "tracing-endpoint", "http://localhost:4317
                 "tracing-protocol", "grpc",
                 "tracing-jdbc-enabled", "false",
                 "tracing-sampler-type", SamplerType.TRACE_ID_RATIO.getValue(),

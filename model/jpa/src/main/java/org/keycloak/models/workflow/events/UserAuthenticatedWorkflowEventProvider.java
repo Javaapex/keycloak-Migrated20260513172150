@@ -20,11 +20,13 @@ public class UserAuthenticatedWorkflowEventProvider extends AbstractWorkflowEven
 
     @Override
     public boolean supports(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         return EventType.LOGIN.equals(event.getType());
     }
 
     @Override
     public boolean evaluate(WorkflowExecutionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         if (!super.evaluate(context)) {
             return false;
         }

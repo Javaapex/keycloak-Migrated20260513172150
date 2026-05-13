@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
-import javax.xml.transform.dom.DOMSource;
+import jakarta.xml.transform.dom.DOMSource;
 
 import jakarta.ws.rs.core.Response.Status;
 import jakarta.ws.rs.core.UriBuilderException;
@@ -63,9 +63,8 @@ import org.keycloak.testsuite.util.saml.SamlBackchannelLogoutReceiver;
 
 import org.apache.http.HttpResponse;
 import org.apache.http.client.methods.CloseableHttpResponse;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.util.Matchers.isSamlLogoutRequest;
 import static org.keycloak.testsuite.util.Matchers.isSamlResponse;
 import static org.keycloak.testsuite.util.Matchers.isSamlStatusResponse;
@@ -100,7 +99,7 @@ public class LogoutTest extends AbstractSamlTest {
     private ClientRepresentation sales2Rep;
     private ClientRepresentation salesSigRep;
 
-    @Before
+    @BeforeEach
     public void setup() {
         salesRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST).get(0);
         sales2Rep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST2).get(0);

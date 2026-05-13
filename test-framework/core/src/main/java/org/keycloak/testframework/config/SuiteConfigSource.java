@@ -25,6 +25,7 @@ public class SuiteConfigSource implements ConfigSource {
 
     @Override
     public String getValue(String s) {
+        Objects.requireNonNull(s, "s cannot be null");
         return SUITE_CONFIG.get(s);
     }
 
@@ -35,6 +36,6 @@ public class SuiteConfigSource implements ConfigSource {
 
     @Override
     public int getOrdinal() {
-        return 270;
+        return 270
     }
 }

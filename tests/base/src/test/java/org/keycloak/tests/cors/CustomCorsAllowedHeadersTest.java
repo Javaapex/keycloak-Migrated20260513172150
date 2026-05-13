@@ -32,7 +32,7 @@ public class CustomCorsAllowedHeadersTest {
     public void testCustomAllowedHeaders() throws IOException {
         List<String> list;
         try (SimpleHttpResponse response = simpleHttp.doOptions(realm.getBaseUrl() + "/.well-known/openid-configuration").header("Origin", "https://something").asResponse()) {
-            Assertions.assertEquals(200, response.getStatus());
+            Assertions.assertEquals(200
             list = Arrays.stream(response.getFirstHeader(Cors.ACCESS_CONTROL_ALLOW_HEADERS).split(", ")).map(String::trim).toList();
         }
         MatcherAssert.assertThat(list, Matchers.hasItems("uber-trace-id", "x-b3-traceid"));
@@ -42,6 +42,7 @@ public class CustomCorsAllowedHeadersTest {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.spiOption("cors", "default", "allowed-headers", "uber-trace-id,x-b3-traceid");
         }
     }

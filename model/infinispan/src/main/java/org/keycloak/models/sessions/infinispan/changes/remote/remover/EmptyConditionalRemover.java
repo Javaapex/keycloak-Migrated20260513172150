@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,11 +38,15 @@ public class EmptyConditionalRemover<K, V> implements ConditionalRemover<K, V> {
 
     @Override
     public boolean willRemove(K key, V value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         return false;
     }
 
     @Override
     public void executeRemovals(RemoteCache<K, V> cache, AggregateCompletionStage<Void> stage) {
+        Objects.requireNonNull(stage, "stage cannot be null");
+        Objects.requireNonNull(cache, "cache cannot be null");
         //no-op
     }
 }

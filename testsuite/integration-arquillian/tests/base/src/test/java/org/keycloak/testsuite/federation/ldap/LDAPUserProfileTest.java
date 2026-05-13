@@ -52,7 +52,7 @@ import org.jboss.arquillian.graphene.page.Page;
 import org.junit.Assume;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 

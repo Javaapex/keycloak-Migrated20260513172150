@@ -29,11 +29,10 @@ import org.keycloak.protocol.docker.installation.DockerComposeYamlInstallationPr
 import org.keycloak.rule.CryptoInitRule;
 
 import org.apache.commons.io.FileUtils;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.protocol.docker.installation.DockerComposeYamlInstallationProvider.ROOT_DIR;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -50,7 +49,7 @@ public class DockerComposeYamlInstallationProviderTest {
     DockerComposeYamlInstallationProvider installationProvider;
     static Certificate certificate;
     
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         final KeyPairGenerator keyGen = CryptoIntegration.getProvider().getKeyPairGen(KeyType.RSA);
         keyGen.initialize(2048, new SecureRandom());
@@ -70,7 +69,7 @@ public class DockerComposeYamlInstallationProviderTest {
     }
 
     @Test
-    @Ignore // Used only for smoke testing
+    @Disabled // Used only for smoke testing
     public void writeToRealZip() throws IOException {
         final Response response = fireInstallationProvider();
         final byte[] responseBytes = (byte[]) response.getEntity();

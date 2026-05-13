@@ -42,9 +42,8 @@ import org.infinispan.Cache;
 import org.infinispan.factories.ComponentRegistry;
 import org.infinispan.interceptors.AsyncInterceptorChain;
 import org.infinispan.interceptors.impl.CacheMgmtInterceptor;
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.model.session.UserSessionPersisterProviderTest.createClients;
 
 import static org.hamcrest.MatcherAssert.assertThat;

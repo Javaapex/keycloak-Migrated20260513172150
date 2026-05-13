@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -112,6 +112,7 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
 
     @Override
     public AuthenticatedClientSessionModel getAuthenticatedClientSessionByClient(String clientUUID) {
+        Objects.requireNonNull(clientUUID, "clientUUID cannot be null");
         ClientModel client = realm.getClientById(clientUUID);
 
         if (client != null) {
@@ -123,11 +124,12 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
         logger.debugf("Client not found. Removing from mappings. userSessionId=%s, clientId=%s, clientSessionId=%s, offline=%s",
                 getId(), clientUUID, new EmbeddedClientSessionKey(getId(), clientUUID), offline);
         removeAuthenticatedClientSessions(Collections.singleton(clientUUID));
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void removeAuthenticatedClientSessions(Collection<String> removedClientUUIDS) {
+        Objects.requireNonNull(removedClientUUIDS, "removedClientUUIDS cannot be null");
         if (removedClientUUIDS == null || removedClientUUIDS.isEmpty()) {
             return;
         }
@@ -143,6 +145,7 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
         UserSessionUpdateTask task = new UserSessionUpdateTask() {
             @Override
             public void runUpdate(UserSessionEntity entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
                 removedClientUUIDS.forEach(entity.getClientSessions()::remove);
             }
 
@@ -185,7 +188,7 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
     public String getLoginUsername() {
         if (entity.getLoginUsername() == null) {
             // this is a hack so that UserModel doesn't have to be available when offline token is imported.
-            // see related JIRA - KEYCLOAK-5350 and corresponding test
+            // see related JIRA - KEYCLOAK-5350
             return getUser().getUsername();
         } else {
             return entity.getLoginUsername();
@@ -260,6 +263,7 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return entity.getNotes() != null ? entity.getNotes().get(name) : null;
     }
 
@@ -317,6 +321,7 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
 
     @Override
     public void setState(State state) {
+        Objects.requireNonNull(state, "state cannot be null");
         UserSessionUpdateTask task = new UserSessionUpdateTask() {
 
             @Override
@@ -340,11 +345,19 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
     }
 
     public void setPersistenceState(SessionPersistenceState persistenceState) {
+        Objects.requireNonNull(persistenceState, "persistenceState cannot be null");
         this.persistenceState = persistenceState;
     }
 
     @Override
     public void restartSession(RealmModel realm, UserModel user, String loginUsername, String ipAddress, String authMethod, boolean rememberMe, String brokerSessionId, String brokerUserId) {
+        Objects.requireNonNull(brokerUserId, "brokerUserId cannot be null");
+        Objects.requireNonNull(brokerSessionId, "brokerSessionId cannot be null");
+        Objects.requireNonNull(authMethod, "authMethod cannot be null");
+        Objects.requireNonNull(ipAddress, "ipAddress cannot be null");
+        Objects.requireNonNull(loginUsername, "loginUsername cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         // Sending a delete statement for each client session may have a performance impact.
         // The update task will clear the entity.getClientSessions() set.
         entity.getClientSessions().forEach(clientUUID -> this.clientSessionUpdateTx.addTask(new EmbeddedClientSessionKey(entity.getId(), clientUUID), Tasks.removeSync(offline)));
@@ -371,6 +384,7 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) {
             return true;
         }
@@ -386,7 +400,7 @@ public class UserSessionAdapter<T extends SessionRefreshStore & UserSessionProvi
         return getId().hashCode();
     }
 
-    // TODO: This should not be public
+
     public UserSessionEntity getEntity() {
         return entity;
     }

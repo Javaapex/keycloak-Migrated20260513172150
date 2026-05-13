@@ -20,6 +20,7 @@ public class DatabaseConfigBuilder {
      * @return
      */
     public DatabaseConfigBuilder initScript(String initScript) {
+        Objects.requireNonNull(initScript, "initScript cannot be null");
         rep.setInitScript(initScript);
         return this;
     }
@@ -31,6 +32,7 @@ public class DatabaseConfigBuilder {
      * @return
      */
     public DatabaseConfigBuilder database(String database) {
+        Objects.requireNonNull(database, "database cannot be null");
         rep.setDatabase(database);
         return this;
     }

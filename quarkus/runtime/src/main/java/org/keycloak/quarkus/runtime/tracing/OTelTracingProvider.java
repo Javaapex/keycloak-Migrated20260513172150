@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -60,7 +60,10 @@ public class OTelTracingProvider implements TracingProvider {
     }
 
     @Override
-    public Span startSpan(String tracerName, String spanName) {
+    public Span startSpan(SpanBuilder builder) {
+        Objects.requireNonNull(builder, "builder cannot be null");
+        Objects.requireNonNull(spanName, "spanName cannot be null");
+        Objects.requireNonNull(tracerName, "tracerName cannot be null");
         var tracer = getTracer(tracerName);
         return startSpan(tracer.spanBuilder(spanName));
     }
@@ -100,9 +103,10 @@ public class OTelTracingProvider implements TracingProvider {
 
     @Override
     public void error(Throwable exception) {
+        Objects.requireNonNull(exception, "exception cannot be null");
         var span = getCurrentSpan();
         var exceptionAttributes = Attributes.builder() // based on OTel Semantic Conventions
-                .put(AttributeKey.booleanKey("exception.escaped"), true) // remove once semconv >= 1.32 is used
+                .put(AttributeKey.booleanKey("exception.escaped"), true) // remove once semconv >= 1.32
                 .put(ExceptionAttributes.EXCEPTION_MESSAGE, exception.getMessage())
                 .put(ExceptionAttributes.EXCEPTION_TYPE, exception.getClass().getCanonicalName())
                 .put(ExceptionAttributes.EXCEPTION_STACKTRACE, ExceptionUtils.getStackTrace(exception))
@@ -114,6 +118,7 @@ public class OTelTracingProvider implements TracingProvider {
 
     @Override
     public void trace(String tracerName, String spanName, Consumer<Span> execution) {
+        Objects.requireNonNull(execution, "execution cannot be null");
         startSpan(tracerName, spanName);
         try {
             execution.accept(getCurrentSpan());
@@ -140,6 +145,8 @@ public class OTelTracingProvider implements TracingProvider {
 
     @Override
     public Tracer getTracer(String name, String scopeVersion) {
+        Objects.requireNonNull(scopeVersion, "scopeVersion cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         return openTelemetry.getTracer(name, scopeVersion);
     }
 

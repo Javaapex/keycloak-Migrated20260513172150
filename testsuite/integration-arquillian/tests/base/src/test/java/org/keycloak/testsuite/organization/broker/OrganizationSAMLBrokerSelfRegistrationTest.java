@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,6 +36,7 @@ public class OrganizationSAMLBrokerSelfRegistrationTest extends AbstractBrokerSe
 
             @Override
             public IdentityProviderRepresentation setUpIdentityProvider(IdentityProviderSyncMode syncMode) {
+        Objects.requireNonNull(syncMode, "syncMode cannot be null");
                 IdentityProviderRepresentation broker = super.setUpIdentityProvider(syncMode);
                 broker.getConfig().put(SAMLIdentityProviderConfig.ENTITY_ID, getIDPClientIdInProviderRealm());
                 return broker;

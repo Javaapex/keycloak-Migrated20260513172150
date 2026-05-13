@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,9 +26,8 @@ import org.apache.http.HttpEntity;
 import org.apache.http.entity.StringEntity;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author Alexander Schwartz
  */
@@ -38,7 +37,7 @@ public class SafeBasicResponseHandlerTest {
     public void shouldThrowExceptionForLongResponses() throws UnsupportedEncodingException {
         // arrange
         AtomicBoolean inputStreamHasBeenClosed = new AtomicBoolean(false);
-        HttpEntity entity = new StringEntity("1234567890") {
+        HttpEntity entity = new StringEntity("1234567890
             @Override
             public InputStream getContent() throws IOException {
                 InputStream delegate = super.getContent();

@@ -39,9 +39,9 @@ import org.keycloak.testsuite.util.FlowUtil;
 import org.keycloak.testsuite.util.MailServer;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
@@ -88,7 +88,7 @@ public class AltSubflowForCredentialResetTest extends AbstractTestRealmKeycloakT
         testRealms.add(loadTestRealm());
     }
 
-    @Before
+    @BeforeEach
     public void setup() {
         log.info("Adding login-test user");
         UserRepresentation testUser = UserBuilder.create().username("login-test").email("login@test.com").enabled(true).build();

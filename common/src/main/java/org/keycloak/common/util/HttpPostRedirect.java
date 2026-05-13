@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,6 +63,9 @@ public class HttpPostRedirect {
      * @return
      */
     public String buildHtml(String title, String actionUrl, Map<String, String> params) {
+        Objects.requireNonNull(params, "params cannot be null");
+        Objects.requireNonNull(actionUrl, "actionUrl cannot be null");
+        Objects.requireNonNull(title, "title cannot be null");
         StringBuilder builder = new StringBuilder();
         builder.append("<HTML>")
                 .append("<HEAD>");

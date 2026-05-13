@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,4 +28,6 @@ import org.infinispan.protostream.annotations.ProtoTypeId;
 @ProtoTypeId(Marshalling.LOGIN_FAILURE_KEY)
 @Proto
 public record LoginFailureKey(String realmId, String userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
+        Objects.requireNonNull(realmId, "realmId cannot be null");
 }

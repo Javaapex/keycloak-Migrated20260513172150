@@ -14,7 +14,7 @@ public class ContainerImages {
         try {
             properties.load(ContainerImages.class.getResourceAsStream("containers.properties"));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         return properties;
     }

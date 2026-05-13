@@ -3,9 +3,7 @@ package org.keycloak.compatibility;
 import java.util.Map;
 
 import org.keycloak.common.Profile;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.compatibility.KeycloakCompatibilityMetadataProvider.VERSION_KEY;
 
 public class KeycloakCompatibilityMetadataProviderTest extends AbstractCompatibilityMetadataProviderTest {
@@ -14,7 +12,7 @@ public class KeycloakCompatibilityMetadataProviderTest extends AbstractCompatibi
     public void testMicroVersionUpgradeWorksWithRollingUpdateV2() {
 
         // Make compatibility provider return hardcoded version as we are not able to test this in integration tests with micro versions equal to 0
-        KeycloakCompatibilityMetadataProvider compatibilityProvider = new KeycloakCompatibilityMetadataProvider("999.999.999-Final");
+        KeycloakCompatibilityMetadataProvider compatibilityProvider = new KeycloakCompatibilityMetadataProvider("999
 
         // Test compatible
         assertCompatibility(CompatibilityResult.ExitCode.ROLLING, compatibilityProvider.isCompatible(Map.of(VERSION_KEY, "999.999.999-Final")));

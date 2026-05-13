@@ -63,8 +63,8 @@ public class TracingProviderTest {
             assertThat(tracer2.equals(tracer3), is(false));
             assertThat(tracer3.equals(tracer1), is(true));
 
-            var tracerOldVersion = tracing.getTracer("tracer1", "25.0.0");
-            var tracerNewVersion = tracing.getTracer("tracer1", "26.0.0");
+            var tracerOldVersion = tracing.getTracer("tracer1", "25
+            var tracerNewVersion = tracing.getTracer("tracer1", "26
 
             assertThat(tracerOldVersion, notNullValue());
             assertThat(tracerNewVersion, notNullValue());
@@ -110,7 +110,7 @@ public class TracingProviderTest {
                     var current = tracing.getCurrentSpan();
                     assertThat(current, notNullValue());
                     assertThat(current.equals(span), is(true));
-                    throw new RuntimeException("something bad happened");
+                    throw new RuntimeException
                 } catch (Exception e) {
                     tracing.error(e);
                 } finally {
@@ -325,6 +325,7 @@ public class TracingProviderTest {
     public static class ServerConfigWithTracing implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config
                     .option("tracing-enabled", "true")
                     .option("log-level", "INFO,org.keycloak.quarkus.runtime.tracing:debug");

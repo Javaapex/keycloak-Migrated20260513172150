@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -69,6 +69,7 @@ public class PermissionTicketToken extends JsonWebToken {
     }
 
     public void setClaims(Map<String, List<String>> claims) {
+        Objects.requireNonNull(claims, "claims cannot be null");
         this.claims = claims;
     }
 }

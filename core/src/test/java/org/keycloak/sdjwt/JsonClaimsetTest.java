@@ -21,8 +21,7 @@ import java.io.InputStream;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.JsonNodeType;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 
 /**

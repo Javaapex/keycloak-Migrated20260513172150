@@ -19,6 +19,7 @@ public class JWTAuthorizationGrantIdentityProviderConfig extends IdentityProvide
 
     @Override
     public void validate(RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         checkUrl(realm.getSslRequired(), getJwksUrl(), JWKS_URL);
         validateIssuer(realm, IdentityProviderType.JWT_AUTHORIZATION_GRANT);
     }

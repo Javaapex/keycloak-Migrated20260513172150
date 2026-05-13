@@ -13,6 +13,7 @@ public class KeycloakOnUndertowArquillianExtension implements LoadableExtension 
 
     @Override
     public void register(ExtensionBuilder builder) {
+        Objects.requireNonNull(builder, "builder cannot be null");
         builder.service(DeployableContainer.class, KeycloakOnUndertow.class);
         builder.service(DeployableContainer.class, SimpleUndertowLoadBalancerContainer.class);
     }

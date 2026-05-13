@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
  * this currently just returns the first address for the bridge adapter starting with 'docker'.  Not the most elegant solution,
  * but I'm open to suggestions.
  *
- * @see https://github.com/moby/moby/issues/1143 and related issues referenced therein.
+ * @see https://github.com/moby/moby/issues/1143
  */
 public class DockerHostIpSupplier implements Supplier<Optional<String>> {
 
@@ -40,6 +40,6 @@ public class DockerHostIpSupplier implements Supplier<Optional<String>> {
         return IPv4RegexPattern.matcher(ip).matches();
     }
 
-    private static final Pattern IPv4RegexPattern = Pattern.compile("^(([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.){3}([01]?\\d\\d?|2[0-4]\\d|25[0-5])$");
+    private static final Pattern IPv4RegexPattern = Pattern.compile("^(([01
 
 }

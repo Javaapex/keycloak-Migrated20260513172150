@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,10 +42,13 @@ public abstract class AbstractNonServerCommand extends AbstractAutoBuildCommand 
 
     @Override
     public boolean isHiddenCategory(OptionCategory category) {
+        Objects.requireNonNull(category, "category cannot be null");
         return super.isHiddenCategory(category) || hidden.contains(category);
     }
 
     public void onStart(QuarkusKeycloakApplication application, QuarkusKeycloakSessionFactory sessionFactory) {
+        Objects.requireNonNull(sessionFactory, "sessionFactory cannot be null");
+        Objects.requireNonNull(application, "application cannot be null");
     }
 
     @Override

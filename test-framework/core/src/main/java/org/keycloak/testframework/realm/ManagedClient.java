@@ -60,6 +60,7 @@ public class ManagedClient extends ManagedTestResource {
      * @param updates the update to the client
      */
     public void updateWithCleanup(ManagedClient.ClientUpdate... updates) {
+        Objects.requireNonNull(updates, "updates cannot be null");
         ClientRepresentation rep = admin().toRepresentation();
 
         // TODO Admin v2 - Setting a field to `null` is ignored when updating the client (for example `adminUrl`), which

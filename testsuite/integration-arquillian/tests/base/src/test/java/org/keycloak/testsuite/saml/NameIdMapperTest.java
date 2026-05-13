@@ -14,11 +14,9 @@ import org.keycloak.testsuite.updaters.ClientAttributeUpdater;
 import org.keycloak.testsuite.updaters.ProtocolMappersUpdater;
 import org.keycloak.testsuite.util.SamlClient.Binding;
 import org.keycloak.testsuite.util.SamlClientBuilder;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.saml.RoleMapperTest.createSamlProtocolMapper;
 import static org.keycloak.testsuite.util.ServerURLs.AUTH_SERVER_PORT;
 import static org.keycloak.testsuite.util.ServerURLs.AUTH_SERVER_SCHEME;
@@ -29,12 +27,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class NameIdMapperTest extends AbstractSamlTest {
 
     public static final String SAML_ASSERTION_CONSUMER_URL_EMPLOYEE_2 = AUTH_SERVER_SCHEME + "://localhost:"
-            + (AUTH_SERVER_SSL_REQUIRED ? AUTH_SERVER_PORT : 8080) + "/employee2/";
+            + (AUTH_SERVER_SSL_REQUIRED ? AUTH_SERVER_PORT : 8080
 
     private ClientAttributeUpdater cau;
     private ProtocolMappersUpdater pmu;
 
-    @Before
+    @BeforeEach
     public void setNameIdConfigAndCleanMappers() {
         this.cau = ClientAttributeUpdater.forClient(adminClient, REALM_NAME, SAML_CLIENT_ID_EMPLOYEE_2)
                         .setAttribute(SamlConfigAttributes.SAML_NAME_ID_FORMAT_ATTRIBUTE, "username")
@@ -42,7 +40,7 @@ public class NameIdMapperTest extends AbstractSamlTest {
         this.pmu = cau.protocolMappers().clear().update();
     }
 
-    @After
+    @AfterEach
     public void revertCleanMappersAndScopes() throws IOException {
             this.pmu.close();
             this.cau.close();

@@ -48,9 +48,9 @@ import org.keycloak.testsuite.webauthn.pages.WebAuthnLoginPage;
 import org.keycloak.testsuite.webauthn.pages.WebAuthnRegisterPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -76,7 +76,7 @@ public class PasskeysKcOidcFirstBrokerLoginTest extends AbstractInitializedBaseB
 
     private VirtualAuthenticatorManager virtualAuthenticatorManager;
 
-    @Before
+    @BeforeEach
     @Override
     public void beforeBrokerTest() {
         super.beforeBrokerTest();
@@ -88,14 +88,14 @@ public class PasskeysKcOidcFirstBrokerLoginTest extends AbstractInitializedBaseB
         authRes.updateRequiredAction(reqAction.getAlias(), reqAction);
     }
 
-    @Before
+    @BeforeEach
     public void setUpVirtualAuthenticator() {
         if (!BrowserDriverUtil.isDriverFirefox(driver)) {
             virtualAuthenticatorManager = AbstractWebAuthnVirtualTest.createDefaultVirtualManager(driver, DefaultVirtualAuthOptions.DEFAULT_RESIDENT_KEY.getOptions());
         }
     }
 
-    @After
+    @AfterEach
     public void removeVirtualAuthenticator() {
         if (!BrowserDriverUtil.isDriverFirefox(driver)) {
             virtualAuthenticatorManager.removeAuthenticator();

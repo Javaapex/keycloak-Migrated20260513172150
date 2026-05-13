@@ -29,7 +29,7 @@ public abstract class BaseClientModelMapper<T extends BaseClientRepresentation> 
         
         void toModel(T rep, ClientModel model) {
             if (hasGetter() && modelSetter != null) {
-                // TODO: exception handling to make things clearer when things fail
+
                 modelSetter.accept(model, getValue(rep));
             }
         }
@@ -42,7 +42,7 @@ public abstract class BaseClientModelMapper<T extends BaseClientRepresentation> 
             if (repGetter != null) {
                 return (V) repGetter.apply(rep);
             }
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
  
@@ -65,13 +65,15 @@ public abstract class BaseClientModelMapper<T extends BaseClientRepresentation> 
         this.addMapping("description", BaseClientRepresentation::getDescription, BaseClientRepresentation::setDescription, ClientModel::getDescription, ClientModel::setDescription);
         this.addMapping("displayName", BaseClientRepresentation::getDisplayName, BaseClientRepresentation::setDisplayName, ClientModel::getName, ClientModel::setName);
         this.addMapping("appUrl", BaseClientRepresentation::getAppUrl, BaseClientRepresentation::setAppUrl, ClientModel::getBaseUrl, ClientModel::setBaseUrl);
-        // TODO: consider built-in logic for copying collections
+
         this.addMapping("redirectUris", BaseClientRepresentation::getRedirectUris, BaseClientRepresentation::setRedirectUris, model -> new LinkedHashSet<>(model.getRedirectUris()), (model, uris) -> model.setRedirectUris(new LinkedHashSet<>(uris)));
         this.addMapping("roles", BaseClientRepresentation::getRoles, BaseClientRepresentation::setRoles, model -> model.getRolesStream().map(RoleModel::getName).collect(Collectors.toSet()), null);
     }
     
     @Override
     public BaseClientRepresentation fromModel(ClientModel model, Set<String> includeFields) {
+        Objects.requireNonNull(includeFields, "includeFields cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         // We don't want reps to depend on any unnecessary fields deps, hence no generated builder.
 
         T rep = createClientRepresentation();
@@ -88,6 +90,8 @@ public abstract class BaseClientModelMapper<T extends BaseClientRepresentation> 
     @Override
     @SuppressWarnings("unchecked")
     public void toModel(BaseClientRepresentation rep, ClientModel existingModel) {
+        Objects.requireNonNull(existingModel, "existingModel cannot be null");
+        Objects.requireNonNull(rep, "rep cannot be null");
         fields.values().forEach(m -> m.toModel(rep, existingModel));
     }
 

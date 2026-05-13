@@ -6,6 +6,6 @@ import org.keycloak.models.KeycloakSession;
 
 public interface UiPageProviderFactory<T> extends ComponentFactory<T, UiPageProvider> {
     default T create(KeycloakSession session, ComponentModel model) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

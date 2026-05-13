@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates and other contributors as indicated by the @author tags.
+ * Copyright 2025
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
  *
@@ -57,6 +57,7 @@ public class GroupResourceTypeProvider extends AbstractScimResourceTypeProvider<
 
     @Override
     public Group onCreate(Group group) {
+        Objects.requireNonNull(group, "group cannot be null");
         RealmModel realm = session.getContext().getRealm();
         GroupModel model = session.groups().createGroup(realm, group.getDisplayName());
         populate(model, group);
@@ -67,6 +68,7 @@ public class GroupResourceTypeProvider extends AbstractScimResourceTypeProvider<
 
     @Override
     public Group update(Group resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
         List<Member> members = resource.getMembers();
 
         if (!Optional.ofNullable(members).orElse(List.of()).isEmpty()) {
@@ -126,6 +128,7 @@ public class GroupResourceTypeProvider extends AbstractScimResourceTypeProvider<
 
     @Override
     public Long count(SearchRequest searchRequest) {
+        Objects.requireNonNull(searchRequest, "searchRequest cannot be null");
         RealmModel realm = session.getContext().getRealm();
         if (StringUtil.isNotBlank(searchRequest.getFilter())) {
             // parse filter into AST
@@ -147,6 +150,7 @@ public class GroupResourceTypeProvider extends AbstractScimResourceTypeProvider<
 
     @Override
     public boolean onDelete(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         RealmModel realm = session.getContext().getRealm();
         return session.groups().removeGroup(realm, getModel(id));
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,17 +42,20 @@ public class DeployedConfigurationsManager {
     }
 
     public void registerDeployedAuthenticatorConfig(AuthenticatorConfigModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         log.debugf("Register deployed authenticator config: %s", model.getId());
         session.getProvider(DeployedConfigurationsProvider.class).registerDeployedAuthenticatorConfig(model);
     }
 
     public AuthenticatorConfigModel getDeployedAuthenticatorConfig(String configId) {
+        Objects.requireNonNull(configId, "configId cannot be null");
         return session.getProvider(DeployedConfigurationsProvider.class).getDeployedAuthenticatorConfigs()
                 .filter(config -> configId.equals(config.getId()))
                 .findFirst().orElse(null);
     }
 
     public AuthenticatorConfigModel getAuthenticatorConfig(RealmModel realm, String configId) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         AuthenticatorConfigModel cfgModel = getDeployedAuthenticatorConfig(configId);
         if (cfgModel != null) {
             log.tracef("Found deployed configuration by id: %s", configId);
@@ -64,7 +67,7 @@ public class DeployedConfigurationsManager {
 
 
     public AuthenticatorConfigModel getAuthenticatorConfigByAlias(RealmModel realm, String alias) {
-        if (alias == null) return null;
+        if (alias == null) return null; // TODO: Consider returning Optional.empty() instead
         AuthenticatorConfigModel cfgModel = session.getProvider(DeployedConfigurationsProvider.class).getDeployedAuthenticatorConfigs()
                 .filter(config -> alias.equals(config.getAlias()))
                 .findFirst().orElse(null);

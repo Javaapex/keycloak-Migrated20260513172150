@@ -20,6 +20,7 @@ public class HttpClientManager {
     }
 
     public void set(CloseableHttpClient httpClient) {
+        Objects.requireNonNull(httpClient, "httpClient cannot be null");
         this.customClient = httpClient;
     }
 

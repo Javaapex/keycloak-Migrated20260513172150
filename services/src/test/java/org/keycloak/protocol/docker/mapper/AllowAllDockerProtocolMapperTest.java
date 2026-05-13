@@ -7,9 +7,7 @@ import org.keycloak.protocol.TestAuthenticatedClientSessionModel;
 import org.keycloak.protocol.docker.DockerAuthV2Protocol;
 import org.keycloak.representations.docker.DockerAccess;
 import org.keycloak.representations.docker.DockerResponseToken;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 

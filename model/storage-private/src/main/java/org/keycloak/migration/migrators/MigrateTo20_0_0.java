@@ -11,16 +11,19 @@ import org.keycloak.representations.idm.RealmRepresentation;
 
 public class MigrateTo20_0_0 implements Migration {
 
-    public static final ModelVersion VERSION = new ModelVersion("20.0.0");
+    public static final ModelVersion VERSION = new ModelVersion("20
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
 
         session.realms().getRealmsStream().forEach(this::addViewGroupsRole);
     }
 
     @Override
     public void migrateImport(KeycloakSession session, RealmModel realm, RealmRepresentation rep, boolean skipUserDependent) {
+        Objects.requireNonNull(rep, "rep cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         addViewGroupsRole(realm);
     }
 

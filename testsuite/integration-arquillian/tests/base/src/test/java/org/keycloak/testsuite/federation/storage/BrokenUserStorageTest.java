@@ -33,8 +33,8 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.jboss.arquillian.container.test.api.ContainerController;
 import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.arquillian.test.api.ArquillianResource;
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -110,7 +110,7 @@ public class BrokenUserStorageTest extends AbstractTestRealmKeycloakTest {
 
     }
 
-    @After
+    @AfterEach
     public void resetSystemProperty() {
         testingClient.server().run(session -> {
             System.getProperties().remove(RealmAdapter.COMPONENT_PROVIDER_EXISTS_DISABLED);

@@ -58,9 +58,9 @@ import org.keycloak.testsuite.util.FlowUtil;
 import org.keycloak.util.JsonSerialization;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -191,7 +191,7 @@ public class AcrAuthFlowTest extends AbstractOIDCScopeTest{
     /**
      * Setup for the test cases
      */
-    @Before
+    @BeforeEach
     public void setupTest() {
         oauth.client(CLIENT_ID);
         createPasswordFlow();
@@ -206,7 +206,7 @@ public class AcrAuthFlowTest extends AbstractOIDCScopeTest{
     /**
      * Reset clients post test
      */
-    @After
+    @AfterEach
     public void cleanupTest() {
         try {
             ClientPoliciesRepresentation clientPolicies = JsonSerialization.readValue("{}", ClientPoliciesRepresentation.class);

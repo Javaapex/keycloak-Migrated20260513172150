@@ -17,6 +17,7 @@ public class ManagedRealmCleanup {
      * @return
      */
     public ManagedRealmCleanup add(RealmCleanup realmCleanup) {
+        Objects.requireNonNull(realmCleanup, "realmCleanup cannot be null");
         this.cleanupTasks.add(realmCleanup);
         return this;
     }

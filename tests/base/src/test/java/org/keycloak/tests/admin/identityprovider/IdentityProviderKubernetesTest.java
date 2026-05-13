@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,14 +42,14 @@ public class IdentityProviderKubernetesTest extends AbstractIdentityProviderTest
         identityProvider.getConfig().put("issuer", "https://localhost");
 
         try (Response response = managedRealm.admin().identityProviders().create(identityProvider)) {
-            Assertions.assertEquals(201, response.getStatus());
+            Assertions.assertEquals(201
         }
 
         managedRealm.cleanup().add(r -> r.identityProviders().get("kubernetes1").remove());
 
         identityProvider.setAlias("kubernetes2");
         try (Response response = managedRealm.admin().identityProviders().create(identityProvider)) {
-            Assertions.assertEquals(400, response.getStatus());
+            Assertions.assertEquals(400
             ErrorRepresentation error = response.readEntity(ErrorRepresentation.class);
             assertEquals("Issuer URL already used for IDP 'kubernetes1', Issuer must be unique if the idp supports JWT Authorization Grant or Federated Client Authentication", error.getErrorMessage());
         }
@@ -92,6 +92,7 @@ public class IdentityProviderKubernetesTest extends AbstractIdentityProviderTest
     public static class TestServerConfig implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.KUBERNETES_SERVICE_ACCOUNTS);
         }
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  *  and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,7 +23,7 @@ package org.keycloak.events.outbox;
  * persists into the row's {@code last_error} column.
  *
  * <p>Handlers should put as much diagnostic detail into
- * {@code errorMessage} as fits the column ({@code VARCHAR(2048)}) —
+ * {@code errorMessage} as fits the column ({@code VARCHAR(2048
  * status code, response body excerpt, exception class — so admin
  * dashboards and log scans show the failure cause without having to
  * cross-reference timestamps in server logs.
@@ -34,6 +34,8 @@ package org.keycloak.events.outbox;
  */
 public record OutboxDeliveryResult(OutboxDeliveryOutcome outcome,
                                    String errorMessage) {
+        Objects.requireNonNull(errorMessage, "errorMessage cannot be null");
+        Objects.requireNonNull(outcome, "outcome cannot be null");
 
     public static OutboxDeliveryResult delivered() {
         return new OutboxDeliveryResult(OutboxDeliveryOutcome.DELIVERED, null);

@@ -228,7 +228,7 @@ public class RolePolicyProviderFactory implements PolicyProviderFactory<RolePoli
 
         if (clientId == null) {
             // if the role name looks like a UUID, it is likely that it is a role ID. Then do this look-up first to avoid hitting the database twice
-            // TODO: In a future version of the auth feature, make this more strict to avoid the double lookup and any ambiguity
+
             boolean looksLikeAUuid = UUID_PATTERN.matcher(roleName).matches();
             role = looksLikeAUuid ? realm.getRoleById(roleName) : realm.getRole(roleName);
 

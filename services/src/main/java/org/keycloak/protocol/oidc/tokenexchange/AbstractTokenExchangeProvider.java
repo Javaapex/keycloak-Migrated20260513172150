@@ -433,7 +433,7 @@ public abstract class AbstractTokenExchangeProvider implements TokenExchangeProv
         return user;
     }
 
-    // TODO: move to utility class
+
     protected void updateUserSessionFromClientAuth(UserSessionModel userSession) {
         for (Map.Entry<String, String> attr : clientAuthAttributes.entrySet()) {
             userSession.setNote(attr.getKey(), attr.getValue());

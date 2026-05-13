@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -55,7 +55,7 @@ public class TestCompareSdJwt {
         try {
             compareIssuerSignedJWT(expectedSdJwt.getIssuerSignedJWT(), actualSdJwt.getIssuerSignedJWT());
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
 
         compareDisclosures(expectedSdJwt, actualSdJwt);
@@ -106,7 +106,7 @@ public class TestCompareSdJwt {
         try {
             return SdJwtUtils.mapper.readTree(Base64Url.decode(base64EncodedString));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

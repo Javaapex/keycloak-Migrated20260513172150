@@ -23,6 +23,9 @@ public class PasswordUtil {
      */
     @Deprecated
     public boolean isConfigured(KeycloakSession session, RealmModel realm, UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return user.credentialManager().isConfiguredFor(PasswordCredentialModel.TYPE);
     }
 

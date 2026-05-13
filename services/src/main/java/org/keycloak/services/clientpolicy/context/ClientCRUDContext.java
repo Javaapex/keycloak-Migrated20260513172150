@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ public interface ClientCRUDContext extends ClientPolicyContext {
      * @return {@link ClientRepresentation}
      */
     default ClientRepresentation getProposedClientRepresentation() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -44,7 +44,7 @@ public interface ClientCRUDContext extends ClientPolicyContext {
      * @return {@link ClientModel}
      */
     default ClientModel getTargetClient() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -53,7 +53,7 @@ public interface ClientCRUDContext extends ClientPolicyContext {
      * @return {@link UserModel}
      */
     default UserModel getAuthenticatedUser() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -62,7 +62,7 @@ public interface ClientCRUDContext extends ClientPolicyContext {
      * @return {@link UserModel}
      */
     default ClientModel getAuthenticatedClient() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -71,6 +71,6 @@ public interface ClientCRUDContext extends ClientPolicyContext {
      * @return {@link JsonWebToken}
      */
     default JsonWebToken getToken() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

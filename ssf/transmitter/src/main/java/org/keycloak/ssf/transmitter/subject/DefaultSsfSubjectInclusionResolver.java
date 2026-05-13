@@ -17,6 +17,9 @@ public class DefaultSsfSubjectInclusionResolver implements SsfSubjectInclusionRe
 
     @Override
     public boolean isUserNotified(KeycloakSession session, UserModel user, String receiverClientId) {
+        Objects.requireNonNull(receiverClientId, "receiverClientId cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return SsfNotifyAttributes.isUserNotified(user, receiverClientId);
     }
 
@@ -27,6 +30,7 @@ public class DefaultSsfSubjectInclusionResolver implements SsfSubjectInclusionRe
 
     @Override
     public boolean isOrganizationNotified(KeycloakSession session, OrganizationModel organization, String receiverClientId) {
+        Objects.requireNonNull(organization, "organization cannot be null");
         return SsfNotifyAttributes.isOrganizationNotified(organization, receiverClientId);
     }
 

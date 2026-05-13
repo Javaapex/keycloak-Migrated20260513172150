@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,8 +24,7 @@ import org.keycloak.sdjwt.TestUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.startsWith;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
@@ -43,7 +42,7 @@ public class SimplePresentationDefinitionTest {
         SimplePresentationDefinition definition = SimplePresentationDefinition.builder()
                 .addClaimRequirement("vct", ".*identity_credential.*")
                 .addClaimRequirement("given_name", "\"John\"")
-                .addClaimRequirement("cat", "123")
+                .addClaimRequirement("cat", "123
                 .addClaimRequirement("addr", ".*\"(Douala|Berlin)\".*")
                 .addClaimRequirement("colors", "\\[\"red\",.*")
                 .build();

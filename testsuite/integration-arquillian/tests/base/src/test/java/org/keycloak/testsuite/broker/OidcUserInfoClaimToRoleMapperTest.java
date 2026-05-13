@@ -21,8 +21,7 @@ import org.keycloak.representations.idm.UserRepresentation;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:dashaylan@gmail.com">Dashaylan Naidoo</a>,
  * <a href="mailto:daniel.fesenmeyer@bosch.io">Daniel Fesenmeyer</a>

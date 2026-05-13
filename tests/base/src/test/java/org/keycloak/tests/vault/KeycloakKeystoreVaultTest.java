@@ -11,6 +11,7 @@ class KeycloakKeystoreVaultTest extends AbstractKeycloakVaultTest {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.option("vault", "keystore")
                     .option("vault-file", vaultResourcePath("vault/myks"))
                     .option("vault-pass", "keystorepassword");

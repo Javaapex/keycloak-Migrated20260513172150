@@ -11,10 +11,9 @@ import org.keycloak.rule.CryptoInitRule;
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.hamcrest.Matchers;
 import org.junit.Assume;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 /**
@@ -25,7 +24,7 @@ public class FIPS1402KeystoreTypesTest {
     @ClassRule
     public static CryptoInitRule cryptoInitRule = new CryptoInitRule();
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is in FIPS mode
         Assume.assumeTrue("Java is not in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());

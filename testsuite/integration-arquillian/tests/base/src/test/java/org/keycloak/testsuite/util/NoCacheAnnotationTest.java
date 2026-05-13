@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,8 +23,7 @@ import jakarta.ws.rs.core.Response;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.AbstractKeycloakTest;
 import org.keycloak.testsuite.arquillian.annotation.AuthServerContainerExclude;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -34,13 +33,14 @@ import org.junit.jupiter.api.Assertions;
 public class NoCacheAnnotationTest extends AbstractKeycloakTest {
 	@Override
 	public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
 		// Do nothing
 	}
 
 	@Test
 	public void noCacheAnnotationOverridesProgrammaticCacheControlBehaviour() {
 		Response response = getTestingClient().testing().getNoCacheAnnotatedEndpointResponse(2000L);
-		Assertions.assertEquals(204, response.getStatus());
+		Assertions.assertEquals(204
 		Assertions.assertEquals("no-cache", response.getHeaderString("cache-control"));
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,7 +23,7 @@ import java.util.List;
  * Manages the schemas for PicketLink
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 30, 2011
+ * @since Jun 30
  */
 public class SchemaManagerUtil {
 

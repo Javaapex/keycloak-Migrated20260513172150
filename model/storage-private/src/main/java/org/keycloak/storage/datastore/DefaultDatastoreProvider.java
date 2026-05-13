@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -123,7 +123,7 @@ public class DefaultDatastoreProvider implements DatastoreProvider, StoreManager
     }
 
     private ClientProvider getClientProvider() {
-        // TODO: Extract ClientProvider from CacheRealmProvider and use that instead
+
         ClientProvider cache = session.getProvider(CacheRealmProvider.class);
         if (cache != null) {
             return cache;
@@ -133,7 +133,7 @@ public class DefaultDatastoreProvider implements DatastoreProvider, StoreManager
     }
 
     private ClientScopeProvider getClientScopeProvider() {
-        // TODO: Extract ClientScopeProvider from CacheRealmProvider and use that instead
+
         ClientScopeProvider cache = session.getProvider(CacheRealmProvider.class);
         if (cache != null) {
             return cache;
@@ -143,7 +143,7 @@ public class DefaultDatastoreProvider implements DatastoreProvider, StoreManager
     }
 
     private GroupProvider getGroupProvider() {
-        // TODO: Extract GroupProvider from CacheRealmProvider and use that instead
+
         GroupProvider cache = session.getProvider(CacheRealmProvider.class);
         if (cache != null) {
             return cache;
@@ -162,7 +162,7 @@ public class DefaultDatastoreProvider implements DatastoreProvider, StoreManager
     }
 
     private RoleProvider getRoleProvider() {
-        // TODO: Extract RoleProvider from CacheRealmProvider and use that instead
+
         RoleProvider cache = session.getProvider(CacheRealmProvider.class);
         if (cache != null) {
             return cache;

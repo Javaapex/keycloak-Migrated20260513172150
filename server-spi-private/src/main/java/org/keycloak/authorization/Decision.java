@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ public interface Decision<D extends Evaluation> {
     void onDecision(D evaluation);
 
     default void onError(Throwable cause) {
-        throw new RuntimeException("Not implemented.", cause);
+        throw new RuntimeException
     }
 
     default void onComplete() {

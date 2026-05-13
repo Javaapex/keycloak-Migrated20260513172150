@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -55,10 +55,10 @@ import org.keycloak.testsuite.model.RequireProvider;
 import org.infinispan.client.hotrod.RemoteCache;
 import org.infinispan.commons.api.query.Query;
 import org.infinispan.commons.util.concurrent.CompletionStages;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.TestRule;
 
 @RequireProvider(UserLoginFailureProvider.class)
@@ -460,7 +460,7 @@ public class InfinispanIckleQueryTest extends KeycloakModelTest {
         assertQuery(query2, objects -> objects.createCacheKey().toString(), expectedResults);
 
         // each client has user-session active client sessions
-        // Disable test until https://github.com/infinispan/infinispan/issues/16761 is fixed
+        // Disable test until https://github.com/infinispan/infinispan/issues/16761
 //        query = ClientSessionQueries.activeClientCount(cache, realm);
 //        expectedResults = CLIENTS.stream().map(s -> String.format("%s-%s", s, USER_SESSIONS.size())).collect(Collectors.toSet());
 //        assertQuery(query, objects -> String.format("%s-%s", objects[0], objects[1]), expectedResults);

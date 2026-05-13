@@ -22,10 +22,10 @@ import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
-import javax.crypto.spec.SecretKeySpec;
-import javax.xml.XMLConstants;
-import javax.xml.crypto.dsig.XMLSignature;
-import javax.xml.namespace.QName;
+import jakarta.crypto.spec.SecretKeySpec;
+import jakarta.xml.XMLConstants;
+import jakarta.xml.crypto.dsig.XMLSignature;
+import jakarta.xml.namespace.QName;
 
 import jakarta.ws.rs.core.Response.Status;
 
@@ -67,8 +67,8 @@ import org.jboss.arquillian.container.test.api.Deployment;
 import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.shrinkwrap.api.spec.WebArchive;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.w3c.dom.DOMException;
 import org.w3c.dom.Document;
@@ -320,7 +320,7 @@ public class SamlSignatureTest extends AbstractAdapterTest {
         );
     }
 
-    @Before
+    @BeforeEach
     public void addFreshUserToDemoRealm() {
         this.user = UserBuilder.update(createUserRepresentation(("U-" + UUID.randomUUID().toString()).toLowerCase(), "a@b.c", "A", "B", true))
           .password("password")

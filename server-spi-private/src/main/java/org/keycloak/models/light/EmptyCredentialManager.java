@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,6 +33,7 @@ class EmptyCredentialManager implements SubjectCredentialManager {
 
     @Override
     public boolean isValid(List<CredentialInput> inputs) {
+        Objects.requireNonNull(inputs, "inputs cannot be null");
         return false;
     }
 
@@ -44,24 +45,26 @@ class EmptyCredentialManager implements SubjectCredentialManager {
 
     @Override
     public void updateStoredCredential(CredentialModel cred) {
+        Objects.requireNonNull(cred, "cred cannot be null");
         // no-op
     }
 
     @Override
     public CredentialModel createStoredCredential(CredentialModel cred) {
         // no-op
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public boolean removeStoredCredentialById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         // no-op
         return false;
     }
 
     @Override
     public CredentialModel getStoredCredentialById(String id) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -76,21 +79,27 @@ class EmptyCredentialManager implements SubjectCredentialManager {
 
     @Override
     public CredentialModel getStoredCredentialByNameAndType(String name, String type) {
-        return null;
+        Objects.requireNonNull(type, "type cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public boolean moveStoredCredentialTo(String id, String newPreviousCredentialId) {
+        Objects.requireNonNull(newPreviousCredentialId, "newPreviousCredentialId cannot be null");
         return false;
     }
 
     @Override
     public void updateCredentialLabel(String credentialId, String credentialLabel) {
+        Objects.requireNonNull(credentialLabel, "credentialLabel cannot be null");
+        Objects.requireNonNull(credentialId, "credentialId cannot be null");
         // no-op
     }
 
     @Override
     public void disableCredentialType(String credentialType) {
+        Objects.requireNonNull(credentialType, "credentialType cannot be null");
         // no-op
     }
 
@@ -116,7 +125,8 @@ class EmptyCredentialManager implements SubjectCredentialManager {
 
     @Override
     public CredentialModel createCredentialThroughProvider(CredentialModel model) {
-        return null;
+        Objects.requireNonNull(model, "model cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

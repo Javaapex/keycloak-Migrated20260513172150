@@ -64,9 +64,9 @@ import org.apache.http.message.BasicNameValuePair;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.Assume;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
@@ -92,13 +92,13 @@ public abstract class AbstractFAPITest extends AbstractClientPoliciesTest {
 
     protected PkceGenerator pkceGenerator;
 
-    @BeforeClass
+    @BeforeAll
     public static void verifySSL() {
         // FAPI requires SSL and does not make sense to test it with disabled SSL
         Assume.assumeTrue("The FAPI test requires SSL to be enabled.", ServerURLs.AUTH_SERVER_SSL_REQUIRED);
     }
 
-    @After
+    @AfterEach
     public void resetPkce() {
         pkceGenerator = null;
     }

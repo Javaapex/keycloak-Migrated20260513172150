@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ import org.keycloak.dom.saml.v1.assertion.SAML11EvidenceType;
  * name="Resource" type="anyURI" use="required"/> </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AuthorizationDecisionQueryType extends SAML11SubjectQueryAbstractType {
 
@@ -49,6 +49,7 @@ public class SAML11AuthorizationDecisionQueryType extends SAML11SubjectQueryAbst
     }
 
     public void setResource(URI resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
         this.resource = resource;
     }
 
@@ -57,10 +58,12 @@ public class SAML11AuthorizationDecisionQueryType extends SAML11SubjectQueryAbst
     }
 
     public void setEvidence(SAML11EvidenceType evidence) {
+        Objects.requireNonNull(evidence, "evidence cannot be null");
         this.evidence = evidence;
     }
 
     public void add(SAML11ActionType sadt) {
+        Objects.requireNonNull(sadt, "sadt cannot be null");
         this.action.add(sadt);
     }
 

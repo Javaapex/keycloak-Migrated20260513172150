@@ -16,9 +16,8 @@ import org.keycloak.testsuite.components.amphibian.TestAmphibianProvider;
 import org.keycloak.testsuite.components.amphibian.TestAmphibianProviderFactoryImpl;
 
 import org.apache.commons.lang.RandomStringUtils;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.anyOf;
 import static org.hamcrest.Matchers.hasEntry;
@@ -32,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  */
 public class ComponentInvalidationClusterTest extends AbstractInvalidationClusterTestWithTestRealm<ComponentRepresentation, ComponentResource> {
 
-    @Before
+    @BeforeEach
     public void setExcludedComparisonFields() {
     }
 

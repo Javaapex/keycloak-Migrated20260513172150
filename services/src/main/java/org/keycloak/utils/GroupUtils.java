@@ -229,9 +229,11 @@ public class GroupUtils {
     }
 
     public record GroupMembership(GroupModel group, boolean direct) {
+        Objects.requireNonNull(group, "group cannot be null");
 
         @Override
         public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
             if (!(o instanceof GroupMembership that)) return false;
             return Objects.equals(group, that.group);
         }

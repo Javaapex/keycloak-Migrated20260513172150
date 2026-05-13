@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,6 +35,7 @@ public class ConsentRequiredClientRegistrationPolicy implements ClientRegistrati
 
     @Override
     public void afterRegister(ClientRegistrationContext context, ClientModel clientModel) {
+        Objects.requireNonNull(context, "context cannot be null");
         clientModel.setConsentRequired(true);
     }
 

@@ -19,6 +19,7 @@ public class ClientCreatedWorkflowEventProvider extends AbstractWorkflowEventPro
 
     @Override
     public boolean supports(ProviderEvent providerEvent) {
+        Objects.requireNonNull(providerEvent, "providerEvent cannot be null");
         return providerEvent instanceof ClientModel.ClientCreationEvent;
     }
 
@@ -27,6 +28,6 @@ public class ClientCreatedWorkflowEventProvider extends AbstractWorkflowEventPro
         if (providerEvent instanceof ClientModel.ClientCreationEvent cce) {
             return cce.getCreatedClient().getId();
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

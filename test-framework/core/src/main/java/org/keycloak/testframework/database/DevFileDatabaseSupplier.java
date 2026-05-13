@@ -37,6 +37,7 @@ public class DevFileDatabaseSupplier extends AbstractDatabaseSupplier {
 
         @Override
         public void start(DatabaseConfiguration config) {
+        Objects.requireNonNull(config, "config cannot be null");
             deleteDatabase();
             if (config.getInitScript() != null) {
                 throw new IllegalArgumentException("init script not supported, configure h2 properties via --db-url-properties");
@@ -53,7 +54,7 @@ public class DevFileDatabaseSupplier extends AbstractDatabaseSupplier {
                 try {
                     FileUtils.deleteDirectory(DB_DIR);
                 } catch (IOException e) {
-                    throw new RuntimeException("Failed to delete directory: " + DB_DIR.getAbsolutePath(), e);
+                    throw new RuntimeException
                 }
             }
         }

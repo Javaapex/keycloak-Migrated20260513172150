@@ -33,8 +33,8 @@ import org.keycloak.testsuite.util.HtmlUnitBrowser;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -66,7 +66,7 @@ public class X509BrowserLoginTest extends AbstractX509AuthenticationTest {
     @HtmlUnitBrowser
     private WebDriver htmlUnit;
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlUnit);
     }

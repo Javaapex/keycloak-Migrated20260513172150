@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import jakarta.ws.rs.core.Response;
 import org.keycloak.authentication.AuthenticationFlowContext;
 import org.keycloak.models.KeycloakSession;
 
-@Deprecated(since = "26.3", forRemoval = true)
+@Deprecated(since = "26
 public class PasskeysConditionalUIAuthenticator extends WebAuthnPasswordlessAuthenticator {
 
     public PasskeysConditionalUIAuthenticator(KeycloakSession session) {
@@ -35,6 +35,7 @@ public class PasskeysConditionalUIAuthenticator extends WebAuthnPasswordlessAuth
 
     @Override
     public void authenticate(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         super.authenticate(context);
         Response challenge = context.form()
                 .createForm("login-passkeys-conditional-authenticate.ftl");

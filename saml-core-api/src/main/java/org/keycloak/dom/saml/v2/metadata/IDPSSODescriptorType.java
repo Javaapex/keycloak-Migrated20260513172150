@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,7 +43,7 @@ import org.keycloak.dom.saml.v2.assertion.AttributeType;
  * minOccurs="0"/>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:assertion}Attribute" maxOccurs="unbounded" minOccurs="0"/>
  *       &lt;/sequence>
- *       &lt;attribute name="WantAuthnRequestsSigned" type="{http://www.w3.org/2001/XMLSchema}boolean" />
+ *       &lt;attribute name="WantAuthnRequestsSigned" type="{http://www.w3.org/2001
  *     &lt;/extension>
  *   &lt;/complexContent>
  * &lt;/complexType>
@@ -73,6 +73,7 @@ public class IDPSSODescriptorType extends SSODescriptorType {
      * @param endpt
      */
     public void addSingleSignOnService(EndpointType endpt) {
+        Objects.requireNonNull(endpt, "endpt cannot be null");
         this.singleSignOnService.add(endpt);
     }
 
@@ -100,6 +101,7 @@ public class IDPSSODescriptorType extends SSODescriptorType {
      * @param str
      */
     public void addAttributeProfile(String str) {
+        Objects.requireNonNull(str, "str cannot be null");
         this.attributeProfile.add(str);
     }
 
@@ -109,6 +111,7 @@ public class IDPSSODescriptorType extends SSODescriptorType {
      * @param att
      */
     public void addAttribute(AttributeType att) {
+        Objects.requireNonNull(att, "att cannot be null");
         this.attribute.add(att);
     }
 
@@ -227,6 +230,7 @@ public class IDPSSODescriptorType extends SSODescriptorType {
      * @param value allowed object is {@link Boolean }
      */
     public void setWantAuthnRequestsSigned(Boolean value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.wantAuthnRequestsSigned = value;
     }
 }

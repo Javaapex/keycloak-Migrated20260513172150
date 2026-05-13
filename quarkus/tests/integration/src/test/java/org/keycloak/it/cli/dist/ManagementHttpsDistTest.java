@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,7 +33,7 @@ import static org.hamcrest.CoreMatchers.containsString;
 @DistributionTest(keepAlive = true,
         enableTls = true,
         defaultOptions = {"--db=dev-file", "--health-enabled=true", "--metrics-enabled=true"},
-        requestPort = 9000)
+        requestPort = 9000
 @RawDistOnly(reason = "We do not test TLS in containers")
 public class ManagementHttpsDistTest {
 
@@ -46,6 +46,7 @@ public class ManagementHttpsDistTest {
     @Test
     @Launch({"start-dev"})
     public void simpleHttpsStartDev(LaunchResult result) {
+        Objects.requireNonNull(result, "result cannot be null");
         CLIResult cliResult = (CLIResult) result;
         var url = "https://localhost:9000";
         cliResult.assertMessage("Management interface listening on https://0.0.0.0:9000");

@@ -91,10 +91,10 @@ import org.keycloak.testsuite.util.oauth.OAuthClient;
 import org.keycloak.util.JsonSerialization;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.actions.AppInitiatedActionDeleteCredentialTest.getKcActionParamForDeleteCredential;
@@ -159,7 +159,7 @@ public class LevelOfAssuranceFlowTest extends AbstractChangeImportedUserPassword
         }
     }
 
-    @Before
+    @BeforeEach
     public void beforeTest() {
         UserResource user = AdminApiUtil.findUserByUsernameId(managedRealm.admin(), "test-user@localhost");
         UserRepresentation userRep = user.toRepresentation();
@@ -182,13 +182,13 @@ public class LevelOfAssuranceFlowTest extends AbstractChangeImportedUserPassword
         return JsonSerialization.writeValueAsString(acrLoaMap);
     }
 
-    @Before
+    @BeforeEach
     public void setupFlow() {
         configureStepUpFlow(testingClient);
         canBeOtpCodesReusable(true);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         canBeOtpCodesReusable(false);
     }
@@ -273,7 +273,7 @@ public class LevelOfAssuranceFlowTest extends AbstractChangeImportedUserPassword
                 });
     }
 
-    @After
+    @AfterEach
     public void after() {
         BrowserFlowTest.revertFlows(managedRealm.admin(), FLOW_ALIAS);
     }

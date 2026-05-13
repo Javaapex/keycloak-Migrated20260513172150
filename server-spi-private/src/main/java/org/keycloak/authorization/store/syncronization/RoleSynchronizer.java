@@ -10,6 +10,8 @@ public class RoleSynchronizer implements Synchronizer<RoleRemovedEvent> {
 
     @Override
     public void synchronize(RoleRemovedEvent event, KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
+        Objects.requireNonNull(event, "event cannot be null");
         ProviderFactory<AuthorizationProvider> providerFactory = factory.getProviderFactory(AuthorizationProvider.class);
         AuthorizationProvider authorizationProvider = providerFactory.create(event.getKeycloakSession());
 

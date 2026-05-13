@@ -66,8 +66,8 @@ import org.keycloak.util.JsonSerialization;
 import org.apache.commons.io.FileUtils;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.container.spi.client.container.LifecycleException;
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
@@ -170,7 +170,7 @@ public class ExportImportTest extends AbstractKeycloakTest {
         realm.setLocalizationTexts(localizationTexts);
     }
 
-    @After
+    @AfterEach
     public void clearExportImportProps() throws LifecycleException {
         clearExportImportProperties();
     }

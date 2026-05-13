@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,6 +53,7 @@ public class UserLoginFailureAdapter implements UserLoginFailureModel {
 
             @Override
             public void runUpdate(LoginFailureEntity entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
                 entity.setFailedLoginNotBefore(notBefore);
             }
 
@@ -139,6 +140,7 @@ public class UserLoginFailureAdapter implements UserLoginFailureModel {
 
     @Override
     public void setLastIPFailure(String ip) {
+        Objects.requireNonNull(ip, "ip cannot be null");
         LoginFailuresUpdateTask task = new LoginFailuresUpdateTask() {
 
             @Override

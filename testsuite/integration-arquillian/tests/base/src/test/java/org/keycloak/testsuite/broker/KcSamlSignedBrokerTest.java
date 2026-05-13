@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
-import javax.xml.crypto.dsig.XMLSignature;
-import javax.xml.namespace.QName;
+import jakarta.xml.crypto.dsig.XMLSignature;
+import jakarta.xml.namespace.QName;
 
 import jakarta.ws.rs.core.Response.Status;
 
@@ -44,7 +44,7 @@ import org.keycloak.testsuite.util.saml.SamlDocumentStepBuilder.Saml2DocumentTra
 import org.apache.http.HttpResponse;
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.DOMException;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -380,7 +380,7 @@ public class KcSamlSignedBrokerTest extends AbstractBrokerTest {
         loginAttackChangeSignature("No changes to SAML document", producerSignDocument, producerSignAssertions, producerEncryptAssertions,
           t -> t, true);
 
-        // TODO: producerSignAssertions should be removed once there would be option to force check SAML document signature
+
         boolean validAfterTamperingWithDocumentSignature = ! producerSignDocument || producerSignAssertions;
 
         loginAttackChangeSignature("Remove document signature", producerSignDocument, producerSignAssertions, producerEncryptAssertions,

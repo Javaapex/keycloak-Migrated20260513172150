@@ -39,6 +39,7 @@ public class EntityAttributes implements Serializable {
     }
 
     public void addAttribute(AttributeType attributeType) {
+        Objects.requireNonNull(attributeType, "attributeType cannot be null");
         attribute.add(attributeType);
     }
 
@@ -51,6 +52,7 @@ public class EntityAttributes implements Serializable {
     }
 
     public void addAssertion(AssertionType assertionType) {
+        Objects.requireNonNull(assertionType, "assertionType cannot be null");
         assertion.add(assertionType);
     }
 

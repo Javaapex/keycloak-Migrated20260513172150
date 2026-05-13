@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,6 +44,11 @@ public class DefaultPolicyEvaluator implements PolicyEvaluator {
 
     @Override
     public void evaluate(ResourcePermission permission, AuthorizationProvider authorizationProvider, EvaluationContext executionContext, Decision decision, Map<Policy, Map<Object, Decision.Effect>> decisionCache) {
+        Objects.requireNonNull(decisionCache, "decisionCache cannot be null");
+        Objects.requireNonNull(decision, "decision cannot be null");
+        Objects.requireNonNull(executionContext, "executionContext cannot be null");
+        Objects.requireNonNull(authorizationProvider, "authorizationProvider cannot be null");
+        Objects.requireNonNull(permission, "permission cannot be null");
         StoreFactory storeFactory = authorizationProvider.getStoreFactory();
         PolicyStore policyStore = storeFactory.getPolicyStore();
         ResourceStore resourceStore = storeFactory.getResourceStore();
@@ -136,7 +141,7 @@ public class DefaultPolicyEvaluator implements PolicyEvaluator {
                 PolicyProvider policyProvider = authorizationProvider.getProvider(parentPolicy.getType());
 
                 if (policyProvider == null) {
-                    throw new RuntimeException("Unknown parentPolicy provider for type [" + parentPolicy.getType() + "].");
+                    throw new RuntimeException
                 }
 
                 policyProvider.evaluate(new DefaultEvaluation(permission, executionContext, parentPolicy, decision, authorizationProvider, decisionCache));

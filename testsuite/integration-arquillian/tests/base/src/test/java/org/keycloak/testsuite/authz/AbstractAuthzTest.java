@@ -8,9 +8,7 @@ import org.keycloak.representations.AccessToken;
 import org.keycloak.representations.idm.authorization.PolicyRepresentation;
 import org.keycloak.testsuite.AbstractKeycloakTest;
 import org.keycloak.testsuite.ProfileAssume;
-
-import org.junit.BeforeClass;
-
+import org.junit.jupiter.api.BeforeAll;
 import static org.keycloak.common.Profile.Feature.AUTHORIZATION;
 
 /**
@@ -18,7 +16,7 @@ import static org.keycloak.common.Profile.Feature.AUTHORIZATION;
  */
 public abstract class AbstractAuthzTest extends AbstractKeycloakTest {
 
-    @BeforeClass
+    @BeforeAll
     public static void enabled() {
         ProfileAssume.assumeFeatureEnabled(AUTHORIZATION);
     }
@@ -29,7 +27,7 @@ public abstract class AbstractAuthzTest extends AbstractKeycloakTest {
         try {
             accessToken = new JWSInput(rpt).readJsonContent(AccessToken.class);
         } catch (JWSInputException cause) {
-            throw new RuntimeException("Failed to deserialize RPT", cause);
+            throw new RuntimeException
         }
         return accessToken;
     }

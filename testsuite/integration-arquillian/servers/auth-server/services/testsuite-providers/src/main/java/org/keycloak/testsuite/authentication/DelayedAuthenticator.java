@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,6 +30,7 @@ public class DelayedAuthenticator implements Authenticator {
 
     @Override
     public void authenticate(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         final long time = context.getAuthenticatorConfig() != null
                 ? Long.parseLong(context.getAuthenticatorConfig().getConfig().getOrDefault("delay", "1000"))
                 : 1000;
@@ -55,6 +56,9 @@ public class DelayedAuthenticator implements Authenticator {
 
     @Override
     public boolean configuredFor(KeycloakSession session, RealmModel realm, UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return true;
     }
 

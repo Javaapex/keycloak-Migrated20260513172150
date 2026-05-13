@@ -349,7 +349,7 @@ public class AccountCredentialResource {
         }
     }
 
-    // TODO: This is kept here for now and commented.
+
 //    /**
 //     * Move a credential to a position behind another credential
 //     * @param credentialId The credential to move

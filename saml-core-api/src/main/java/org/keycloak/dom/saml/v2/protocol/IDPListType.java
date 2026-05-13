@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="IDPListType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:protocol}IDPEntry" maxOccurs="unbounded"/>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:protocol}GetComplete" minOccurs="0"/>
@@ -52,6 +52,7 @@ public class IDPListType {
      * @param entry
      */
     public void addIDPEntry(IDPEntryType entry) {
+        Objects.requireNonNull(entry, "entry cannot be null");
         this.idpEntry.add(entry);
     }
 
@@ -86,6 +87,7 @@ public class IDPListType {
      * @param value allowed object is {@link String }
      */
     public void setGetComplete(URI value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.getComplete = value;
     }
 

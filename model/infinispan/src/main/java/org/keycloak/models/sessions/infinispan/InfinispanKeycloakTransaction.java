@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,6 +43,7 @@ public class InfinispanKeycloakTransaction implements NonBlockingTransaction {
     private static final CacheTask TOMBSTONE = new CacheTask() {
         @Override
         public void execute(AggregateCompletionStage<Void> stage) {
+        Objects.requireNonNull(stage, "stage cannot be null");
             // noop
         }
 
@@ -60,6 +61,7 @@ public class InfinispanKeycloakTransaction implements NonBlockingTransaction {
 
     @Override
     public void asyncCommit(AggregateCompletionStage<Void> stage, Consumer<DatabaseUpdate> databaseUpdates) {
+        Objects.requireNonNull(databaseUpdates, "databaseUpdates cannot be null");
         for (var task : tasks.values()) {
             task.execute(stage);
         }
@@ -204,10 +206,12 @@ public class InfinispanKeycloakTransaction implements NonBlockingTransaction {
         }
 
         public void setValue(V value) {
+        Objects.requireNonNull(value, "value cannot be null");
             this.value = value;
         }
 
         public void updateLifespan(long lifespan, TimeUnit lifespanUnit) {
+        Objects.requireNonNull(lifespanUnit, "lifespanUnit cannot be null");
             this.lifespan = lifespan;
             this.lifespanUnit = lifespanUnit;
         }

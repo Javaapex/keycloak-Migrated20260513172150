@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -52,6 +52,7 @@ public class DeleteCredentialPage extends AbstractPage {
     }
 
     public void assertCredentialInMessage(String expectedLabel) {
+        Objects.requireNonNull(expectedLabel, "expectedLabel cannot be null");
         Assertions.assertEquals("Do you want to delete " + expectedLabel + "?", message.getText());
     }
 }

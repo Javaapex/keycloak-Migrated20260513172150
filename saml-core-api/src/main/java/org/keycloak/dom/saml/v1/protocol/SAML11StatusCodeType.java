@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,7 +25,7 @@ import javax.xml.namespace.QName;
  * name="Value" type="QName" use="required"/> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11StatusCodeType implements Serializable {
 
@@ -54,6 +54,7 @@ public class SAML11StatusCodeType implements Serializable {
      * @param value allowed object is {@link StatusCodeType }
      */
     public void setStatusCode(SAML11StatusCodeType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.statusCode = value;
     }
 

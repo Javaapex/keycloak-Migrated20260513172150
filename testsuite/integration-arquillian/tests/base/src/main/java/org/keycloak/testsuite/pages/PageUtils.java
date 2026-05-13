@@ -10,7 +10,7 @@ public class PageUtils {
         try {
             return driver.findElement(By.id("kc-page-title")).getText();
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

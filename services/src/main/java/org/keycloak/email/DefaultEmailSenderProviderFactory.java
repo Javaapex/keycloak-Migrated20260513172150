@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,11 +33,13 @@ public class DefaultEmailSenderProviderFactory implements EmailSenderProviderFac
 
     @Override
     public EmailSenderProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return new DefaultEmailSenderProvider(session, emailAuthenticators);
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         emailAuthenticators.put(EmailAuthenticator.AuthenticatorType.NONE, new DefaultEmailAuthenticator());
         emailAuthenticators.put(EmailAuthenticator.AuthenticatorType.BASIC, new PasswordAuthEmailAuthenticator());
         emailAuthenticators.put(EmailAuthenticator.AuthenticatorType.TOKEN, new TokenAuthEmailAuthenticator());
@@ -45,6 +47,7 @@ public class DefaultEmailSenderProviderFactory implements EmailSenderProviderFac
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
     }
 
     @Override

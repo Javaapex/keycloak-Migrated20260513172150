@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,6 +42,7 @@ public record ClientSessionFilterByUser(String realmId,
 
     @Override
     public boolean test(Map.Entry<?, SessionEntityWrapper<AuthenticatedClientSessionEntity>> entry) {
+        Objects.requireNonNull(entry, "entry cannot be null");
         var entity = entry.getValue().getEntity();
         return Objects.equals(userId, entity.getUserId()) &&
                 Objects.equals(realmId, entity.getRealmId());

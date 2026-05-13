@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,12 +28,11 @@ import org.keycloak.representations.idm.ClientProfilesRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.utils.io.IOUtil;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
- * This is test only for migration of client policies from Keycloak 13. As the format JSON format of client policies changed between Keycloak 13 and 14
+ * This is test only for migration of client policies from Keycloak 13
  *
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -41,11 +40,12 @@ public class JsonFileImport1301MigrationClientPoliciesTest extends AbstractJsonF
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         Map<String, RealmRepresentation> reps = null;
         try {
             reps = ImportUtils.getRealmsFromStream(JsonSerialization.mapper, IOUtil.class.getResourceAsStream("/migration-test/migration-realm-13.0.1-client-policies.json"));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         for (RealmRepresentation rep : reps.values()) {
             testRealms.add(rep);

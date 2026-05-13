@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -61,7 +61,7 @@ public class HardcodedKeyLocator implements KeyLocator, Iterable<Key> {
         if (this.byKey.size() == 1) {
             return this.byKey.values().iterator().next();
         } else if (kid == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         } else {
             return this.byName.get(kid);
         }
@@ -72,7 +72,7 @@ public class HardcodedKeyLocator implements KeyLocator, Iterable<Key> {
         if (this.byKey.size() == 1) {
             return this.byKey.values().iterator().next();
         } else if (key == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         } else {
             return this.byKey.get(new KeyHash(key));
         }

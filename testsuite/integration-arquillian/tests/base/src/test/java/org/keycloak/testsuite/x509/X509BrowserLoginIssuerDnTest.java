@@ -26,9 +26,9 @@ import org.keycloak.testsuite.util.HtmlUnitBrowser;
 
 import org.jboss.arquillian.drone.api.annotation.Drone;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 
 /**
@@ -42,12 +42,12 @@ public class X509BrowserLoginIssuerDnTest extends AbstractX509AuthenticationTest
     @HtmlUnitBrowser
     private WebDriver htmlUnit;
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlUnit);
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void checkAssumption() {
         try {
             CertificateFactory.getInstance("X.509", "SUN");
@@ -57,7 +57,7 @@ public class X509BrowserLoginIssuerDnTest extends AbstractX509AuthenticationTest
         }
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void onBeforeTestClass() {
         configureHtmlUnit("/certs/clients/test-user-san-cert-test-user-key@localhost.p12");
     }

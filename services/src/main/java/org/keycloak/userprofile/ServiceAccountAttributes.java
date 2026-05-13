@@ -27,6 +27,7 @@ public class ServiceAccountAttributes extends DefaultAttributes {
 
     @Override
     public boolean isReadOnly(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         if (UserModel.USERNAME.equals(name)) {
             return true;
         }
@@ -39,6 +40,7 @@ public class ServiceAccountAttributes extends DefaultAttributes {
         return new AttributeMetadata(name, Integer.MAX_VALUE) {
             @Override
             public boolean canView(AttributeContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
                 return UserProfileContext.USER_API.equals(context.getContext());
             }
 

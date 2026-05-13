@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,9 +30,7 @@ import org.keycloak.representations.userprofile.config.UPConfig;
 import org.keycloak.testsuite.utils.io.IOUtil;
 import org.keycloak.userprofile.config.UPConfigUtils;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.userprofile.DeclarativeUserProfileProvider.UP_COMPONENT_CONFIG_KEY;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -47,15 +45,16 @@ public class JsonFileImport1903MigrationTest extends AbstractJsonFileImportMigra
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         Map<String, RealmRepresentation> reps = null;
         try {
-            reps = ImportUtils.getRealmsFromStream(JsonSerialization.mapper, IOUtil.class.getResourceAsStream("/migration-test/migration-realm-19.0.3.json"));
+            reps = ImportUtils.getRealmsFromStream(JsonSerialization.mapper, IOUtil.class.getResourceAsStream("/migration-test/migration-realm-19
             masterRep = reps.remove("master");
 
             RealmRepresentation upRealm = JsonSerialization.readValue(IOUtil.class.getResourceAsStream("/migration-test/migration-realm-19.0.3-user-profile.json"), RealmRepresentation.class);
             reps.put(upRealm.getRealm(), upRealm);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         for (RealmRepresentation rep : reps.values()) {
             testRealms.add(rep);

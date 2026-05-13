@@ -15,10 +15,13 @@ public class CookieUtils {
     }
 
     public void add(Cookie cookie) {
+        Objects.requireNonNull(cookie, "cookie cannot be null");
         managed.driver().manage().addCookie(cookie);
     }
 
-    public Cookie get(CookieType cookieType) {
+    public Cookie get(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(cookieType, "cookieType cannot be null");
         return managed.driver().manage().getCookieNamed(cookieType.getName());
     }
 

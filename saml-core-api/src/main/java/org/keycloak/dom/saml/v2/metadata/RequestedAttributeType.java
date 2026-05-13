@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import org.keycloak.dom.saml.v2.assertion.AttributeType;
  * &lt;complexType name="RequestedAttributeType">
  *   &lt;complexContent>
  *     &lt;extension base="{urn:oasis:names:tc:SAML:2.0:assertion}AttributeType">
- *       &lt;attribute name="isRequired" type="{http://www.w3.org/2001/XMLSchema}boolean" />
+ *       &lt;attribute name="isRequired" type="{http://www.w3.org/2001
  *     &lt;/extension>
  *   &lt;/complexContent>
  * &lt;/complexType>
@@ -58,6 +58,7 @@ public class RequestedAttributeType extends AttributeType {
      * @param value allowed object is {@link Boolean }
      */
     public void setIsRequired(Boolean value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.isRequired = value;
     }
 }

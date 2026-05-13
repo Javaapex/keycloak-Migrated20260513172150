@@ -35,10 +35,9 @@ import org.keycloak.rule.CryptoInitRule;
 import org.keycloak.services.resteasy.HttpRequestImpl;
 
 import org.jboss.resteasy.mock.MockHttpRequest;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.services.x509.TraefikProxySslClientCertificateLookupFactory.HTTP_HEADER_CLIENT_CERT;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -70,7 +69,7 @@ public class TraefikProxySslClientCertificateLookupTest {
         }
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void init() throws Exception {
         KeyPairGenerator kpg = CryptoIntegration.getProvider().getKeyPairGen(KeyType.RSA);
         kpg.initialize(2048);

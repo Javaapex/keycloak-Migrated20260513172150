@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,7 +36,7 @@ public class ElytronRsaKeyEncryption256JWEAlgorithmProvider extends ElytronRsaKe
     @Override
     protected void initCipher(Cipher cipher, int mode, Key key) throws Exception {
         AlgorithmParameters algp = AlgorithmParameters.getInstance("OAEP");
-        AlgorithmParameterSpec paramSpec = new OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256,
+        AlgorithmParameterSpec paramSpec = new OAEPParameterSpec("SHA-256
                 PSource.PSpecified.DEFAULT);
         algp.init(paramSpec);
         cipher.init(mode, key, algp);

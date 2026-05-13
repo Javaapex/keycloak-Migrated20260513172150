@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,7 +37,7 @@ public class UserTransactionWrapper implements KeycloakTransaction {
         try {
             ut.begin();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -46,7 +46,7 @@ public class UserTransactionWrapper implements KeycloakTransaction {
         try {
             ut.commit();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -55,7 +55,7 @@ public class UserTransactionWrapper implements KeycloakTransaction {
         try {
             ut.rollback();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
 
     }
@@ -65,7 +65,7 @@ public class UserTransactionWrapper implements KeycloakTransaction {
         try {
             ut.setRollbackOnly();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -74,7 +74,7 @@ public class UserTransactionWrapper implements KeycloakTransaction {
         try {
             return ut.getStatus() == Status.STATUS_MARKED_ROLLBACK;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -83,7 +83,7 @@ public class UserTransactionWrapper implements KeycloakTransaction {
         try {
             return ut.getStatus() == Status.STATUS_ACTIVE;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 }

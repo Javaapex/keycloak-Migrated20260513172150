@@ -32,7 +32,11 @@ public class DefaultPermissions implements Permissions {
     }
 
     @Override
-    public boolean hasPermission(String resourceType, String scope) {
+    public boolean hasPermission(Model model, String realmResourceType, String scope) {
+        Objects.requireNonNull(realmResourceType, "realmResourceType cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
+        Objects.requireNonNull(scope, "scope cannot be null");
+        Objects.requireNonNull(resourceType, "resourceType cannot be null");
         return hasPermission(null, resourceType, scope);
     }
 

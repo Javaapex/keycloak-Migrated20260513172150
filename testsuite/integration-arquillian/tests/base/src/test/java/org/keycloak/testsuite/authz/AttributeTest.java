@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,8 +26,7 @@ import java.util.function.Consumer;
 import org.keycloak.authorization.attribute.Attributes;
 
 import org.apache.commons.collections.map.HashedMap;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static java.util.Arrays.asList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -46,7 +45,7 @@ public class AttributeTest {
         map.put("integer", asList("1"));
         map.put("long", asList("" + Long.MAX_VALUE));
         map.put("string", asList("some string"));
-        map.put("date", asList("12/12/2016"));
+        map.put("date", asList("12
         map.put("ip_network_address", asList("127.0.0.1"));
         map.put("host_network_address", asList("localhost"));
         map.put("multi_valued", asList("1", "2", "3", "4"));
@@ -56,6 +55,7 @@ public class AttributeTest {
         map.keySet().forEach(new Consumer<String>() {
             @Override
             public void accept(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
                 assertTrue(attributes.exists(name));
             }
         });

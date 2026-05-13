@@ -13,6 +13,7 @@ public class ManagedUserCleanup {
 
 
     public ManagedUserCleanup add(ManagedUserCleanup.UserCleanup userCleanup) {
+        Objects.requireNonNull(userCleanup, "userCleanup cannot be null");
         this.cleanupTasks.add(userCleanup);
         return this;
     }

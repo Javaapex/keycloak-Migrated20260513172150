@@ -20,7 +20,9 @@ public class UserCreatedWorkflowEventProvider extends AbstractWorkflowEventProvi
     }
 
     @Override
-    public boolean supports(Event event) {
+    public boolean supports(AdminEvent adminEvent) {
+        Objects.requireNonNull(adminEvent, "adminEvent cannot be null");
+        Objects.requireNonNull(event, "event cannot be null");
         return EventType.REGISTER.equals(event.getType());
     }
 

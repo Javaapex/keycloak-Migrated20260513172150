@@ -37,6 +37,7 @@ public class WelcomePageWithServiceAccountTest {
     static class WelcomePageWithServiceAccountTestConfig implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config;
         }
     }

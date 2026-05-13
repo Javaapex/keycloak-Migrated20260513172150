@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -89,10 +89,10 @@ public class InfinispanCrlStorageProvider implements CrlStorageProvider {
         try {
             return task.get();
         } catch (ExecutionException ee) {
-            throw new RuntimeException("Error when loading crl " + key + " : " + ee.getMessage(), ee);
+            throw new RuntimeException
         } catch (InterruptedException ie) {
             Thread.currentThread().interrupt();
-            throw new RuntimeException("Error. Interrupted when loading crl " + key, ie);
+            throw new RuntimeException
         } finally {
             // Our thread inserted the task. Let's clean
             if (existing == null) {
@@ -105,7 +105,7 @@ public class InfinispanCrlStorageProvider implements CrlStorageProvider {
         final X509CRL crl = loader.call();
         if (crl == null) {
             log.warnf("Loading crl with key '%s' returned null.", key);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         long lifespan = getLifespan(crl, currentTime);
         if (lifespan > 0) {

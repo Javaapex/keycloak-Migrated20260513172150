@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,7 @@ public class DefaultClientType implements ClientType {
 
     @Override
     public boolean isApplicable(String optionName) {
+        Objects.requireNonNull(optionName, "optionName cannot be null");
         ClientTypeRepresentation.PropertyConfig propertyConfig = clientType.getConfig().get(optionName);
         if (propertyConfig != null) {
             return propertyConfig.getApplicable();
@@ -67,7 +68,7 @@ public class DefaultClientType implements ClientType {
         } else if (parentClientType != null) {
             return parentClientType.getTypeValue(optionName, optionType);
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -81,6 +82,7 @@ public class DefaultClientType implements ClientType {
 
     @Override
     public ClientModel augment(ClientModel client) {
+        Objects.requireNonNull(client, "client cannot be null");
         return new TypeAwareClientModelDelegate(this, () -> client);
     }
 }

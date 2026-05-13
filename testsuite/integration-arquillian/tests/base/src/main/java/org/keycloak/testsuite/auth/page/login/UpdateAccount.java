@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,7 +37,11 @@ public class UpdateAccount extends RequiredActions {
         return UserModel.RequiredAction.UPDATE_PROFILE.name();
     }
 
-    public void updateAccount(UserRepresentation user) {
+    public void updateAccount(String email, String firstName, String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
+        Objects.requireNonNull(firstName, "firstName cannot be null");
+        Objects.requireNonNull(email, "email cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
         updateAccount(user.getEmail(), user.getFirstName(), user.getLastName());
     }
     

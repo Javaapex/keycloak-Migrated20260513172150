@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Analytical Graphics, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,12 +30,14 @@ import org.keycloak.authentication.AuthenticationFlowContext;
 /**
  * @author <a href="mailto:pnalyvayko@agi.com">Peter Nalyvayko</a>
  * @version $Revision: 1 $
- * @date 7/31/2016
+ * @date 7/31
  */
 
 public abstract class AbstractX509ClientCertificateDirectGrantAuthenticator extends AbstractX509ClientCertificateAuthenticator {
 
     public Response errorResponse(int status, String error, String errorDescription) {
+        Objects.requireNonNull(errorDescription, "errorDescription cannot be null");
+        Objects.requireNonNull(error, "error cannot be null");
         Map<String, String> e = new HashMap<>();
         e.put(OAuth2Constants.ERROR, error);
         if (errorDescription != null) {
@@ -46,6 +48,7 @@ public abstract class AbstractX509ClientCertificateDirectGrantAuthenticator exte
 
     @Override
     public void action(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
 
     }
 }

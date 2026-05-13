@@ -5,7 +5,7 @@ import org.jboss.logging.Logger;
 
 public class RemoteKeycloakServerSupplier extends AbstractKeycloakServerSupplier {
 
-    @ConfigProperty(name = "start.timeout", defaultValue = "120")
+    @ConfigProperty(name = "start.timeout", defaultValue = "120
     long startTimeout;
 
     private static final Logger LOGGER = Logger.getLogger(RemoteKeycloakServerSupplier.class);

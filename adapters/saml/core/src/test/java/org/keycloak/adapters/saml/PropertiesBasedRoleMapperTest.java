@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,9 +24,7 @@ import java.util.Set;
 
 import org.keycloak.adapters.saml.config.parsers.DeploymentBuilder;
 import org.keycloak.adapters.saml.config.parsers.ResourceLoader;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
@@ -43,6 +41,7 @@ public class PropertiesBasedRoleMapperTest {
         SamlDeployment deployment = new DeploymentBuilder().build(is, new ResourceLoader() {
             @Override
             public InputStream getResourceAsStream(String resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
                 return this.getClass().getClassLoader().getResourceAsStream(resource);
             }
         });

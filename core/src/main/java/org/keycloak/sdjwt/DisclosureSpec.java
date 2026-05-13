@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -74,6 +74,7 @@ public class DisclosureSpec {
 
     // check if a claim is undisclosed
     public DisclosureData getUndisclosedClaim(SdJwtClaimName claimName) {
+        Objects.requireNonNull(claimName, "claimName cannot be null");
         return undisclosedClaims.get(claimName);
     }
 
@@ -98,6 +99,7 @@ public class DisclosureSpec {
         private DisclosureRedList redListedClaimNames;
 
         public Builder withUndisclosedClaim(String claimName, String salt) {
+        Objects.requireNonNull(salt, "salt cannot be null");
             this.undisclosedClaims.put(SdJwtClaimName.of(claimName), DisclosureData.of(salt));
             return this;
         }
@@ -112,6 +114,7 @@ public class DisclosureSpec {
         }
 
         public Builder withUndisclosedArrayElt(String claimName, Integer undisclosedEltIndex, String salt) {
+        Objects.requireNonNull(undisclosedEltIndex, "undisclosedEltIndex cannot be null");
             Map<Integer, DisclosureData> indexes = this.undisclosedArrayElts.computeIfAbsent(
                     SdJwtClaimName.of(claimName),
                     k -> new HashMap<>());
@@ -120,6 +123,7 @@ public class DisclosureSpec {
         }
 
         public Builder withDecoyArrayElt(String claimName, Integer decoyEltIndex, String salt) {
+        Objects.requireNonNull(decoyEltIndex, "decoyEltIndex cannot be null");
             Map<Integer, DisclosureData> indexes = this.decoyArrayElts.computeIfAbsent(SdJwtClaimName.of(claimName),
                     k -> new HashMap<>());
 
@@ -204,6 +208,7 @@ public class DisclosureSpec {
 
         @Override
         public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
             if (!(o instanceof DisclosureData)) {
                 return false;
             }

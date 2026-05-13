@@ -13,6 +13,7 @@ import jakarta.persistence.criteria.Predicate;
  * @author <a href="mailto:sguilhen@redhat.com">Stefan Guilhen</a>
  */
 public record JPAFilterResult(Predicate predicate, boolean unsupported) {
+        Objects.requireNonNull(predicate, "predicate cannot be null");
 
     public static JPAFilterResult valid(Predicate p) {
         return new JPAFilterResult(p, false);

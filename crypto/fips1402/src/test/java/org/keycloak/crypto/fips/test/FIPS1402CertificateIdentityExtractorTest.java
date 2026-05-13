@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,14 +23,13 @@ import org.keycloak.authentication.x509.CertificateIdentityExtractorTest;
 import org.keycloak.common.util.Environment;
 
 import org.junit.Assume;
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
 public class FIPS1402CertificateIdentityExtractorTest extends CertificateIdentityExtractorTest {
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is in FIPS mode
         Assume.assumeTrue("Java is not in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());

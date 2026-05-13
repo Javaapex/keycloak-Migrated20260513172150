@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,8 +26,8 @@ import org.keycloak.testsuite.webauthn.utils.WebAuthnRealmData;
 
 import com.webauthn4j.data.AuthenticatorAttachment;
 import com.webauthn4j.data.UserVerificationRequirement;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
 import static org.keycloak.testsuite.webauthn.authenticators.DefaultVirtualAuthOptions.DEFAULT_BLE;
@@ -51,7 +51,7 @@ public class AuthAttachmentRegisterTest extends AbstractWebAuthnVirtualTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void authenticatorAttachmentCrossPlatformInternal() {
         getVirtualAuthManager().useAuthenticator(DEFAULT_INTERNAL.getOptions());
         assertAuthenticatorAttachment(true, AuthenticatorAttachment.CROSS_PLATFORM);
@@ -109,7 +109,7 @@ public class AuthAttachmentRegisterTest extends AbstractWebAuthnVirtualTest {
 
             assertThat(webAuthnErrorPage.isCurrent(), is(!shouldSuccess));
         } catch (IOException e) {
-            throw new RuntimeException(e.getCause());
+            throw new RuntimeException
         }
     }
 }

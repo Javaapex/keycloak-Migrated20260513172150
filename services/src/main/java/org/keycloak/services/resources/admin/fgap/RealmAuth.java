@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,6 +40,7 @@ class RealmAuth {
     }
 
     public RealmAuth init(AdminAuth.Resource resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
         this.resource = resource;
         return this;
     }

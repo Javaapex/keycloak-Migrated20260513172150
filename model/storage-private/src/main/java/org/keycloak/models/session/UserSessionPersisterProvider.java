@@ -144,7 +144,7 @@ public interface UserSessionPersisterProvider extends Provider {
      */
     default void removeUserSessions(RealmModel realm, boolean offline) {
         throw new IllegalArgumentException("not supported");
-        // TODO: remove default implementation
+
     }
 
     /**

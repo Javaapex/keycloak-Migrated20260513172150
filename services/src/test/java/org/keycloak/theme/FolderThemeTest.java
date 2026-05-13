@@ -20,9 +20,7 @@ package org.keycloak.theme;
 import java.io.File;
 import java.util.Locale;
 import java.util.Set;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.theme.Theme.Type.LOGIN;
 
 import static org.junit.Assert.assertNotNull;

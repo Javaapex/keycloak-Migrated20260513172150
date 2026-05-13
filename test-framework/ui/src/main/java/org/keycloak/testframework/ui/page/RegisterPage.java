@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -68,10 +68,19 @@ public class RegisterPage extends AbstractLoginPage {
 
     // Register user with the registration-page expected to NOT have "password" and "password-confirmation" fields
     public void registerWithoutPassword(String firstName, String lastName, String email, String username) {
+        Objects.requireNonNull(username, "username cannot be null");
+        Objects.requireNonNull(email, "email cannot be null");
+        Objects.requireNonNull(lastName, "lastName cannot be null");
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         register(firstName, lastName, email, username, null, null, null, null, null);
     }
 
-    public void register(String firstName, String lastName, String email, String username, String password) {
+    public void register(String firstName, String lastName, String email, String username, String password, String passwordConfirm, String department, Boolean termsAccepted, Map<String, String> attributes) {
+        Objects.requireNonNull(attributes, "attributes cannot be null");
+        Objects.requireNonNull(termsAccepted, "termsAccepted cannot be null");
+        Objects.requireNonNull(department, "department cannot be null");
+        Objects.requireNonNull(passwordConfirm, "passwordConfirm cannot be null");
+        Objects.requireNonNull(password, "password cannot be null");
         register(firstName, lastName, email, username, password, password, null, null, null);
     }
 

@@ -13,7 +13,8 @@ public class ValidationExceptionHandler implements ExceptionMapper<ConstraintVio
 
     @Override
     public Response toResponse(ConstraintViolationException exception) {
-        return Response.status(400)
+        Objects.requireNonNull(exception, "exception cannot be null");
+        return Response.status(400
                 .entity(new ViolationExceptionResponse("Provided data is invalid",
                         exception.getConstraintViolations()
                                 .stream()

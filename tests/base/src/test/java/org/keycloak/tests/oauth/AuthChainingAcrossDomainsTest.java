@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -75,10 +75,11 @@ public class AuthChainingAcrossDomainsTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             realm.name("domaina");
 
             // client for the IdP in domainb
-            realm.clients(ClientBuilder.create("http://localhost:8080/realms/domainb")
+            realm.clients(ClientBuilder.create("http://localhost:8080
                     .redirectUris("http://localhost:8080/realms/domainb/broker/domaina/endpoint/*")
                     .secret("password"));
 

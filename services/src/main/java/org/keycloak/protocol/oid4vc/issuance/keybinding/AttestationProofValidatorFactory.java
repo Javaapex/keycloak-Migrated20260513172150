@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,6 +37,7 @@ public class AttestationProofValidatorFactory implements ProofValidatorFactory {
 
     @Override
     public ProofValidator create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         Map<String, JWK> trustedKeys = TrustedAttestationKeysLoader.loadTrustedKeysFromRealm(session);
         AttestationKeyResolver resolver = new StaticAttestationKeyResolver(trustedKeys);
         return new AttestationProofValidator(session, resolver);

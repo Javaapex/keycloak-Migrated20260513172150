@@ -18,6 +18,8 @@ public abstract class AbstractInterceptorHelper<I, V> {
     }
 
     public V intercept(V value, InstanceContext<?, ?> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
         for (Interception interception : interceptions) {
             value = intercept(value, interception.supplier, interception.existingInstance);
             registry.getLogger().logIntercepted(value, interception.supplier);

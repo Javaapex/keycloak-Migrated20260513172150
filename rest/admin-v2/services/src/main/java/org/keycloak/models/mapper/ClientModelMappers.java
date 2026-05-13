@@ -10,12 +10,13 @@ public class ClientModelMappers {
     private final Map<String, BaseClientModelMapper<?>> mappers;
 
     public ClientModelMappers() {
-        // TODO: this may be done via discovery later
+
         mappers = Map.of(OIDCClientRepresentation.PROTOCOL, new OIDCClientModelMapper(),
                 SAMLClientRepresentation.PROTOCOL, new SAMLClientModelMapper());
     }
 
     public boolean isKnownField(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return mappers.values().stream().anyMatch(f -> f.fields.containsKey(name));
     }
 

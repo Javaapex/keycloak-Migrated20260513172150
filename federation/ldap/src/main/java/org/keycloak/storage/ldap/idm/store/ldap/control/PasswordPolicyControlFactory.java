@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ public class PasswordPolicyControlFactory extends ControlFactory {
         if (ctl.getID().equals(PasswordPolicyControl.OID)) {
             return new PasswordPolicyControl(ctl.getEncodedValue());
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

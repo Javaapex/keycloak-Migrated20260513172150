@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,7 @@ public class ClientPoliciesRepresentation {
     }
 
     public void setPolicies(List<ClientPolicyRepresentation> policies) {
+        Objects.requireNonNull(policies, "policies cannot be null");
         this.policies = policies;
     }
 
@@ -46,6 +47,7 @@ public class ClientPoliciesRepresentation {
     }
 
     public void setGlobalPolicies(List<ClientPolicyRepresentation> globalPolicies) {
+        Objects.requireNonNull(globalPolicies, "globalPolicies cannot be null");
         this.globalPolicies = globalPolicies;
     }
 
@@ -56,6 +58,7 @@ public class ClientPoliciesRepresentation {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (!(obj instanceof ClientPoliciesRepresentation)) return false;
         JsonNode jsonNode = JsonSerialization.mapper.convertValue(this, JsonNode.class);
         JsonNode jsonNodeThat = JsonSerialization.mapper.convertValue(obj, JsonNode.class);

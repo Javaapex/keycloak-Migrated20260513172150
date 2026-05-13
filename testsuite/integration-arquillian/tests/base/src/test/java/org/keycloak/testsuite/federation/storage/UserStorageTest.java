@@ -75,11 +75,11 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Ignore;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Cookie;
 
@@ -136,7 +136,7 @@ public class UserStorageTest extends AbstractAuthTest {
 
     private static final File CONFIG_DIR = new File(System.getProperty("auth.server.config.dir", ""));
 
-    @Before
+    @BeforeEach
     public void addProvidersBeforeTest() throws URISyntaxException, IOException {
         ComponentRepresentation memProvider = new ComponentRepresentation();
         memProvider.setName("memory");
@@ -179,7 +179,7 @@ public class UserStorageTest extends AbstractAuthTest {
         testingClient.testing().setTestingInfinispanTimeService();
     }
 
-    @After
+    @AfterEach
     public void afterTestCleanUp() throws URISyntaxException, IOException {
         testingClient.server().run(session -> {
             RealmModel realm = session.realms().getRealmByName("test");
@@ -876,7 +876,7 @@ public class UserStorageTest extends AbstractAuthTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void testEntityRemovalHooksCascade() {
         testingClient.server().run(session -> {
             UserMapStorage.realmRemovals.set(0);

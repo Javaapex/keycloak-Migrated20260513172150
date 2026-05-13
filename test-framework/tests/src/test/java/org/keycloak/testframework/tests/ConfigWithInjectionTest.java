@@ -52,6 +52,7 @@ public class ConfigWithInjectionTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             return realm.displayName(keycloakUrls.getBase());
         }
     }
@@ -63,6 +64,7 @@ public class ConfigWithInjectionTest {
 
         @Override
         public ClientBuilder configure(ClientBuilder client) {
+        Objects.requireNonNull(client, "client cannot be null");
             return client.redirectUris(keycloakUrls.getAdmin());
         }
     }
@@ -74,6 +76,7 @@ public class ConfigWithInjectionTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.firstName("realm-" + managedRealm.getName());
         }
     }

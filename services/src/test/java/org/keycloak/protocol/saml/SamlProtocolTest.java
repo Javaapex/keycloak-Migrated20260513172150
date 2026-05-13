@@ -60,9 +60,8 @@ import org.keycloak.services.resteasy.ResteasyKeycloakSessionFactory;
 import org.jboss.resteasy.core.ResteasyContext;
 import org.jboss.resteasy.mock.MockHttpRequest;
 import org.jboss.resteasy.specimpl.ResteasyUriInfo;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import static  org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.Assert.assertEquals;
@@ -85,7 +84,7 @@ public class SamlProtocolTest {
     // reference RedirectUtilsTest
     private static KeycloakSession session;
 
-    @BeforeClass
+    @BeforeAll
     public static void beforeClass() {
         HttpRequest httpRequest = new HttpRequestImpl(MockHttpRequest.create("GET", URI.create("https://keycloak.org/"), URI.create("https://keycloak.org")));
         ResteasyContext.getContextDataMap().put(HttpRequest.class, httpRequest);

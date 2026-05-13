@@ -14,7 +14,7 @@ public class FileUtils {
         try {
             return org.apache.commons.io.FileUtils.readFileToString(file, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -26,20 +26,20 @@ public class FileUtils {
         try {
             org.apache.commons.io.FileUtils.writeStringToFile(file, value);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
     public static void delete(File file) {
         if (file.isFile()) {
             if (!file.delete()) {
-                throw new RuntimeException("Failed to delete file: " + file.getAbsolutePath());
+                throw new RuntimeException
             }
         } else if (file.isDirectory()) {
             try {
                 org.apache.commons.io.FileUtils.deleteDirectory(file);
             } catch (IOException e) {
-                throw new RuntimeException("Failed to delete directory: " + e);
+                throw new RuntimeException
             }
         }
 

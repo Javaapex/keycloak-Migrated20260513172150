@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,13 +28,14 @@ import java.util.List;
  * </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AudienceRestrictionCondition extends SAML11ConditionAbstractType {
 
     protected List<URI> audience = new ArrayList<>();
 
     public void add(URI advice) {
+        Objects.requireNonNull(advice, "advice cannot be null");
         this.audience.add(advice);
     }
 

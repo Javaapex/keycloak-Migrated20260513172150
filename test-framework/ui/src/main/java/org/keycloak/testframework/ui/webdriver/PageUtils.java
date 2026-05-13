@@ -22,7 +22,7 @@ public class PageUtils {
             PageFactory.initElements(managed.driver(), page);
             return page;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

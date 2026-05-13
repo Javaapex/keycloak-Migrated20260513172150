@@ -5,11 +5,10 @@ import org.keycloak.common.util.Environment;
 
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.bouncycastle.crypto.fips.FipsUnapprovedOperationError;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 /**
  * Test with fips1402 security provider and bouncycastle-fips
  *
@@ -17,7 +16,7 @@ import org.junit.Test;
  */
 public class FIPS1402KeyPairVerifierTest extends KeyPairVerifierTest {
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is in FIPS mode
         Assume.assumeTrue("Java is not in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());
@@ -25,7 +24,7 @@ public class FIPS1402KeyPairVerifierTest extends KeyPairVerifierTest {
 
     @Test
     public void verifyWith1024PrivateKeyInTraditionalRSAFormat() throws Exception {
-        // Signature generation with RSA 1024 key works just in non-approved mode
+        // Signature generation with RSA 1024
         Assume.assumeFalse(CryptoServicesRegistrar.isInApprovedOnlyMode());
         super.verifyWith1024PrivateKeyInTraditionalRSAFormat();
     }

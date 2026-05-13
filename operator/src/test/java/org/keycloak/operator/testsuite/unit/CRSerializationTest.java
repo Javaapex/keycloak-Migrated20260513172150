@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -73,8 +73,8 @@ public class CRSerializationTest {
         assertEquals("my-hostname", keycloak.getSpec().getHostnameSpec().getHostname());
         assertEquals("my-image", keycloak.getSpec().getImage());
         assertEquals("my-tls-secret", keycloak.getSpec().getHttpSpec().getTlsSecret());
-        assertEquals(80, keycloak.getSpec().getHttpSpec().getServiceHttpPort());
-        assertEquals(443, keycloak.getSpec().getHttpSpec().getServiceHttpsPort());
+        assertEquals(80
+        assertEquals(443
         assertEquals("my-keycloak", keycloak.getSpec().getHttpSpec().getServiceName());
         assertFalse(keycloak.getSpec().getIngressSpec().isIngressEnabled());
         assertEquals("nginx", keycloak.getSpec().getIngressSpec().getIngressClassName());

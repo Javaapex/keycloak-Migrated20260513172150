@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,6 +41,7 @@ public class JwtCredentialBody implements CredentialBody {
     }
 
     public String sign(SignatureSignerContext signatureSignerContext) {
+        Objects.requireNonNull(signatureSignerContext, "signatureSignerContext cannot be null");
         return jwsEncodingBuilder.sign(signatureSignerContext);
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,6 +45,7 @@ public class RealmEventsConfigRepresentation {
     }
 
     public void setEventsExpiration(Long eventsExpiration) {
+        Objects.requireNonNull(eventsExpiration, "eventsExpiration cannot be null");
         this.eventsExpiration = eventsExpiration;
     }
 
@@ -53,6 +54,7 @@ public class RealmEventsConfigRepresentation {
     }
 
     public void setEventsListeners(List<String> eventsListeners) {
+        Objects.requireNonNull(eventsListeners, "eventsListeners cannot be null");
         this.eventsListeners = eventsListeners;
     }
 
@@ -61,6 +63,7 @@ public class RealmEventsConfigRepresentation {
     }
 
     public void setEnabledEventTypes(List<String> enabledEventTypes) {
+        Objects.requireNonNull(enabledEventTypes, "enabledEventTypes cannot be null");
         this.enabledEventTypes = enabledEventTypes;
     }
 
@@ -69,6 +72,7 @@ public class RealmEventsConfigRepresentation {
     }
 
     public void setAdminEventsEnabled(Boolean adminEventsEnabled) {
+        Objects.requireNonNull(adminEventsEnabled, "adminEventsEnabled cannot be null");
         this.adminEventsEnabled = adminEventsEnabled;
     }
 
@@ -77,6 +81,7 @@ public class RealmEventsConfigRepresentation {
     }
 
     public void setAdminEventsDetailsEnabled(Boolean adminEventsDetailsEnabled) {
+        Objects.requireNonNull(adminEventsDetailsEnabled, "adminEventsDetailsEnabled cannot be null");
         this.adminEventsDetailsEnabled = adminEventsDetailsEnabled;
     }
     

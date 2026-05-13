@@ -1,7 +1,5 @@
 package org.keycloak.authentication.authenticators.browser;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
@@ -16,7 +14,7 @@ public class WebAuthnMetadataServiceTest {
     public void testWebAuthnMetadata() {
        WebAuthnMetadataService service = new WebAuthnMetadataService();
        assertThat(service.getAuthenticatorProvider(null), nullValue());
-       assertThat(service.getAuthenticatorProvider("00000000-0000-0000-0000-000000000000"), nullValue());
+       assertThat(service.getAuthenticatorProvider("00000000
        assertThat(service.getAuthenticatorProvider("ea9b8d66-4d01-1d21-3ce4-b6b48cb575d4"), is("Google Password Manager"));
        assertThat(service.getAuthenticatorProvider("d548826e-79b4-db40-a3d8-11116f7e8349"), is("Bitwarden"));
     }

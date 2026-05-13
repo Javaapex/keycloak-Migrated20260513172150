@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -99,31 +99,37 @@ public class WebAuthnRealmData {
         }
 
         public Builder rpEntityName(String entityName) {
+        Objects.requireNonNull(entityName, "entityName cannot be null");
             setProperty(entityName, realm::setWebAuthnPolicyRpEntityName, realm::setWebAuthnPolicyPasswordlessRpEntityName);
             return this;
         }
 
         public Builder signatureAlgorithms(List<String> list) {
+        Objects.requireNonNull(list, "list cannot be null");
             setProperty(list, realm::setWebAuthnPolicySignatureAlgorithms, realm::setWebAuthnPolicyPasswordlessSignatureAlgorithms);
             return this;
         }
 
         public Builder rpId(String rpId) {
+        Objects.requireNonNull(rpId, "rpId cannot be null");
             setProperty(rpId, realm::setWebAuthnPolicyRpId, realm::setWebAuthnPolicyPasswordlessRpId);
             return this;
         }
 
         public Builder attestationConveyancePreference(String preference) {
+        Objects.requireNonNull(preference, "preference cannot be null");
             setProperty(preference, realm::setWebAuthnPolicyAttestationConveyancePreference, realm::setWebAuthnPolicyPasswordlessAttestationConveyancePreference);
             return this;
         }
 
         public Builder authenticatorAttachment(String attachment) {
+        Objects.requireNonNull(attachment, "attachment cannot be null");
             setProperty(attachment, realm::setWebAuthnPolicyAuthenticatorAttachment, realm::setWebAuthnPolicyPasswordlessAuthenticatorAttachment);
             return this;
         }
 
         public Builder requireResidentKey(String requirement) {
+        Objects.requireNonNull(requirement, "requirement cannot be null");
             setProperty(requirement, realm::setWebAuthnPolicyRequireResidentKey, realm::setWebAuthnPolicyPasswordlessRequireResidentKey);
             return this;
         }
@@ -134,16 +140,19 @@ public class WebAuthnRealmData {
         }
 
         public Builder timeout(Integer timeout) {
+        Objects.requireNonNull(timeout, "timeout cannot be null");
             setProperty(timeout, realm::setWebAuthnPolicyCreateTimeout, realm::setWebAuthnPolicyPasswordlessCreateTimeout);
             return this;
         }
 
         public Builder avoidSameAuthenticatorRegister(Boolean state) {
+        Objects.requireNonNull(state, "state cannot be null");
             setProperty(state, realm::setWebAuthnPolicyAvoidSameAuthenticatorRegister, realm::setWebAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister);
             return this;
         }
 
         public Builder acceptableAaguids(List<String> aaguids) {
+        Objects.requireNonNull(aaguids, "aaguids cannot be null");
             setProperty(aaguids, realm::setWebAuthnPolicyAcceptableAaguids, realm::setWebAuthnPolicyPasswordlessAcceptableAaguids);
             return this;
         }

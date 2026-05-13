@@ -41,10 +41,10 @@ import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
 import org.keycloak.testsuite.pages.LoginPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.common.Profile.Feature.AUTHORIZATION;
@@ -69,7 +69,7 @@ public class ScriptAuthenticatorTest extends AbstractFlowTest {
 
     public static final String EXECUTION_ID = "scriptAuth";
 
-    @BeforeClass
+    @BeforeAll
     public static void enabled() {
         ProfileAssume.assumeFeatureEnabled(AUTHORIZATION);
     }
@@ -105,7 +105,7 @@ public class ScriptAuthenticatorTest extends AbstractFlowTest {
         failId = adminClient.realm("test").users().search("fail", true).get(0).getId();
     }
 
-    @Before
+    @BeforeEach
     public void configureFlows() throws Exception {
         String scriptFlow = "scriptBrowser";
 

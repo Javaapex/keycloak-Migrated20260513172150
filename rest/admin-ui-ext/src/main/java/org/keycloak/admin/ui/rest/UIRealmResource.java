@@ -1,6 +1,6 @@
 /*
  *
- *  * Copyright 2023  Red Hat, Inc. and/or its affiliates
+ *  * Copyright 2023
  *  * and other contributors as indicated by the @author tags.
  *  *
  *  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -69,6 +69,7 @@ public class UIRealmResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation( hidden = true )
     public Response updateRealm(UIRealmRepresentation rep) {
+        Objects.requireNonNull(rep, "rep cannot be null");
         Response response = delegate.updateRealm(rep);
 
         if (isSuccessful(response)) {
@@ -81,7 +82,7 @@ public class UIRealmResource {
     @GET
     @Path("info")
     @Operation(summary = "Gets information about the realm, viewable by all realm admins")
-    @APIResponse(responseCode = "200", description = "", content = {
+    @APIResponse(responseCode = "200
             @Content(schema = @Schema(implementation = UIRealmInfo.class, type = SchemaType.OBJECT))})
     @Produces(MediaType.APPLICATION_JSON)
     public UIRealmInfo getInfo() {

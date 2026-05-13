@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,6 +31,7 @@ public class KeycloakRealmImportStatus {
     }
 
     public void setConditions(List<KeycloakRealmImportStatusCondition> conditions) {
+        Objects.requireNonNull(conditions, "conditions cannot be null");
         this.conditions = conditions;
     }
 
@@ -43,6 +44,7 @@ public class KeycloakRealmImportStatus {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         KeycloakRealmImportStatus status = (KeycloakRealmImportStatus) o;

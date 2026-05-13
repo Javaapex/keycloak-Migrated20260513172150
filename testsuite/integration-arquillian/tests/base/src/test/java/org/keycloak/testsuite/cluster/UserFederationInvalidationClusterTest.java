@@ -12,13 +12,12 @@ import org.keycloak.testsuite.arquillian.ContainerInfo;
 import org.keycloak.testsuite.federation.DummyUserFederationProviderFactory;
 
 import org.apache.commons.lang.RandomStringUtils;
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class UserFederationInvalidationClusterTest extends AbstractInvalidationClusterTestWithTestRealm<ComponentRepresentation, ComponentResource> {
 
-    @Before
+    @BeforeEach
     public void setExcludedComparisonFields() {
     }
 

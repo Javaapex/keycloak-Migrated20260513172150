@@ -31,7 +31,7 @@ import org.keycloak.testsuite.util.LDAPTestUtils;
 import org.hamcrest.Matchers;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 

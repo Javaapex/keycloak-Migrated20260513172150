@@ -38,8 +38,8 @@ import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.testsuite.util.KeycloakModelUtils;
 
 import org.apache.commons.io.IOUtils;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.auth.page.AuthRealm.TEST;
@@ -65,7 +65,7 @@ public class SAMLClientRegistrationTest extends AbstractClientRegistrationTest {
         samlApp.setDirectAccessGrantsEnabled(true);
     }
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         super.before();
 

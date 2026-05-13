@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,8 +25,7 @@ import org.keycloak.protocol.oidc.utils.OIDCResponseType;
 import org.keycloak.representations.IDToken;
 import org.keycloak.representations.idm.EventRepresentation;
 import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -36,7 +35,7 @@ import org.junit.jupiter.api.Assertions;
  */
 public class OIDCBasicResponseTypeNoneTest extends AbstractOIDCResponseTypeTest {
 
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         clientManagerBuilder().standardFlow(true).implicitFlow(false);
 

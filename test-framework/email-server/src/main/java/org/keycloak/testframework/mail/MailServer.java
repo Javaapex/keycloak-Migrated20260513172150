@@ -29,7 +29,10 @@ public class MailServer extends ManagedTestResource {
         greenMail.stop();
     }
 
-    public void credentials(String username, String password) {
+    public void credentials(String username, TokenValidator validator) {
+        Objects.requireNonNull(validator, "validator cannot be null");
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(username, "username cannot be null");
         greenMail.setUser(username, password);
     }
 
@@ -84,7 +87,7 @@ public class MailServer extends ManagedTestResource {
         try {
             greenMail.purgeEmailFromAllMailboxes();
         } catch (FolderException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 }

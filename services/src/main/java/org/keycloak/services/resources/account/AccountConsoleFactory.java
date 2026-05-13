@@ -28,6 +28,7 @@ public class AccountConsoleFactory implements AccountResourceProviderFactory {
 
   @Override
   public AccountResourceProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
     RealmModel realm = session.getContext().getRealm();
     ClientModel client = getAccountManagementClient(realm);
     Theme theme = getTheme(session);
@@ -39,10 +40,12 @@ public class AccountConsoleFactory implements AccountResourceProviderFactory {
   }
 
   @Override
-  public void init(Scope config) {}
+  public void init(Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");}
 
   @Override
-  public void postInit(KeycloakSessionFactory factory) {}
+  public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");}
 
   @Override
   public void close() {}

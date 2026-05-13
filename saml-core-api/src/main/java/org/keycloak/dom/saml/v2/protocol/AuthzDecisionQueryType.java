@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,7 +40,7 @@ import org.keycloak.dom.saml.v2.assertion.EvidenceType;
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:assertion}Action" maxOccurs="unbounded"/>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:assertion}Evidence" minOccurs="0"/>
  *       &lt;/sequence>
- *       &lt;attribute name="Resource" use="required" type="{http://www.w3.org/2001/XMLSchema}anyURI" />
+ *       &lt;attribute name="Resource" use="required" type="{http://www.w3.org/2001
  *     &lt;/extension>
  *   &lt;/complexContent>
  * &lt;/complexType>
@@ -64,6 +64,7 @@ public class AuthzDecisionQueryType extends SubjectQueryAbstractType {
      * @param act
      */
     public void addAction(ActionType act) {
+        Objects.requireNonNull(act, "act cannot be null");
         this.action.add(act);
     }
 
@@ -98,6 +99,7 @@ public class AuthzDecisionQueryType extends SubjectQueryAbstractType {
      * @param value allowed object is {@link EvidenceType }
      */
     public void setEvidence(EvidenceType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.evidence = value;
     }
 

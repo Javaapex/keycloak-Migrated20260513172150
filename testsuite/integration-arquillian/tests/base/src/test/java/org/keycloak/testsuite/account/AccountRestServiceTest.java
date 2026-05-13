@@ -96,9 +96,9 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import org.apache.http.Header;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.hamcrest.Matchers;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.util.userprofile.UserProfileUtil.PERMISSIONS_ALL;
@@ -123,7 +123,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
     public AssertEvents events = new AssertEvents(this);
 
     @Override
-    @Before
+    @BeforeEach
     public void before() {
         super.before();
         setUserProfileConfiguration(null);

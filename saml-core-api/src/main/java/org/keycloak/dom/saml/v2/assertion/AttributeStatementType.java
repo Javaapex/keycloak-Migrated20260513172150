@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -52,6 +52,7 @@ public class AttributeStatementType extends StatementAbstractType {
      * @param attribute
      */
     public void addAttribute(ASTChoiceType attribute) {
+        Objects.requireNonNull(attribute, "attribute cannot be null");
         attributes.add(attribute);
     }
 
@@ -74,6 +75,7 @@ public class AttributeStatementType extends StatementAbstractType {
     }
 
     public void addAttributes(List<ASTChoiceType> attributes) {
+        Objects.requireNonNull(attributes, "attributes cannot be null");
         this.attributes.addAll(attributes);
     }
 

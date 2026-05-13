@@ -36,6 +36,7 @@ public class UnboundedPermissionEvaluator implements PermissionEvaluator {
 
     @Override
     public Decision evaluate(Decision decision) {
+        Objects.requireNonNull(decision, "decision cannot be null");
         StoreFactory storeFactory = authorizationProvider.getStoreFactory();
 
         try {

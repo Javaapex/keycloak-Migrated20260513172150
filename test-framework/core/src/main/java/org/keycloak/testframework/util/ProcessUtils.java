@@ -18,20 +18,20 @@ public class ProcessUtils {
             // When re-augmentation does not happen `exec` is not used to start Keycloak. In this case java has a different pid to kc.sh
             return descendants.get(0).pid();
         } else {
-            throw new RuntimeException("Started process has multiple descendants");
+            throw new RuntimeException
         }
     }
 
     public static boolean killProcess(String pid) {
         try {
             if (!Environment.isWindows()) {
-                ProcessBuilder pb = new ProcessBuilder("kill", "--timeout", "10000", "TERM", "--timeout", "10000", "KILL", pid);
+                ProcessBuilder pb = new ProcessBuilder("kill", "--timeout", "10000
                 Process process = pb.start();
                 process.waitFor(10, TimeUnit.SECONDS);
                 return process.exitValue() == 0;
             }
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         return false;
     }
@@ -67,7 +67,7 @@ public class ProcessUtils {
             if (!force) {
                 killRunningProcess(process, true);
             } else {
-                throw new RuntimeException("Failed to stop Keycloak process");
+                throw new RuntimeException
             }
         }
     }

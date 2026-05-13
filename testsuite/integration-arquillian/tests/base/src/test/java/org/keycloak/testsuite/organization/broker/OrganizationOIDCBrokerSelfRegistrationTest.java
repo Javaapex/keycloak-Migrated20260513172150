@@ -21,9 +21,7 @@ import java.util.List;
 
 import org.keycloak.admin.client.resource.OrganizationResource;
 import org.keycloak.representations.idm.IdentityProviderRepresentation;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class OrganizationOIDCBrokerSelfRegistrationTest extends AbstractBrokerSelfRegistrationTest {

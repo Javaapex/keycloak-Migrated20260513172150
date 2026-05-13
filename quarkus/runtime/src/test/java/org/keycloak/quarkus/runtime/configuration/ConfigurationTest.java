@@ -48,8 +48,8 @@ import org.h2.Driver;
 import org.hibernate.dialect.H2Dialect;
 import org.hibernate.dialect.MariaDBDialect;
 import org.hibernate.dialect.PostgreSQLDialect;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.mariadb.jdbc.MariaDbDataSource;
 import org.postgresql.ssl.DefaultJavaSSLFactory;
 import org.postgresql.xa.PGXADataSource;
@@ -771,9 +771,9 @@ public class ConfigurationTest extends AbstractConfigurationTest {
                 "jdbc:oracle:thin:@//myhost:1521/keycloak",
                 Map.of("ssl_server_dn_match", "true"),
                 Map.of(),
-                "javax.net.ssl.trustStore",
-                "javax.net.ssl.trustStorePassword",
-                "javax.net.ssl.trustStoreType");
+                "jakarta.net.ssl.trustStore",
+                "jakarta.net.ssl.trustStorePassword",
+                "jakarta.net.ssl.trustStoreType");
     }
 
     private static void doDatabaseTlsOptionTest(String dbKind, String dbUrl,
@@ -868,9 +868,9 @@ public class ConfigurationTest extends AbstractConfigurationTest {
     @Test
     public void testOracleMTLSOptions() {
         doDatabaseMtlsOptionTest("oracle",
-                "javax.net.ssl.keyStore",
-                "javax.net.ssl.keyStorePassword",
-                "javax.net.ssl.keyStoreType");
+                "jakarta.net.ssl.keyStore",
+                "jakarta.net.ssl.keyStorePassword",
+                "jakarta.net.ssl.keyStoreType");
 
         // oracle.net.authentication_services=(TCPS) should only be set when mTLS keystore is configured
         var config = createConfigFromCliArguments("--db=oracle", "--db-url-host=myhost", "--db-tls-mode=verify-server");

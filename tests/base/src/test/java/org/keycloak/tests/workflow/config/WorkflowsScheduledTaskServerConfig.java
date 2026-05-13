@@ -7,6 +7,7 @@ public class WorkflowsScheduledTaskServerConfig extends WorkflowsBlockingServerC
 
     @Override
     public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return super.configure(config)
                 .option("spi-events-listener--" + WorkflowsEventListenerFactory.ID + "--step-runner-task-interval", "1s");
     }

@@ -64,7 +64,7 @@ public abstract class DefaultKeycloakSessionFactory implements KeycloakSessionFa
     protected volatile Map<Class<? extends Provider>, Map<String, ProviderFactory>> factoriesMap = new HashMap<>();
     protected CopyOnWriteArrayList<ProviderEventListener> listeners = new CopyOnWriteArrayList<>();
 
-    // TODO: Likely should be changed to int and use Time.currentTime() to be compatible with all our "time" reps
+
     protected long serverStartupTimestamp = System.currentTimeMillis();
 
     protected ComponentFactoryProviderFactory componentFactoryPF;

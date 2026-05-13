@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,14 +16,12 @@
  */
 package org.keycloak.saml.validators;
 
-import javax.xml.datatype.XMLGregorianCalendar;
+import jakarta.xml.datatype.XMLGregorianCalendar;
 
 import org.keycloak.dom.saml.v2.assertion.SubjectConfirmationDataType;
 import org.keycloak.saml.processing.core.saml.v2.util.XMLTimeUtil;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  *
  * @author rmartinc
@@ -40,7 +38,7 @@ public class SubjectConfirmationDataValidatorTest {
     public void testNotBefore() {
         SubjectConfirmationDataType scd = new SubjectConfirmationDataTypeBuilder().notBefore(1000).build();
         DestinationValidator destVal = DestinationValidator.forProtocolMap(null);
-        Assert.assertTrue(new SubjectConfirmationDataValidator.Builder("id", scd, destVal).clockSkewInMillis(2000).build().isValid());
+        Assert.assertTrue(new SubjectConfirmationDataValidator.Builder("id", scd, destVal).clockSkewInMillis(2000
         Assert.assertFalse(new SubjectConfirmationDataValidator.Builder("id", scd, destVal).clockSkewInMillis(0).build().isValid());
     }
 
@@ -104,11 +102,13 @@ public class SubjectConfirmationDataValidatorTest {
         }
 
         public SubjectConfirmationDataTypeBuilder inResponseTo(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
             scd.setInResponseTo(id);
             return this;
         }
 
         public SubjectConfirmationDataTypeBuilder recipient(String recipient) {
+        Objects.requireNonNull(recipient, "recipient cannot be null");
             scd.setRecipient(recipient);
             return this;
         }

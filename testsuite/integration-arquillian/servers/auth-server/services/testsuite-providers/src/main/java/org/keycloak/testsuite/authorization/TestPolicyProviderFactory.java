@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,12 +45,15 @@ public class TestPolicyProviderFactory implements PolicyProviderFactory {
     }
 
     @Override
-    public PolicyProvider create(AuthorizationProvider authorization) {
+    public PolicyProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(authorization, "authorization cannot be null");
         return new TestPolicyProvider(authorization);
     }
 
     @Override
     public AbstractPolicyRepresentation toRepresentation(Policy policy, AuthorizationProvider authorization) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         return new PolicyRepresentation();
     }
 
@@ -61,21 +64,24 @@ public class TestPolicyProviderFactory implements PolicyProviderFactory {
 
     @Override
     public PolicyProviderAdminService getAdminResource(ResourceServer resourceServer, AuthorizationProvider authorization) {
-        return null;
+        Objects.requireNonNull(resourceServer, "resourceServer cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public PolicyProvider create(KeycloakSession session) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 
@@ -99,6 +105,7 @@ public class TestPolicyProviderFactory implements PolicyProviderFactory {
 
         @Override
         public void evaluate(Evaluation evaluation) {
+        Objects.requireNonNull(evaluation, "evaluation cannot be null");
 
         }
 

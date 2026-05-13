@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,6 +45,7 @@ public class LDAPWritesOnlyUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         if (!isAttributeUpdatedInLDAP(UserModel.USERNAME)) {
             super.setUsername(username);
         }
@@ -59,6 +60,8 @@ public class LDAPWritesOnlyUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         if (!isAttributeUpdatedInLDAP(name)) {
             super.setSingleAttribute(name, value);
         }
@@ -66,6 +69,7 @@ public class LDAPWritesOnlyUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setAttribute(String name, List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         if (!isAttributeUpdatedInLDAP(name)) {
             super.setAttribute(name, values);
         }
@@ -80,6 +84,7 @@ public class LDAPWritesOnlyUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void addRequiredAction(String action) {
+        Objects.requireNonNull(action, "action cannot be null");
         if (!isRequiredActionUpdatedInLDAP(action)) {
             super.addRequiredAction(action);
         }
@@ -108,6 +113,7 @@ public class LDAPWritesOnlyUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setFirstName(String firstName) {
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         if (!isAttributeUpdatedInLDAP(UserModel.FIRST_NAME)) {
             super.setFirstName(firstName);
         }
@@ -115,6 +121,7 @@ public class LDAPWritesOnlyUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         if (!isAttributeUpdatedInLDAP(UserModel.LAST_NAME)) {
             super.setLastName(lastName);
         }
@@ -122,6 +129,7 @@ public class LDAPWritesOnlyUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         if (!isAttributeUpdatedInLDAP(UserModel.EMAIL)) {
             super.setEmail(email);
         }

@@ -35,9 +35,8 @@ import org.keycloak.testsuite.arquillian.annotation.IgnoreBrowserDriver;
 import org.keycloak.testsuite.util.DroneUtils;
 import org.keycloak.testsuite.util.UIUtils;
 import org.keycloak.validate.validators.LengthValidator;
-
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -55,7 +54,7 @@ public class AppInitiatedActionUpdateEmailTest extends AbstractAppInitiatedActio
     @FindBy(id = "update-email-btn")
     private WebElement updateEmailBtn;
 
-    @After
+    @AfterEach
     public void after() {
         timeOffSet.set(0);
         // update email required action max auth age back to default

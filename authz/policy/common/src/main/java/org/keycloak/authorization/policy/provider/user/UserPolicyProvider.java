@@ -1,5 +1,5 @@
 /*
- *  Copyright 2016 Red Hat, Inc. and/or its affiliates
+ *  Copyright 2016
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -52,6 +52,7 @@ public class UserPolicyProvider implements PolicyProvider, PartialEvaluationPoli
 
     @Override
     public void evaluate(Evaluation evaluation) {
+        Objects.requireNonNull(evaluation, "evaluation cannot be null");
         Policy policy = evaluation.getPolicy();
 
         if (policy.getConfig().getOrDefault("users", "").contains(evaluation.getContext().getIdentity().getId())) {
@@ -77,6 +78,9 @@ public class UserPolicyProvider implements PolicyProvider, PartialEvaluationPoli
 
     @Override
     public boolean evaluate(KeycloakSession session, Policy policy, UserModel adminUser) {
+        Objects.requireNonNull(adminUser, "adminUser cannot be null");
+        Objects.requireNonNull(policy, "policy cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return policy.getConfig().getOrDefault("users", "").contains(adminUser.getId());
     }
 

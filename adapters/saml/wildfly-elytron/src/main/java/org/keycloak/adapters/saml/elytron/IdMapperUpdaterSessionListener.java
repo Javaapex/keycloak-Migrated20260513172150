@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,6 +46,7 @@ public class IdMapperUpdaterSessionListener implements HttpSessionListener, Http
 
     @Override
     public void sessionCreated(HttpSessionEvent hse) {
+        Objects.requireNonNull(hse, "hse cannot be null");
         LOG.debugf("Session created");
         HttpSession session = hse.getSession();
         Object value = session.getAttribute(SamlSession.class.getName());
@@ -61,6 +62,7 @@ public class IdMapperUpdaterSessionListener implements HttpSessionListener, Http
 
     @Override
     public void sessionIdChanged(HttpSessionEvent hse, String oldSessionId) {
+        Objects.requireNonNull(oldSessionId, "oldSessionId cannot be null");
         LOG.debugf("Session changed ID from %s", oldSessionId);
         HttpSession session = hse.getSession();
         Object value = session.getAttribute(SamlSession.class.getName());
@@ -70,6 +72,7 @@ public class IdMapperUpdaterSessionListener implements HttpSessionListener, Http
 
     @Override
     public void attributeAdded(HttpSessionBindingEvent hsbe) {
+        Objects.requireNonNull(hsbe, "hsbe cannot be null");
         HttpSession session = hsbe.getSession();
         if (Objects.equals(hsbe.getName(), SamlSession.class.getName())) {
             LOG.debugf("Attribute added");

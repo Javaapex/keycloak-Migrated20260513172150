@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,6 +44,8 @@ public class IpatuuraUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setAttribute(String attr, List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
+        Objects.requireNonNull(attr, "attr cannot be null");
         SimpleHttpResponse resp = this.ipatuura.updateUser(ipatuura, this.getUsername(), attr, values);
         try {
             if (resp.getStatus() != HttpStatus.SC_OK && resp.getStatus() != HttpStatus.SC_NO_CONTENT) {
@@ -54,33 +56,38 @@ public class IpatuuraUserModelDelegate extends UserModelDelegate {
             resp.close();
         } catch (IOException e) {
             logger.errorv("Error: {0}", e.getMessage());
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         super.setAttribute(attr, values);
     }
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(name, "name cannot be null");
         super.setSingleAttribute(name, value);
     }
 
     @Override
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         super.setUsername(username);
     }
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         super.setLastName(lastName);
     }
 
     @Override
     public void setFirstName(String first) {
+        Objects.requireNonNull(first, "first cannot be null");
         super.setFirstName(first);
     }
 
     @Override
     public void setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         super.setFirstName(email);
     }
 

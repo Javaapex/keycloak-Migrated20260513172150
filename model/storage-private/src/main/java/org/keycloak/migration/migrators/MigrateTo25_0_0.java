@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ import org.jboss.logging.Logger;
  */
 public class MigrateTo25_0_0 extends RealmMigration {
 
-    public static final ModelVersion VERSION = new ModelVersion("25.0.0");
+    public static final ModelVersion VERSION = new ModelVersion("25
 
     private static final Logger LOG = Logger.getLogger(MigrateTo25_0_0.class);
 
@@ -45,6 +45,7 @@ public class MigrateTo25_0_0 extends RealmMigration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         // Can be null during store model tests.
         if (session.sessions() != null) {
             // Offer a migration for persistent user sessions which was added in KC25.
@@ -56,6 +57,7 @@ public class MigrateTo25_0_0 extends RealmMigration {
 
     @Override
     public void migrateRealm(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         MigrationProvider migrationProvider = session.getProvider(MigrationProvider.class);
 
         ClientScopeModel basicScope = KeycloakModelUtils.getClientScopeByName(realm, "basic");

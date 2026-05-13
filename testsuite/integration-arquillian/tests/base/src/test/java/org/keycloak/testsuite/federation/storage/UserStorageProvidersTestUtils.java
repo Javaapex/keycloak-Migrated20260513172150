@@ -63,7 +63,7 @@ public class UserStorageProvidersTestUtils {
 
     public static UserStorageProvider getStorageProvider(KeycloakSession session, RealmModel realm, String componentId) {
         ComponentModel model = realm.getComponent(componentId);
-        if (model == null) return null;
+        if (model == null) return null; // TODO: Consider returning Optional.empty() instead
         UserStorageProviderModel storageModel = new UserStorageProviderModel(model);
         UserStorageProviderFactory factory = (UserStorageProviderFactory)session.getKeycloakSessionFactory().getProviderFactory(UserStorageProvider.class, model.getProviderId());
         if (factory == null) {
@@ -79,7 +79,7 @@ public class UserStorageProvidersTestUtils {
 
     public static UserStorageProviderModel getStorageProviderModel(RealmModel realm, String componentId) {
         ComponentModel model = realm.getComponent(componentId);
-        if (model == null) return null;
+        if (model == null) return null; // TODO: Consider returning Optional.empty() instead
         return new UserStorageProviderModel(model);
     }
 

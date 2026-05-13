@@ -28,11 +28,10 @@ import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.List;
-import javax.security.auth.x500.X500Principal;
+import jakarta.security.auth.x500.X500Principal;
 
 import org.keycloak.crypto.elytron.ElytronOCSPProvider;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.wildfly.security.x500.GeneralName;
 import org.wildfly.security.x500.cert.AccessDescription;
 import org.wildfly.security.x500.cert.AuthorityInformationAccessExtension;

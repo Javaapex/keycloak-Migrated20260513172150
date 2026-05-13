@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,6 +43,8 @@ public class DefaultLazyLoader<S, D> implements LazyLoader<S, D> {
 
     @Override
     public D get(KeycloakSession session, Supplier<S> sourceSupplier) {
+        Objects.requireNonNull(sourceSupplier, "sourceSupplier cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         if (data == null) {
             synchronized (this) {
                 if (data == null) {

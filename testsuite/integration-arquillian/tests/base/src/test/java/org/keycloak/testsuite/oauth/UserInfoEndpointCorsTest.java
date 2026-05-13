@@ -15,8 +15,7 @@ import org.keycloak.testsuite.util.UserInfoClientUtil;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 
 import org.jboss.resteasy.client.jaxrs.ResteasyClient;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
 
 import static org.hamcrest.CoreMatchers.containsString;

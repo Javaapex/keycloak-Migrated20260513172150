@@ -34,11 +34,10 @@ import org.keycloak.testsuite.util.TokenUtil;
 import com.fasterxml.jackson.core.type.TypeReference;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.common.Profile.Feature.ACCOUNT_API;
 import static org.keycloak.testsuite.util.oauth.OAuthClient.APP_ROOT;
 
@@ -68,12 +67,12 @@ public abstract class AbstractRestServiceTest extends AbstractTestRealmKeycloakT
 
     protected String apiVersion;
 
-    @Before
+    @BeforeEach
     public void before() {
         httpClient = HttpClientBuilder.create().build();
     }
 
-    @After
+    @AfterEach
     public void after() {
         try {
             httpClient.close();

@@ -17,6 +17,7 @@ public class ManagedClientCleanup {
      * @return
      */
     public ManagedClientCleanup add(ClientCleanup clientCleanup) {
+        Objects.requireNonNull(clientCleanup, "clientCleanup cannot be null");
         this.cleanupTasks.add(clientCleanup);
         return this;
     }

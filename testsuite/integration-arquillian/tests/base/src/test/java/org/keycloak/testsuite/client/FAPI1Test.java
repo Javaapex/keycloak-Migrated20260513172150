@@ -58,7 +58,7 @@ import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
 import org.keycloak.testsuite.util.oauth.PkceGenerator;
 
 import org.apache.http.impl.client.DefaultHttpClient;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.util.ClientPoliciesUtil.ClientPoliciesBuilder;

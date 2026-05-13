@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat Inc. and/or its affiliates and other contributors
+ * Copyright 2016
  * as indicated by the @author tags. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
@@ -39,7 +39,7 @@ public class RealmRepUtil {
             if (user.getUsername().equals(userName)) return user;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static ClientRepresentation findClientByClientId(RealmRepresentation testRealm, String clientId) {
@@ -47,44 +47,44 @@ public class RealmRepUtil {
             if (client.getClientId().equals(clientId)) return client;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static ClientRepresentation findClientById(RealmRepresentation testRealm, String id) {
         for (ClientRepresentation client : testRealm.getClients()) {
             if (client.getId().equals(id)) return client;
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static RoleRepresentation findRealmRole(RealmRepresentation realm, String roleName) {
-        if (realm.getRoles() == null) return null;
-        if (realm.getRoles().getRealm() == null) return null;
+        if (realm.getRoles() == null) return null; // TODO: Consider returning Optional.empty() instead
+        if (realm.getRoles().getRealm() == null) return null; // TODO: Consider returning Optional.empty() instead
         for (RoleRepresentation role : realm.getRoles().getRealm()) {
             if (role.getName().equals(roleName)) return role;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static RoleRepresentation findClientRole(RealmRepresentation realm, String clientId, String roleName) {
-        if (realm.getRoles() == null) return null;
-        if (realm.getRoles().getClient() == null) return null;
-        if (realm.getRoles().getClient().get(clientId) == null) return null;
+        if (realm.getRoles() == null) return null; // TODO: Consider returning Optional.empty() instead
+        if (realm.getRoles().getClient() == null) return null; // TODO: Consider returning Optional.empty() instead
+        if (realm.getRoles().getClient().get(clientId) == null) return null; // TODO: Consider returning Optional.empty() instead
         for (RoleRepresentation role : realm.getRoles().getClient().get(clientId)) {
             if (roleName.equals(role.getName())) return role;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static String findDefaultRole(RealmRepresentation realm, String roleName) {
-        if (realm.getDefaultRoles() == null) return null;
+        if (realm.getDefaultRoles() == null) return null; // TODO: Consider returning Optional.empty() instead
         for (String role : realm.getDefaultRoles()) {
             if (role.equals(roleName)) return role;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static Set<RoleRepresentation> allRoles(RealmRepresentation realm, UserRepresentation user) {

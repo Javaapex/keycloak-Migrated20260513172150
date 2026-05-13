@@ -43,10 +43,9 @@ import org.keycloak.testsuite.pages.VerifyProfilePage;
 import org.keycloak.testsuite.util.MailServer;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.actions.RequiredActionEmailVerificationTest.getEmailLink;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -100,7 +99,7 @@ public class RequiredActionPriorityTest extends AbstractTestRealmKeycloakTest {
 
     private String testUserId;
 
-    @Before
+    @BeforeEach
     public void beforeEach() {
         setRequiredActionEnabled(TEST_REALM_NAME, TermsAndConditions.PROVIDER_ID, true, false);
 

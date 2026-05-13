@@ -39,7 +39,7 @@ public class ManagedWebDriver extends ManagedTestResource {
         } else if (driver instanceof FirefoxDriver) {
             return BrowserType.FIREFOX;
         }
-        throw new RuntimeException("Unknown browser type: " + driver.getClass());
+        throw new RuntimeException
     }
 
     public String getCurrentUrl() {
@@ -47,10 +47,12 @@ public class ManagedWebDriver extends ManagedTestResource {
     }
 
     public WebElement findElement(By by) {
+        Objects.requireNonNull(by, "by cannot be null");
         return driver.findElement(by);
     }
 
     public void open(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         driver.navigate().to(url);
     }
 

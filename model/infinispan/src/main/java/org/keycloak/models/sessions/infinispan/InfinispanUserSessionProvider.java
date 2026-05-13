@@ -678,7 +678,7 @@ public class InfinispanUserSessionProvider implements UserSessionProvider, Sessi
 
     @Override
     public int getStartupTime(RealmModel realm) {
-        // TODO: take realm.getNotBefore() into account?
+
         return session.getProvider(ClusterProvider.class).getClusterStartupTime();
     }
 

@@ -153,7 +153,7 @@ public abstract class KeycloakClientBaseController<R extends CustomResource<? ex
     public UpdateControl<R> reconcile(R resource, Context<R> context) throws Exception {
         String kcName = resource.getSpec().getKeycloakCRName();
 
-        // TODO: this should be obtained from an informer instead
+
         // they can't be shared directly across controllers, so we'd have to inject the
         // KeycloakController and access via a reference to a saved context
         Keycloak keycloak = context.getClient().resources(Keycloak.class)
@@ -222,7 +222,7 @@ public abstract class KeycloakClientBaseController<R extends CustomResource<? ex
         return existingDeployment != null && KeycloakRealmImportController.getReadyReplicas(existingDeployment) > 0;
     }
 
-    // TODO: this doesn't mesh well with the current feature concept
+
     // we specifically need v2 enabled, so we can't simply check for client-admin-api
     // - the behavior is also version dependent later verions of keycloak presumably will have client-admin-api:v2
     //   enabled by default, so we'd need to check specifically for that feature being disabled, or remove this check altogether
@@ -251,7 +251,7 @@ public abstract class KeycloakClientBaseController<R extends CustomResource<? ex
         }
 
         if (!hasFeatureEnabled(keycloak)) {
-            // TODO: this behavior is not very straight-forward. For now just log an error
+
             // in the server and move on
             Log.error("Cannot delete Client $s/%s because the server does not have %s enabled.".formatted(
                     resource.getMetadata().getNamespace(), resource.getMetadata().getName(), CLIENT_ADMIN_API_V2));
@@ -313,7 +313,7 @@ public abstract class KeycloakClientBaseController<R extends CustomResource<? ex
     }
 
     private WebTarget getWebTarget(org.keycloak.admin.client.Keycloak kcAdmin) {
-        // TODO: change the api
+
         try {
             Field field = kcAdmin.getClass().getDeclaredField("target");
             field.setAccessible(true);
@@ -339,8 +339,8 @@ public abstract class KeycloakClientBaseController<R extends CustomResource<? ex
 
         return KeycloakBuilder.builder()
                 .serverUrl(adminUrl)
-                .realm("master") // TODO: could be configured differently
-                // TODO: validate these fields
+                .realm("master");
+
                 .clientId(new String(Base64.getDecoder().decode(adminSecret.getData().get(Constants.CLIENT_ID_KEY)),
                         StandardCharsets.UTF_8))
                 .clientSecret(new String(Base64.getDecoder().decode(adminSecret.getData().get(Constants.CLIENT_SECRET_KEY)),
@@ -376,7 +376,7 @@ public abstract class KeycloakClientBaseController<R extends CustomResource<? ex
             // - only if the tlsSecret is compromised and traffic to the service hostname can be hijacked,
             // would this be a problem
             //
-            // TODO: could warn if a ca cert is set as the server certificate
+
             clientBuilder.hostnameVerifier(NoopHostnameVerifier.INSTANCE);
 
             restEasyClient = clientBuilder.build();
@@ -404,7 +404,7 @@ public abstract class KeycloakClientBaseController<R extends CustomResource<? ex
         byte[] keyBytes = Base64.getDecoder().decode(clientTlsSecret.getData().get("tls.key"));
 
         KeyStore store = null;
-        // TODO: key type algorithm type could be specifiable in the CR, inferred in a better way (not sure where the quarkus logic is for this), or
+
         // in some cases specified in the files - BEGIN RSA PRIVATE KEY
         try {
             store = CertUtils.createKeyStore(new ByteArrayInputStream(certBytes), new ByteArrayInputStream(keyBytes), "RSA", null, null, null);

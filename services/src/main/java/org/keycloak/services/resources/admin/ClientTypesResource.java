@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -83,7 +83,7 @@ public class ClientTypesResource {
     @Operation(summary = "Update a client type",
             description = "This endpoint allows you to update a realm level client type"
     )
-    @APIResponse(responseCode = "204", description = "No Content")
+    @APIResponse(responseCode = "204
     public Response updateClientTypes(final ClientTypesRepresentation clientTypes) {
         auth.realm().requireManageRealm();
 

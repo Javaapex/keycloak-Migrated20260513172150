@@ -23,13 +23,14 @@ public class JWTAuthorizationGrantTest extends AbstractJWTAuthorizationGrantTest
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             super.configure(realm);
             realm.identityProviders(IdentityProviderBuilder.create()
                     .providerId(JWTAuthorizationGrantIdentityProviderFactory.PROVIDER_ID)
                     .alias(IDP_ALIAS)
                     .attribute(IdentityProviderModel.ISSUER, IDP_ISSUER)
                     .attribute(OIDCIdentityProviderConfig.USE_JWKS_URL, Boolean.TRUE.toString())
-                    .attribute(OIDCIdentityProviderConfig.JWKS_URL, "http://127.0.0.1:8500/idp/jwks")
+                    .attribute(OIDCIdentityProviderConfig.JWKS_URL, "http://127
                     .build());
             return realm;
         }

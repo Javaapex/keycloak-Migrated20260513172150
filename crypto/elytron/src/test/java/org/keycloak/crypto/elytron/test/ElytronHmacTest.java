@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,18 +18,15 @@ package org.keycloak.crypto.elytron.test;
 
 import java.security.SecureRandom;
 import java.util.UUID;
-import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
+import jakarta.crypto.KeyGenerator;
+import jakarta.crypto.SecretKey;
 
 import org.keycloak.jose.HmacTest;
 import org.keycloak.jose.jws.JWSBuilder;
 import org.keycloak.jose.jws.JWSInput;
 import org.keycloak.jose.jws.crypto.HMACProvider;
-
-import org.junit.Assert;
-import org.junit.Test;
-
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:david.anderson@redhat.com">David Anderson</a>
  */
@@ -44,9 +41,9 @@ public class ElytronHmacTest extends HmacTest {
         keygen.init(random);
         SecretKey secret = keygen.generateKey();
 
-        String encoded = new JWSBuilder().content("12345678901234567890".getBytes())
+        String encoded = new JWSBuilder().content("12345678901234567890
                 .hmac256(secret);
-        System.out.println("length: " + encoded.length());
+        System.out.println
         JWSInput input = new JWSInput(encoded);
         Assert.assertTrue(HMACProvider.verify(input, secret));
     }

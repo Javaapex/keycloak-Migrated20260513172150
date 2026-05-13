@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,6 +42,7 @@ public class ClientPolicyConditionConfigurationRepresentation {
     }
 
     public void setNegativeLogic(Boolean negativeLogic) {
+        Objects.requireNonNull(negativeLogic, "negativeLogic cannot be null");
         this.negativeLogic = negativeLogic;
     }
 
@@ -52,6 +53,8 @@ public class ClientPolicyConditionConfigurationRepresentation {
 
     @JsonAnySetter
     public void setConfigAsMap(String name, Object value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         this.configAsMap.put(name, value);
     }
 }

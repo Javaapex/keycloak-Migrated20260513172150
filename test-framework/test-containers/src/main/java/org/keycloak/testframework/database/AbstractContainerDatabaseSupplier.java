@@ -10,6 +10,8 @@ public abstract class AbstractContainerDatabaseSupplier extends AbstractDatabase
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder serverConfig, InstanceContext<TestDatabase, InjectTestDatabase> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
         serverConfig = super.intercept(serverConfig, instanceContext);
 
         // If both KeycloakServer and TestDatabase run in container, we need to configure Keycloak with internal url that is accessible within docker network.

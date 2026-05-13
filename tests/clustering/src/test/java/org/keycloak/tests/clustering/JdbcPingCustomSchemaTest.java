@@ -27,6 +27,7 @@ public class JdbcPingCustomSchemaTest {
     public static class JdbcPingCustomSchemaServerConfig implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.option("db-schema", "KEYCLOAK");
         }
     }
@@ -34,6 +35,7 @@ public class JdbcPingCustomSchemaTest {
     public static class JdbcPingCustomSchemaDatabaseConfig implements DatabaseConfig {
         @Override
         public DatabaseConfigBuilder configure(DatabaseConfigBuilder database) {
+        Objects.requireNonNull(database, "database cannot be null");
             database.initScript("org/keycloak/tests/clustering/case-sensitive-schema-postgres.sql");
             return database;
         }

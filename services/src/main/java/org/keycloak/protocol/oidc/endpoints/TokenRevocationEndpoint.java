@@ -261,7 +261,7 @@ public class TokenRevocationEndpoint {
 
                 revokeTokenExchangeSession(userSession);
 
-                // TODO: Might need optimization to prevent loading client sessions from cache in getAuthenticatedClientSessions()
+
                 if (userSession.getAuthenticatedClientSessions().isEmpty()) {
                     session.sessions().removeUserSession(realm, userSession);
                 }

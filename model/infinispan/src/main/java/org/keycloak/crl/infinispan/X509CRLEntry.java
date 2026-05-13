@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,4 +22,5 @@ import java.security.cert.X509CRL;
  *
  * @author rmartinc
  */
-public record X509CRLEntry(X509CRL crl, long lastRequestTime) {}
+public record X509CRLEntry(X509CRL crl, long lastRequestTime) {
+        Objects.requireNonNull(crl, "crl cannot be null");}

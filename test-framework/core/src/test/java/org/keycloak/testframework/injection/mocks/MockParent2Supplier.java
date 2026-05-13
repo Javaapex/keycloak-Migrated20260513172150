@@ -15,11 +15,14 @@ public class MockParent2Supplier implements Supplier<MockParentValue, MockParent
 
     @Override
     public MockParentValue getValue(InstanceContext<MockParentValue, MockParentAnnotation> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         return new MockParentValue(null, false);
     }
 
     @Override
     public boolean compatible(InstanceContext<MockParentValue, MockParentAnnotation> a, RequestedInstance<MockParentValue, MockParentAnnotation> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,11 +37,14 @@ public class SuiteContextProvider implements ResourceProvider {
 
     @Override
     public boolean canProvide(Class<?> type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return SuiteContext.class.isAssignableFrom(type);
     }
 
     @Override
     public Object lookup(ArquillianResource resource, Annotation... qualifiers) {
+        Objects.requireNonNull(qualifiers, "qualifiers cannot be null");
+        Objects.requireNonNull(resource, "resource cannot be null");
         return suiteContext.get();
     }
 

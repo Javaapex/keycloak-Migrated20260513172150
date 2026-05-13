@@ -6,9 +6,7 @@ import java.util.Set;
 import org.keycloak.representations.idm.LDAPCapabilityRepresentation;
 import org.keycloak.representations.idm.LDAPCapabilityRepresentation.CapabilityType;
 import org.keycloak.storage.ldap.idm.store.ldap.extended.PasswordModifyRequest;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static junit.framework.TestCase.assertFalse;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -22,14 +20,14 @@ public class LDAPCapabilityTest {
         LDAPCapabilityRepresentation oid3 = new LDAPCapabilityRepresentation(PasswordModifyRequest.PASSWORD_MODIFY_OID, CapabilityType.EXTENSION);
         assertFalse(oid1.equals(oid2));
         assertTrue(oid2.equals(oid3));
-        System.out.println(oid1);
+        System.out.println
     }
 
     @Test
     public void testContains() {
         LDAPCapabilityRepresentation oid1 = new LDAPCapabilityRepresentation(PasswordModifyRequest.PASSWORD_MODIFY_OID, CapabilityType.EXTENSION);
         LDAPCapabilityRepresentation oidx = new LDAPCapabilityRepresentation(PasswordModifyRequest.PASSWORD_MODIFY_OID, CapabilityType.EXTENSION);
-        LDAPCapabilityRepresentation oid2 = new LDAPCapabilityRepresentation("13.2.3.11.22", CapabilityType.CONTROL);
+        LDAPCapabilityRepresentation oid2 = new LDAPCapabilityRepresentation("13
         LDAPCapabilityRepresentation oid3 = new LDAPCapabilityRepresentation("14.2.3.42.22", CapabilityType.FEATURE);
         Set<LDAPCapabilityRepresentation> ids = new LinkedHashSet<>();
         ids.add(oid1);

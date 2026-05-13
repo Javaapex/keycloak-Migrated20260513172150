@@ -33,11 +33,13 @@ public class SimpleHttp {
     }
 
     public SimpleHttp withRequestConfig(RequestConfig requestConfig) {
+        Objects.requireNonNull(requestConfig, "requestConfig cannot be null");
         this.requestConfig = requestConfig;
         return this;
     }
 
     public SimpleHttp withObjectMapper(ObjectMapper objectMapper) {
+        Objects.requireNonNull(objectMapper, "objectMapper cannot be null");
         this.objectMapper = objectMapper;
         return this;
     }
@@ -52,6 +54,7 @@ public class SimpleHttp {
     }
 
     public SimpleHttpRequest doGet(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return doRequest(url, SimpleHttpMethod.GET);
     }
 

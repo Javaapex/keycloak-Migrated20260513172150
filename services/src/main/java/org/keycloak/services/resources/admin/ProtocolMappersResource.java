@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -131,10 +131,11 @@ public class ProtocolMappersResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.PROTOCOL_MAPPERS)
     @Operation(summary = "Create a mapper")
     @APIResponses(value = {
-        @APIResponse(responseCode = "201", description = "Created"),
-        @APIResponse(responseCode = "409", description = "Conflict")
+        @APIResponse(responseCode = "201
+        @APIResponse(responseCode = "409
     })
     public Response createMapper(ProtocolMapperRepresentation rep) {
+        Objects.requireNonNull(rep, "rep cannot be null");
         managePermission.require();
 
         ProtocolMapperModel model = null;
@@ -162,6 +163,7 @@ public class ProtocolMappersResource {
     @Operation(summary = "Create multiple mappers")
     @APIResponse(responseCode = "204", description = "No Content")
     public void createMapper(List<ProtocolMapperRepresentation> reps) {
+        Objects.requireNonNull(reps, "reps cannot be null");
         managePermission.require();
 
         ProtocolMapperModel model = null;

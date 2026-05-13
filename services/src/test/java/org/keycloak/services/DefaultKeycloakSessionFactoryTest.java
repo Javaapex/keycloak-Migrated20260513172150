@@ -11,12 +11,10 @@ import org.keycloak.provider.Provider;
 import org.keycloak.provider.ProviderFactory;
 import org.keycloak.provider.Spi;
 import org.keycloak.vault.VaultProvider;
-
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertFalse;
 
 public class DefaultKeycloakSessionFactoryTest {
@@ -24,13 +22,13 @@ public class DefaultKeycloakSessionFactoryTest {
     private DummyConfigurationProvider config;
     private DummySpi spi;
 
-    @Before
+    @BeforeEach
     public void before() {
         config = new DummyConfigurationProvider();
         Config.init(config);
     }
 
-    @After
+    @AfterEach
     public void after() {
         Config.init(new Config.SystemPropertiesConfigProvider());
     }

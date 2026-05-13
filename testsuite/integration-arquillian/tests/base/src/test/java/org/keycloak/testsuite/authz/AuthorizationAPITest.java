@@ -44,9 +44,8 @@ import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.client.resources.TestApplicationResourceUrls;
 import org.keycloak.testsuite.util.ProtocolMapperUtil;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -101,7 +100,7 @@ public class AuthorizationAPITest extends AbstractAuthzTest {
         testingClient.testApp().oidcClientEndpoints().setSectorIdentifierRedirectUris(Collections.singletonList("http://localhost/resource-server-test"));
     }
 
-    @Before
+    @BeforeEach
     public void configureAuthorization() throws Exception {
         configureAuthorization(RESOURCE_SERVER_TEST);
         configureAuthorization(PAIRWISE_RESOURCE_SERVER_TEST);

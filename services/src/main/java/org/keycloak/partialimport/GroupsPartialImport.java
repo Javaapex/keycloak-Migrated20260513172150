@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat Inc. and/or its affiliates and other contributors
+ * Copyright 2016
  * as indicated by the @author tags. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
@@ -41,6 +41,7 @@ public class GroupsPartialImport extends AbstractPartialImport<GroupRepresentati
 
     @Override
     public String getName(GroupRepresentation group) {
+        Objects.requireNonNull(group, "group cannot be null");
         return group.getName();
     }
 
@@ -50,6 +51,9 @@ public class GroupsPartialImport extends AbstractPartialImport<GroupRepresentati
 
     @Override
     public String getModelId(RealmModel realm, KeycloakSession session, GroupRepresentation groupRep) {
+        Objects.requireNonNull(groupRep, "groupRep cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return findGroupModel(session, realm, groupRep).getId();
     }
 

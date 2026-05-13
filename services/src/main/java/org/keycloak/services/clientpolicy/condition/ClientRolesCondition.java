@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -58,6 +58,7 @@ public class ClientRolesCondition extends AbstractClientPolicyConditionProvider<
         }
 
         public void setRoles(List<String> roles) {
+        Objects.requireNonNull(roles, "roles cannot be null");
             this.roles = roles;
         }
     }
@@ -122,7 +123,7 @@ public class ClientRolesCondition extends AbstractClientPolicyConditionProvider<
     }
 
     private Set<String> getRolesForMatching() {
-        if (configuration.getRoles() == null) return null;
+        if (configuration.getRoles() == null) return null; // TODO: Consider returning Optional.empty() instead
         return new HashSet<>(configuration.getRoles());
     }
 

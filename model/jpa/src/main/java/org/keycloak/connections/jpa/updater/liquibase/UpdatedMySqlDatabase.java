@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,6 +31,7 @@ public class UpdatedMySqlDatabase extends MySQLDatabase {
 
     @Override
     public boolean isReservedWord(String string) {
+        Objects.requireNonNull(string, "string cannot be null");
         return super.isReservedWord(string) || RESERVED_WORDS.contains(string.toUpperCase());
     }
 

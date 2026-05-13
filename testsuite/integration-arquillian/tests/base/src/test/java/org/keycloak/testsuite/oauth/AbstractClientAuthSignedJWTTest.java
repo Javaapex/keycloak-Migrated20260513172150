@@ -125,8 +125,8 @@ import org.apache.http.impl.client.HttpClients;
 import org.apache.http.message.BasicNameValuePair;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
 import org.junit.Rule;
 import org.junit.jupiter.api.Assertions;
@@ -147,7 +147,7 @@ public abstract class AbstractClientAuthSignedJWTTest extends AbstractKeycloakTe
     protected static KeystoreUtils.KeystoreInfo generatedKeystoreClient1;
     protected static KeyPair keyPairClient1;
 
-    @BeforeClass
+    @BeforeAll
     public static void generateClient1KeyPair() throws Exception {
         generatedKeystoreClient1 = KeystoreUtils.generateKeystore(folder, KeystoreFormat.JKS, "clientkey", "storepass", "keypass");
         PublicKey publicKey = PemUtils.decodePublicKey(generatedKeystoreClient1.getCertificateInfo().getPublicKey());
@@ -220,7 +220,7 @@ public abstract class AbstractClientAuthSignedJWTTest extends AbstractKeycloakTe
         testRealms.add(testRealm);
     }
 
-    @Before
+    @BeforeEach
     public void recreateApp3() {
         app3 = ClientBuilder.create()
                 .id(KeycloakModelUtils.generateId())

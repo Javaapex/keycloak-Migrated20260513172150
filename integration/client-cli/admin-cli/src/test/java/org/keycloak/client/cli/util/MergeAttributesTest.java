@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,8 +26,7 @@ import org.keycloak.client.cli.common.AttributeOperation;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.client.cli.common.AttributeOperation.Type.DELETE;
 import static org.keycloak.client.cli.common.AttributeOperation.Type.SET;
 import static org.keycloak.client.cli.util.OutputUtil.MAPPER;
@@ -44,7 +43,7 @@ public class MergeAttributesTest {
         attrs.add(new AttributeOperation(SET, "realm", "nurealm"));
         attrs.add(new AttributeOperation(SET, "enabled", "true"));
         attrs.add(new AttributeOperation(SET, "revokeRefreshToken", "true"));
-        attrs.add(new AttributeOperation(SET, "accessTokenLifespan", "900"));
+        attrs.add(new AttributeOperation(SET, "accessTokenLifespan", "900
         attrs.add(new AttributeOperation(SET, "smtpServer.host", "localhost"));
         attrs.add(new AttributeOperation(SET, "extra.key1", "somevalue"));
         attrs.add(new AttributeOperation(SET, "extra.key2", "[\"somevalue\"]"));
@@ -73,7 +72,7 @@ public class MergeAttributesTest {
         ctx.setResult(localNode);
 
         ctx = CmdStdinContext.mergeAttributes(ctx, MAPPER.createObjectNode(), attrs);
-        System.out.println(ctx);
+        System.out.println
 
         String remoteJSON = "{\n" +
                 "  \"id\" : \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n" +
@@ -95,7 +94,7 @@ public class MergeAttributesTest {
         ctxremote.setResult(remoteNode);
 
         ReflectionUtil.merge(ctx.getResult(), ctxremote.getResult());
-        System.out.println(ctx);
+        System.out.println
 
         //ctx = mergeAttributes(ctx, MAPPER.createObjectNode(), attrs);
     }

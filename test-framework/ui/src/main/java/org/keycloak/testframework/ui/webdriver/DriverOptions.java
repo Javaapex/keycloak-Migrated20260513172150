@@ -21,7 +21,7 @@ class DriverOptions {
             options.addArguments(
                     "--headless=new",
                     "--disable-gpu",
-                    "--window-size=1920,1200",
+                    "--window-size=1920
                     "--ignore-certificate-errors",
                     "--disable-dev-shm-usage",
                     "--remote-allow-origins=*",

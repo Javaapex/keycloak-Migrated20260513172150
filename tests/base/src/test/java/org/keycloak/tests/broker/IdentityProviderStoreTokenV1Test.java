@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -96,18 +96,20 @@ public class IdentityProviderStoreTokenV1Test implements InterfaceIdentityProvid
 
     @Override
     public AbstractHttpResponse doFetchExternalIdpToken(String token) {
+        Objects.requireNonNull(token, "token cannot be null");
         return getOAuthClient().doFetchExternalIdpToken(IDP_ALIAS, token);
     }
 
     @Override
     public void checkSuccessfulTokenResponse(AbstractHttpResponse response) {
+        Objects.requireNonNull(response, "response cannot be null");
         Assertions.assertInstanceOf(AccessTokenResponse.class, response);
         AccessTokenResponse externalTokens = (AccessTokenResponse) response;
         Assertions.assertNotNull(externalTokens.getAccessToken());
         Assertions.assertNotNull(externalTokens.getRefreshToken());
         Assertions.assertNotNull(externalTokens.getIdToken());
         UserInfoResponse userInfoResponse = getOauthClientExternal().userInfoRequest(externalTokens.getAccessToken()).send();
-        Assertions.assertEquals(200, userInfoResponse.getStatusCode());
+        Assertions.assertEquals(200
         Assertions.assertNotNull(userInfoResponse.getUserInfo().getPreferredUsername());
     }
 }

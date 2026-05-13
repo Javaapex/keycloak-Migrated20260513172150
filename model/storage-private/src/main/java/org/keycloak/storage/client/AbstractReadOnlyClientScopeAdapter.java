@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,21 +24,25 @@ public abstract class AbstractReadOnlyClientScopeAdapter implements ClientScopeM
 
     @Override
     public void setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
 
     }
 
     @Override
     public void setDescription(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
 
     }
 
     @Override
     public void setProtocol(String protocol) {
+        Objects.requireNonNull(protocol, "protocol cannot be null");
 
     }
 
     @Override
     public void setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
 
     }
 
@@ -49,11 +53,13 @@ public abstract class AbstractReadOnlyClientScopeAdapter implements ClientScopeM
 
     @Override
     public ProtocolMapperModel addProtocolMapper(ProtocolMapperModel model) {
-        return null;
+        Objects.requireNonNull(model, "model cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void removeProtocolMapper(ProtocolMapperModel mapping) {
+        Objects.requireNonNull(mapping, "mapping cannot be null");
 
     }
 
@@ -64,6 +70,7 @@ public abstract class AbstractReadOnlyClientScopeAdapter implements ClientScopeM
 
     @Override
     public void addScopeMapping(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
 
     }
 
@@ -74,6 +81,7 @@ public abstract class AbstractReadOnlyClientScopeAdapter implements ClientScopeM
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || !(o instanceof ClientScopeModel)) return false;
 

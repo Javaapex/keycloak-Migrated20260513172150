@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -74,8 +74,8 @@ public class UserProfileResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.USERS)
     @Operation(description = "Get the configuration for the user profile")
     @APIResponses(value = {
-        @APIResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = UPConfig.class))),
-        @APIResponse(responseCode = "403", description = "Forbidden")
+        @APIResponse(responseCode = "200
+        @APIResponse(responseCode = "403
     })
     public UPConfig getConfiguration() {
         if (auth.realm().canViewRealm() || auth.users().canQuery()) {
@@ -113,6 +113,7 @@ public class UserProfileResource {
         @APIResponse(responseCode = "403", description = "Forbidden")
     })
     public Response update(UPConfig config) {
+        Objects.requireNonNull(config, "config cannot be null");
         auth.realm().requireManageRealm();
         return Response.ok(setAndGetConfiguration(config)).type(MediaType.APPLICATION_JSON).build();
     }

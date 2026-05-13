@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,11 +35,16 @@ class EdECUtilsUnsupportedImpl implements EdECUtils {
 
     @Override
     public JWK okp(String kid, String algorithm, Key key, KeyUse keyUse) {
+        Objects.requireNonNull(keyUse, "keyUse cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
+        Objects.requireNonNull(algorithm, "algorithm cannot be null");
+        Objects.requireNonNull(kid, "kid cannot be null");
         throw new UnsupportedOperationException("EdDSA algorithms not supported in this JDK version");
     }
 
     @Override
     public PublicKey createOKPPublicKey(JWK jwk) {
+        Objects.requireNonNull(jwk, "jwk cannot be null");
         throw new UnsupportedOperationException("EdDSA algorithms not supported in this JDK version");
     }
 }

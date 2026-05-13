@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,6 +49,9 @@ public class EventAuditingAttributeChangeListener implements AttributeChangeList
 
     @Override
     public void onChange(String attributeName, UserModel userModel, List<String> oldValue) {
+        Objects.requireNonNull(oldValue, "oldValue cannot be null");
+        Objects.requireNonNull(userModel, "userModel cannot be null");
+        Objects.requireNonNull(attributeName, "attributeName cannot be null");
         if (attributeName.equals(UserModel.FIRST_NAME)) {
             event.detail(Details.PREVIOUS_FIRST_NAME, oldValue).detail(Details.UPDATED_FIRST_NAME, userModel.getFirstName());
         } else if (attributeName.equals(UserModel.LAST_NAME)) {

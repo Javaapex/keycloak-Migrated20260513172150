@@ -18,7 +18,7 @@
 package org.keycloak.testsuite.federation.kerberos;
 
 import java.security.PrivilegedExceptionAction;
-import javax.security.auth.Subject;
+import jakarta.security.auth.Subject;
 
 import org.keycloak.federation.kerberos.CommonKerberosConfig;
 import org.keycloak.federation.kerberos.impl.KerberosUsernamePasswordAuthenticator;

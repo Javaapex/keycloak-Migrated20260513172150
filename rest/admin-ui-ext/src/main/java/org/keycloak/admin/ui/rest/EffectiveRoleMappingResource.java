@@ -46,7 +46,7 @@ public class EffectiveRoleMappingResource extends RoleMappingResource {
             description = "This endpoint returns all the client role mapping for a specific client scope"
     )
     @APIResponse(
-            responseCode = "200",
+            responseCode = "200
             description = "",
             content = {@Content(
                     schema = @Schema(

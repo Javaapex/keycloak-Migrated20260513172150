@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,6 +56,7 @@ class UserPermissionsV2 extends UserPermissions {
 
     @Override
     public boolean canView(UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
         if (root.hasOneAdminRole(AdminRoles.MANAGE_USERS, AdminRoles.VIEW_USERS)) {
             return true;
         }
@@ -120,6 +121,7 @@ class UserPermissionsV2 extends UserPermissions {
 
     @Override
     public boolean canImpersonate(UserModel user, ClientModel requester) {
+        Objects.requireNonNull(requester, "requester cannot be null");
         if (root.hasOneAdminRole(AdminRoles.IMPERSONATION)) {
             return true;
         }
@@ -169,6 +171,7 @@ class UserPermissionsV2 extends UserPermissions {
     // todo this method should be removed and replaced by canImpersonate(user, client); once V1 is removed
     @Override
     public boolean canClientImpersonate(ClientModel client, UserModel user) {
+        Objects.requireNonNull(client, "client cannot be null");
         return canImpersonate(user, client);
     }
 

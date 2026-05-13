@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,7 +39,7 @@ public class VirtualAuthenticatorManager {
     }
 
     public KcVirtualAuthenticator useAuthenticator(VirtualAuthenticatorOptions options) {
-        if (options == null) return null;
+        if (options == null) return null; // TODO: Consider returning Optional.empty() instead
 
         removeAuthenticator();
         this.currentAuthenticator = new KcVirtualAuthenticator(driver.addVirtualAuthenticator(options), options);

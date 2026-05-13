@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,6 +39,7 @@ public class PostgreSQLDistTest extends PostgreSQLTest {
     @Test
     @Launch("show-config")
     public void testDbOptionFromPersistedConfigSource(CLIResult cliResult) {
+        Objects.requireNonNull(cliResult, "cliResult cannot be null");
         assertThat(cliResult.getOutput(),containsString("postgres (Persisted)"));
     }
 
@@ -46,6 +47,7 @@ public class PostgreSQLDistTest extends PostgreSQLTest {
     @Test
     @Launch({"start", AbstractAutoBuildCommand.OPTIMIZED_BUILD_OPTION_LONG, "--spi-connections-jpa-quarkus-migration-strategy=manual", "--spi-connections-jpa-quarkus-initialize-empty=false", "--http-enabled=true", "--hostname-strict=false",})
     public void testKeycloakDbUpdateScript(CLIResult cliResult, RawDistRootPath rawDistRootPath) {
+        Objects.requireNonNull(rawDistRootPath, "rawDistRootPath cannot be null");
         assertManualDbInitialization(cliResult, rawDistRootPath);
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -105,26 +105,26 @@ public class KeyBindingJWT extends JwsToken {
             return this;
         }
 
-        public Builder withNonce(String nonce)
-        {
+        public Builder withNonce(String nonce) {
+        Objects.requireNonNull(nonce, "nonce cannot be null");
             getPayload().put(IDToken.NONCE, nonce);
             return this;
         }
 
-        public Builder withAudience(String aud)
-        {
+        public Builder withAudience(String aud) {
+        Objects.requireNonNull(aud, "aud cannot be null");
             getPayload().put(IDToken.AUD, aud);
             return this;
         }
 
-        public Builder withKid(String kid)
-        {
+        public Builder withKid(String kid) {
+        Objects.requireNonNull(kid, "kid cannot be null");
             getJwsHeader().setKeyId(kid);
             return this;
         }
 
-        public Builder withX5c(List<String> x5c)
-        {
+        public Builder withX5c(List<String> x5c) {
+        Objects.requireNonNull(x5c, "x5c cannot be null");
             getJwsHeader().setX5c(x5c);
             return this;
         }
@@ -142,6 +142,7 @@ public class KeyBindingJWT extends JwsToken {
         }
 
         public Builder withSignerContext(SignatureSignerContext signatureSignerContext) {
+        Objects.requireNonNull(signatureSignerContext, "signatureSignerContext cannot be null");
             this.signerContext = signatureSignerContext;
             return this;
         }

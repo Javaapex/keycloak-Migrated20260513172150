@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -50,7 +50,7 @@ public class TestsuiteUserFileStorage extends KeycloakModelParameters {
         try {
             CONFIG_DIR = new File(TestsuiteUserFileStorage.class.getClassLoader().getResource("file-storage-provider").toURI());
         } catch (URISyntaxException e) {
-            throw new RuntimeException("Cannot get resource directory");
+            throw new RuntimeException
         }
     }
 

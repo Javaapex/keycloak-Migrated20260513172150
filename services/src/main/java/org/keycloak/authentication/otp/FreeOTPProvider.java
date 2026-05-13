@@ -7,6 +7,7 @@ public class FreeOTPProvider implements OTPApplicationProviderFactory, OTPApplic
 
     @Override
     public OTPApplicationProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return this;
     }
 
@@ -22,6 +23,7 @@ public class FreeOTPProvider implements OTPApplicationProviderFactory, OTPApplic
 
     @Override
     public boolean supports(OTPPolicy policy) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         return true;
     }
 

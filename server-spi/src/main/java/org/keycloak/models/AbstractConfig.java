@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,7 +24,7 @@ import org.keycloak.utils.StringUtil;
 
 public abstract class AbstractConfig implements Serializable {
 
-    @Deprecated(since = "26.5", forRemoval = true)
+    @Deprecated(since = "26
     protected transient Supplier<RealmModel> realm;
 
     // Make sure setters are not called when calling this from constructor to avoid DB updates

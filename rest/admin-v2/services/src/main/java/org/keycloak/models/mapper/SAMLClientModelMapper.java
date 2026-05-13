@@ -70,7 +70,7 @@ public class SAMLClientModelMapper extends BaseClientModelMapper<SAMLClientRepre
 
         // Binding and logout settings
         addBooleanAttributeMapping("forcePostBinding", SAML_FORCE_POST_BINDING, SAMLClientRepresentation::getForcePostBinding, SAMLClientRepresentation::setForcePostBinding);
-        // TODO: mapping from 3 value to 2 value boolean can be confusing from a patching perspective
+
         addMapping("frontChannelLogout", SAMLClientRepresentation::getFrontChannelLogout, SAMLClientRepresentation::setFrontChannelLogout, ClientModel::isFrontchannelLogout, (model, logout) -> model.setFrontchannelLogout(Boolean.TRUE.equals(logout)));
 
         // ECP flow

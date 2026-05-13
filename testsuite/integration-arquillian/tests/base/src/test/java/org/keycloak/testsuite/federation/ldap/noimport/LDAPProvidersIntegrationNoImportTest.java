@@ -51,11 +51,10 @@ import org.keycloak.testsuite.federation.ldap.LDAPTestAsserts;
 import org.keycloak.testsuite.federation.ldap.LDAPTestContext;
 import org.keycloak.testsuite.util.LDAPTestUtils;
 import org.keycloak.testsuite.util.userprofile.UserProfileUtil;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.FixMethodOrder;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 
@@ -74,7 +73,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
         return false;
     }
 
-    @Before
+    @BeforeEach
     public void enableUserProfileUnmanagedAttributes() {
         UserProfileResource userProfileRes = managedRealm.admin().users().userProfile();
         UserProfileUtil.enableUnmanagedAttributes(userProfileRes);
@@ -87,7 +86,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
         Assertions.assertFalse(storageId.isLocal());
         Assertions.assertEquals(ldapModelId, storageId.getProviderId());
 
-        // TODO: It should be possibly LDAP_ID (LDAP UUID) used as an externalId inside storageId...
+
         Assertions.assertEquals(storageId.getExternalId(), user.getUsername());
         Assertions.assertNotNull(user.getFederationLink());
     }
@@ -95,7 +94,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
 
     // No sense to test this in no-import mode
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void testRemoveImportedUsers() {
     }
@@ -149,7 +148,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
 
     // No need to test this in no-import mode. There won't be any users in localStorage after LDAP search
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void testSearchByAttributes() {
     }
@@ -218,7 +217,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
 
     @Test
     @Override
-    @Ignore // Unlinking users doesn't have much sense in no-import
+    @Disabled // Unlinking users doesn't have much sense in no-import
     public void zzTestUnlinkUsers() {
     }
 
@@ -383,7 +382,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
 
     // No need to test this in no-import mode. There won't be any users in localStorage.
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void updateLDAPUsernameTest() {
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,8 @@ import org.keycloak.provider.ExceptionConverter;
 public class JpaExceptionConverter implements ExceptionConverter {
     @Override
     public Throwable convert(Throwable e) {
-        if (!(e instanceof PersistenceException)) return null;
+        Objects.requireNonNull(e, "e cannot be null");
+        if (!(e instanceof PersistenceException)) return null; // TODO: Consider returning Optional.empty() instead
         return PersistenceExceptionConverter.convert(e.getCause() != null ? e.getCause() : e);
     }
 

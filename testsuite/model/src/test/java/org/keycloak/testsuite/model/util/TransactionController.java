@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,11 +53,11 @@ public class TransactionController implements AutoCloseable {
         });
         try {
             if (!latch.await(1, TimeUnit.MINUTES)) {
-                throw new RuntimeException("Initialization of TransactionController timed out");
+                throw new RuntimeException
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         executeAndWaitUntilFinished(() -> threadName.set(Thread.currentThread().getName()));
         executeAndWaitUntilFinished(() -> session.set(sessionFactory.create()));
@@ -90,7 +90,7 @@ public class TransactionController implements AutoCloseable {
         AtomicReference<RuntimeException> exception = new AtomicReference<>();
         executor.execute(() -> {
             if (!Objects.equals(threadName.get(), Thread.currentThread().getName())) {
-                throw new RuntimeException("Execution running in different thread");
+                throw new RuntimeException
             }
             try {
                 runnable.run();
@@ -102,11 +102,11 @@ public class TransactionController implements AutoCloseable {
         });
         try {
             if (!latch.await(1, TimeUnit.MINUTES)) {
-                throw new RuntimeException("Waiting for the operation to finish timed out");
+                throw new RuntimeException
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
 
         if (exception.get() != null) {

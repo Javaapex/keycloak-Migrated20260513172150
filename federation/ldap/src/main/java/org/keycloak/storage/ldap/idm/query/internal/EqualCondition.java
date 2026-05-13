@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,11 +36,13 @@ public class EqualCondition extends NamedParameterCondition {
     }
 
     public void setValue(Object value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.value = value;
     }
 
     @Override
     public void applyCondition(StringBuilder filter) {
+        Objects.requireNonNull(filter, "filter cannot be null");
         filter.append("(").append(getParameterName()).append(LDAPConstants.EQUAL).append(escapeValue(value)).append(")");
     }
 

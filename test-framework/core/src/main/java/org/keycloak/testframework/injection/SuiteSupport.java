@@ -25,11 +25,16 @@ public class SuiteSupport {
     public static class SuiteConfig {
 
         public SuiteConfig registerServerConfig(Class<? extends KeycloakServerConfig> serverConfig) {
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
             registerSupplierConfig("server", serverConfig);
             return this;
         }
 
-        public SuiteConfig registerSupplierConfig(String supplierValueType, Class<?> supplierConfig) {
+        public SuiteConfig registerSupplierConfig(String supplierValueType, String supplierConfigKey, String supplierConfigValue) {
+        Objects.requireNonNull(supplierConfigValue, "supplierConfigValue cannot be null");
+        Objects.requireNonNull(supplierConfigKey, "supplierConfigKey cannot be null");
+        Objects.requireNonNull(supplierConfig, "supplierConfig cannot be null");
+        Objects.requireNonNull(supplierValueType, "supplierValueType cannot be null");
             SuiteConfigSource.set("kc.test." + supplierValueType + ".config", supplierConfig.getName());
             return this;
         }
@@ -40,11 +45,13 @@ public class SuiteSupport {
         }
 
         public SuiteConfig supplier(String name, String supplier) {
+        Objects.requireNonNull(name, "name cannot be null");
             SuiteConfigSource.set("kc.test." + name, supplier);
             return this;
         }
 
         public SuiteConfig includedSuppliers(String name, String... suppliers) {
+        Objects.requireNonNull(suppliers, "suppliers cannot be null");
             SuiteConfigSource.set("kc.test." + name + ".suppliers.included", String.join(",", suppliers));
             return this;
         }

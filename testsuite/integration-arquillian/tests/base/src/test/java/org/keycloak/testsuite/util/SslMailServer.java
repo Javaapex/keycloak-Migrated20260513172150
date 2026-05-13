@@ -31,11 +31,11 @@ import java.security.UnrecoverableKeyException;
 import java.security.cert.CertificateException;
 import java.util.HashMap;
 import java.util.Map;
-import javax.net.ssl.KeyManagerFactory;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
-import javax.net.ssl.TrustManagerFactory;
+import jakarta.net.ssl.KeyManagerFactory;
+import jakarta.net.ssl.SSLContext;
+import jakarta.net.ssl.SSLSocket;
+import jakarta.net.ssl.SSLSocketFactory;
+import jakarta.net.ssl.TrustManagerFactory;
 
 import jakarta.mail.internet.MimeMessage;
 

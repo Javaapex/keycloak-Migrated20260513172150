@@ -24,12 +24,15 @@ public class MockChildSupplier implements Supplier<MockChildValue, MockChildAnno
 
     @Override
     public MockChildValue getValue(InstanceContext<MockChildValue, MockChildAnnotation> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         MockParentValue mockParentValue = instanceContext.getDependency(MockParentValue.class, instanceContext.getAnnotation().parentRef());
         return new MockChildValue(mockParentValue);
     }
 
     @Override
     public boolean compatible(InstanceContext<MockChildValue, MockChildAnnotation> a, RequestedInstance<MockChildValue, MockChildAnnotation> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 

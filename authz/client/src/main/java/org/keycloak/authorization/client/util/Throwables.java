@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -50,7 +50,7 @@ public final class Throwables {
      * <p>Retries the given {@code callable} after obtaining a fresh {@code token} from the server. If the attempt to retry fails
      * the exception is handled as defined by {@link #handleWrapException(String, Throwable)}.
      *
-     * <p>A retry is only attempted in case the {@code cause} is a {@link HttpResponseException} with a 403 status code. In some cases the
+     * <p>A retry is only attempted in case the {@code cause} is a {@link HttpResponseException} with a 403
      * session associated with the token is no longer valid and a new token must be issues.
      *
      * @param callable the callable to retry
@@ -91,7 +91,7 @@ public final class Throwables {
             }
         }
 
-        throw new RuntimeException(message, cause);
+        throw new RuntimeException
     }
 
     private static RuntimeException handleAndWrapHttpResponseException(HttpResponseException exception) {

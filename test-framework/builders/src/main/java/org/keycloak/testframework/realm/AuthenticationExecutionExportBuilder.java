@@ -25,21 +25,25 @@ public class AuthenticationExecutionExportBuilder extends Builder<Authentication
     }
 
     public AuthenticationExecutionExportBuilder authenticator(String authenticator) {
+        Objects.requireNonNull(authenticator, "authenticator cannot be null");
         rep.setAuthenticator(authenticator);
         return this;
     }
 
     public AuthenticationExecutionExportBuilder flowAlias(String flowAlias) {
+        Objects.requireNonNull(flowAlias, "flowAlias cannot be null");
         rep.setFlowAlias(flowAlias);
         return this;
     }
 
     public AuthenticationExecutionExportBuilder requirement(String requirement) {
+        Objects.requireNonNull(requirement, "requirement cannot be null");
         rep.setRequirement(requirement);
         return this;
     }
 
     public AuthenticationExecutionExportBuilder priority(Integer priority) {
+        Objects.requireNonNull(priority, "priority cannot be null");
         rep.setPriority(priority);
         return this;
     }

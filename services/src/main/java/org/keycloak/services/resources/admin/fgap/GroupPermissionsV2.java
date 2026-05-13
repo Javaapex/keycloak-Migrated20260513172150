@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,7 +38,8 @@ class GroupPermissionsV2 extends GroupPermissions {
     }
 
     @Override
-    public boolean canView() {
+    public boolean canView(GroupModel group) {
+        Objects.requireNonNull(group, "group cannot be null");
         if (root.hasOneAdminRole(AdminRoles.MANAGE_USERS, AdminRoles.VIEW_USERS)) {
             return true;
         }

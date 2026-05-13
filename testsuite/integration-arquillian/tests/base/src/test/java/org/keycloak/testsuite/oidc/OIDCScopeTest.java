@@ -57,10 +57,9 @@ import org.keycloak.testsuite.util.AccountHelper;
 import org.keycloak.testsuite.util.ClientManager;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 import org.keycloak.util.TokenUtil;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.OAuthErrorException.INVALID_SCOPE;
@@ -163,14 +162,14 @@ public class OIDCScopeTest extends AbstractOIDCScopeTest {
         userId = adminClient.realm("test").users().search("john", true).get(0).getId();
     }
 
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         ClientManager.realm(adminClient.realm("test")).clientId("test-app").directAccessGrant(true);
         oauth.client("test-app", "password");
         oauth.scope(null);
     }
 
-    @After
+    @AfterEach
     public void removePersistentConsentFromUser() {
         try {
             adminClient.realm("test").users().get(userId).revokeConsent("third-party");

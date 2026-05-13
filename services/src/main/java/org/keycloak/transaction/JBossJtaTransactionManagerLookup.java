@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,6 +41,7 @@ public class JBossJtaTransactionManagerLookup implements JtaTransactionManagerLo
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         try {
             InitialContext ctx = new InitialContext();
             tm = (TransactionManager)ctx.lookup("java:jboss/TransactionManager");
@@ -55,6 +56,7 @@ public class JBossJtaTransactionManagerLookup implements JtaTransactionManagerLo
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 

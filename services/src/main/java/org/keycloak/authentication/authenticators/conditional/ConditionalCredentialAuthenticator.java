@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,6 +42,7 @@ public class ConditionalCredentialAuthenticator implements ConditionalAuthentica
 
     @Override
     public boolean matchCondition(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         final Map<String, String> config = context.getAuthenticatorConfig() != null
                 ? context.getAuthenticatorConfig().getConfig()
                 : Collections.emptyMap();
@@ -77,6 +78,9 @@ public class ConditionalCredentialAuthenticator implements ConditionalAuthentica
 
     @Override
     public void setRequiredActions(KeycloakSession session, RealmModel realm, UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         // Not used
     }
 

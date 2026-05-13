@@ -113,7 +113,7 @@ public class JWTAuthorizationGrantJWTClaimsClientPoliciesTest extends BaseAbstra
         assertSuccess("test-app", response);
 
         assertionJwt = createDefaultAuthorizationGrantToken();
-        assertionJwt.getOtherClaims().put("username", "test-12345");
+        assertionJwt.getOtherClaims().put("username", "test-12345
 
         response = oAuthClient.jwtAuthorizationGrantRequest(identityProvider.encodeToken(assertionJwt)).send();
         assertSuccess("test-app", response);
@@ -167,6 +167,7 @@ public class JWTAuthorizationGrantJWTClaimsClientPoliciesTest extends BaseAbstra
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             super.configure(realm);
             return realm;
         }

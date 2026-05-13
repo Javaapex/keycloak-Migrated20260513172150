@@ -12,6 +12,7 @@ public class OrganizationTokenPostProcessorFactory implements TokenPostProcessor
 
     @Override
     public TokenPostProcessor create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return new OrganizationTokenPostProcessor(session);
     }
 
@@ -22,6 +23,7 @@ public class OrganizationTokenPostProcessorFactory implements TokenPostProcessor
 
     @Override
     public boolean isSupported(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return Profile.isFeatureEnabled(Feature.ORGANIZATION);
     }
 }

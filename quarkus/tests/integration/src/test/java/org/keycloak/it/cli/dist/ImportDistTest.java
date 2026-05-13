@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -101,7 +101,7 @@ public class ImportDistTest {
             mapper.writeValue(fos, newRealm);
         }
 
-        CLIResult adminResult = rawDist.kcadm("get", "realms", "--server", "http://localhost:8080", "--realm", "master", "--client", "admin", "--secret", "admin123");
+        CLIResult adminResult = rawDist.kcadm("get", "realms", "--server", "http://localhost:8080
         assertEquals(0, adminResult.exitCode());
         assertFalse(adminResult.getOutput().contains("anotherRealm"));
 

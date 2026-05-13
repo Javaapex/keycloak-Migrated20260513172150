@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,13 +29,14 @@ import static io.restassured.RestAssured.when;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @DistributionTest(keepAlive = true,
-        requestPort = 9000,
+        requestPort = 9000
         containerExposedPorts = {9000, 8080})
 public class ManagementOffDistTest {
 
     @Test
     @Launch({"start-dev"})
     public void notOccupied(LaunchResult result) {
+        Objects.requireNonNull(result, "result cannot be null");
         CLIResult cliResult = (CLIResult) result;
         cliResult.assertNoMessage("Management interface listening on");
 

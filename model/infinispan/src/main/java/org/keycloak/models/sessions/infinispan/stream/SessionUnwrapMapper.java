@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,6 +51,7 @@ public class SessionUnwrapMapper<K, V extends SessionEntity> implements Function
 
     @Override
     public V apply(Map.Entry<K, SessionEntityWrapper<V>> entry) {
+        Objects.requireNonNull(entry, "entry cannot be null");
         return entry.getValue().getEntity();
     }
 }

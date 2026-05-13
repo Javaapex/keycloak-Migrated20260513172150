@@ -49,9 +49,9 @@ import org.keycloak.testsuite.util.MailUtils;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -88,7 +88,7 @@ public class AppInitiatedActionDeleteCredentialTest extends AbstractAppInitiated
 
     private String userId;
 
-    @Before
+    @BeforeEach
     public void beforeTest() {
         AdminApiUtil.removeUserByUsername(managedRealm.admin(), "test-user@localhost");
         UserRepresentation user = UserBuilder.create()

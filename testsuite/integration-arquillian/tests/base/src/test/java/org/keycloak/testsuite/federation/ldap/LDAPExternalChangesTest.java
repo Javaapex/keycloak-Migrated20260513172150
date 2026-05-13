@@ -27,12 +27,11 @@ import org.keycloak.storage.ldap.idm.model.LDAPObject;
 import org.keycloak.testsuite.util.LDAPRule;
 import org.keycloak.testsuite.util.LDAPTestUtils;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
-
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.runners.MethodSorters;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -54,12 +53,12 @@ public class LDAPExternalChangesTest extends AbstractLDAPTest {
     protected void afterImportTestRealm() {
     }
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         testingClient.testing().setTestingInfinispanTimeService();
     }
 
-    @After
+    @AfterEach
     public void onAfter() {
         testingClient.testing().revertTestingInfinispanTimeService();
     }

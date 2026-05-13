@@ -139,7 +139,7 @@ public class DefaultClientTypeManager implements ClientTypeManager {
     }
 
 
-    // TODO:client-types some javadoc or comment about how this method works
+
     private static ClientTypeRepresentation validateAndCastConfiguration(KeycloakSession session, ClientTypeRepresentation clientType, Set<String> currentNames) {
         ClientTypeProvider clientTypeProvider = session.getProvider(ClientTypeProvider.class, clientType.getProvider());
         if (clientTypeProvider == null) {

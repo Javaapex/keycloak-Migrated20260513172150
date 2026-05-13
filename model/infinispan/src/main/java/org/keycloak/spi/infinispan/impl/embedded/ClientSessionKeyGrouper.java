@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,6 +36,8 @@ public enum ClientSessionKeyGrouper implements Grouper<EmbeddedClientSessionKey>
 
     @Override
     public Object computeGroup(EmbeddedClientSessionKey key, Object group) {
+        Objects.requireNonNull(group, "group cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         return key.userSessionId();
     }
 

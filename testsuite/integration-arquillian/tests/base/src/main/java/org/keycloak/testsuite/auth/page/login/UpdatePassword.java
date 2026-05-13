@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,6 +37,8 @@ public class UpdatePassword extends RequiredActions {
     }
 
     public void updatePasswords(String newPassword, String confirmPassword) {
+        Objects.requireNonNull(confirmPassword, "confirmPassword cannot be null");
+        Objects.requireNonNull(newPassword, "newPassword cannot be null");
         passwordFields.setNewPassword(newPassword);
         passwordFields.setConfirmPassword(confirmPassword);
         submit();

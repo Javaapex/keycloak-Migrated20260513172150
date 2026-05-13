@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,6 +44,7 @@ public class MySQLCustomChangeLogHistoryService extends StandardChangeLogHistory
 
     @Override
     public boolean supports(Database database) {
+        Objects.requireNonNull(database, "database cannot be null");
         return database instanceof MySQLDatabase;
     }
 

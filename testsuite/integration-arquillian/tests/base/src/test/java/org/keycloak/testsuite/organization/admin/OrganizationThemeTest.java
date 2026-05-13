@@ -40,8 +40,8 @@ import org.keycloak.testsuite.pages.LoginUpdateProfilePage;
 
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.broker.BrokerTestTools.waitForPage;
@@ -59,7 +59,7 @@ public class OrganizationThemeTest extends AbstractOrganizationTest {
     @Page
     protected AppPage appPage;
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         RealmResource realm = realmsResouce().realm(bc.consumerRealmName());
         RealmRepresentation rep = realm.toRepresentation();

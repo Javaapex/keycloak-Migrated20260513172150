@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * name="AuthenticationInstant" type="dateTime" use="required"/> </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AuthenticationStatementType extends SAML11SubjectStatementType {
 
@@ -60,10 +60,12 @@ public class SAML11AuthenticationStatementType extends SAML11SubjectStatementTyp
     }
 
     public void setSubjectLocality(SAML11SubjectLocalityType subjectLocality) {
+        Objects.requireNonNull(subjectLocality, "subjectLocality cannot be null");
         this.subjectLocality = subjectLocality;
     }
 
     public void add(SAML11AuthorityBindingType advice) {
+        Objects.requireNonNull(advice, "advice cannot be null");
         this.authorityBinding.add(advice);
     }
 

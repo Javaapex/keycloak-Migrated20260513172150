@@ -47,8 +47,8 @@ import org.keycloak.testsuite.util.AccountHelper;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 
@@ -71,7 +71,7 @@ public class AppInitiatedActionTotpSetupTest extends AbstractAppInitiatedActionT
         testRealm.setResetPasswordAllowed(Boolean.TRUE);
     }
 
-    @Before
+    @BeforeEach
     public void setOTPAuthRequired() {
         AdminApiUtil.removeUserByUsername(managedRealm.admin(), "test-user@localhost");
         UserRepresentation user = UserBuilder.create().enabled(true)

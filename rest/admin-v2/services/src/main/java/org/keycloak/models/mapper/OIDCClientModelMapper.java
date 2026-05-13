@@ -34,7 +34,7 @@ public class OIDCClientModelMapper extends BaseClientModelMapper<OIDCClientRepre
             auth = new OIDCClientRepresentation.Auth();
             auth.setMethod(model.getClientAuthenticatorType());
             auth.setSecret(model.getSecret());
-            // TODO: auth.certificate
+
         }
         return auth;
     }
@@ -60,7 +60,7 @@ public class OIDCClientModelMapper extends BaseClientModelMapper<OIDCClientRepre
         if (model.isDirectAccessGrantsEnabled()) {
             flows.add(OIDCClientRepresentation.Flow.DIRECT_GRANT);
         }
-        // TODO: device flow, token exchange, ciba
+
         if (model.isServiceAccountsEnabled()) {
             flows.add(OIDCClientRepresentation.Flow.SERVICE_ACCOUNT);
         }

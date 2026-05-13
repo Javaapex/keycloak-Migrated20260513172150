@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -74,11 +74,13 @@ public class LdapServerCapabilitiesResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(jakarta.ws.rs.core.MediaType.APPLICATION_JSON)
     public Response ldapServerCapabilities(TestLdapConnectionRepresentation config) {
+        Objects.requireNonNull(config, "config cannot be null");
         auth.realm().requireManageRealm();
         try {
             Set<LDAPCapabilityRepresentation> ldapCapabilities = LDAPServerCapabilitiesManager.queryServerCapabilities(config, session, realm);
             return Response.ok().entity(ldapCapabilities).build();
         } catch (Exception e) {
+
             throw ErrorResponse.error("ldapServerCapabilities error", Response.Status.BAD_REQUEST);
         }
     }

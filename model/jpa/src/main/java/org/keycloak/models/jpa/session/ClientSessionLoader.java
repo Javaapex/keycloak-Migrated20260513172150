@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,7 @@ class ClientSessionLoader implements Consumer<Map<String, AuthenticatedClientSes
 
     @Override
     public void accept(Map<String, AuthenticatedClientSessionModel> clientSessions) {
+        Objects.requireNonNull(clientSessions, "clientSessions cannot be null");
         if (loaded) {
             return;
         }

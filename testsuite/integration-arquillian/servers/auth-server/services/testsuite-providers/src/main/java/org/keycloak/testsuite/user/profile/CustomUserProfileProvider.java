@@ -23,7 +23,10 @@ public class CustomUserProfileProvider extends DeclarativeUserProfileProvider {
     }
 
     @Override
-    public UserProfile create(UserProfileContext context, UserModel user) {
+    public UserProfile create(UserProfileContext context, Map<String, ?> attributes, UserModel user) {
+        Objects.requireNonNull(attributes, "attributes cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(context, "context cannot be null");
         return this.create(context, user.getAttributes(), user);
     }
 

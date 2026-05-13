@@ -15,7 +15,9 @@ public class DependenciesBuilder {
 
     private final List<Dependency> dependencies;
 
-    public DependenciesBuilder add(Class<?> valueType) {
+    public DependenciesBuilder add(Class<?> valueType, String ref) {
+        Objects.requireNonNull(ref, "ref cannot be null");
+        Objects.requireNonNull(valueType, "valueType cannot be null");
         dependencies.add(new Dependency(valueType, null));
         return this;
     }

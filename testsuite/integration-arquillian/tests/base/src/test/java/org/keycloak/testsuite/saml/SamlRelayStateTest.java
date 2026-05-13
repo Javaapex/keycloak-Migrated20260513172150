@@ -9,10 +9,8 @@ import org.keycloak.testsuite.AbstractConcurrencyTest;
 import org.keycloak.testsuite.updaters.ClientAttributeUpdater;
 import org.keycloak.testsuite.util.SamlClient;
 import org.keycloak.testsuite.util.SamlClientBuilder;
-
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
@@ -147,7 +145,7 @@ public class SamlRelayStateTest extends AbstractSamlTest {
     }
 
     @Test
-    @Ignore("KEYCLOAK-5179")
+    @Disabled("KEYCLOAK-5179")
     public void relayStateConcurrencyTest() throws Exception {
         ThreadLocal<UUID> tl = new ThreadLocal<>();
 

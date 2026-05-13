@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -142,6 +142,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         getDelegateForUpdate();
         updated.setName(name);
     }
@@ -154,6 +155,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setDisplayName(String displayName) {
+        Objects.requireNonNull(displayName, "displayName cannot be null");
         getDelegateForUpdate();
         updated.setDisplayName(displayName);
     }
@@ -166,6 +168,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setDisplayNameHtml(String displayNameHtml) {
+        Objects.requireNonNull(displayNameHtml, "displayNameHtml cannot be null");
         getDelegateForUpdate();
         updated.setDisplayNameHtml(displayNameHtml);
     }
@@ -202,6 +205,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setSslRequired(SslRequired sslRequired) {
+        Objects.requireNonNull(sslRequired, "sslRequired cannot be null");
         getDelegateForUpdate();
         updated.setSslRequired(sslRequired);
     }
@@ -250,6 +254,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setDefaultSignatureAlgorithm(String defaultSignatureAlgorithm) {
+        Objects.requireNonNull(defaultSignatureAlgorithm, "defaultSignatureAlgorithm cannot be null");
         getDelegateForUpdate();
         updated.setDefaultSignatureAlgorithm(defaultSignatureAlgorithm);
     }
@@ -272,7 +277,7 @@ public class RealmAdapter implements CachedRealmModel {
     boolean updateBruteForceSettings = false;
 
     private void updateBruteForceSettings() {
-        // TODO: This should really be an event where the recipient could figure out what has changed and can react accordingly
+
         if (!updateBruteForceSettings) {
             updateBruteForceSettings = true;
             KeycloakSessionFactory sf = session.getKeycloakSessionFactory();
@@ -591,7 +596,7 @@ public class RealmAdapter implements CachedRealmModel {
         updated.setOfflineSessionIdleTimeout(seconds);
     }
 
-    // KEYCLOAK-7688 Offline Session Max for Offline Token
+    // KEYCLOAK-7688
     @Override
     public boolean isOfflineSessionMaxLifespanEnabled() {
         if (isUpdated()) return updated.isOfflineSessionMaxLifespanEnabled();
@@ -747,13 +752,15 @@ public class RealmAdapter implements CachedRealmModel {
     }
 
     @Override
-    public int getActionTokenGeneratedByUserLifespan() {
+    public int getActionTokenGeneratedByUserLifespan(String actionTokenId) {
+        Objects.requireNonNull(actionTokenId, "actionTokenId cannot be null");
         if (isUpdated()) return updated.getActionTokenGeneratedByUserLifespan();
         return cached.getActionTokenGeneratedByUserLifespan();
     }
 
     @Override
-    public void setActionTokenGeneratedByUserLifespan(int seconds) {
+    public void setActionTokenGeneratedByUserLifespan(String actionTokenId, Integer seconds) {
+        Objects.requireNonNull(seconds, "seconds cannot be null");
         getDelegateForUpdate();
         updated.setActionTokenGeneratedByUserLifespan(seconds);
     }
@@ -799,6 +806,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void addRequiredCredential(String cred) {
+        Objects.requireNonNull(cred, "cred cannot be null");
         getDelegateForUpdate();
         updated.addRequiredCredential(cred);
     }
@@ -811,6 +819,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setPasswordPolicy(PasswordPolicy policy) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         getDelegateForUpdate();
         updated.setPasswordPolicy(policy);
     }
@@ -854,6 +863,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public RoleModel getRoleById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         if (isUpdated()) return updated.getRoleById(id);
         return cacheSession.getRoleById(this, id);
      }
@@ -866,6 +876,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void addDefaultGroup(GroupModel group) {
+        Objects.requireNonNull(group, "group cannot be null");
         getDelegateForUpdate();
         updated.addDefaultGroup(group);
 
@@ -880,6 +891,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void addToDefaultRoles(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         getDelegateForUpdate();
         updated.addToDefaultRoles(role);
     }
@@ -895,7 +907,8 @@ public class RealmAdapter implements CachedRealmModel {
     }
 
     @Override
-    public ClientModel addClient(String name) {
+    public ClientModel addClient(String id, String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         return cacheSession.addClient(this, name);
     }
 
@@ -947,6 +960,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void updateRequiredCredentials(Set<String> creds) {
+        Objects.requireNonNull(creds, "creds cannot be null");
         getDelegateForUpdate();
         updated.updateRequiredCredentials(creds);
     }
@@ -959,6 +973,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setBrowserSecurityHeaders(Map<String, String> headers) {
+        Objects.requireNonNull(headers, "headers cannot be null");
         getDelegateForUpdate();
         updated.setBrowserSecurityHeaders(headers);
 
@@ -972,6 +987,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setSmtpConfig(Map<String, String> smtpConfig) {
+        Objects.requireNonNull(smtpConfig, "smtpConfig cannot be null");
         getDelegateForUpdate();
         updated.setSmtpConfig(smtpConfig);
     }
@@ -984,11 +1000,13 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public IdentityProviderModel getIdentityProviderByAlias(String alias) {
+        Objects.requireNonNull(alias, "alias cannot be null");
         return runOnRealm(session, this, (session) -> session.identityProviders().getByAlias(alias));
     }
 
     @Override
     public void addIdentityProvider(IdentityProviderModel identityProvider) {
+        Objects.requireNonNull(identityProvider, "identityProvider cannot be null");
         runOnRealm(session, this, (session) -> session.identityProviders().create(identityProvider));
     }
 
@@ -1097,6 +1115,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setEventsListeners(Set<String> listeners) {
+        Objects.requireNonNull(listeners, "listeners cannot be null");
         getDelegateForUpdate();
         updated.setEventsListeners(listeners);
     }
@@ -1109,6 +1128,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setEnabledEventTypes(Set<String> enabledEventTypes) {
+        Objects.requireNonNull(enabledEventTypes, "enabledEventTypes cannot be null");
         getDelegateForUpdate();
         updated.setEnabledEventTypes(enabledEventTypes);
     }
@@ -1216,6 +1236,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof RealmModel)) return false;
 
@@ -1248,6 +1269,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setSupportedLocales(Set<String> locales) {
+        Objects.requireNonNull(locales, "locales cannot be null");
         getDelegateForUpdate();
         updated.setSupportedLocales(locales);
     }
@@ -1280,6 +1302,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void removeIdentityProviderMapper(IdentityProviderMapperModel mapping) {
+        Objects.requireNonNull(mapping, "mapping cannot be null");
         session.identityProviders().removeMapper(mapping);
     }
 
@@ -1306,6 +1329,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setBrowserFlow(AuthenticationFlowModel flow) {
+        Objects.requireNonNull(flow, "flow cannot be null");
         getDelegateForUpdate();
         updated.setBrowserFlow(flow);
 
@@ -1452,6 +1476,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public AuthenticationExecutionModel getAuthenticationExecutionByFlowId(String flowId) {
+        Objects.requireNonNull(flowId, "flowId cannot be null");
         if (isUpdated()) return updated.getAuthenticationExecutionByFlowId(flowId);
         return cached.getAuthenticationExecutionByFlowId(flowId);
     }
@@ -1578,6 +1603,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public GroupModel createGroup(String id, String name, GroupModel toParent) {
+        Objects.requireNonNull(toParent, "toParent cannot be null");
         return cacheSession.createGroup(this, id, name, toParent);
     }
 
@@ -1598,11 +1624,13 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public Long getGroupsCount(Boolean onlyTopGroups) {
+        Objects.requireNonNull(onlyTopGroups, "onlyTopGroups cannot be null");
         return cacheSession.getGroupsCount(this, onlyTopGroups);
     }
 
     @Override
     public Long getGroupsCountByNameContaining(String search) {
+        Objects.requireNonNull(search, "search cannot be null");
         return cacheSession.getGroupsCountByNameContaining(this, search);
     }
 
@@ -1658,6 +1686,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void addDefaultClientScope(ClientScopeModel clientScope, boolean defaultScope) {
+        Objects.requireNonNull(clientScope, "clientScope cannot be null");
         getDelegateForUpdate();
         updated.addDefaultClientScope(clientScope, defaultScope);
     }
@@ -1721,6 +1750,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void updateComponent(ComponentModel component) {
+        Objects.requireNonNull(component, "component cannot be null");
         getDelegateForUpdate();
         executeEvictions(component);
         updated.updateComponent(component);
@@ -1737,6 +1767,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void removeComponents(String parentId) {
+        Objects.requireNonNull(parentId, "parentId cannot be null");
         getDelegateForUpdate();
         updated.removeComponents(parentId);
 
@@ -1768,6 +1799,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         getDelegateForUpdate();
         updated.setAttribute(name, value);
     }
@@ -1804,6 +1836,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public Integer getAttribute(String name, Integer defaultValue) {
+        Objects.requireNonNull(defaultValue, "defaultValue cannot be null");
         if (isUpdated()) return updated.getAttribute(name, defaultValue);
         return cached.getAttribute(name, defaultValue);
     }
@@ -1828,6 +1861,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void createOrUpdateRealmLocalizationTexts(String locale, Map<String, String> localizationTexts) {
+        Objects.requireNonNull(localizationTexts, "localizationTexts cannot be null");
         getDelegateForUpdate();
         updated.createOrUpdateRealmLocalizationTexts(locale, localizationTexts);
     }
@@ -1885,6 +1919,7 @@ public class RealmAdapter implements CachedRealmModel {
 
     @Override
     public void decreaseRemainingCount(ClientInitialAccessModel clientInitialAccess) {
+        Objects.requireNonNull(clientInitialAccess, "clientInitialAccess cannot be null");
         // This does not call getDelegateForUpdate() this data is never cached, and calling it would invalidate all cached realm data
         modelSupplier.get().decreaseRemainingCount(clientInitialAccess);
     }

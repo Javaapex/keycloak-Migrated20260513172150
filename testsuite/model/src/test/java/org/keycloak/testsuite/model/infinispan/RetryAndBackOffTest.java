@@ -36,7 +36,7 @@ import org.keycloak.testsuite.model.RequireProvider;
 import org.infinispan.client.hotrod.exceptions.HotRodClientException;
 import org.junit.Assume;
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.TestRule;
 
 import static org.keycloak.connections.infinispan.InfinispanConnectionProvider.LOGIN_FAILURE_CACHE_NAME;

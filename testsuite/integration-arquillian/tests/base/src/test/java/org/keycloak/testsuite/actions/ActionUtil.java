@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat Inc. and/or its affiliates and other contributors
+ * Copyright 2016
  * as indicated by the @author tags. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
@@ -37,7 +37,7 @@ public class ActionUtil {
             if (rep.getUsername().equals(username)) return rep;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static UserRepresentation findUserWithAdminClient(Keycloak adminClient, String username) {

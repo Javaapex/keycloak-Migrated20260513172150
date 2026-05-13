@@ -21,6 +21,7 @@ public class UsedBy {
     }
 
     public void setType(UsedByType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         this.type = type;
     }
 
@@ -29,11 +30,13 @@ public class UsedBy {
     }
 
     public void setValues(List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         this.values = values;
     }
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o)
             return true;
         if (o == null || getClass() != o.getClass())

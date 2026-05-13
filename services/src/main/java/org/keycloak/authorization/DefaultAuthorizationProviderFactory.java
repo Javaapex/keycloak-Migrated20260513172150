@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,16 +33,20 @@ public class DefaultAuthorizationProviderFactory implements AuthorizationProvide
     private PolicyEvaluator policyEvaluator = new DefaultPolicyEvaluator();
 
     @Override
-    public AuthorizationProvider create(KeycloakSession session) {
+    public AuthorizationProvider create(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return create(session, session.getContext().getRealm());
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
     }
 
     @Override

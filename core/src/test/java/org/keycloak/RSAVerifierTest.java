@@ -36,13 +36,11 @@ import org.keycloak.representations.JsonWebToken;
 import org.keycloak.rule.CryptoInitRule;
 import org.keycloak.util.JsonSerialization;
 import org.keycloak.util.TokenUtil;
-
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:bill@burkecentral.com">Bill Burke</a>
  * @version $Revision: 1 $
@@ -57,7 +55,7 @@ public abstract class RSAVerifierTest {
     // private static X509Certificate[] clientCertificateChain;
     private AccessToken token;
 
-    @BeforeClass
+    @BeforeAll
     public static void setupCerts()
             throws Exception {
         // CryptoIntegration.init(ClassLoader.getSystemClassLoader());
@@ -65,7 +63,7 @@ public abstract class RSAVerifierTest {
         idpPair = KeyPairGenerator.getInstance("RSA").generateKeyPair();
     }
 
-    @Before
+    @BeforeEach
     public void initTest() {
 
         token = new AccessToken();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,9 +18,7 @@
 package org.keycloak.testsuite.account.custom;
 
 import org.keycloak.testsuite.AbstractAuthTest;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.auth.page.AuthRealm.TEST;
 
 /**
@@ -35,7 +33,7 @@ public abstract class AbstractAccountManagementTest extends AbstractAuthTest {
         testRealmPage.setAuthRealm(TEST);
     }
 
-    @Before
+    @BeforeEach
     public void beforeAbstractAccountTest() {
         // make user test user exists in test realm
         createTestUserWithAdminClient();

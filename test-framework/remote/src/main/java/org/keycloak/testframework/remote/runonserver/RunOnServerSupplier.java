@@ -30,6 +30,7 @@ public class RunOnServerSupplier implements Supplier<RunOnServerClient, InjectRu
 
     @Override
     public RunOnServerClient getValue(InstanceContext<RunOnServerClient, InjectRunOnServer> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         KeycloakServer server = instanceContext.getDependency(KeycloakServer.class);
 
         HttpClient httpClient = instanceContext.getDependency(HttpClient.class);
@@ -45,6 +46,8 @@ public class RunOnServerSupplier implements Supplier<RunOnServerClient, InjectRu
 
     @Override
     public boolean compatible(InstanceContext<RunOnServerClient, InjectRunOnServer> a, RequestedInstance<RunOnServerClient, InjectRunOnServer> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().realmRef().equals(b.getAnnotation().realmRef());
     }
 

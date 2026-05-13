@@ -42,7 +42,7 @@ public class KeycloakClientStatus {
         this.uuid = uuid;
     }
 
-    // TODO: will the id or anything else be generated such that it needs to be in the status
+
     
     public Long getObservedGeneration() {
         return observedGeneration;

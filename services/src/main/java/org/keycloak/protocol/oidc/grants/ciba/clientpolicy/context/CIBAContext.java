@@ -15,13 +15,13 @@ public interface CIBAContext extends ScopeParameterContext, ClientModelContext {
 
     @Override
     default ClientModel getClient() {
-        if (getParsedRequest() == null) return null;
+        if (getParsedRequest() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getParsedRequest().getClient();
     }
 
     @Override
     default String getScopeParameter() {
-        if (getParsedRequest() == null) return null;
+        if (getParsedRequest() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getParsedRequest().getScope();
     }
 }

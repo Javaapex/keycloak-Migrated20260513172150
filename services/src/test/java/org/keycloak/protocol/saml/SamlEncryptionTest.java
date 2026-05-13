@@ -23,8 +23,8 @@ import java.security.KeyPairGenerator;
 import java.security.NoSuchAlgorithmException;
 import java.util.Collections;
 import java.util.function.Function;
-import javax.crypto.Cipher;
-import javax.crypto.NoSuchPaddingException;
+import jakarta.crypto.Cipher;
+import jakarta.crypto.NoSuchPaddingException;
 
 import org.keycloak.dom.saml.v2.assertion.AssertionType;
 import org.keycloak.dom.saml.v2.assertion.NameIDType;
@@ -46,10 +46,10 @@ import org.apache.xml.security.exceptions.XMLSecurityException;
 import org.apache.xml.security.utils.EncryptionConstants;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -83,7 +83,7 @@ public class SamlEncryptionTest {
         }
     };
 
-    @BeforeClass
+    @BeforeAll
     public static void beforeClass() {
         Cipher cipher = null;
         try {

@@ -64,6 +64,7 @@ public class IdentityProviderTypeTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             return realm
                     .identityProviders(IdentityProviderBuilder.create()
                         .providerId(SpiffeIdentityProviderFactory.PROVIDER_ID)

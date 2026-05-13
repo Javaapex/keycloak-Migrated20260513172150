@@ -231,7 +231,7 @@ public class KeycloakQuarkusServerDeployableContainer extends AbstractQuarkusDep
         }
 
         try {
-            // TODO: remove this. do not ask why, but on Windows we are here even though the process was previously terminated
+
             // without this pause, tests re-installing dist before tests should fail
             // looks like pausing the current thread let windows to cleanup processes?
             // more likely it is env dependent

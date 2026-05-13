@@ -81,6 +81,10 @@ public class SubjectSubscriptionFilter {
                                          StreamConfig stream,
                                          String receiverClientId,
                                          KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(receiverClientId, "receiverClientId cannot be null");
+        Objects.requireNonNull(stream, "stream cannot be null");
+        Objects.requireNonNull(eventToken, "eventToken cannot be null");
 
         // Stream management events (verification, stream-updated) are
         // always delivered — they're about the stream itself, not about
@@ -258,13 +262,13 @@ public class SubjectSubscriptionFilter {
                                                   RealmModel realm) {
         SubjectId subjectId = eventToken.getSubjectId();
         if (subjectId == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         if (subjectId instanceof ComplexSubjectId complex) {
             SubjectId userSubject = complex.getUser();
             if (userSubject == null) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
             return lookupUserBySubject(session, realm, userSubject);
         }

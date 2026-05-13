@@ -18,13 +18,15 @@ public class DefaultAlternativeLookupProviderFactory implements AlternativeLooku
 
     @Override
     public AlternativeLookupProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return new DefaultAlternativeLookupProvider(lookupCache);
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         Integer maximumSize = config.getInt("maximumSize", 1000);
-        Integer expireAfter = config.getInt("expireAfter", 60);
+        Integer expireAfter = config.getInt("expireAfter", 60
 
         cacheConfig = LocalCacheConfiguration.<String, CachedValue>builder()
               .name("lookup")
@@ -35,6 +37,7 @@ public class DefaultAlternativeLookupProviderFactory implements AlternativeLooku
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
         try (KeycloakSession session = factory.create()) {
             lookupCache = session.getProvider(LocalCacheProvider.class).create(cacheConfig);
             cacheConfig = null;

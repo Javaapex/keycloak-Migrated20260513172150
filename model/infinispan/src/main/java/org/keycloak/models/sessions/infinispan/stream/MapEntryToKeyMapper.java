@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,6 +54,7 @@ public class MapEntryToKeyMapper<K, V> implements Function<Map.Entry<K, V>, K> {
 
     @Override
     public K apply(Map.Entry<K, V> entry) {
+        Objects.requireNonNull(entry, "entry cannot be null");
         return entry.getKey();
     }
 }

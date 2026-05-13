@@ -2,7 +2,7 @@ package org.keycloak.saml.processing.core.saml.v2.writers;
 
 import java.io.ByteArrayOutputStream;
 import java.net.URI;
-import javax.xml.datatype.XMLGregorianCalendar;
+import jakarta.xml.datatype.XMLGregorianCalendar;
 
 import org.keycloak.dom.saml.v2.assertion.AuthnContextClassRefType;
 import org.keycloak.dom.saml.v2.assertion.AuthnContextDeclType;
@@ -12,10 +12,8 @@ import org.keycloak.saml.common.constants.GeneralConstants;
 import org.keycloak.saml.common.exceptions.ProcessingException;
 import org.keycloak.saml.common.util.StaxUtil;
 import org.keycloak.saml.processing.core.saml.v2.util.XMLTimeUtil;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 public class SAMLAssertionWriterTest {
     @Test
     public void testAuthnStatementSessionNotOnOrAfterExists() throws ProcessingException {

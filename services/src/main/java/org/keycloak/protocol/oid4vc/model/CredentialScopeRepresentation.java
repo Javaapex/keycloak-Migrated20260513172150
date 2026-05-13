@@ -82,6 +82,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setIssuerDid(String issuerDid) {
+        Objects.requireNonNull(issuerDid, "issuerDid cannot be null");
         return setAttribute(VC_ISSUER_DID, issuerDid);
     }
 
@@ -90,6 +91,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setCredentialConfigurationId(String credentialConfigurationId) {
+        Objects.requireNonNull(credentialConfigurationId, "credentialConfigurationId cannot be null");
         return setAttribute(VC_CONFIGURATION_ID, credentialConfigurationId);
     }
 
@@ -98,6 +100,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setCredentialIdentifier(String credentialIdentifier) {
+        Objects.requireNonNull(credentialIdentifier, "credentialIdentifier cannot be null");
         return setAttribute(VC_IDENTIFIER, credentialIdentifier);
     }
 
@@ -106,6 +109,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setFormat(String credentialFormat) {
+        Objects.requireNonNull(credentialFormat, "credentialFormat cannot be null");
         return setAttribute(VC_FORMAT, credentialFormat);
     }
 
@@ -116,6 +120,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setExpiryInSeconds(Integer expiryInSeconds) {
+        Objects.requireNonNull(expiryInSeconds, "expiryInSeconds cannot be null");
         return setAttribute(VC_EXPIRY_IN_SECONDS, Optional.ofNullable(expiryInSeconds)
                         .map(String::valueOf)
                         .orElse(null));
@@ -128,6 +133,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setSdJwtNumberOfDecoys(Integer sdJwtNumberOfDecoys) {
+        Objects.requireNonNull(sdJwtNumberOfDecoys, "sdJwtNumberOfDecoys cannot be null");
         return setAttribute(VC_SD_JWT_NUMBER_OF_DECOYS, Optional.ofNullable(sdJwtNumberOfDecoys)
                 .map(String::valueOf)
                 .orElse(null));
@@ -138,6 +144,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setVct(String vct) {
+        Objects.requireNonNull(vct, "vct cannot be null");
         return setAttribute(VCT, vct);
     }
 
@@ -146,6 +153,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setBuildConfigTokenJwsType(String tokenJwsType) {
+        Objects.requireNonNull(tokenJwsType, "tokenJwsType cannot be null");
         return setAttribute(VC_BUILD_CONFIG_TOKEN_JWS_TYPE, tokenJwsType);
     }
 
@@ -154,6 +162,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setSigningKeyId(String signingKeyId) {
+        Objects.requireNonNull(signingKeyId, "signingKeyId cannot be null");
         return setAttribute(VC_SIGNING_KEY_ID, signingKeyId);
     }
 
@@ -162,6 +171,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setBuildConfigHashAlgorithm(String hashAlgorithm) {
+        Objects.requireNonNull(hashAlgorithm, "hashAlgorithm cannot be null");
         return setAttribute(VC_BUILD_CONFIG_HASH_ALGORITHM, hashAlgorithm);
     }
 
@@ -173,6 +183,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setSupportedCredentialTypes(String supportedCredentialTypes) {
+        Objects.requireNonNull(supportedCredentialTypes, "supportedCredentialTypes cannot be null");
         return setAttribute(VC_SUPPORTED_TYPES, supportedCredentialTypes);
     }
 
@@ -188,6 +199,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setVcContexts(String vcContexts) {
+        Objects.requireNonNull(vcContexts, "vcContexts cannot be null");
         return setAttribute(VC_CONTEXTS, vcContexts);
     }
 
@@ -200,6 +212,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setSigningAlg(String signingAlg) {
+        Objects.requireNonNull(signingAlg, "signingAlg cannot be null");
         return setAttribute(VC_SIGNING_ALG, signingAlg);
     }
 
@@ -211,6 +224,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setCryptographicBindingMethods(String cryptographicBindingMethods) {
+        Objects.requireNonNull(cryptographicBindingMethods, "cryptographicBindingMethods cannot be null");
         return setAttribute(VC_CRYPTOGRAPHIC_BINDING_METHODS, cryptographicBindingMethods);
     }
 
@@ -226,6 +240,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setBuildConfigSdJwtVisibleClaims(String sdJwtVisibleClaims) {
+        Objects.requireNonNull(sdJwtVisibleClaims, "sdJwtVisibleClaims cannot be null");
         return setAttribute(VC_BUILD_CONFIG_SD_JWT_VISIBLE_CLAIMS, sdJwtVisibleClaims);
     }
 
@@ -238,6 +253,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setDisplay(String vcDisplay) {
+        Objects.requireNonNull(vcDisplay, "vcDisplay cannot be null");
         return setAttribute(VC_DISPLAY, vcDisplay);
     }
 
@@ -260,6 +276,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setRequiredKeyAttestationKeyStorage(List<String> keyStorage) {
+        Objects.requireNonNull(keyStorage, "keyStorage cannot be null");
         return setAttribute(VC_KEY_ATTESTATION_REQUIRED_KEY_STORAGE, Optional.ofNullable(keyStorage)
                 .map(list -> String.join(",")).orElse(null));
     }
@@ -275,6 +292,7 @@ public class CredentialScopeRepresentation extends ClientScopeRepresentation {
     }
 
     public CredentialScopeRepresentation setRequiredKeyAttestationUserAuthentication(List<String> userAuthentication) {
+        Objects.requireNonNull(userAuthentication, "userAuthentication cannot be null");
         return setAttribute(VC_KEY_ATTESTATION_REQUIRED_USER_AUTH, Optional.ofNullable(userAuthentication)
                 .map(list -> String.join(",")).orElse(null));
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,10 +21,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.keycloak.connections.httpclient.ProxyMappings.ProxyMapping;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -42,7 +41,7 @@ import static org.junit.Assert.assertNull;
 public class ProxyMappingsTest {
 
   private static final List<String> DEFAULT_MAPPINGS = Arrays.asList( //
-    ".*\\.(google|googleapis)\\.com;http://proxy1:8080", //
+    ".*\\.(google|googleapis)\\.com;http://proxy1:8080
     ".*\\.facebook\\.com;http://proxy2:8080" //
   );
 
@@ -73,7 +72,7 @@ public class ProxyMappingsTest {
 
   ProxyMappings proxyMappings;
 
-  @Before
+  @BeforeEach
   public void setup() {
     ProxyMappings.clearCache();
     proxyMappings = ProxyMappings.valueOf(DEFAULT_MAPPINGS);

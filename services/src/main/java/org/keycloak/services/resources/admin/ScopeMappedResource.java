@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -217,7 +217,7 @@ public class ScopeMappedResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Tag(name = KeycloakOpenAPI.Admin.Tags.SCOPE_MAPPINGS)
     @Operation(summary = "Add a set of realm-level roles to the client's scope")
-    @APIResponse(responseCode = "204", description = "No Content")
+    @APIResponse(responseCode = "204
     public void addRealmScopeMappings(List<RoleRepresentation> roles) {
         managePermission.require();
 

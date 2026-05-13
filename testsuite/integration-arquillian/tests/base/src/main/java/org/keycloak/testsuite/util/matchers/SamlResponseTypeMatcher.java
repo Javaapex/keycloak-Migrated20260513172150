@@ -35,11 +35,13 @@ public class SamlResponseTypeMatcher extends BaseMatcher<SAML2Object> {
 
     @Override
     public boolean matches(Object item) {
+        Objects.requireNonNull(item, "item cannot be null");
         return statusMatcher.matches(((ResponseType) item).getStatus().getStatusCode().getValue());
     }
 
     @Override
     public void describeMismatch(Object item, Description description) {
+        Objects.requireNonNull(description, "description cannot be null");
         description.appendText("was ").appendValue(((ResponseType) item).getStatus().getStatusCode());
     }
 

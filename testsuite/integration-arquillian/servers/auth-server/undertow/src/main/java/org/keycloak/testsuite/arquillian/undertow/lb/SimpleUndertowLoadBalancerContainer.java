@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,7 @@ public class SimpleUndertowLoadBalancerContainer implements DeployableContainer<
 
     @Override
     public void setup(SimpleUndertowLoadBalancerConfiguration configuration) {
+        Objects.requireNonNull(configuration, "configuration cannot be null");
         this.configuration = configuration;
     }
 
@@ -99,6 +100,7 @@ public class SimpleUndertowLoadBalancerContainer implements DeployableContainer<
 
     @Override
     public void enableBackendNodeByName(String nodeName) {
+        Objects.requireNonNull(nodeName, "nodeName cannot be null");
         this.container.enableBackendNodeByName(nodeName);
     }
 

@@ -22,6 +22,8 @@ public class KeyManager {
     }
 
     public KeyWrapper getPublicKey(String algorithm, String kid) {
+        Objects.requireNonNull(kid, "kid cannot be null");
+        Objects.requireNonNull(algorithm, "algorithm cannot be null");
         boolean loadedKeysFromServer = false;
         JSONWebKeySet jsonWebKeySet = publicKeys.get(client.getRealm());
         if (jsonWebKeySet == null) {
@@ -40,7 +42,7 @@ public class KeyManager {
         }
 
         if (key == null) {
-            throw new RuntimeException("Public key for realm:" + client.getRealm() + ", algorithm: " + algorithm + " not found");
+            throw new RuntimeException
         }
 
         return key;
@@ -50,7 +52,7 @@ public class KeyManager {
         try {
             return new JwksRequest(client).send();
         } catch (IOException e) {
-            throw new RuntimeException("Failed to retrieve keys", e);
+            throw new RuntimeException
         }
     }
 
@@ -71,7 +73,7 @@ public class KeyManager {
                 return key;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,9 @@ public enum SslRequired {
     EXTERNAL,
     NONE;
 
-    public boolean isRequired(ClientConnection connection) {
+    public boolean isRequired(String host) {
+        Objects.requireNonNull(host, "host cannot be null");
+        Objects.requireNonNull(connection, "connection cannot be null");
         return isRequired(connection.getRemoteAddr());
     }
 

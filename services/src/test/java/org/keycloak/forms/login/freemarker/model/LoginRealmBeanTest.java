@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,10 +20,8 @@ package org.keycloak.forms.login.freemarker.model;
 import java.lang.reflect.Proxy;
 
 import org.keycloak.models.RealmModel;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 public class LoginRealmBeanTest {
 
     @Test
@@ -32,10 +30,10 @@ public class LoginRealmBeanTest {
         RealmModel realmModel = (RealmModel) Proxy.newProxyInstance(LoginRealmBeanTest.class.getClassLoader(), new Class[]{RealmModel.class}, (proxy, method, args) -> {
 
             if (method.getName().matches("getActionTokenGeneratedByUserLifespan|getIdpVerifyAccountLinkActionTokenLifespan|getResetCredentialsActionTokenLifespan|getVerifyEmailActionTokenLifespan")) {
-                return 300;
+                return 300
             }
 
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         });
         RealmBean realmBean = new RealmBean(realmModel);
 

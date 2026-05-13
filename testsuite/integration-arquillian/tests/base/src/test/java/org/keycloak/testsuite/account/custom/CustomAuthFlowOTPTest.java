@@ -47,9 +47,8 @@ import org.keycloak.testsuite.util.AccountHelper;
 import org.keycloak.testsuite.util.userprofile.UserProfileUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.authentication.authenticators.browser.ConditionalOtpFormAuthenticator.DEFAULT_OTP_OUTCOME;
 import static org.keycloak.authentication.authenticators.browser.ConditionalOtpFormAuthenticator.FORCE;
 import static org.keycloak.authentication.authenticators.browser.ConditionalOtpFormAuthenticator.FORCE_OTP_FOR_HTTP_HEADER;
@@ -92,7 +91,7 @@ public class CustomAuthFlowOTPTest extends AbstractCustomAccountManagementTest {
         testLoginOneTimeCodePage.setAuthRealm(testRealmPage);
     }
 
-    @Before
+    @BeforeEach
     public void configureUserProfile() {
         UserProfileResource userProfileRes = testRealmResource().users().userProfile();
         UserProfileUtil.enableUnmanagedAttributes(userProfileRes);

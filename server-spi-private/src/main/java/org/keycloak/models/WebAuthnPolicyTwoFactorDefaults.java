@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,36 +51,43 @@ public class WebAuthnPolicyTwoFactorDefaults extends WebAuthnPolicy {
 
     @Override
     public void setRpEntityName(String rpEntityName) {
+        Objects.requireNonNull(rpEntityName, "rpEntityName cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setSignatureAlgorithm(List<String> signatureAlgorithms) {
+        Objects.requireNonNull(signatureAlgorithms, "signatureAlgorithms cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setRpId(String rpId) {
+        Objects.requireNonNull(rpId, "rpId cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setAttestationConveyancePreference(String attestationConveyancePreference) {
+        Objects.requireNonNull(attestationConveyancePreference, "attestationConveyancePreference cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setAuthenticatorAttachment(String authenticatorAttachment) {
+        Objects.requireNonNull(authenticatorAttachment, "authenticatorAttachment cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setRequireResidentKey(String requireResidentKey) {
+        Objects.requireNonNull(requireResidentKey, "requireResidentKey cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setUserVerificationRequirement(String userVerificationRequirement) {
+        Objects.requireNonNull(userVerificationRequirement, "userVerificationRequirement cannot be null");
         throwReadOnlyException();
     }
 
@@ -96,21 +103,25 @@ public class WebAuthnPolicyTwoFactorDefaults extends WebAuthnPolicy {
 
     @Override
     public void setAcceptableAaguids(List<String> acceptableAaguids) {
+        Objects.requireNonNull(acceptableAaguids, "acceptableAaguids cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setExtraOrigins(List<String> extraOrigins) {
+        Objects.requireNonNull(extraOrigins, "extraOrigins cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setPasskeysEnabled(Boolean passkeysEnabled) {
+        Objects.requireNonNull(passkeysEnabled, "passkeysEnabled cannot be null");
         throwReadOnlyException();
     }
 
     @Override
     public void setMediation(String mediation) {
+        Objects.requireNonNull(mediation, "mediation cannot be null");
         throwReadOnlyException();
     }
 

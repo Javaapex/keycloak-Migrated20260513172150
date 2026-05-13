@@ -12,11 +12,14 @@ public abstract class AbstractWebDriverSupplier implements Supplier<ManagedWebDr
 
     @Override
     public ManagedWebDriver getValue(InstanceContext<ManagedWebDriver, InjectWebDriver> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         return new ManagedWebDriver(getWebDriver());
     }
 
     @Override
     public boolean compatible(InstanceContext<ManagedWebDriver, InjectWebDriver> a, RequestedInstance<ManagedWebDriver, InjectWebDriver> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().ref().equals(b.getAnnotation().ref());
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -75,8 +75,7 @@ import org.keycloak.testframework.realm.GroupBuilder;
 import org.keycloak.testframework.realm.RealmBuilder;
 import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -91,6 +90,7 @@ public class PolicyEvaluationTest extends AbstractAuthzTest {
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         ProtocolMapperRepresentation groupProtocolMapper = new ProtocolMapperRepresentation();
 
         groupProtocolMapper.setName("groups");
@@ -139,7 +139,7 @@ public class PolicyEvaluationTest extends AbstractAuthzTest {
         policyRepresentation.setName("testCheckDateAndTime");
 
         // set the notOnOrAfter for 1 hour from now
-        long notOnOrAfter = System.currentTimeMillis() + 3600000;
+        long notOnOrAfter = System.currentTimeMillis() + 3600000
         Date notOnOrAfterDate = new Date(notOnOrAfter);
         policyRepresentation.setNotOnOrAfter(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(notOnOrAfterDate));
 
@@ -151,7 +151,7 @@ public class PolicyEvaluationTest extends AbstractAuthzTest {
         assertEquals(Effect.PERMIT, evaluation.getEffect());
 
         // lets now override the context to use a time that exceeds the time that was set in the policy.
-        long contextTime = System.currentTimeMillis() + 5400000;
+        long contextTime = System.currentTimeMillis() + 5400000
         Map<String,Collection<String>> attributes = new HashMap<>();
         attributes.put("kc.time.date_time", Arrays.asList(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date(contextTime))));
         evaluation = createEvaluation(session, authorization, null, resourceServer, policy, attributes);
@@ -652,12 +652,12 @@ public class PolicyEvaluationTest extends AbstractAuthzTest {
         return new DefaultEvaluationContext(new Identity() {
             @Override
             public String getId() {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Attributes getAttributes() {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }, session) {
 

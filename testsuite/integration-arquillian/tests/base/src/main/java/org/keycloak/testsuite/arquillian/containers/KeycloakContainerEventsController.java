@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,6 +63,7 @@ public class KeycloakContainerEventsController extends ContainerEventController 
 
     @Override
     public void execute(@Observes AfterSuite event) {
+        Objects.requireNonNull(event, "event cannot be null");
         container.fire(new StopManualContainers());
         container.fire(new StopSuiteContainers());
     }
@@ -79,7 +80,7 @@ public class KeycloakContainerEventsController extends ContainerEventController 
     public static void deploy(Archive archive, ContainerInfo containerInfo) throws CommandFailedException, IOException {
         ManagementClient.online(OnlineOptions
                 .standalone()
-                .hostAndPort("localhost", containerInfo.getContextRoot().getPort() + 1547)
+                .hostAndPort("localhost", containerInfo.getContextRoot().getPort() + 1547
                 .build())
                 .apply(new Deploy.Builder(
                         archive.as(ZipExporter.class).exportAsInputStream(),

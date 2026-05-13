@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,7 +35,7 @@ import org.w3c.dom.Element;
  * <pre>
  * &lt;complexType name="ExtensionsType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;any/>
  *       &lt;/sequence>
@@ -63,6 +63,7 @@ public class ExtensionsType {
      */
     @Deprecated
     public void setElement(Element element) {
+        Objects.requireNonNull(element, "element cannot be null");
         any.clear();
         any.add(element);
     }
@@ -73,6 +74,7 @@ public class ExtensionsType {
      * @param extension
      */
     public void addExtension(Object extension) {
+        Objects.requireNonNull(extension, "extension cannot be null");
         any.add(extension);
     }
 
@@ -110,7 +112,7 @@ public class ExtensionsType {
                 return (EntityAttributes) o;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public UIInfoType getUIInfo() {
@@ -119,7 +121,7 @@ public class ExtensionsType {
                 return (UIInfoType) o;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

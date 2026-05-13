@@ -18,6 +18,7 @@ public class DatasourcesDistTest {
     @Test
     @Launch({"start-dev", "--db-kind-users=postgres", "--db-kind-clients=postgres", "--transaction-xa-enabled-users=false"})
     public void multipleNonXaDatasources(CLIResult result) {
+        Objects.requireNonNull(result, "result cannot be null");
         result.assertExitCode(CommandLine.ExitCode.SOFTWARE);
         result.assertError("Multiple datasources are configured but more than 1 (<default>, users) is using non-XA transactions.");
     }

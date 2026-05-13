@@ -21,12 +21,15 @@ public class SimpleHttpSupplier implements Supplier<SimpleHttp, InjectSimpleHttp
 
     @Override
     public SimpleHttp getValue(InstanceContext<SimpleHttp, InjectSimpleHttp> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         HttpClient httpClient = instanceContext.getDependency(HttpClient.class);
         return SimpleHttp.create(httpClient);
     }
 
     @Override
     public boolean compatible(InstanceContext<SimpleHttp, InjectSimpleHttp> a, RequestedInstance<SimpleHttp, InjectSimpleHttp> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 

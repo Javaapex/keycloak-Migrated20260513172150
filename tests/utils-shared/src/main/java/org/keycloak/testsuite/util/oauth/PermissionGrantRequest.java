@@ -33,6 +33,7 @@ public class PermissionGrantRequest extends AbstractHttpPostRequest<JWTAuthoriza
     }
 
     public PermissionGrantRequest claimToken(String idToken) {
+        Objects.requireNonNull(idToken, "idToken cannot be null");
         if (StringUtil.isBlank(idToken)) {
             throw new IllegalArgumentException("idToken cannot be blank");
         }

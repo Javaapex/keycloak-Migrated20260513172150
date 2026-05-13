@@ -250,7 +250,7 @@ public abstract class AbstractQuarkusDeployableContainer implements DeployableCo
         String disabledFeatures = Optional.ofNullable(configuration.getDisabledFeatures()).orElse("");
 
         var disabled = ProfileAssume.getDisabledFeatures();
-        // TODO: this is not ideal, we're trying to infer what should be enabled / disabled from what was captured
+
         // as the disabled features. This at least does not understand the profile and may not age well.
         // We should consider a direct mechanism - that is part of the persisted configuration - for toggling each
         // feature

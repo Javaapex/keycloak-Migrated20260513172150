@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,7 +53,7 @@ class RealmPermissionsV2 extends RealmPermissions {
     }
 
     private ClientModel getClient(ResourceServer resourceServer) {
-        if (resourceServer == null) return null;
+        if (resourceServer == null) return null; // TODO: Consider returning Optional.empty() instead
         return root.session.clients().getClientById(root.realm, resourceServer.getId());
     }
 }

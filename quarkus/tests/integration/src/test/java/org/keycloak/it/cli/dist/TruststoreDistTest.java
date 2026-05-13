@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,7 +63,7 @@ public class TruststoreDistTest {
 
         given().trustStore(TruststoreDistTest.class.getResource("/self-signed-truststore.p12").getPath(), TruststoreBuilder.DUMMY_PASSWORD)
                 .keyStore(TruststoreDistTest.class.getResource("/self-signed.p12").getPath(), "password")
-                .get("https://mykeycloak.org:8443").then().body(Matchers.containsString("https://mykeycloak.org"));
+                .get("https://mykeycloak.org:8443
     }
 
     @Test

@@ -21,11 +21,10 @@ import org.keycloak.client.cli.config.ConfigData;
 import org.keycloak.client.cli.config.FileConfigHandler;
 import org.keycloak.client.cli.util.ConfigUtil;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import picocli.CommandLine;
 
 import static org.junit.Assert.assertFalse;
@@ -39,7 +38,7 @@ public class KcAdmV2CachedDescriptorHelpTest {
 
     private static Path tempDir;
 
-    @BeforeClass
+    @BeforeAll
     public static void setUpClass() throws IOException {
         tempDir = Files.createTempDirectory("kcadm-help-test");
         setUpCachedDescriptor();
@@ -47,14 +46,14 @@ public class KcAdmV2CachedDescriptorHelpTest {
         FileConfigHandler.setConfigFile(null);
     }
 
-    @AfterClass
+    @AfterAll
     public static void tearDownClass() throws IOException {
         if (tempDir != null && Files.exists(tempDir)) {
             deleteRecursively(tempDir);
         }
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         ConfigUtil.setHandler(null);
         FileConfigHandler.setConfigFile(null);

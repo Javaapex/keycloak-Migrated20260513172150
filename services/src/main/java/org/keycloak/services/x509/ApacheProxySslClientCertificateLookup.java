@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Analytical Graphics, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,12 +24,12 @@ import org.keycloak.common.util.PemException;
 import org.keycloak.common.util.PemUtils;
 
 /**
- * The provider allows to extract X.509 client certificate forwarded
+ * The provider allows to extract X.509
  * to keycloak configured behind the Apache reverse proxy.
  *
  * @author <a href="mailto:brat000012001@gmail.com">Peter Nalyvayko</a>
  * @version $Revision: 1 $
- * @since 3/29/2017
+ * @since 3/29
  */
 
 public class ApacheProxySslClientCertificateLookup extends AbstractClientCertificateFromHttpHeadersLookup {
@@ -51,7 +51,7 @@ public class ApacheProxySslClientCertificateLookup extends AbstractClientCertifi
     @Override
     protected X509Certificate decodeCertificateFromPem(String pem) throws PemException {
         if (pem == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         if (pem.startsWith(PemUtils.BEGIN_CERT)) {
             pem = removeBeginEnd(pem);

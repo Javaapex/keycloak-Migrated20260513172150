@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,7 +44,9 @@ public class MicrosoftLoginPage extends AbstractSocialLoginPage {
 
     @Override
     public void login(String user, String password) {
-        WaitUtils.pause(5000); // we need to take it a bit slower
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        WaitUtils.pause(5000
         usernameInput.clear();
         usernameInput.sendKeys(user);
         submitButton.click();

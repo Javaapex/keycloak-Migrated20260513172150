@@ -13,6 +13,7 @@ record AggregatedCompatibilityResult(Set<CompatibilityResult> compatibilityResul
     }
 
     public AggregatedCompatibilityResult add(CompatibilityResult a) {
+        Objects.requireNonNull(a, "a cannot be null");
         compatibilityResults.add(a);
         return this;
     }

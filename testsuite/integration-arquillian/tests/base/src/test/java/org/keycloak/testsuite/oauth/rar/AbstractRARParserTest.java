@@ -37,8 +37,7 @@ import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
 import org.keycloak.testsuite.AssertEvents;
 import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
 import org.keycloak.testsuite.util.ClientManager;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -77,7 +76,7 @@ public abstract class AbstractRARParserTest extends AbstractTestRealmKeycloakTes
         userId = adminClient.realm("test").users().search("rar-test", true).get(0).getId();
     }
 
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         ClientManager.realm(adminClient.realm("test")).clientId("test-app").directAccessGrant(true);
         oauth.client("test-app", "password");

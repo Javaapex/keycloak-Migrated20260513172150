@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,7 +42,7 @@ public class Claims extends ArrayList<Claim> {
         try {
             return JsonSerialization.writeValueAsString(this);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -50,7 +50,7 @@ public class Claims extends ArrayList<Claim> {
         try {
             return JsonSerialization.readValue(jsonString, Claims.class);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 }

@@ -9,10 +9,8 @@ import org.keycloak.testsuite.authentication.CustomTestingSamlArtifactResolver;
 import org.keycloak.testsuite.util.ContainerAssume;
 import org.keycloak.testsuite.util.SamlClient;
 import org.keycloak.testsuite.util.SamlClientBuilder;
-
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.util.SamlClient.Binding.POST;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -25,12 +23,12 @@ import static org.hamcrest.Matchers.notNullValue;
 public class ArtifactBindingCustomResolverTest extends ArtifactBindingTest {
 
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void testArtifactBindingLogoutSingleClientCheckArtifact() {}
 
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void testArtifactBindingLoginCheckArtifactWithPost() {}
 

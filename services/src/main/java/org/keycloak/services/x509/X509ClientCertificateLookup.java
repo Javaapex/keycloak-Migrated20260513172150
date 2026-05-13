@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Analytical Graphics, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ import org.keycloak.provider.Provider;
 /**
  * @author <a href="mailto:brat000012001@gmail.com">Peter Nalyvayko</a>
  * @version $Revision: 1 $
- * @since 3/26/2017
+ * @since 3/26
  */
 
 public interface X509ClientCertificateLookup extends Provider {

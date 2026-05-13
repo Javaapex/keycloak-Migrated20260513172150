@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,14 +16,12 @@
  */
 package org.keycloak.crypto.elytron.test;
 
-import javax.crypto.SecretKey;
-import javax.crypto.spec.SecretKeySpec;
+import jakarta.crypto.SecretKey;
+import jakarta.crypto.spec.SecretKeySpec;
 
 import org.keycloak.jose.JWETest;
 import org.keycloak.jose.jwe.JWEConstants;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class ElytronCryptoJWETest extends JWETest {
 
     @Test

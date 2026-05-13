@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,8 @@ public class UpdateLogicFactory {
     KeycloakUpdateJobDependentResource updateJobDependentResource;
 
     public UpdateLogic create(Keycloak keycloak, Context<Keycloak> context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(keycloak, "keycloak cannot be null");
         var strategy = UpdateSpec.getUpdateStrategy(keycloak);
         return switch (strategy) {
             case RECREATE_ON_IMAGE_CHANGE -> new RecreateOnImageChangeUpdateLogic(context, keycloak);

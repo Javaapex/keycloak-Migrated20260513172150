@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,16 +36,19 @@ public class ClientScopeBuilder extends Builder<ClientScopeRepresentation> {
     }
 
     public ClientScopeBuilder name(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         rep.setName(name);
         return this;
     }
 
     public ClientScopeBuilder description(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         rep.setDescription(description);
         return this;
     }
 
     public ClientScopeBuilder protocol(String protocol) {
+        Objects.requireNonNull(protocol, "protocol cannot be null");
         rep.setProtocol(protocol);
         return this;
     }

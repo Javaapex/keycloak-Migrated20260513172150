@@ -74,8 +74,7 @@ import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.util.EntityUtils;
 import org.hamcrest.CoreMatchers;
 import org.hamcrest.Matchers;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static java.util.Arrays.asList;
 
 import static org.keycloak.services.clientregistration.ErrorCodes.INVALID_CLIENT_METADATA;

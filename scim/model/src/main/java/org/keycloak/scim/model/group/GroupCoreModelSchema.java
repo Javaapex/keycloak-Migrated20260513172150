@@ -158,7 +158,11 @@ public final class GroupCoreModelSchema extends AbstractModelSchema<GroupModel, 
     }
 
     @Override
-    public void populate(Group resource, GroupModel model) {
+    public void populate(Group resource, GroupModel model, List<String> requestedAttributes, List<String> excludedAttributes) {
+        Objects.requireNonNull(excludedAttributes, "excludedAttributes cannot be null");
+        Objects.requireNonNull(requestedAttributes, "requestedAttributes cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
+        Objects.requireNonNull(resource, "resource cannot be null");
         super.populate(resource, model);
         setTimestamps(resource, model);
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,6 +30,8 @@ import org.infinispan.protostream.annotations.ProtoTypeId;
 @ProtoTypeId(Marshalling.EMBEDDED_CLIENT_SESSION_KEY)
 @Proto
 public record EmbeddedClientSessionKey(String userSessionId, String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
+        Objects.requireNonNull(userSessionId, "userSessionId cannot be null");
 
     public String toId() {
         return userSessionId + "::" + clientId;

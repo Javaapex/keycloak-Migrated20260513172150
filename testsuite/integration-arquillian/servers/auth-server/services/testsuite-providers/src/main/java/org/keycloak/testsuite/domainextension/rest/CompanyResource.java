@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,6 +63,7 @@ public class CompanyResource {
     @NoCache
     @Consumes(MediaType.APPLICATION_JSON)
     public Response createCompany(CompanyRepresentation rep) {
+        Objects.requireNonNull(rep, "rep cannot be null");
         session.getProvider(ExampleService.class).addCompany(rep);
         return Response.created(session.getContext().getUri().getAbsolutePathBuilder().path(rep.getId()).build()).build();
     }

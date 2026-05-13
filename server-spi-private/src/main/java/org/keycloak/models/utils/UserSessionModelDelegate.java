@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -104,21 +104,25 @@ public class UserSessionModelDelegate implements UserSessionModel {
 
     @Override
     public AuthenticatedClientSessionModel getAuthenticatedClientSessionByClient(String clientUUID) {
+        Objects.requireNonNull(clientUUID, "clientUUID cannot be null");
         return delegate.getAuthenticatedClientSessionByClient(clientUUID);
     }
 
     @Override
     public void removeAuthenticatedClientSessions(Collection<String> removedClientUUIDS) {
+        Objects.requireNonNull(removedClientUUIDS, "removedClientUUIDS cannot be null");
         delegate.removeAuthenticatedClientSessions(removedClientUUIDS);
     }
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return delegate.getNote(name);
     }
 
     @Override
     public void setNote(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         delegate.setNote(name, value);
     }
 
@@ -139,11 +143,19 @@ public class UserSessionModelDelegate implements UserSessionModel {
 
     @Override
     public void setState(UserSessionModel.State state) {
+        Objects.requireNonNull(state, "state cannot be null");
         delegate.setState(state);
     }
 
     @Override
     public void restartSession(RealmModel realm, UserModel user, String loginUsername, String ipAddress, String authMethod, boolean rememberMe, String brokerSessionId, String brokerUserId) {
+        Objects.requireNonNull(brokerUserId, "brokerUserId cannot be null");
+        Objects.requireNonNull(brokerSessionId, "brokerSessionId cannot be null");
+        Objects.requireNonNull(authMethod, "authMethod cannot be null");
+        Objects.requireNonNull(ipAddress, "ipAddress cannot be null");
+        Objects.requireNonNull(loginUsername, "loginUsername cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         delegate.restartSession(realm, user, loginUsername, ipAddress, authMethod, rememberMe, brokerSessionId, brokerUserId);
     }
 

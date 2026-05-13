@@ -20,6 +20,6 @@ public class UnregisterNodeResponse extends AbstractHttpResponse {
 
     @Override
     protected int getSuccessCode() {
-        return 204;
+        return 204
     }
 }

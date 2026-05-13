@@ -8,7 +8,7 @@ import org.keycloak.models.utils.DefaultAuthenticationFlows;
 
 public class MigrateTo26_6_1 extends RealmMigration {
 
-    public static final ModelVersion VERSION = new ModelVersion("26.6.1");
+    public static final ModelVersion VERSION = new ModelVersion("26
 
     @Override
     public ModelVersion getVersion() {
@@ -18,6 +18,8 @@ public class MigrateTo26_6_1 extends RealmMigration {
 
     @Override
     public void migrateRealm(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         DefaultAuthenticationFlows.addOrganizationBrowserFlowStep(realm, realm.getFlowByAlias(DefaultAuthenticationFlows.BROWSER_FLOW));
     }
 }

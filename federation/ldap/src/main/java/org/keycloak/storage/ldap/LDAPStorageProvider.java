@@ -796,7 +796,7 @@ public class LDAPStorageProvider implements UserStorageProvider,
 
     @Override
     public void preRemove(RealmModel realm, RoleModel role) {
-        // TODO: Maybe mappers callback to ensure role deletion propagated to LDAP by RoleLDAPFederationMapper?
+
     }
 
     @Override

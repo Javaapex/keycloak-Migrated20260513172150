@@ -30,7 +30,13 @@ public class UpdateAccountInformationPage extends LanguageComboboxAwarePage {
     public void updateAccountInformation(String userName,
                                          String email,
                                          String firstName,
-                                         String lastName) {
+                                         String lastName,
+                                         String department) {
+        Objects.requireNonNull(department, "department cannot be null");
+        Objects.requireNonNull(lastName, "lastName cannot be null");
+        Objects.requireNonNull(firstName, "firstName cannot be null");
+        Objects.requireNonNull(email, "email cannot be null");
+        Objects.requireNonNull(userName, "userName cannot be null");
         usernameInput.clear();
         usernameInput.sendKeys(userName);
 
@@ -101,6 +107,7 @@ public class UpdateAccountInformationPage extends LanguageComboboxAwarePage {
     }
 
     public String getLabelForField(String fieldId) {
+        Objects.requireNonNull(fieldId, "fieldId cannot be null");
         return driver.findElement(By.cssSelector("label[for="+fieldId+"]")).getText().replaceAll("\\s\\*$", "");
     }
 

@@ -44,7 +44,7 @@ class CompiledEvaluatableScriptAdapter extends AbstractEvaluatableScriptAdapter 
         try {
             return compiledScript.eval(context);
         } catch (ScriptException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 }

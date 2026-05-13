@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import java.net.URI;
  * </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AuthenticationQueryType extends SAML11SubjectQueryAbstractType {
 
@@ -37,6 +37,7 @@ public class SAML11AuthenticationQueryType extends SAML11SubjectQueryAbstractTyp
     }
 
     public void setAuthenticationMethod(URI authenticationMethod) {
+        Objects.requireNonNull(authenticationMethod, "authenticationMethod cannot be null");
         this.authenticationMethod = authenticationMethod;
     }
 }

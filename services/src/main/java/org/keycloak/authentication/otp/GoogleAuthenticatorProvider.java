@@ -7,6 +7,7 @@ public class GoogleAuthenticatorProvider implements OTPApplicationProviderFactor
 
     @Override
     public OTPApplicationProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return this;
     }
 
@@ -22,8 +23,9 @@ public class GoogleAuthenticatorProvider implements OTPApplicationProviderFactor
 
     @Override
     public boolean supports(OTPPolicy policy) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         if (policy.getType().equals("totp")) {
-            return policy.getPeriod() == 30;
+            return policy.getPeriod() == 30
         }
         return true;
     }

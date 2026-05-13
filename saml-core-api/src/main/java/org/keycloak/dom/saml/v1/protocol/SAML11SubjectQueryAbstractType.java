@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import org.keycloak.dom.saml.v1.assertion.SAML11SubjectType;
  * </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11SubjectQueryAbstractType extends SAML11QueryAbstractType {
 
@@ -37,6 +37,7 @@ public class SAML11SubjectQueryAbstractType extends SAML11QueryAbstractType {
     }
 
     public void setSubject(SAML11SubjectType subject) {
+        Objects.requireNonNull(subject, "subject cannot be null");
         this.subject = subject;
     }
 }

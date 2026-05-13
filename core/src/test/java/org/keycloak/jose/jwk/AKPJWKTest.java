@@ -12,11 +12,9 @@ import org.keycloak.crypto.KeyType;
 import org.keycloak.crypto.KeyUse;
 import org.keycloak.rule.CryptoInitRule;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public abstract class AKPJWKTest {
 
     // There is a chance that two keys are generated starting with the same byte, hence generating multiple keys to take the common prefix from all

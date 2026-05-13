@@ -10,9 +10,7 @@ import java.util.Properties;
 
 import org.keycloak.models.RealmModel;
 import org.keycloak.models.utils.RealmModelDelegate;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;

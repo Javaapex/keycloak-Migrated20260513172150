@@ -15,6 +15,7 @@ public class JBossContainerLogConsumer implements Consumer<OutputFrame> {
 
     @Override
     public void accept(OutputFrame outputFrame) {
+        Objects.requireNonNull(outputFrame, "outputFrame cannot be null");
         OutputFrame.OutputType type = outputFrame.getType();
         switch (type) {
             case STDOUT:

@@ -45,7 +45,7 @@ public class GuideBuilder {
                   .filter(p -> p.getFileName().toString().endsWith(".adoc"))
                   .toList();
         } catch (IOException e) {
-            throw new RuntimeException("Failed to discover templates in " + srcDir, e);
+            throw new RuntimeException
         }
 
         for (Path path : templatePaths) {

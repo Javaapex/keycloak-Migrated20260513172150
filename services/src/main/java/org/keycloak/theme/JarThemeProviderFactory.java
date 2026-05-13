@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,11 +35,13 @@ public class JarThemeProviderFactory extends ClasspathThemeProviderFactory {
 
     @Override
     public ThemeProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return new ClasspathThemeProvider(themes);
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         try {
             ClassLoader classLoader = getClass().getClassLoader();
             Enumeration<URL> resources = classLoader.getResources(KEYCLOAK_THEMES_JSON);
@@ -47,7 +49,7 @@ public class JarThemeProviderFactory extends ClasspathThemeProviderFactory {
                 loadThemes(classLoader, resources.nextElement().openStream());
             }
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load themes", e);
+            throw new RuntimeException
         }
     }
 

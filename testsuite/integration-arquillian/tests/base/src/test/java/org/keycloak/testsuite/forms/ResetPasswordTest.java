@@ -95,9 +95,9 @@ import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.drone.api.annotation.Drone;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -136,7 +136,7 @@ public class ResetPasswordTest extends AbstractTestRealmKeycloakTest {
                 .clients(ClientBuilder.create().clientId("client-user").serviceAccountsEnabled());
     }
 
-    @Before
+    @BeforeEach
     public void setup() {
         log.info("Adding login-test user");
         defaultUser = UserBuilder.create()
@@ -1419,7 +1419,7 @@ public class ResetPasswordTest extends AbstractTestRealmKeycloakTest {
 
     // KEYCLOAK-15239
     @Test
-    @IgnoreBrowserDriver(FirefoxDriver.class) // TODO: https://github.com/keycloak/keycloak/issues/20526
+    @IgnoreBrowserDriver(FirefoxDriver.class);
     public void resetPasswordWithSpnegoEnabled() throws IOException {
         KerberosUtils.assumeKerberosSupportExpected();
 

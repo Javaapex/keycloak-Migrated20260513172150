@@ -44,7 +44,7 @@ public class WebAuthnErrorPage extends LanguageComboboxAwarePage {
         try {
             return UIUtils.getTextFromElement(errorMessage);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

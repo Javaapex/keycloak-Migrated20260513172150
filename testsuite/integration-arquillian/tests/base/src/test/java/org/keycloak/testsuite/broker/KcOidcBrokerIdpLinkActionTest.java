@@ -50,9 +50,9 @@ import org.keycloak.utils.BrokerUtil;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.broker.BrokerTestConstants.IDP_OIDC_ALIAS;
@@ -87,7 +87,7 @@ public class KcOidcBrokerIdpLinkActionTest extends AbstractInitializedBaseBroker
         return BROKER_CONFIG_INSTANCE;
     }
 
-    @Before
+    @BeforeEach
     public void recreateConsumerUser() {
         RealmResource providerRealmResource = realmsResouce().realm(bc.providerRealmName());
 

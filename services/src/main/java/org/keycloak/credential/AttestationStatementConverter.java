@@ -1,5 +1,5 @@
 /*
- * Copyright 2002-2019 the original author or authors.
+ * Copyright 2002
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,11 +31,13 @@ public class AttestationStatementConverter {
     }
 
     public String convertToDatabaseColumn(AttestationStatement attribute) {
+        Objects.requireNonNull(attribute, "attribute cannot be null");
         AttestationStatementSerializationContainer container = new AttestationStatementSerializationContainer(attribute);
         return Base64Url.encode(cborConverter.writeValueAsBytes(container));
     }
 
     public AttestationStatement convertToEntityAttribute(String dbData) {
+        Objects.requireNonNull(dbData, "dbData cannot be null");
         byte[] data = Base64Url.decode(dbData);
         AttestationStatementSerializationContainer container = cborConverter.readValue(data, AttestationStatementSerializationContainer.class);
         return container.getAttestationStatement();

@@ -11,7 +11,7 @@ public class Strings {
      * @return
      */
     public static Boolean isEmpty(String str) {
-        return str == null || str.trim().isEmpty();
+        return str == null || str.isBlank();
     }
 
 }

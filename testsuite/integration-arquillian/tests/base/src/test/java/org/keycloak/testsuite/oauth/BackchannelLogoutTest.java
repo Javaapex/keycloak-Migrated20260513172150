@@ -42,9 +42,9 @@ import org.keycloak.testsuite.util.oauth.OAuthClient;
 import org.keycloak.util.JsonSerialization;
 
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -86,7 +86,7 @@ public class BackchannelLogoutTest extends AbstractNestedBrokerTest {
         return OidcBackchannelLogoutBrokerConfiguration.INSTANCE;
     }
 
-    @Before
+    @BeforeEach
     public void createProviderRealmUser() {
         log.debug("creating user for realm " + nbc.providerRealmName());
 
@@ -104,7 +104,7 @@ public class BackchannelLogoutTest extends AbstractNestedBrokerTest {
         resetUserPassword(realmResource.users().get(userIdProviderRealm), nbc.getUserPassword(), false);
     }
 
-    @Before
+    @BeforeEach
     public void addIdentityProviders() {
         log.debug("adding identity provider to realm " + nbc.consumerRealmName());
         RealmResource realm = adminClient.realm(nbc.consumerRealmName());
@@ -115,7 +115,7 @@ public class BackchannelLogoutTest extends AbstractNestedBrokerTest {
         realm.identityProviders().create(nbc.setUpConsumerIdentityProvider()).close();
     }
 
-    @Before
+    @BeforeEach
     public void addClients() {
         addClientsToProviderAndConsumer();
         fetchConsumerRealmDetails();
@@ -133,7 +133,7 @@ public class BackchannelLogoutTest extends AbstractNestedBrokerTest {
                         .getId();
     }
 
-    @Before
+    @BeforeEach
     public void createNewRsaKeyForProviderRealm() {
         providerRealmManager = RealmManager.realm(adminClient.realm(nbc.providerRealmName()));
         providerId = providerRealmManager.generateNewRsaKey(KEY_PAIR, "rsa-test-2");

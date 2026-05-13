@@ -69,9 +69,9 @@ import org.keycloak.util.BasicAuthHelper;
 import org.keycloak.util.TokenUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static java.util.Calendar.DAY_OF_WEEK;
@@ -118,7 +118,7 @@ public class ClientStorageTest extends AbstractTestRealmKeycloakTest {
         return id;
     }
 
-    @Before
+    @BeforeEach
     public void addProvidersBeforeTest() throws URISyntaxException, IOException {
         ComponentRepresentation provider = new ComponentRepresentation();
         provider.setName("client-storage-hardcoded");
@@ -134,7 +134,7 @@ public class ClientStorageTest extends AbstractTestRealmKeycloakTest {
 
     protected String userId;
 
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         userId = findUserByUsername(adminClient.realm("test"), "test-user@localhost").getId();
         oauth.client("hardcoded-client");

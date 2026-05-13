@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,6 +49,7 @@ public class BrowserDriverIgnoreDecider implements TestExecutionDecider {
 
     @Override
     public ExecutionDecision decide(Method method) {
+        Objects.requireNonNull(method, "method cannot be null");
         if (isAnnotationPresent(method)) {
             return decideIgnoring(method);
         } else { //class

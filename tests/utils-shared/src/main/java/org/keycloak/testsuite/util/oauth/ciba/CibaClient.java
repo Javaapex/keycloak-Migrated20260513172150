@@ -20,6 +20,7 @@ public class CibaClient {
     }
 
     public BackchannelAuthenticationRequest backchannelAuthenticationRequest(String userid) {
+        Objects.requireNonNull(userid, "userid cannot be null");
         return new BackchannelAuthenticationRequest(userid, client);
     }
 
@@ -28,6 +29,7 @@ public class CibaClient {
     }
 
     public BackchannelAuthenticationTokenRequest backchannelAuthenticationTokenRequest(String authReqId) {
+        Objects.requireNonNull(authReqId, "authReqId cannot be null");
         return new BackchannelAuthenticationTokenRequest(authReqId, client);
     }
 

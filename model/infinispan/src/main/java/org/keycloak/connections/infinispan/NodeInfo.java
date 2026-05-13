@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,6 +27,7 @@ import org.infinispan.remoting.transport.Transport;
 import static org.keycloak.connections.infinispan.InfinispanConnectionProvider.NODE_PREFIX;
 
 public record NodeInfo(String nodeName, String siteName) {
+        Objects.requireNonNull(siteName, "siteName cannot be null");
 
     public NodeInfo {
         Objects.requireNonNull(nodeName);
@@ -44,7 +45,7 @@ public record NodeInfo(String nodeName, String siteName) {
         var transport = GlobalComponentRegistry.componentOf(cacheManager, Transport.class);
         // if we have a cluster, use the node name from JGroups; otherwise generate a random name.
         nodeName = transport == null ?
-                NODE_PREFIX + ThreadLocalRandom.current().nextInt(1000000) :
+                NODE_PREFIX + ThreadLocalRandom.current().nextInt(1000000
                 transport.localNodeName();
         return new NodeInfo(nodeName, transportConfig.siteId());
     }

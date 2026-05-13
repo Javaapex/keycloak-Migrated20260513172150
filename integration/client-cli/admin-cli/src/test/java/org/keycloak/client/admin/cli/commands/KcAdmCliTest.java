@@ -4,8 +4,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintWriter;
 
 import org.keycloak.client.cli.common.Globals;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import picocli.CommandLine;
 
 import static org.junit.Assert.assertEquals;

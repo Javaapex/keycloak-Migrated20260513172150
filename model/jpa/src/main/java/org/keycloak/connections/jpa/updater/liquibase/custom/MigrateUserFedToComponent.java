@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,7 +47,7 @@ public class MigrateUserFedToComponent extends AbstractUserFedToComponent {
         try {
             convertFedProviderToComponent(id, null);
         } catch (CustomChangeException ex) {
-            throw new RuntimeException(ex);
+            throw new RuntimeException
         }
     }
 }

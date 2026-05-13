@@ -61,7 +61,7 @@ import org.keycloak.testsuite.util.WaitUtils;
 import org.awaitility.Awaitility;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 

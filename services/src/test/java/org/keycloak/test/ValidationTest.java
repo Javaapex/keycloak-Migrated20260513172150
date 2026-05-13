@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,10 +18,8 @@
 package org.keycloak.test;
 
 import org.keycloak.services.validation.Validation;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -30,7 +28,7 @@ public class ValidationTest {
     @Test
     public void testEmailValidation() {
         Assert.assertTrue(Validation.isEmailValid("abc@abc.cz"));
-        Assert.assertTrue(Validation.isEmailValid("435@coco.foo.cz"));
+        Assert.assertTrue(Validation.isEmailValid("435
         Assert.assertTrue(Validation.isEmailValid("A@something"));
         Assert.assertTrue(Validation.isEmailValid("A@some-thing.foo"));
         Assert.assertTrue(Validation.isEmailValid("1@A"));

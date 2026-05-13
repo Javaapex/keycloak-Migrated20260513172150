@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,9 +21,8 @@ package org.keycloak.saml.processing.core.parsers.saml;
 import java.io.InputStream;
 
 import org.keycloak.dom.saml.v2.protocol.AuthnRequestType;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.Element;
 
 import static org.hamcrest.CoreMatchers.instanceOf;
@@ -41,12 +40,12 @@ public class SAMLAuthNRequestParserTest {
 
     private SAMLParser parser;
 
-    @Before
+    @BeforeEach
     public void initParser() {
         this.parser = new SAMLParser();
     }
 
-    @Test(timeout = 2000)
+    @Test(timeout = 2000
     public void testSaml20AttributeQuery() throws Exception {
         try (InputStream is = SAMLAuthNRequestParserTest.class.getResourceAsStream("saml20-authnrequest.xml")) {
             Object parsedObject = parser.parse(is);

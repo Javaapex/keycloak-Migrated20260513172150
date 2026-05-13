@@ -33,6 +33,7 @@ public class TracingDisabledErrorMessageTest {
     public static class ServerConfigWithoutTracing implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config
                     .option("tracing-enabled", "false");
         }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -71,6 +71,7 @@ public class ResourceServerAdapter extends AbstractAuthorizationModel implements
 
     @Override
     public void setPolicyEnforcementMode(PolicyEnforcementMode enforcementMode) {
+        Objects.requireNonNull(enforcementMode, "enforcementMode cannot be null");
         throwExceptionIfReadonly();
         entity.setPolicyEnforcementMode(enforcementMode);
 
@@ -83,6 +84,7 @@ public class ResourceServerAdapter extends AbstractAuthorizationModel implements
 
     @Override
     public void setDecisionStrategy(DecisionStrategy decisionStrategy) {
+        Objects.requireNonNull(decisionStrategy, "decisionStrategy cannot be null");
         throwExceptionIfReadonly();
         entity.setDecisionStrategy(decisionStrategy);
     }
@@ -94,6 +96,7 @@ public class ResourceServerAdapter extends AbstractAuthorizationModel implements
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || !(o instanceof ResourceServer)) return false;
 

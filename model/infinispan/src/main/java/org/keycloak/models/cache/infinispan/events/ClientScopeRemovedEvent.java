@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,6 +39,8 @@ public class ClientScopeRemovedEvent extends BaseClientScopeEvent {
 
     @Override
     public void addInvalidations(RealmCacheManager realmCache, Set<String> invalidations) {
+        Objects.requireNonNull(invalidations, "invalidations cannot be null");
+        Objects.requireNonNull(realmCache, "realmCache cannot be null");
         realmCache.clientScopeRemoval(realmId, invalidations);
     }
 }

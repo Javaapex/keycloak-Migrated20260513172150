@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,19 +46,23 @@ public class GroupStorageManager extends AbstractStorageManager<GroupStorageProv
 
     @Override
     public GroupModel getGroupById(RealmModel realm, String id) {
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         StorageId storageId = new StorageId(id);
         if (storageId.getProviderId() == null) {
             return localStorage().getGroupById(realm, id);
         }
 
         GroupLookupProvider provider = getStorageProviderInstance(realm, storageId.getProviderId(), GroupLookupProvider.class);
-        if (provider == null) return null;
+        if (provider == null) return null; // TODO: Consider returning Optional.empty() instead
 
         return provider.getGroupById(realm, id);
     }
 
     @Override
     public GroupModel getGroupByName(RealmModel realm, GroupModel parent, String name) {
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(parent, "parent cannot be null");
         return localStorage().getGroupByName(realm, parent, name);
     }
 
@@ -75,7 +79,7 @@ public class GroupStorageManager extends AbstractStorageManager<GroupStorageProv
      * Obtaining groups from an external client storage is time-bounded. In case the external group storage
      * isn't available at least groups from a local storage are returned. For this purpose
      * the {@link org.keycloak.services.DefaultKeycloakSessionFactory#getClientStorageProviderTimeout()} property is used.
-     * Default value is 3000 milliseconds and it's configurable.
+     * Default value is 3000
      * See {@link org.keycloak.services.DefaultKeycloakSessionFactory} for details.
      *
      */
@@ -102,11 +106,13 @@ public class GroupStorageManager extends AbstractStorageManager<GroupStorageProv
 
     @Override
     public Long getGroupsCount(RealmModel realm, Boolean onlyTopGroups) {
+        Objects.requireNonNull(onlyTopGroups, "onlyTopGroups cannot be null");
         return localStorage().getGroupsCount(realm, onlyTopGroups);
     }
 
     @Override
     public Long getGroupsCountByNameContaining(RealmModel realm, String search) {
+        Objects.requireNonNull(search, "search cannot be null");
         return localStorage().getGroupsCountByNameContaining(realm, search);
     }
 
@@ -122,11 +128,14 @@ public class GroupStorageManager extends AbstractStorageManager<GroupStorageProv
 
     @Override
     public GroupModel createGroup(RealmModel realm, String id, Type type, String name, GroupModel toParent) {
+        Objects.requireNonNull(toParent, "toParent cannot be null");
+        Objects.requireNonNull(type, "type cannot be null");
         return localStorage().createGroup(realm, id, type, name, toParent);
     }
 
     @Override
     public boolean removeGroup(RealmModel realm, GroupModel group) {
+        Objects.requireNonNull(group, "group cannot be null");
         return localStorage().removeGroup(realm, group);
     }
 
@@ -137,6 +146,7 @@ public class GroupStorageManager extends AbstractStorageManager<GroupStorageProv
 
     @Override
     public void addTopLevelGroup(RealmModel realm, GroupModel subGroup) {
+        Objects.requireNonNull(subGroup, "subGroup cannot be null");
         localStorage().addTopLevelGroup(realm, subGroup);
     }
 

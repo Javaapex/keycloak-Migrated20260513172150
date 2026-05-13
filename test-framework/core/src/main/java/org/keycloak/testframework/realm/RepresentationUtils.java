@@ -12,7 +12,7 @@ public class RepresentationUtils {
             byte[] bytes = objectMapper.writeValueAsBytes(t);
             return (T) objectMapper.readValue(bytes, t.getClass());
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

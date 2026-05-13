@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,9 +18,7 @@
 package org.keycloak.protocol.oid4vc.issuance;
 
 import java.time.Instant;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertFalse;
@@ -33,7 +31,7 @@ public class TimeClaimNormalizerTest {
 
     @Test
     public void offStrategy_keepsOriginal() {
-        Instant orig = Instant.parse("2025-01-02T03:04:05Z");
+        Instant orig = Instant.parse("2025-01
         TimeClaimNormalizer n = new TimeClaimNormalizer(TimeClaimNormalizer.Strategy.OFF, 0, TimeClaimNormalizer.RoundUnit.DAY);
         assertThat(n.normalize(orig), is(orig));
     }

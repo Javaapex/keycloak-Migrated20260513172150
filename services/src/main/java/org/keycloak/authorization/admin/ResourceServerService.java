@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -77,7 +77,7 @@ public class ResourceServerService {
         UserModel serviceAccount = this.session.users().getServiceAccount(client);
 
         if (serviceAccount == null) {
-            throw new RuntimeException("Client does not have a service account.");
+            throw new RuntimeException
         }
 
         if (this.resourceServer == null) {
@@ -91,8 +91,9 @@ public class ResourceServerService {
     @PUT
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    @APIResponse(responseCode = "204", description = "No Content")
+    @APIResponse(responseCode = "204
     public Response update(ResourceServerRepresentation server) {
+        Objects.requireNonNull(server, "server cannot be null");
         AdminPermissionsSchema.SCHEMA.throwExceptionIfAdminPermissionClient(session, client.getId());
 
         this.auth.realm().requireManageAuthorization(resourceServer);
@@ -134,6 +135,7 @@ public class ResourceServerService {
     @Consumes(MediaType.APPLICATION_JSON)
     @APIResponse(responseCode = "204", description = "No Content")
     public Response importSettings(ResourceServerRepresentation rep) {
+        Objects.requireNonNull(rep, "rep cannot be null");
         AdminPermissionsSchema.SCHEMA.throwExceptionIfAdminPermissionClient(session, client.getId());
         this.auth.realm().requireManageAuthorization(resourceServer);
 

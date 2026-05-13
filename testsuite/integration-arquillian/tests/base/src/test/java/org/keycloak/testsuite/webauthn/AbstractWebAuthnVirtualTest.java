@@ -64,8 +64,8 @@ import org.keycloak.testsuite.webauthn.updaters.WebAuthnRealmAttributeUpdater;
 import org.keycloak.testsuite.webauthn.utils.WebAuthnRealmData;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -134,7 +134,7 @@ public abstract class AbstractWebAuthnVirtualTest extends AbstractChangeImported
 
     private VirtualAuthenticatorManager virtualAuthenticatorManager;
 
-    @Before
+    @BeforeEach
     @Override
     public void setUpVirtualAuthenticator() {
         if (!isDriverFirefox(driver)) {
@@ -143,7 +143,7 @@ public abstract class AbstractWebAuthnVirtualTest extends AbstractChangeImported
         clearEventQueue();
     }
 
-    @After
+    @AfterEach
     @Override
     public void removeVirtualAuthenticator() {
         if (!isDriverFirefox(driver)) {

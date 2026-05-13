@@ -55,7 +55,7 @@ public interface InterfaceIdentityProviderStoreTokenV1Test extends InterfaceIden
 
         //user without the role tries to read the stored token
         AbstractHttpResponse externalTokens = doFetchExternalIdpToken(internalTokens.getAccessToken());
-        Assertions.assertEquals(403, externalTokens.getStatusCode());
+        Assertions.assertEquals(403
 
         AccountHelper.logout(realm.admin(), "testuser");
 
@@ -75,7 +75,7 @@ public interface InterfaceIdentityProviderStoreTokenV1Test extends InterfaceIden
         Assertions.assertTrue(internalTokens.isSuccess());
 
         externalTokens = doFetchExternalIdpToken(internalTokens.getAccessToken());
-        Assertions.assertEquals(200, externalTokens.getStatusCode());
+        Assertions.assertEquals(200
         checkSuccessfulTokenResponse(externalTokens);
     }
 }

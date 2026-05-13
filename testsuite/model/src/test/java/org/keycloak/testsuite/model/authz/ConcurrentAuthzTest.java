@@ -41,10 +41,8 @@ import org.keycloak.representations.idm.authorization.UmaPermissionRepresentatio
 import org.keycloak.representations.idm.authorization.UserPolicyRepresentation;
 import org.keycloak.testsuite.model.KeycloakModelTest;
 import org.keycloak.testsuite.model.RequireProvider;
-
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -138,7 +136,7 @@ public class ConcurrentAuthzTest extends KeycloakModelTest {
     }
 
     @Test
-    @Ignore // This is ignored due to intermittent failure, see https://github.com/keycloak/keycloak/issues/14917
+    @Disabled // This is ignored due to intermittent failure, see https://github.com/keycloak/keycloak/issues/14917
     public void testStaleCacheConcurrent() {
         String permissionId = withRealm(realmId, (session, realm) -> {
             AuthorizationProvider authorization = session.getProvider(AuthorizationProvider.class);

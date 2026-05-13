@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,8 @@ public class RemoveKeyConsumer<K, V> implements BiConsumer<Cache<K, V>, K> {
 
     @Override
     public void accept(Cache<K, V> cache, K key) {
+        Objects.requireNonNull(key, "key cannot be null");
+        Objects.requireNonNull(cache, "cache cannot be null");
         cache.getAdvancedCache()
                 .withFlags(Flag.ZERO_LOCK_ACQUISITION_TIMEOUT, Flag.FAIL_SILENTLY, Flag.IGNORE_RETURN_VALUES)
                 .remove(key);

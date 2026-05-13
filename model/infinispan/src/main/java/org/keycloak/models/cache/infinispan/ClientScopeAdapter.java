@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -91,12 +91,14 @@ public class ClientScopeAdapter implements ClientScopeModel {
 
     @Override
     public ProtocolMapperModel addProtocolMapper(ProtocolMapperModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         getDelegateForUpdate();
         return updated.addProtocolMapper(model);
     }
 
     @Override
     public void removeProtocolMapper(ProtocolMapperModel mapping) {
+        Objects.requireNonNull(mapping, "mapping cannot be null");
         getDelegateForUpdate();
         updated.removeProtocolMapper(mapping);
 
@@ -111,6 +113,7 @@ public class ClientScopeAdapter implements ClientScopeModel {
 
     @Override
     public ProtocolMapperModel getProtocolMapperById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return cached.getProtocolMapperById(cacheSession.session, modelSupplier, id);
     }
 
@@ -121,6 +124,8 @@ public class ClientScopeAdapter implements ClientScopeModel {
 
     @Override
     public ProtocolMapperModel getProtocolMapperByName(String protocol, String name) {
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(protocol, "protocol cannot be null");
         return cached.getProtocolMapperByName(cacheSession.session, modelSupplier, protocol, name);
     }
 
@@ -144,6 +149,7 @@ public class ClientScopeAdapter implements ClientScopeModel {
 
     @Override
     public void setDescription(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         getDelegateForUpdate();
         updated.setDescription(description);
     }
@@ -169,6 +175,7 @@ public class ClientScopeAdapter implements ClientScopeModel {
 
     @Override
     public void addScopeMapping(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         getDelegateForUpdate();
         updated.addScopeMapping(role);
     }
@@ -202,6 +209,7 @@ public class ClientScopeAdapter implements ClientScopeModel {
 
     @Override
     public void setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         getDelegateForUpdate();
         updated.setAttribute(name, value);
 
@@ -234,6 +242,7 @@ public class ClientScopeAdapter implements ClientScopeModel {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof ClientScopeModel)) return false;
 

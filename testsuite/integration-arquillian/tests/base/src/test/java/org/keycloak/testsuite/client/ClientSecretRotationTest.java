@@ -57,10 +57,9 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jboss.logging.Logger;
 import org.jetbrains.annotations.NotNull;
-import org.junit.After;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -109,7 +108,7 @@ public class ClientSecretRotationTest extends AbstractRestServiceTest {
     @Rule
     public AssertEvents events = new AssertEvents(this);
 
-    @After
+    @AfterEach
     public void after() {
         try {
             revertToBuiltinProfiles();

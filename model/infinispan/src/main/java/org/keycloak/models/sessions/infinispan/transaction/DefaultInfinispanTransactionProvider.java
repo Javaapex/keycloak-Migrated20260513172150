@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -88,9 +88,9 @@ public class DefaultInfinispanTransactionProvider extends AbstractKeycloakTransa
         Retry.executeWithBackoff(
                 iteration -> KeycloakModelUtils.runJobInTransaction(session.getKeycloakSessionFactory(), databaseWrites),
                 (iteration, t) -> {
-                    if (iteration > 20) {
+                    if (iteration > 20
                         // never retry more than 20 times
-                        throw new RuntimeException("Maximum number of retries reached", t);
+                        throw new RuntimeException
                     }
                 }, PersistentSessionsWorker.UPDATE_TIMEOUT, PersistentSessionsWorker.UPDATE_BASE_INTERVAL_MILLIS);
     }
@@ -104,11 +104,13 @@ public class DefaultInfinispanTransactionProvider extends AbstractKeycloakTransa
 
         @Override
         public void run(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
             databaseUpdateList.forEach(update -> update.write(session));
         }
 
         @Override
         public void accept(DatabaseUpdate databaseUpdate) {
+        Objects.requireNonNull(databaseUpdate, "databaseUpdate cannot be null");
             databaseUpdateList.add(databaseUpdate);
         }
 

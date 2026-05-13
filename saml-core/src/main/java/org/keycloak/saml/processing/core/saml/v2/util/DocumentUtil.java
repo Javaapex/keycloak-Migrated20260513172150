@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,10 +17,10 @@
 package org.keycloak.saml.processing.core.saml.v2.util;
 
 /**
- * PLINK-158: Maintain backward compatibility
+ * PLINK-158
  *
  * @author Anil Saldhana
- * @since June 20, 2013
+ * @since June 20
  */
 public class DocumentUtil extends org.keycloak.saml.common.util.DocumentUtil {
 

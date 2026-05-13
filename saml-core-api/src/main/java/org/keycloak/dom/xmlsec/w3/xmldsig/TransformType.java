@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="TransformType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;choice maxOccurs="unbounded" minOccurs="0">
  *         &lt;any/>
  *         &lt;element name="XPath" type="{http://www.w3.org/2001/XMLSchema}string"/>
@@ -52,6 +52,7 @@ public class TransformType {
     }
 
     public void addTransform(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         this.content.add(obj);
     }
 

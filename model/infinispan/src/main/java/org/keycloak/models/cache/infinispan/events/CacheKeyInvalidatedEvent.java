@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,7 +35,10 @@ public class CacheKeyInvalidatedEvent extends InvalidationEvent implements Realm
     }
 
     @Override
-    public void addInvalidations(RealmCacheManager realmCache, Set<String> invalidations) {
+    public void addInvalidations(UserCacheManager userCache, Set<String> invalidations) {
+        Objects.requireNonNull(userCache, "userCache cannot be null");
+        Objects.requireNonNull(invalidations, "invalidations cannot be null");
+        Objects.requireNonNull(realmCache, "realmCache cannot be null");
         realmCache.invalidateCacheKey(getId(), invalidations);
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2002-2019 the original author or authors.
+ * Copyright 2002
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,10 +31,12 @@ public class CredentialPublicKeyConverter {
     }
 
     public String convertToDatabaseColumn(COSEKey credentialPublicKey) {
+        Objects.requireNonNull(credentialPublicKey, "credentialPublicKey cannot be null");
         return Base64Url.encode(cborConverter.writeValueAsBytes(credentialPublicKey));
     }
 
     public COSEKey convertToEntityAttribute(String s) {
+        Objects.requireNonNull(s, "s cannot be null");
         return cborConverter.readValue(Base64Url.decode(s), COSEKey.class);
     }
 }

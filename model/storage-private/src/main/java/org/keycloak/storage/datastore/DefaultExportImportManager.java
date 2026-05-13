@@ -160,7 +160,7 @@ public class DefaultExportImportManager implements ExportImportManager {
 
         @Override
         public void accept(KeycloakSession session) {
-            // TODO: determine what a good number is here
+
             // There actually doesn't seem to be much difference with setting this
             // higher - the important part is to clear the contexts - which could be even more optimal
             // as detaching just users and their children

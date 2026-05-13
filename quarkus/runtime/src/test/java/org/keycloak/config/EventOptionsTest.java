@@ -21,9 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.keycloak.events.EventType;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.fail;
 
 public class EventOptionsTest {

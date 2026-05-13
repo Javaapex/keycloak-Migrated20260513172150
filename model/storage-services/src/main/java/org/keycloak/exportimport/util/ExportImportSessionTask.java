@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,7 +38,9 @@ public abstract class ExportImportSessionTask {
         NORMAL
     }
 
-    public void runTask(KeycloakSessionFactory factory) {
+    public void runTask(KeycloakSessionFactory factory, Mode mode) {
+        Objects.requireNonNull(mode, "mode cannot be null");
+        Objects.requireNonNull(factory, "factory cannot be null");
         runTask(factory, Mode.NORMAL);
     }
 
@@ -57,7 +59,7 @@ public abstract class ExportImportSessionTask {
             try {
                 runExportImportTask(session);
             } catch (IOException ioe) {
-                throw new RuntimeException("Error during export/import: " + ioe.getMessage(), ioe);
+                throw new RuntimeException
             }
         };
         if (mode == Mode.BATCHED) {

@@ -58,8 +58,8 @@ import com.google.common.collect.Lists;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.broker.BrokerTestConstants.IDP_OIDC_ALIAS;
@@ -90,7 +90,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         return BROKER_CONFIG_INSTANCE;
     }
 
-    @Before
+    @BeforeEach
     public void setUpTotp() {
         totp = new TimeBasedOTP();
     }

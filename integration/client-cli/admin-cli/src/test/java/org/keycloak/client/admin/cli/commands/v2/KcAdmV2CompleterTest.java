@@ -5,9 +5,7 @@ import java.io.StringWriter;
 import java.util.List;
 
 import org.keycloak.client.admin.cli.v2.KcAdmV2Completer;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 

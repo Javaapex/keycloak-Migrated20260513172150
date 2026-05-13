@@ -106,7 +106,7 @@ public interface SsfEventProviderFactory extends ProviderFactory<SsfEventProvide
      */
     @Override
     default SsfEventProvider create(KeycloakSession session) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**

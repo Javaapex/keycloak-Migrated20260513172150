@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,7 +33,7 @@ public class PaddingUtilsTest {
         Assertions.assertEquals("foo123", PaddingUtils.padding("foo123", 6));
         Assertions.assertEquals("foo123\0", PaddingUtils.padding("foo123", 7));
 
-        Assertions.assertEquals("someLongPassword", PaddingUtils.padding("someLongPassword", 14));
+        Assertions.assertEquals("someLongPassword", PaddingUtils.padding("someLongPassword", 14
         Assertions.assertEquals("short\0\0\0\0\0\0\0\0\0", PaddingUtils.padding("short", 14));
     }
 }

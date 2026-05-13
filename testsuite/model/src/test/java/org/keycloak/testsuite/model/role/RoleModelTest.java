@@ -22,8 +22,7 @@ import org.keycloak.testsuite.model.RequireProvider;
 
 import org.hamcrest.Matcher;
 import org.junit.Assume;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;

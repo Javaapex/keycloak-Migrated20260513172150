@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -116,7 +116,7 @@ public abstract class AbstractResourceService {
 
         public Collection<Permission> getPermissions() {
             if (permissions == null) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
             return permissions.values();
         }
@@ -128,6 +128,8 @@ public abstract class AbstractResourceService {
         }
 
         public void addPermission(String requester, Permission permission) {
+        Objects.requireNonNull(permission, "permission cannot be null");
+        Objects.requireNonNull(requester, "requester cannot be null");
             if (permissions == null) {
                 permissions = new HashMap<>();
             }
@@ -136,7 +138,7 @@ public abstract class AbstractResourceService {
 
         public Permission getPermission(String requester) {
             if (permissions == null) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
             return permissions.get(requester);
         }
@@ -175,6 +177,7 @@ public abstract class AbstractResourceService {
         }
 
         public void addScope(String... scope) {
+        Objects.requireNonNull(scope, "scope cannot be null");
             if (scopes == null) {
                 scopes = new ArrayList<>();
             }

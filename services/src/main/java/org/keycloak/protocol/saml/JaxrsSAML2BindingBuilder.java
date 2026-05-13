@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -91,7 +91,7 @@ public class JaxrsSAML2BindingBuilder extends BaseSAML2BindingBuilder<JaxrsSAML2
             logger.tracef("redirect-binding uri: %s", uri);
             CacheControl cacheControl = new CacheControl();
             cacheControl.setNoCache(true);
-            return Response.status(302).location(uri)
+            return Response.status(302
                     .header("Pragma", "no-cache")
                     .header("Cache-Control", "no-cache, no-store").build();
         }
@@ -109,7 +109,7 @@ public class JaxrsSAML2BindingBuilder extends BaseSAML2BindingBuilder<JaxrsSAML2
                 messageBuilder.addToBody(document);
                 return messageBuilder.build();
             } catch (Exception e) {
-                throw new RuntimeException("Error while creating SAML response.", e);
+                throw new RuntimeException
             }
         }
     }

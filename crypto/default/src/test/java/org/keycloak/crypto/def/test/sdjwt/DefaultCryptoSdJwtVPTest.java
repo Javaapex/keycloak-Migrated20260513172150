@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,8 +20,7 @@ import org.keycloak.common.util.Environment;
 import org.keycloak.sdjwt.sdjwtvp.SdJwtVPTest;
 
 import org.junit.Assume;
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * Test with default security provider and non-fips bouncycastle
  *
@@ -29,7 +28,7 @@ import org.junit.Before;
  */
 public class DefaultCryptoSdJwtVPTest extends SdJwtVPTest {
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is not in FIPS mode
         Assume.assumeFalse("Java is in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());

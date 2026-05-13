@@ -51,7 +51,7 @@ class EscapeErrorPageTest {
 
     @Test
     void hexEscape() {
-        checkMessage("&#x3C;img src&#61;something&#x2F;&#x3E;", "");
+        checkMessage("&#x3C;img src&#61
     }
 
     @Test

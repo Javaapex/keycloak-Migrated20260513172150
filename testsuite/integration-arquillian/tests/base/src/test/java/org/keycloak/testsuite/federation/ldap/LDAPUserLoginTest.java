@@ -47,7 +47,7 @@ import org.jboss.arquillian.graphene.page.Page;
 import org.junit.Assume;
 import org.junit.FixMethodOrder;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.rules.ExternalResource;
 import org.junit.runners.MethodSorters;
@@ -136,7 +136,7 @@ public class LDAPUserLoginTest extends AbstractLDAPTest {
             Assume.assumeFalse("Work around JDK-8214440",
                  ex.getCause() instanceof ModelException
               && ex.getCause().getCause() instanceof ModelException
-              && ex.getCause().getCause().getCause() instanceof javax.naming.AuthenticationException
+              && ex.getCause().getCause().getCause() instanceof jakarta.naming.AuthenticationException
               && Objects.equals(ex.getCause().getCause().getCause().getMessage(), "Could not negotiate TLS"));
         }
     }

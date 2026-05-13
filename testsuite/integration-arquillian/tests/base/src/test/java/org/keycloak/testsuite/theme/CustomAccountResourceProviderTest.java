@@ -3,14 +3,14 @@ package org.keycloak.testsuite.theme;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.services.resource.AccountResourceProvider;
 import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class CustomAccountResourceProviderTest extends AbstractTestRealmKeycloakTest {
 
     @Override
     public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");
 
     }
 

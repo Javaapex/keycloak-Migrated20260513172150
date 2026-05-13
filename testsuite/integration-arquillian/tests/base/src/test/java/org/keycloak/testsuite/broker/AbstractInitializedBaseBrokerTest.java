@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,9 +24,7 @@ import org.keycloak.admin.client.resource.RealmResource;
 import org.keycloak.models.utils.DefaultAuthenticationFlows;
 import org.keycloak.representations.idm.AuthenticationExecutionInfoRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.admin.AdminApiUtil.createUserWithAdminClient;
 import static org.keycloak.testsuite.admin.AdminApiUtil.resetUserPassword;
 
@@ -40,7 +38,7 @@ public abstract class AbstractInitializedBaseBrokerTest extends AbstractBaseBrok
     protected void postInitializeUser(UserRepresentation user) {}
     
     @Override
-    @Before
+    @BeforeEach
     public void beforeBrokerTest() {
         super.beforeBrokerTest();
         log.debug("creating user for realm " + bc.providerRealmName());

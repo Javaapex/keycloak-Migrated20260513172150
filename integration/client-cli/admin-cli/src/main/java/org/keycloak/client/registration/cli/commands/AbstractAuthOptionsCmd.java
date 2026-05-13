@@ -12,6 +12,7 @@ public abstract class AbstractAuthOptionsCmd extends BaseAuthOptionsCmd {
 
     @Option(names = {"-t", "--token"}, description = "Initial / Registration access token to use)")
     public void setToken(String token) {
+        Objects.requireNonNull(token, "token cannot be null");
         this.externalToken = token;
     }
 

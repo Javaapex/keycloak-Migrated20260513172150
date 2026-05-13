@@ -28,9 +28,9 @@ import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 import io.undertow.Undertow;
 import io.undertow.server.handlers.BlockingHandler;
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -62,7 +62,7 @@ public class X509OCSPResponderSpecificCertTest extends AbstractX509Authenticatio
     @HtmlUnitBrowser
     private WebDriver htmlUnit;
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlUnit);
     }
@@ -125,7 +125,7 @@ public class X509OCSPResponderSpecificCertTest extends AbstractX509Authenticatio
         assertThat(response.getErrorDescription(), containsString("Certificate's been revoked."));
     }
 
-    @Before
+    @BeforeEach
     public void startOCSPResponder() throws Exception {
         ocspResponder = Undertow.builder().addHttpListener(OCSP_RESPONDER_PORT, OCSP_RESPONDER_HOST)
                 .setHandler(new BlockingHandler(new OcspHandler(
@@ -136,7 +136,7 @@ public class X509OCSPResponderSpecificCertTest extends AbstractX509Authenticatio
         ocspResponder.start();
     }
 
-    @After
+    @AfterEach
     public void stopOCSPResponder() {
         ocspResponder.stop();
     }

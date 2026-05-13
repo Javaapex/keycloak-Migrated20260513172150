@@ -14,6 +14,7 @@ public class BackchannelLogoutResponse {
     }
 
     public void addClientResponses(DownStreamBackchannelLogoutResponse clientResponse) {
+        Objects.requireNonNull(clientResponse, "clientResponse cannot be null");
         this.clientResponses.add(clientResponse);
     }
 
@@ -42,6 +43,7 @@ public class BackchannelLogoutResponse {
         }
 
         public void setResponseCode(Integer responseCode) {
+        Objects.requireNonNull(responseCode, "responseCode cannot be null");
             this.responseCode = responseCode;
         }
     }

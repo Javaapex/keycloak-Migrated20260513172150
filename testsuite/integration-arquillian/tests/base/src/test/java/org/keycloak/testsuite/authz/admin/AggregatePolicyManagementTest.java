@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,9 +35,7 @@ import org.keycloak.representations.idm.authorization.TimePolicyRepresentation;
 import org.keycloak.representations.idm.authorization.UserPolicyRepresentation;
 import org.keycloak.testframework.realm.RealmBuilder;
 import org.keycloak.testframework.realm.UserBuilder;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -140,7 +138,7 @@ public class AggregatePolicyManagementTest extends AbstractPolicyManagementTest 
         timePolicyRepresentation.setLogic(Logic.NEGATIVE);
         timePolicyRepresentation.setName("Dayshift");
         timePolicyRepresentation.setHour("8");
-        timePolicyRepresentation.setHourEnd("17");
+        timePolicyRepresentation.setHourEnd("17
         authorization.policies().time().create(timePolicyRepresentation);
 
         AggregatePolicyRepresentation representation = new AggregatePolicyRepresentation();

@@ -42,6 +42,7 @@ public class FipsNonStrictTestSuite {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.FIPS)
                 .option("fips-mode", "non-strict")
                 .dependency("org.bouncycastle", "bc-fips")

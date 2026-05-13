@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,6 +44,7 @@ public class JpaRevokedTokensPersisterProvider implements RevokedTokenPersisterP
 
     @Override
     public void revokeToken(String tokenId, long lifetime) {
+        Objects.requireNonNull(tokenId, "tokenId cannot be null");
         RevokedTokenEntity revokedTokenEntity = em.find(RevokedTokenEntity.class, tokenId);
         long expire = Time.currentTime() + lifetime;
         if (revokedTokenEntity != null) {

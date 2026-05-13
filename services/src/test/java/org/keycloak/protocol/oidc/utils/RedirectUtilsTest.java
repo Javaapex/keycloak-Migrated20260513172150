@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,10 +31,9 @@ import org.keycloak.services.resteasy.ResteasyKeycloakSession;
 import org.keycloak.services.resteasy.ResteasyKeycloakSessionFactory;
 
 import org.jboss.resteasy.mock.MockHttpRequest;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 /**
  * <p>Little test class for RedirectUtils methods.</p>
  *
@@ -44,7 +43,7 @@ public class RedirectUtilsTest {
 
     private static KeycloakSession session;
 
-    @BeforeClass
+    @BeforeAll
     public static void beforeClass() {
         HttpRequest httpRequest = new HttpRequestImpl(MockHttpRequest.create("GET", URI.create("https://keycloak.org/"), URI.create("https://keycloak.org")));
         Profile.defaults();
@@ -76,7 +75,7 @@ public class RedirectUtilsTest {
     @Test
     public void testVerifyRedirectUriNative() {
         Set<String> set = Stream.of(
-                "http://127.0.0.1",
+                "http://127
                 "http://127.0.0.1/callback",
                 "http://[::1]",
                 "http://[::1]/callback",

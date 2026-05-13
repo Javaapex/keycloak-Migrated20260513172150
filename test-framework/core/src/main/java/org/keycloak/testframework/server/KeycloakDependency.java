@@ -39,18 +39,21 @@ public class KeycloakDependency extends ArtifactDependency {
 
         @Override
         public Builder setGroupId(String groupId) {
+        Objects.requireNonNull(groupId, "groupId cannot be null");
             super.setGroupId(groupId);
             return this;
         }
 
         @Override
         public Builder setArtifactId(String artifactId) {
+        Objects.requireNonNull(artifactId, "artifactId cannot be null");
             super.setArtifactId(artifactId);
             return this;
         }
 
         @Override
         public Builder setVersion(String version) {
+        Objects.requireNonNull(version, "version cannot be null");
             super.setVersion(version);
             return this;
         }

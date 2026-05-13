@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -59,7 +59,7 @@ public class LoadBalancerResource {
      * In contrast to other management endpoints of Quarkus, no information is returned to the caller about the internal state of Keycloak
      * as this endpoint might be publicly available from the internet and should return as little information as possible.
      *
-     * @return HTTP status 503 and DOWN when down, and HTTP status 200 and UP when up.
+     * @return HTTP status 503
      */
     @GET
     @Produces(MediaType.TEXT_PLAIN_UTF_8)

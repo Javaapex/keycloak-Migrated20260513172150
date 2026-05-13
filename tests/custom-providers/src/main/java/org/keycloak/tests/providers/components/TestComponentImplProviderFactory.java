@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,8 @@ public class TestComponentImplProviderFactory implements TestComponentProviderFa
 
     @Override
     public Object create(KeycloakSession session, ComponentModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return new TestComponentImplProvider(model);
     }
 
@@ -69,10 +71,12 @@ public class TestComponentImplProviderFactory implements TestComponentProviderFa
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
     }
 
     @Override

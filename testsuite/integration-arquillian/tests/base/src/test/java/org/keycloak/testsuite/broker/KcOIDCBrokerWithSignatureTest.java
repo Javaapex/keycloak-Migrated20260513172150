@@ -50,9 +50,8 @@ import org.keycloak.testsuite.updaters.ClientAttributeUpdater;
 import org.keycloak.testsuite.util.AccountHelper;
 import org.keycloak.testsuite.util.broker.OIDCIdentityProviderConfigRep;
 import org.keycloak.testsuite.util.oauth.OAuthClient;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.admin.AdminApiUtil.createUserWithAdminClient;
@@ -72,7 +71,7 @@ public class KcOIDCBrokerWithSignatureTest extends AbstractBaseBrokerTest {
         return KcOidcBrokerConfiguration.INSTANCE;
     }
 
-    @Before
+    @BeforeEach
     public void createUser() {
         log.debug("creating user for realm " + bc.providerRealmName());
 
@@ -88,8 +87,8 @@ public class KcOIDCBrokerWithSignatureTest extends AbstractBaseBrokerTest {
         resetUserPassword(realmResource.users().get(userId), bc.getUserPassword(), false);
     }
 
-    // TODO: Possibly move to parent superclass
-    @Before
+
+    @BeforeEach
     public void addIdentityProviderToProviderRealm() {
         log.debug("adding identity provider to realm " + bc.consumerRealmName());
 
@@ -99,7 +98,7 @@ public class KcOIDCBrokerWithSignatureTest extends AbstractBaseBrokerTest {
     }
 
 
-    @Before
+    @BeforeEach
     public void addClients() {
         addClientsToProviderAndConsumer();
     }

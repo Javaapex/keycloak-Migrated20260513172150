@@ -19,12 +19,15 @@ public class PageSupplier  implements Supplier<AbstractPage, InjectPage> {
 
     @Override
     public AbstractPage getValue(InstanceContext<AbstractPage, InjectPage> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         ManagedWebDriver webDriver = instanceContext.getDependency(ManagedWebDriver.class, instanceContext.getAnnotation().webDriverRef());
         return webDriver.page().createPage(instanceContext.getRequestedValueType());
     }
 
     @Override
     public boolean compatible(InstanceContext<AbstractPage, InjectPage> a, RequestedInstance<AbstractPage, InjectPage> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().ref().equals(b.getAnnotation().ref());
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,6 +37,7 @@ public interface TestComponentProvider extends Provider {
         }
 
         public void setConfig(Map<String, List<String>> config) {
+        Objects.requireNonNull(config, "config cannot be null");
             this.config = config;
         }
     }

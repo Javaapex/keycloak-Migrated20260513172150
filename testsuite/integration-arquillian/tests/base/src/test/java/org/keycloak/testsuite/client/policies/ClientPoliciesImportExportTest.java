@@ -29,10 +29,8 @@ import org.keycloak.representations.idm.ClientProfileRepresentation;
 import org.keycloak.representations.idm.ClientProfilesRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.Assert;
-
-import org.junit.After;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
 
 /**
@@ -58,7 +56,7 @@ public class ClientPoliciesImportExportTest extends AbstractClientPoliciesTest {
         removeAllRealmsDespiteMaster();
     }
 
-    @After
+    @AfterEach
     public void afterImportExport() {
         testingClient.testing().exportImport().clear();
     }

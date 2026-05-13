@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,17 +42,19 @@ public class HttpResponseBodyMatcher extends BaseMatcher<HttpResponse> {
 
     @Override
     public boolean matches(Object item) {
+        Objects.requireNonNull(item, "item cannot be null");
         lastEntity.remove();
         try {
             lastEntity.set(EntityUtils.toString(((HttpResponse) item).getEntity()));
             return (item instanceof HttpResponse) && this.matcher.matches(lastEntity.get());
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
     @Override
     public void describeMismatch(Object item, Description description) {
+        Objects.requireNonNull(description, "description cannot be null");
         Description d = description.appendText("was ").appendValue(item);
         if (lastEntity.get() != null) {
             d.appendText(" with entity ").appendText(lastEntity.get());

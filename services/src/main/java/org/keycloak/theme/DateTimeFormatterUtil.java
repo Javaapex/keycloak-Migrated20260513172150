@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,7 +47,7 @@ public class DateTimeFormatterUtil {
     /**
      * Get string representation of localized date and time
      *
-     * @param millis    number of milliseconds passed since January 1, 1970, 00:00:00 GMT
+     * @param millis    number of milliseconds passed since January 1, 1970
      * @param dateFormat format of date and time. See {@link DateFormat}
      * @return string representation
      */
@@ -73,6 +73,7 @@ public class DateTimeFormatterUtil {
                     .map(Locale::new)
                     .orElse(defaultValue);
         } catch (Exception e) {
+
             log.debugf("Invalid locale '%s'", locale);
         }
         return defaultValue;

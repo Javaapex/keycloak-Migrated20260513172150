@@ -12,8 +12,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *    "iss": "auth.docker.com",
  *    "sub": "jlhawn",
  *    "aud": "registry.docker.com",
- *    "exp": 1415387315,
- *    "nbf": 1415387015,
+ *    "exp": 1415387315
+ *    "nbf": 1415387015
  *    "iat": 1415387015,
  *    "jti": "tYJCO1c6cnyy7kAn0c7rKPgbV1H1bFws",
  *    "access": [

@@ -40,8 +40,7 @@ import org.keycloak.rule.CryptoInitRule;
 import org.keycloak.util.JsonSerialization;
 
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.common.util.CertificateUtils.generateV1SelfSignedCertificate;
 import static org.keycloak.common.util.CertificateUtils.generateV3Certificate;
 

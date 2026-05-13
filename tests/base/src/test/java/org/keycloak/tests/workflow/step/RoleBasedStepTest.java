@@ -75,7 +75,7 @@ public class RoleBasedStepTest extends AbstractWorkflowTest {
         UserResource user = getUserResource(UserBuilder.create().username("myuser").build());
 
         Awaitility.await()
-                .timeout(Duration.ofSeconds(30))
+                .timeout(Duration.ofSeconds(30
                 .pollInterval(Duration.ofSeconds(1))
                 .untilAsserted(() -> {
                     var actualRealmRoles = user.roles().getAll().getRealmMappings().stream()

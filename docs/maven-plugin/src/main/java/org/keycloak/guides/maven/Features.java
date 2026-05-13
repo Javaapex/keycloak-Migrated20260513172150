@@ -44,6 +44,7 @@ public class Features {
     }
 
     public Feature getFeature(String featureId) {
+        Objects.requireNonNull(featureId, "featureId cannot be null");
         return features.stream().filter(f -> f.getName().equals(featureId)).findAny()
                 .orElseThrow(() -> new IllegalArgumentException("Cannot find the '%s' feature for guides".formatted(featureId)));
     }

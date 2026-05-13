@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,7 +32,7 @@ import org.keycloak.testsuite.util.LDAPTestUtils;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.rules.ExpectedException;
 import org.junit.runners.MethodSorters;
@@ -73,7 +73,7 @@ public class LDAPHardcodedAttributeTest extends AbstractLDAPTest {
          LDAPTestUtils.removeAllLDAPUsers(ldapFedProvider, appRealm);
 
          LDAPTestUtils.addLDAPUser(ldapFedProvider, appRealm, "johnkeycloak", "John", "Doe",
-               "john@email.org", null, "1234");
+               "john@email.org", null, "1234
 
       });
    }

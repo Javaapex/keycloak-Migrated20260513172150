@@ -44,10 +44,9 @@ import org.keycloak.testsuite.util.MailUtils;
 import org.keycloak.testsuite.util.UIUtils;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -59,7 +58,7 @@ public class BrowserButtonsTest extends AbstractChangeImportedUserPasswordsTest 
 
     private String userId;
 
-    @Before
+    @BeforeEach
     public void setup() {
         UserRepresentation user = UserBuilder.create()
                 .username("login-test")

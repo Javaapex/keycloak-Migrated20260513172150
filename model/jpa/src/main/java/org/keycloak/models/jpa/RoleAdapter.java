@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -67,6 +67,7 @@ public class RoleAdapter implements RoleModel, JpaModel<RoleEntity> {
     }
 
     public void setRole(RoleEntity role) {
+        Objects.requireNonNull(role, "role cannot be null");
         this.role = role;
     }
 
@@ -82,6 +83,7 @@ public class RoleAdapter implements RoleModel, JpaModel<RoleEntity> {
 
     @Override
     public void setDescription(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         role.setDescription(description);
     }
 
@@ -92,6 +94,7 @@ public class RoleAdapter implements RoleModel, JpaModel<RoleEntity> {
 
     @Override
     public void setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         if (isBlank(name)) {
             throw new ModelException("Role name cannot be null or empty");
         }
@@ -159,6 +162,7 @@ public class RoleAdapter implements RoleModel, JpaModel<RoleEntity> {
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         boolean found = false;
         List<RoleAttributeEntity> toRemove = new ArrayList<>();
         for (RoleAttributeEntity attr : role.getAttributes()) {
@@ -184,6 +188,7 @@ public class RoleAdapter implements RoleModel, JpaModel<RoleEntity> {
 
     @Override
     public void setAttribute(String name, List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         List<String> current = getAttributes().getOrDefault(name, List.of());
 
         if (collectionEquals(current, ofNullable(values).orElse(List.of()))) {
@@ -243,6 +248,7 @@ public class RoleAdapter implements RoleModel, JpaModel<RoleEntity> {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || !(o instanceof RoleModel)) return false;
 

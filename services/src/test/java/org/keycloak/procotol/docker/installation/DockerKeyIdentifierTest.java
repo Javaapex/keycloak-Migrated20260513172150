@@ -6,10 +6,8 @@ import java.security.PublicKey;
 import java.security.SecureRandom;
 
 import org.keycloak.protocol.docker.DockerKeyIdentifier;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -22,7 +20,7 @@ public class DockerKeyIdentifierTest {
     String keyIdentifierString;
     PublicKey publicKey;
 
-    @Before
+    @BeforeEach
     public void shouldBlah() throws Exception {
         final KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
         keyGen.initialize(2048, new SecureRandom());

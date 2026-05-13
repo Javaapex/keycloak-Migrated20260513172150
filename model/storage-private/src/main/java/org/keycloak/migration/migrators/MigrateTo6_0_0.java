@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,11 +44,14 @@ public class MigrateTo6_0_0 implements Migration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         session.realms().getRealmsStream().forEach(realm -> migrateRealm(session, realm, false));
     }
 
     @Override
     public void migrateImport(KeycloakSession session, RealmModel realm, RealmRepresentation rep, boolean skipUserDependent) {
+        Objects.requireNonNull(rep, "rep cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         migrateRealm(session, realm, true);
     }
 

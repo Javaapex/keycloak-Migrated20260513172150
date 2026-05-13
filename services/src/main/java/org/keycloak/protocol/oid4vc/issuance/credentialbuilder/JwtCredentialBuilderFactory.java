@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -50,6 +50,8 @@ public class JwtCredentialBuilderFactory implements CredentialBuilderFactory {
 
     @Override
     public CredentialBuilder create(KeycloakSession session, ComponentModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return new JwtCredentialBuilder(new OffsetTimeProvider(), session);
     }
 }

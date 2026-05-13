@@ -20,6 +20,7 @@ public class DeviceClient {
     }
 
     public DeviceTokenRequest deviceTokenRequest(String deviceCode) {
+        Objects.requireNonNull(deviceCode, "deviceCode cannot be null");
         return new DeviceTokenRequest(deviceCode, client);
     }
 

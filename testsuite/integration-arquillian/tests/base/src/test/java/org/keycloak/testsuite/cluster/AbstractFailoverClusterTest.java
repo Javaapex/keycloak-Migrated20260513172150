@@ -31,10 +31,10 @@ import org.keycloak.testsuite.util.URLUtils;
 import org.keycloak.testsuite.util.oauth.OAuthClient;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Cookie;
 
@@ -70,18 +70,18 @@ public abstract class AbstractFailoverClusterTest extends AbstractClusterTest {
     @Page
     protected InfoPage infoPage;
 
-    @BeforeClass
+    @BeforeAll
     public static void modifyAppRoot() {
         // the test app needs to run in the test realm to be able to fetch cookies later
         OAuthClient.updateAppRootRealm("test");
     }
 
-    @AfterClass
+    @AfterAll
     public static void restoreAppRoot() {
         OAuthClient.resetAppRootRealm();
     }
 
-    @Before
+    @BeforeEach
     public void setup() {
         try {
             adminClient.realm("test").remove();
@@ -106,7 +106,7 @@ public abstract class AbstractFailoverClusterTest extends AbstractClusterTest {
         oauth.client("test-app", "password");
     }
 
-    @After
+    @AfterEach
     public void after() {
         adminClient.realm("test").remove();
     }

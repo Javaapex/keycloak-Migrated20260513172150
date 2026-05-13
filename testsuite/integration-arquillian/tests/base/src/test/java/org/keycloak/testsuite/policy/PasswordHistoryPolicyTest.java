@@ -26,12 +26,10 @@ import org.keycloak.representations.idm.CredentialRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.testsuite.AbstractAuthTest;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.representations.idm.CredentialRepresentation.PASSWORD;
 import static org.keycloak.testsuite.admin.ApiUtil.getCreatedId;
 
@@ -92,12 +90,12 @@ public class PasswordHistoryPolicyTest extends AbstractAuthTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         user = createUser(createUserRepresentation("test_user"));
     }
 
-    @After
+    @AfterEach
     public void after() {
         user.remove();
     }
@@ -207,7 +205,7 @@ public class PasswordHistoryPolicyTest extends AbstractAuthTest {
     }
     
     @Test
-    @Ignore("KEYCLOAK-12673")
+    @Disabled("KEYCLOAK-12673")
     public void testInvalidPasswordHistoryPolicyValue_zero() {
         expectBadRequestException(f -> {
             setPasswordHistoryValue(0);
@@ -215,7 +213,7 @@ public class PasswordHistoryPolicyTest extends AbstractAuthTest {
     }
 
     @Test
-    @Ignore("KEYCLOAK-12673")
+    @Disabled("KEYCLOAK-12673")
     public void testInvalidPasswordHistoryPolicyValue_negative() {
         expectBadRequestException(f -> {
             setPasswordHistoryValue(-1);

@@ -25,11 +25,12 @@ public class CommaSeparatedListProfileConfigResolver implements ProfileConfigRes
         if (enabledFeatures != null && enabledFeatures.contains(Profile.ProfileName.PREVIEW.name().toLowerCase())) {
             return Profile.ProfileName.PREVIEW;
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public FeatureConfig getFeatureConfig(String feature) {
+        Objects.requireNonNull(feature, "feature cannot be null");
         if (enabledFeatures != null && enabledFeatures.contains(feature)) {
             if (disabledFeatures != null && disabledFeatures.contains(feature)) {
                 throw new ProfileException(feature + " is in both the enabled and disabled feature lists.");

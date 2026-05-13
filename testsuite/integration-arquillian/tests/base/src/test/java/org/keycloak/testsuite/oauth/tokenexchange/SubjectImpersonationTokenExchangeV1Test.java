@@ -49,7 +49,7 @@ import org.keycloak.util.BasicAuthHelper;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.auth.page.AuthRealm.TEST;

@@ -18,6 +18,8 @@ public class OracleDatabaseSupplier extends AbstractContainerDatabaseSupplier {
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder serverConfig, InstanceContext<TestDatabase, InjectTestDatabase> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
         return super.intercept(serverConfig, instanceContext)
                 .dependency("com.oracle.database.jdbc", "ojdbc17");
     }

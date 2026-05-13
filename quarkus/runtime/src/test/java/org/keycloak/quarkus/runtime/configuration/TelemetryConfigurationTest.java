@@ -1,16 +1,14 @@
 package org.keycloak.quarkus.runtime.configuration;
 
 import java.util.Map;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class TelemetryConfigurationTest extends AbstractConfigurationTest {
 
     @Test
     public void rootDefaults() {
         initConfig();
         assertConfig(Map.of(
-                "telemetry-endpoint", "http://localhost:4317",
+                "telemetry-endpoint", "http://localhost:4317
                 "telemetry-service-name", "keycloak",
                 "telemetry-protocol", "grpc"
         ));

@@ -43,9 +43,9 @@ import org.keycloak.testsuite.util.WaitUtils;
 import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -78,7 +78,7 @@ public class TermsAndConditionsTest extends AbstractChangeImportedUserPasswordsT
     @Page
     protected TermsAndConditionsPage termsPage;
 
-    @Before
+    @BeforeEach
     public void addTermsAndConditionRequiredAction() {
         UserRepresentation user = ActionUtil.findUserWithAdminClient(adminClient, "test-user@localhost");
         UserBuilder.update(user).requiredActions(TermsAndConditions.PROVIDER_ID);

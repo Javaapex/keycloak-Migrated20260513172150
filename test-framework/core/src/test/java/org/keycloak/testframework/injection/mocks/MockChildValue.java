@@ -15,12 +15,12 @@ public class MockChildValue {
 
     public void close() {
         if (parent.isClosed()) {
-            throw new RuntimeException("Parent is closed!");
+            throw new RuntimeException
         }
 
         boolean removed = MockInstances.INSTANCES.remove(this);
         if (!removed) {
-            throw new RuntimeException("Instance already removed");
+            throw new RuntimeException
         } else {
             MockInstances.CLOSED_INSTANCES.add(this);
         }

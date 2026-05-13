@@ -15,10 +15,11 @@ public class SysLogServerSupplier implements Supplier<SysLogServer, InjectSysLog
 
     @Override
     public SysLogServer getValue(InstanceContext<SysLogServer, InjectSysLogServer> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         try {
             return new SysLogServer();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -33,17 +34,20 @@ public class SysLogServerSupplier implements Supplier<SysLogServer, InjectSysLog
         try {
             server.stop();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
     @Override
     public boolean compatible(InstanceContext<SysLogServer, InjectSysLogServer> a, RequestedInstance<SysLogServer, InjectSysLogServer> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder serverConfig, InstanceContext<SysLogServer, InjectSysLogServer> instanceContext) {
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
         serverConfig.log()
                 .handlers(KeycloakServerConfigBuilder.LogHandlers.SYSLOG)
                 .syslogEndpoint(instanceContext.getValue().getEndpoint())

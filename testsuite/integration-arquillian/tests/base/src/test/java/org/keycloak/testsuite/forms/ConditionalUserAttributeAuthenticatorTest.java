@@ -29,10 +29,9 @@ import org.keycloak.testsuite.util.FlowUtil;
 import org.keycloak.testsuite.util.userprofile.UserProfileUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.forms.BrowserFlowTest.revertFlows;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -69,7 +68,7 @@ public class ConditionalUserAttributeAuthenticatorTest extends AbstractTestRealm
     @Override
     public void configureTestRealm(RealmRepresentation testRealm) {}
 
-    @Before
+    @BeforeEach
     public void configureUserProfile() {
         UserProfileResource userProfileRes = managedRealm.admin().users().userProfile();
         UserProfileUtil.enableUnmanagedAttributes(userProfileRes);

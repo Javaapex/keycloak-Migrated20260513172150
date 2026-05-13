@@ -30,8 +30,7 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.testframework.realm.ManagedRealm;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
@@ -78,7 +77,7 @@ public abstract class AbstractTestRealmKeycloakTest extends AbstractKeycloakTest
     }
 
 
-    @Before
+    @BeforeEach
     @Override
     public void beforeAbstractKeycloakTest() throws Exception {
         deleteCookies();
@@ -91,7 +90,7 @@ public abstract class AbstractTestRealmKeycloakTest extends AbstractKeycloakTest
 
     /**
      * This allows a subclass to change the configuration of the testRealm before
-     * it is imported.  This method will be called prior to any @Before methods
+     * it is imported.  This method will be called prior to any @BeforeEach methods
      * in the subclass.
      *
      * @param testRealm The realm read from /testrealm.json.

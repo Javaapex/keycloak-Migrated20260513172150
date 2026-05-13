@@ -28,9 +28,9 @@ import org.keycloak.testsuite.util.ContainerAssume;
 import org.keycloak.testsuite.util.HtmlUnitBrowser;
 
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -53,7 +53,7 @@ public class X509BrowserCRLTest extends AbstractX509AuthenticationTest {
     private WebDriver htmlUnit;
 
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlUnit);
     }

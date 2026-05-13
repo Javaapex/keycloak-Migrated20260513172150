@@ -26,6 +26,7 @@ public class CimdProviderSupplier implements Supplier<CimdProvider, InjectCimdPr
 
     @Override
     public CimdProvider getValue(InstanceContext<CimdProvider, InjectCimdProvider> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         HttpServer httpServer = instanceContext.getDependency(HttpServer.class);
         OIDCClientRepresentationBuilder clientBuilder = SupplierHelpers.getInstance(instanceContext.getAnnotation().config());
         return new CimdProvider(httpServer, clientBuilder.build());
@@ -38,6 +39,8 @@ public class CimdProviderSupplier implements Supplier<CimdProvider, InjectCimdPr
 
     @Override
     public boolean compatible(InstanceContext<CimdProvider, InjectCimdProvider> a, RequestedInstance<CimdProvider, InjectCimdProvider> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().equals(b.getAnnotation());
     }
 }

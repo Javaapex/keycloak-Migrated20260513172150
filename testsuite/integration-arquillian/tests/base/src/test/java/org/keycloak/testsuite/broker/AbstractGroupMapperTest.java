@@ -16,9 +16,7 @@ import org.keycloak.representations.idm.IdentityProviderMapperRepresentation;
 import org.keycloak.representations.idm.IdentityProviderRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.testsuite.util.AccountHelper;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
@@ -52,7 +50,7 @@ public abstract class AbstractGroupMapperTest extends AbstractIdentityProviderMa
     protected void updateUser() {
     }
 
-    @Before
+    @BeforeEach
     public void addMapperTestGroupToConsumerRealm() {
         GroupRepresentation mapperTestGroup = new GroupRepresentation();
         mapperTestGroup.setName(MAPPER_TEST_GROUP_NAME);

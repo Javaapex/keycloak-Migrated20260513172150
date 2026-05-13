@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -69,12 +69,12 @@ final class SecurityIdentityUtil {
                 }
             }
         } catch (UnsupportedCallbackException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

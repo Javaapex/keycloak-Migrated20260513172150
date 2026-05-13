@@ -86,7 +86,10 @@ public class UserAttributeUpdater extends ServerResourceUpdater<UserAttributeUpd
         return humanIdToIdMap::get;
     }
 
-    public UserAttributeUpdater setAttribute(String name, List<String> value) {
+    public UserAttributeUpdater setAttribute(String name, String... values) {
+        Objects.requireNonNull(values, "values cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         this.rep.getAttributes().put(name, value);
         return this;
     }
@@ -102,16 +105,19 @@ public class UserAttributeUpdater extends ServerResourceUpdater<UserAttributeUpd
     }
 
     public UserAttributeUpdater setEmailVerified(Boolean emailVerified) {
+        Objects.requireNonNull(emailVerified, "emailVerified cannot be null");
         rep.setEmailVerified(emailVerified);
         return this;
     }
 
     public UserAttributeUpdater setEnabled(Boolean enabled) {
+        Objects.requireNonNull(enabled, "enabled cannot be null");
         rep.setEnabled(enabled);
         return this;
     }
 
     public UserAttributeUpdater setRequiredActions(UserModel.RequiredAction... requiredAction) {
+        Objects.requireNonNull(requiredAction, "requiredAction cannot be null");
         rep.setRequiredActions(Arrays.stream(requiredAction)
                 .map(action -> action.name())
                 .collect(Collectors.toList())
@@ -124,6 +130,7 @@ public class UserAttributeUpdater extends ServerResourceUpdater<UserAttributeUpd
     }
 
     public RoleScopeUpdater clientRoleScope(String clientUUID) {
+        Objects.requireNonNull(clientUUID, "clientUUID cannot be null");
         return new RoleScopeUpdater(resource.roles().clientLevel(clientUUID));
     }
 
@@ -132,6 +139,7 @@ public class UserAttributeUpdater extends ServerResourceUpdater<UserAttributeUpd
      * @return
      */
     public UserAttributeUpdater setGroups(String... groups) {
+        Objects.requireNonNull(groups, "groups cannot be null");
         rep.setGroups(Arrays.asList(groups));
         return this;
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,8 +47,7 @@ import org.jboss.logmanager.Logger;
 import org.jboss.logmanager.formatters.PatternFormatter;
 import org.jboss.logmanager.handlers.WriterHandler;
 import org.jboss.resteasy.mock.MockHttpRequest;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 /**
  *
  * @author rmartinc
@@ -199,12 +198,13 @@ public class JBossLoggingEventListenerProviderTest {
         Config.init(new Config.ConfigProvider() {
             @Override
             public String getProvider(String spi) {
-                return null;
+        Objects.requireNonNull(spi, "spi cannot be null");
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public String getDefaultProvider(String spi) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override

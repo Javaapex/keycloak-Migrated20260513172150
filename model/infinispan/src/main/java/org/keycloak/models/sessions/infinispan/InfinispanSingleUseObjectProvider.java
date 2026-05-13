@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,6 +51,8 @@ public class InfinispanSingleUseObjectProvider implements SingleUseObjectProvide
 
     @Override
     public void put(String key, long lifespanSeconds, Map<String, String> notes) {
+        Objects.requireNonNull(notes, "notes cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         SingleUseObjectValueEntity tokenValue = new SingleUseObjectValueEntity(notes);
         tx.put(singleUseObjectCache, key, tokenValue, lifespanSeconds, TimeUnit.SECONDS);
         if (persistRevokedTokens && key.endsWith(REVOKED_KEY)) {
@@ -79,10 +81,10 @@ public class InfinispanSingleUseObjectProvider implements SingleUseObjectProvide
 
         // Using a get-before-remove allows us to return the value even in cases when a state transfer happens in Infinispan
         // where it might not return the value in all cases.
-        // This workaround can be removed once https://github.com/infinispan/infinispan/issues/16703 is implemented.
+        // This workaround can be removed once https://github.com/infinispan/infinispan/issues/16703
         var data = singleUseObjectCache.get(key);
         if (data == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return singleUseObjectCache.remove(key, data) ? data.getNotes() : null;
     }

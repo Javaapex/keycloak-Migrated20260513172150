@@ -178,7 +178,7 @@ public class ListResponseDeserializerTest {
                   "id": "user1",
                   "userName": "bjensen@example.com",
                   "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
-                    "employeeNumber": "12345",
+                    "employeeNumber": "12345
                     "department": "Engineering"
                   }
                 }

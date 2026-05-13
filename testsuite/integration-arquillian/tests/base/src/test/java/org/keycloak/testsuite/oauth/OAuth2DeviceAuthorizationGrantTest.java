@@ -65,9 +65,9 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.message.BasicNameValuePair;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Cookie;
 
@@ -153,7 +153,7 @@ public class OAuth2DeviceAuthorizationGrantTest extends AbstractKeycloakTest {
         testRealms.add(realm.build());
     }
 
-    @Before
+    @BeforeEach
     public void resetConfig() {
         RealmRepresentation realm = getAdminClient().realm(REALM_NAME).toRepresentation();
         realm.setOAuth2DeviceCodeLifespan(60);

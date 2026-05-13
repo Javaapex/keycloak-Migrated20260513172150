@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -73,6 +73,8 @@ public final class DeployedScriptPolicyFactory extends JSPolicyProviderFactory {
 
     @Override
     public JSPolicyRepresentation toRepresentation(Policy policy, AuthorizationProvider authorization) {
+        Objects.requireNonNull(authorization, "authorization cannot be null");
+        Objects.requireNonNull(policy, "policy cannot be null");
         JSPolicyRepresentation representation = new JSPolicyRepresentation();
 
         representation.setId(policy.getId());
@@ -94,6 +96,7 @@ public final class DeployedScriptPolicyFactory extends JSPolicyProviderFactory {
 
     @Override
     public void onCreate(Policy policy, JSPolicyRepresentation representation, AuthorizationProvider authorization) {
+        Objects.requireNonNull(representation, "representation cannot be null");
         if (representation.getDescription() == null) {
             representation.setDescription(metadata.getDescription());
             policy.setDescription(metadata.getDescription());
@@ -117,6 +120,7 @@ public final class DeployedScriptPolicyFactory extends JSPolicyProviderFactory {
     }
 
     public void setMetadata(ScriptProviderMetadata metadata) {
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         this.metadata = metadata;
     }
 }

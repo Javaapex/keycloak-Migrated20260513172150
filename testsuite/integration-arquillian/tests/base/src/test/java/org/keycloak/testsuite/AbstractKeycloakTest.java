@@ -87,8 +87,8 @@ import org.jboss.arquillian.drone.api.annotation.Drone;
 import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.arquillian.test.api.ArquillianResource;
 import org.jboss.logging.Logger;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
 import org.junit.runner.RunWith;
@@ -178,7 +178,7 @@ public abstract class AbstractKeycloakTest {
 
     public static final String PREFERRED_DEFAULT_LOGIN_THEME = System.getProperty(PROPERTY_LOGIN_THEME_DEFAULT);
 
-    @Before
+    @BeforeEach
     public void beforeAbstractKeycloakTest() throws Exception {
         ProfileAssume.setTestContext(testContext);
         adminClient = testContext.getAdminClient();
@@ -216,7 +216,7 @@ public abstract class AbstractKeycloakTest {
     /**
      * Executed before test realms import
      * <p>
-     * In @Before block
+     * In @BeforeEach block
      */
     protected void beforeAbstractKeycloakTestRealmImport() throws Exception {
     }
@@ -224,7 +224,7 @@ public abstract class AbstractKeycloakTest {
     /**
      * Executed after test realms import
      * <p>
-     * In @Before block
+     * In @BeforeEach block
      */
     protected void afterAbstractKeycloakTestRealmImport() {
     }
@@ -232,12 +232,12 @@ public abstract class AbstractKeycloakTest {
     /**
      * Executed as the last task of each test case
      * <p>
-     * In @After block
+     * In @AfterEach block
      */
     protected void postAfterAbstractKeycloak() throws Exception {
     }
 
-    @After
+    @AfterEach
     public void afterAbstractKeycloakTest() throws Exception {
         if (resetTimeOffset) {
             timeOffSet.set(0);

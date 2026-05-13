@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -67,6 +67,7 @@ public class SessionUpdatesList<S extends SessionEntity> {
 
 
     public void add(SessionUpdateTask<S> task) {
+        Objects.requireNonNull(task, "task cannot be null");
         updateTasks.add(task);
     }
 
@@ -75,6 +76,7 @@ public class SessionUpdatesList<S extends SessionEntity> {
     }
 
     public void setUpdateTasks(List<SessionUpdateTask<S>> updateTasks) {
+        Objects.requireNonNull(updateTasks, "updateTasks cannot be null");
         this.updateTasks = updateTasks;
     }
 

@@ -10,8 +10,7 @@ import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.testsuite.arquillian.ContainerInfo;
 
 import org.apache.commons.lang.RandomStringUtils;
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
@@ -20,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  */
 public class ClientInvalidationClusterTest extends AbstractInvalidationClusterTestWithTestRealm<ClientRepresentation, ClientResource> {
 
-    @Before
+    @BeforeEach
     public void setExcludedComparisonFields() {
         excludedComparisonFields.add("protocolMappers");
     }

@@ -40,19 +40,17 @@ import org.keycloak.protocol.oid4vc.model.VerifiableCredential;
 import org.keycloak.protocol.oid4vc.model.vcdm.LdProof;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testframework.remote.providers.runonserver.RunOnServerException;
-
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 // LDP_VC format is intentionally disabled to keep scope limited to supported formats.
-@Ignore("LDP_VC format is currently not supported and providers are disabled.")
+@Disabled("LDP_VC format is currently not supported and providers are disabled.")
 public class LDCredentialSignerTest extends OID4VCTest {
 
-    @Before
+    @BeforeEach
     public void setup() {
         CryptoIntegration.init(this.getClass().getClassLoader());
     }

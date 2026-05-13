@@ -11,14 +11,14 @@ import java.util.Map;
 import org.keycloak.crypto.Algorithm;
 
 /**
- * Adds and removes prefix to X.509 DER encoded public keys.
+ * Adds and removes prefix to X.509
  */
 public class AKPUtils {
 
     // See AKPJWKTest to generate new prefixes
     static final Map<String, byte[]> PREFIXES = new HashMap<>();
     static {
-        PREFIXES.put(Algorithm.ML_DSA_44, new byte[] { 48, -126, 5, 50, 48, 11, 6, 9, 96, -122, 72, 1, 101, 3, 4, 3, 17, 3, -126, 5, 33, 0, });
+        PREFIXES.put(Algorithm.ML_DSA_44, new byte[] { 48
         PREFIXES.put(Algorithm.ML_DSA_65, new byte[] { 48, -126, 7, -78, 48, 11, 6, 9, 96, -122, 72, 1, 101, 3, 4, 3, 18, 3, -126, 7, -95, 0, });
         PREFIXES.put(Algorithm.ML_DSA_87, new byte[] { 48, -126, 10, 50, 48, 11, 6, 9, 96, -122, 72, 1, 101, 3, 4, 3, 19, 3, -126, 10, 33, 0, });
     }
@@ -33,7 +33,7 @@ public class AKPUtils {
 
             return keyFactory.generatePublic(keySpec);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

@@ -60,7 +60,7 @@ public class FilesPlainTextVaultProvider extends AbstractVaultProvider {
             byte[] bytes = Files.readAllBytes(secretPath);
             return DefaultVaultRawSecret.forBuffer(Optional.of(ByteBuffer.wrap(bytes)));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

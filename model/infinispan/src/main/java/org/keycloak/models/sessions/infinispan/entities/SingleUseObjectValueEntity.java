@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -55,6 +55,7 @@ public class SingleUseObjectValueEntity implements SingleUseObjectValueModel {
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return notes.get(name);
     }
 
@@ -65,6 +66,7 @@ public class SingleUseObjectValueEntity implements SingleUseObjectValueModel {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (o == null || getClass() != o.getClass()) return false;
 
         SingleUseObjectValueEntity that = (SingleUseObjectValueEntity) o;

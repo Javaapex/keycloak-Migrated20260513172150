@@ -43,9 +43,8 @@ import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.message.BasicNameValuePair;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @EnableFeature(value = Profile.Feature.OID4VC_VCI, skipRestart = true)
@@ -54,7 +53,7 @@ public class PreAuthorizedGrantTest extends AbstractTestRealmKeycloakTest {
 
     private CloseableHttpClient httpClient;
 
-    @Before
+    @BeforeEach
     public void setup() {
         httpClient = HttpClientBuilder.create().build();
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,6 +30,7 @@ public class ClearExpiredAdminEvents implements ScheduledTask {
 
     @Override
     public void run(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         long currentTimeMillis = Time.currentTimeMillis();
         session.invalidate(PeriodicEventInvalidation.JPA_EVENT_STORE);
         long took = Time.currentTimeMillis() - currentTimeMillis;

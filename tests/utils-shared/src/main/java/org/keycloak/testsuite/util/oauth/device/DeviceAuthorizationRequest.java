@@ -15,7 +15,10 @@ public class DeviceAuthorizationRequest extends AbstractHttpPostRequest<DeviceAu
         super(client);
     }
 
-    public DeviceAuthorizationRequest codeChallenge(PkceGenerator pkceGenerator) {
+    public DeviceAuthorizationRequest codeChallenge(String codeChallenge, String codeChallengeMethod) {
+        Objects.requireNonNull(codeChallengeMethod, "codeChallengeMethod cannot be null");
+        Objects.requireNonNull(codeChallenge, "codeChallenge cannot be null");
+        Objects.requireNonNull(pkceGenerator, "pkceGenerator cannot be null");
         if (pkceGenerator != null) {
             codeChallenge(pkceGenerator.getCodeChallenge(), pkceGenerator.getCodeChallengeMethod());
         }

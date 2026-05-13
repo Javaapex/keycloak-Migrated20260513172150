@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,10 +23,8 @@ import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.authorization.ResourceServerRepresentation;
 import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -35,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 public class ImportAuthorizationSettingsTest extends AbstractAuthorizationTest {
 
-    @Before
+    @BeforeEach
     public void createRole() {
         ClientResource clientResource = getClientResource();
 
@@ -58,6 +56,6 @@ public class ImportAuthorizationSettingsTest extends AbstractAuthorizationTest {
 
         authorizationResource.importSettings(toImport);
 
-        assertEquals(13, authorizationResource.policies().policies().size());
+        assertEquals(13
     }
 }

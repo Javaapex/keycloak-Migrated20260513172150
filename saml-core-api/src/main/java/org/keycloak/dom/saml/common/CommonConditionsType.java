@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,7 +21,7 @@ import javax.xml.datatype.XMLGregorianCalendar;
 
 /**
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class CommonConditionsType implements Serializable {
 
@@ -44,6 +44,7 @@ public class CommonConditionsType implements Serializable {
      * @param value allowed object is {@link XMLGregorianCalendar }
      */
     public void setNotBefore(XMLGregorianCalendar value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.notBefore = value;
     }
 

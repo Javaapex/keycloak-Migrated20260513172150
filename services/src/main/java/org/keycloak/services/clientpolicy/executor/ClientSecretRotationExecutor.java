@@ -221,6 +221,7 @@ public class ClientSecretRotationExecutor implements
         }
 
         public void setExpirationPeriod(Integer expirationPeriod) {
+        Objects.requireNonNull(expirationPeriod, "expirationPeriod cannot be null");
             this.expirationPeriod = expirationPeriod;
         }
 
@@ -229,6 +230,7 @@ public class ClientSecretRotationExecutor implements
         }
 
         public void setRemainExpirationPeriod(Integer remainExpirationPeriod) {
+        Objects.requireNonNull(remainExpirationPeriod, "remainExpirationPeriod cannot be null");
             this.remainExpirationPeriod = remainExpirationPeriod;
         }
 
@@ -237,6 +239,7 @@ public class ClientSecretRotationExecutor implements
         }
 
         public void setRotatedExpirationPeriod(Integer rotatedExpirationPeriod) {
+        Objects.requireNonNull(rotatedExpirationPeriod, "rotatedExpirationPeriod cannot be null");
             this.rotatedExpirationPeriod = rotatedExpirationPeriod;
         }
 

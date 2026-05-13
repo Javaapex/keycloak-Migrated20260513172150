@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,8 +20,7 @@ import org.keycloak.crypto.SignatureSignerContext;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
@@ -102,7 +101,7 @@ public class SdJwtTest {
         assertEquals(expected, jwt.getPayload());
 
         // Verify all claims are present.
-        // 10 disclosures from 16 digests (6 decoy claims & decoy array elements)
+        // 10 disclosures from 16
         assertEquals(10, sdJwt.getDisclosures().size());
     }
 }

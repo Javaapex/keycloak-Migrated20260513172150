@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -48,6 +48,7 @@ public class CredentialResponseEncryptionMetadata {
     }
 
     public CredentialResponseEncryptionMetadata setAlgValuesSupported(List<String> algValuesSupported) {
+        Objects.requireNonNull(algValuesSupported, "algValuesSupported cannot be null");
         this.algValuesSupported = algValuesSupported;
         return this;
     }
@@ -57,6 +58,7 @@ public class CredentialResponseEncryptionMetadata {
     }
 
     public CredentialResponseEncryptionMetadata setEncValuesSupported(List<String> encValuesSupported) {
+        Objects.requireNonNull(encValuesSupported, "encValuesSupported cannot be null");
         this.encValuesSupported = encValuesSupported;
         return this;
     }
@@ -66,6 +68,7 @@ public class CredentialResponseEncryptionMetadata {
     }
 
     public CredentialResponseEncryptionMetadata setZipValuesSupported(List<String> zipValuesSupported) {
+        Objects.requireNonNull(zipValuesSupported, "zipValuesSupported cannot be null");
         this.zipValuesSupported = zipValuesSupported;
         return this;
     }
@@ -75,6 +78,7 @@ public class CredentialResponseEncryptionMetadata {
     }
 
     public CredentialResponseEncryptionMetadata setEncryptionRequired(Boolean encryptionRequired) {
+        Objects.requireNonNull(encryptionRequired, "encryptionRequired cannot be null");
         this.encryptionRequired = encryptionRequired;
         return this;
     }

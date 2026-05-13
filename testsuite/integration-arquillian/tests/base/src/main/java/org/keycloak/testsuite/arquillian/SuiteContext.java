@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -77,6 +77,7 @@ public final class SuiteContext {
     }
 
     public void setServerLogChecker(TextFileChecker serverLogChecker) {
+        Objects.requireNonNull(serverLogChecker, "serverLogChecker cannot be null");
         this.serverLogChecker = serverLogChecker;
     }
 
@@ -85,6 +86,7 @@ public final class SuiteContext {
     }
 
     public void setTestClassProvider(TestClassProvider testClassProvider) {
+        Objects.requireNonNull(testClassProvider, "testClassProvider cannot be null");
         this.testClassProvider = testClassProvider;
     }
 
@@ -113,11 +115,13 @@ public final class SuiteContext {
     }
 
     public void setAuthServerInfo(ContainerInfo authServerInfo) {
+        Objects.requireNonNull(authServerInfo, "authServerInfo cannot be null");
         this.authServerInfo = new LinkedList<>();
         this.authServerInfo.add(authServerInfo);
     }
 
     public void addAuthServerInfo(int dcIndex, ContainerInfo serverInfo) {
+        Objects.requireNonNull(serverInfo, "serverInfo cannot be null");
         while (dcIndex >= authServerInfo.size()) {
             authServerInfo.add(null);
         }
@@ -148,6 +152,7 @@ public final class SuiteContext {
     }
 
     public void addAuthServerBackendsInfo(int dcIndex, ContainerInfo container) {
+        Objects.requireNonNull(container, "container cannot be null");
         while (dcIndex >= authServerBackendsInfo.size()) {
             authServerBackendsInfo.add(new LinkedList<>());
         }
@@ -159,6 +164,7 @@ public final class SuiteContext {
     }
 
     public void setLegacyAuthServerInfo(ContainerInfo legacyAuthServerInfo) {
+        Objects.requireNonNull(legacyAuthServerInfo, "legacyAuthServerInfo cannot be null");
         this.legacyAuthServerInfo = legacyAuthServerInfo;
     }
 
@@ -171,6 +177,7 @@ public final class SuiteContext {
     }
 
     public void setMigratedAuthServerInfo(ContainerInfo migratedAuthServerInfo) {
+        Objects.requireNonNull(migratedAuthServerInfo, "migratedAuthServerInfo cannot be null");
         this.migratedAuthServerInfo = migratedAuthServerInfo;
     }
 

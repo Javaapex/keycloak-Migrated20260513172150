@@ -32,8 +32,7 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.storage.datastore.DefaultMigrationManager;
 import org.keycloak.testsuite.AbstractKeycloakTest;
 import org.keycloak.testsuite.arquillian.annotation.ModelTest;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**

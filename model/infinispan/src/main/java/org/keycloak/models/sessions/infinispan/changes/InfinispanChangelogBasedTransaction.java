@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,7 +56,10 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
 
 
     @Override
-    public void addTask(K key, SessionUpdateTask<V> task) {
+    public void addTask(K key, SessionUpdateTask<V> task, V entity, UserSessionModel.SessionPersistenceState persistenceState) {
+        Objects.requireNonNull(persistenceState, "persistenceState cannot be null");
+        Objects.requireNonNull(task, "task cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         SessionUpdatesList<V> myUpdates = updates.get(key);
         if (myUpdates != null) {
             myUpdates.addAndExecute(task);
@@ -67,6 +70,7 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
 
     @Override
     public void restartEntity(K key, SessionUpdateTask<V> restartTask) {
+        Objects.requireNonNull(restartTask, "restartTask cannot be null");
         SessionUpdatesList<V> myUpdates = updates.get(key);
         if (myUpdates != null) {
             myUpdates.getUpdateTasks().clear();
@@ -94,9 +98,10 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
         }
     }
 
-    @Deprecated(since = "26.4", forRemoval = true)
+    @Deprecated(since = "26
     //unused method
     public void reloadEntityInCurrentTransaction(RealmModel realm, K key, SessionEntityWrapper<V> entity) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         if (entity == null) {
             throw new IllegalArgumentException("Null entity not allowed");
         }
@@ -122,7 +127,7 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
         if (myUpdates == null) {
             SessionEntityWrapper<V> wrappedEntity = cacheHolder.cache().get(key);
             if (wrappedEntity == null) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             RealmModel realm = kcSession.realms().getRealm(wrappedEntity.getEntity().getRealmId());
@@ -143,6 +148,8 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
 
     @Override
     public void asyncCommit(AggregateCompletionStage<Void> stage, Consumer<DatabaseUpdate> databaseUpdates) {
+        Objects.requireNonNull(databaseUpdates, "databaseUpdates cannot be null");
+        Objects.requireNonNull(stage, "stage cannot be null");
         for (Map.Entry<K, SessionUpdatesList<V>> entry : updates.entrySet()) {
             SessionUpdatesList<V> sessionUpdates = entry.getValue();
             SessionEntityWrapper<V> sessionWrapper = sessionUpdates.getEntityWrapper();
@@ -211,6 +218,8 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
      * parameters was cached.
      */
     public V importSession(RealmModel realmModel, K key, SessionEntityWrapper<V> session, long lifespan, long maxIdle) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(realmModel, "realmModel cannot be null");
         SessionUpdatesList<V> updatesList = updates.get(key);
         if (updatesList != null) {
             // exists in transaction, avoid cache operation
@@ -220,7 +229,7 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
         if (existing == null) {
             // keep track of the imported session for updates
             updates.put(key, new SessionUpdatesList<>(realmModel, session));
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         updates.put(key, new SessionUpdatesList<>(realmModel, existing));
         return existing.getEntity();
@@ -244,6 +253,9 @@ public class InfinispanChangelogBasedTransaction<K, V extends SessionEntity> imp
      *                         defines how long the session will be idle before it is removed.
      */
     public void importSessionsConcurrently(RealmModel realmModel, Map<K, SessionEntityWrapper<V>> sessions, SessionFunction<V> lifespanFunction, SessionFunction<V> maxIdleFunction) {
+        Objects.requireNonNull(maxIdleFunction, "maxIdleFunction cannot be null");
+        Objects.requireNonNull(lifespanFunction, "lifespanFunction cannot be null");
+        Objects.requireNonNull(sessions, "sessions cannot be null");
         if (sessions.isEmpty()) {
             //nothing to import
             return;

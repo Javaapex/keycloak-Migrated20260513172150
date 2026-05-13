@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,7 +63,9 @@ public class JBossLoggingEventListenerProvider implements EventListenerProvider 
     }
 
     @Override
-    public void onEvent(Event event) {
+    public void onEvent(AdminEvent adminEvent, boolean includeRepresentation) {
+        Objects.requireNonNull(adminEvent, "adminEvent cannot be null");
+        Objects.requireNonNull(event, "event cannot be null");
         tx.addEvent(event);
     }
 

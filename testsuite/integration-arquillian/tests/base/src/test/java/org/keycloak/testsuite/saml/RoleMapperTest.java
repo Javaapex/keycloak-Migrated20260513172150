@@ -41,11 +41,9 @@ import org.keycloak.testsuite.updaters.UserAttributeUpdater;
 import org.keycloak.testsuite.util.Matchers;
 import org.keycloak.testsuite.util.SamlClient.Binding;
 import org.keycloak.testsuite.util.SamlClientBuilder;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.util.SamlStreams.assertionsUnencrypted;
 import static org.keycloak.testsuite.util.SamlStreams.attributeStatements;
 import static org.keycloak.testsuite.util.SamlStreams.attributesUnecrypted;
@@ -70,7 +68,7 @@ public class RoleMapperTest extends AbstractSamlTest {
     private ProtocolMappersUpdater pmu;
     private static int COUNTER = 1;
 
-    @Before
+    @BeforeEach
     public void cleanMappersAndScopes() {
         this.cau = ClientAttributeUpdater.forClient(adminClient, REALM_NAME, SAML_CLIENT_ID_EMPLOYEE_2)
           .setDefaultClientScopes(Collections.EMPTY_LIST)
@@ -80,7 +78,7 @@ public class RoleMapperTest extends AbstractSamlTest {
           .update();
     }
 
-    @After
+    @AfterEach
     public void revertCleanMappersAndScopes() throws IOException {
         this.pmu.close();
         this.cau.close();

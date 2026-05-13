@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,8 +35,7 @@ import org.keycloak.representations.idm.authorization.ScopePermissionRepresentat
 import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
 
 import org.hamcrest.Matchers;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -72,7 +71,7 @@ public class UmaPermissionTicketPushedClaimsTest extends AbstractResourceServerT
         PermissionRequest permissionRequest = new PermissionRequest(resource.getId());
 
         permissionRequest.addScope("withdraw");
-        permissionRequest.setClaim("my.bank.account.withdraw.value", "50.5");
+        permissionRequest.setClaim("my.bank.account.withdraw.value", "50
 
         PermissionResponse response = authzClient.protection("marta", "password").permission().create(permissionRequest);
         AuthorizationRequest request = new AuthorizationRequest();

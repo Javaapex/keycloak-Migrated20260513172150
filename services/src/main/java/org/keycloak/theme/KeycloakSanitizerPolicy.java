@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ public class KeycloakSanitizerPolicy {
 
   // Some common regular expression definitions.
 
-  // The 16 colors defined by the HTML Spec (also used by the CSS Spec)
+  // The 16
   private static final Pattern COLOR_NAME = Pattern.compile(
       "(?:aqua|black|blue|fuchsia|gray|grey|green|lime|maroon|navy|olive|purple"
       + "|red|silver|teal|white|yellow)");
@@ -87,7 +87,7 @@ public class KeycloakSanitizerPolicy {
           .allowWithoutAttributes("span") // this is added to ebay example to allow span without attributes
           .allowAttributes("id").matching(HTML_ID).globally()
           .allowAttributes("class").matching(HTML_CLASS).globally()
-          .allowAttributes("lang").matching(Pattern.compile("[a-zA-Z]{2,20}"))
+          .allowAttributes("lang").matching(Pattern.compile("[a-zA-Z]{2,20
               .globally()
           .allowAttributes("title").matching(HTML_TITLE).globally()
           .allowStyling()

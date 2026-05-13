@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,13 +63,13 @@ public class ClientStorageManager implements ClientProvider {
 
     public static ClientStorageProviderModel getStorageProviderModel(RealmModel realm, String componentId) {
         ComponentModel model = realm.getComponent(componentId);
-        if (model == null) return null;
+        if (model == null) return null; // TODO: Consider returning Optional.empty() instead
         return new ClientStorageProviderModel(model);
     }
 
     public static ClientStorageProvider getStorageProvider(KeycloakSession session, RealmModel realm, String componentId) {
         ComponentModel model = realm.getComponent(componentId);
-        if (model == null) return null;
+        if (model == null) return null; // TODO: Consider returning Optional.empty() instead
         ClientStorageProviderModel storageModel = new ClientStorageProviderModel(model);
         ClientStorageProviderFactory factory = (ClientStorageProviderFactory)session.getKeycloakSessionFactory().getProviderFactory(ClientStorageProvider.class, model.getProviderId());
         if (factory == null) {
@@ -135,18 +135,21 @@ public class ClientStorageManager implements ClientProvider {
 
     @Override
     public ClientModel getClientById(RealmModel realm, String id) {
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         StorageId storageId = new StorageId(id);
         if (storageId.getProviderId() == null) {
             return localStorage().getClientById(realm, id);
         }
         ClientLookupProvider provider = (ClientLookupProvider)getStorageProvider(session, realm, storageId.getProviderId());
-        if (provider == null) return null;
-        if (!isStorageProviderEnabled(realm, storageId.getProviderId())) return null;
+        if (provider == null) return null; // TODO: Consider returning Optional.empty() instead
+        if (!isStorageProviderEnabled(realm, storageId.getProviderId())) return null; // TODO: Consider returning Optional.empty() instead
         return provider.getClientById(realm, id);
     }
 
     @Override
     public ClientModel getClientByClientId(RealmModel realm, String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         ClientModel client = localStorage().getClientByClientId(realm, clientId);
         if (client != null) {
             return client;
@@ -191,7 +194,7 @@ public class ClientStorageManager implements ClientProvider {
               Obtaining clients from an external client storage is time-bounded. In case the external client storage
               isn't available at least clients from a local storage are returned, otherwise both storages are used. For this purpose
               the {@link org.keycloak.services.DefaultKeycloakSessionFactory#getClientStorageProviderTimeout()} property is used.
-              Default value is 3000 milliseconds and it's configurable.
+              Default value is 3000
               See {@link org.keycloak.services.DefaultKeycloakSessionFactory} for details.
              */
             Function<ClientLookupProvider, Stream<? extends ClientModel>> performQueryWithTimeBound = (p) -> {
@@ -218,8 +221,8 @@ public class ClientStorageManager implements ClientProvider {
             return localStorage().getClientScopes(realm, client, defaultScopes);
         }
         ClientLookupProvider provider = (ClientLookupProvider)getStorageProvider(session, client.getRealm(), storageId.getProviderId());
-        if (provider == null) return null;
-        if (!isStorageProviderEnabled(client.getRealm(), storageId.getProviderId())) return null;
+        if (provider == null) return null; // TODO: Consider returning Optional.empty() instead
+        if (!isStorageProviderEnabled(client.getRealm(), storageId.getProviderId())) return null; // TODO: Consider returning Optional.empty() instead
         return provider.getClientScopes(realm, client, defaultScopes);
     }
 
@@ -260,8 +263,9 @@ public class ClientStorageManager implements ClientProvider {
 
     @Override
     public void addClientScopes(RealmModel realm, ClientModel client, Set<ClientScopeModel> clientScopes, boolean defaultScope) {
+        Objects.requireNonNull(clientScopes, "clientScopes cannot be null");
         if (!StorageId.isLocalStorage(client.getId())) {
-            throw new RuntimeException("Federated clients do not support this operation");
+            throw new RuntimeException
         }
         localStorage().addClientScopes(realm, client, clientScopes, defaultScope);
     }
@@ -269,7 +273,7 @@ public class ClientStorageManager implements ClientProvider {
     @Override
     public void removeClientScope(RealmModel realm, ClientModel client, ClientScopeModel clientScope) {
         if (!StorageId.isLocalStorage(client.getId())) {
-            throw new RuntimeException("Federated clients do not support this operation");
+            throw new RuntimeException
         }
         localStorage().removeClientScope(realm, client, clientScope);
     }
@@ -292,7 +296,7 @@ public class ClientStorageManager implements ClientProvider {
     @Override
     public boolean removeClient(RealmModel realm, String id) {
         if (!StorageId.isLocalStorage(id)) {
-            throw new RuntimeException("Federated clients do not support this operation");
+            throw new RuntimeException
         }
         return localStorage().removeClient(realm, id);
     }

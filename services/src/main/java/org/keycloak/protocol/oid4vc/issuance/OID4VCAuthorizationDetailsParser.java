@@ -43,7 +43,7 @@ public class OID4VCAuthorizationDetailsParser implements AuthorizationDetailsPar
 
     private static List<ClaimsDescription> parseClaims(List<Map> genericClaims) {
         if (genericClaims == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return genericClaims.stream()

@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,12 +37,14 @@ public abstract class SubjectCredentialManagerCacheAdapter extends UserCredentia
 
     @Override
     public boolean updateCredential(CredentialInput input) {
+        Objects.requireNonNull(input, "input cannot be null");
         invalidateCacheForEntity();
         return super.updateCredential(input);
     }
 
     @Override
     public void updateStoredCredential(CredentialModel cred) {
+        Objects.requireNonNull(cred, "cred cannot be null");
         invalidateCacheForEntity();
         super.updateStoredCredential(cred);
     }
@@ -55,30 +57,36 @@ public abstract class SubjectCredentialManagerCacheAdapter extends UserCredentia
 
     @Override
     public boolean removeStoredCredentialById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         invalidateCacheForEntity();
         return super.removeStoredCredentialById(id);
     }
 
     @Override
     public boolean moveStoredCredentialTo(String id, String newPreviousCredentialId) {
+        Objects.requireNonNull(newPreviousCredentialId, "newPreviousCredentialId cannot be null");
         invalidateCacheForEntity();
         return super.moveStoredCredentialTo(id, newPreviousCredentialId);
     }
 
     @Override
     public void updateCredentialLabel(String credentialId, String userLabel) {
+        Objects.requireNonNull(userLabel, "userLabel cannot be null");
+        Objects.requireNonNull(credentialId, "credentialId cannot be null");
         invalidateCacheForEntity();
         super.updateCredentialLabel(credentialId, userLabel);
     }
 
     @Override
     public void disableCredentialType(String credentialType) {
+        Objects.requireNonNull(credentialType, "credentialType cannot be null");
         invalidateCacheForEntity();
         super.disableCredentialType(credentialType);
     }
 
     @Override
     public CredentialModel createCredentialThroughProvider(CredentialModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         invalidateCacheForEntity();
         return super.createCredentialThroughProvider(model);
     }

@@ -29,10 +29,8 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
 import org.keycloak.testsuite.util.AdminClientUtil;
 import org.keycloak.testsuite.util.oauth.OAuthClient;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.OID4VCConstants.OPENID_CREDENTIAL;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -49,7 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @EnableFeature(value = Profile.Feature.OID4VC_VCI, skipRestart = true)
 public class OID4VCAuthorizationDetailsTypesSupportedTest extends OID4VCIssuerEndpointTest {
 
-    @Before
+    @BeforeEach
     public void enableOpenID4VC() {
         enableOpenID4VC(true);
     }

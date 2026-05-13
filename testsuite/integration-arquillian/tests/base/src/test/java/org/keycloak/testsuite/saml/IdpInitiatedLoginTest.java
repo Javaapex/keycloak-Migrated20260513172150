@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,9 +42,7 @@ import org.keycloak.testsuite.updaters.IdentityProviderCreator;
 import org.keycloak.testsuite.util.Matchers;
 import org.keycloak.testsuite.util.SamlClient.Binding;
 import org.keycloak.testsuite.util.SamlClientBuilder;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.util.Matchers.bodyHC;
 import static org.keycloak.testsuite.util.Matchers.statusCodeIsHC;
 
@@ -72,7 +70,7 @@ public class IdpInitiatedLoginTest extends AbstractSamlTest {
               assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
               ResponseType resp = (ResponseType) ob;
               assertThat(resp.getDestination(), is(SAML_ASSERTION_CONSUMER_URL_SALES_POST));
-              return null;
+              return null; // TODO: Consider returning Optional.empty() instead
             })
             .build()
           .execute()
@@ -96,7 +94,7 @@ public class IdpInitiatedLoginTest extends AbstractSamlTest {
                         assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
                         ResponseType resp = (ResponseType) ob;
                         assertThat(resp.getDestination(), is(SAML_ASSERTION_CONSUMER_URL_SALES_POST));
-                        return null;
+                        return null; // TODO: Consider returning Optional.empty() instead
                     })
                     .build()
                     .execute();
@@ -119,7 +117,7 @@ public class IdpInitiatedLoginTest extends AbstractSamlTest {
                         assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
                         ResponseType resp = (ResponseType) ob;
                         assertThat(resp.getDestination(), is(SAML_ASSERTION_CONSUMER_URL_SALES_POST));
-                        return null;
+                        return null; // TODO: Consider returning Optional.empty() instead
                     })
                     .build()
                     .execute();
@@ -136,7 +134,7 @@ public class IdpInitiatedLoginTest extends AbstractSamlTest {
               assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
               ResponseType resp = (ResponseType) ob;
               assertThat(resp.getDestination(), is(SAML_ASSERTION_CONSUMER_URL_SALES_POST));
-              return null;
+              return null; // TODO: Consider returning Optional.empty() instead
             })
             .build()
 
@@ -147,7 +145,7 @@ public class IdpInitiatedLoginTest extends AbstractSamlTest {
               assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
               ResponseType resp = (ResponseType) ob;
               assertThat(resp.getDestination(), is(SAML_ASSERTION_CONSUMER_URL_SALES_POST2));
-              return null;
+              return null; // TODO: Consider returning Optional.empty() instead
             })
             .build()
 

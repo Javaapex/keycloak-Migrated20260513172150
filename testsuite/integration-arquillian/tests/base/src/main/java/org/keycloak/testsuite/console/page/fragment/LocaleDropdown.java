@@ -35,6 +35,7 @@ public class LocaleDropdown {
     }
 
     public void selectByText(String text) {
+        Objects.requireNonNull(text, "text cannot be null");
         // open the menu
         Actions actions = new Actions(driver);
         log.info("Moving mouse cursor to the localization menu");

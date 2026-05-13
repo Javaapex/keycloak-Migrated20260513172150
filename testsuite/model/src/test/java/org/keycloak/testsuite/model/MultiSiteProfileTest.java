@@ -9,9 +9,7 @@ import org.keycloak.models.sessions.infinispan.remote.RemoteInfinispanAuthentica
 import org.keycloak.models.sessions.infinispan.remote.RemoteInfinispanSingleUseObjectProvider;
 import org.keycloak.models.sessions.infinispan.remote.RemoteUserLoginFailureProvider;
 import org.keycloak.sessions.AuthenticationSessionProvider;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.junit.Assume.assumeTrue;

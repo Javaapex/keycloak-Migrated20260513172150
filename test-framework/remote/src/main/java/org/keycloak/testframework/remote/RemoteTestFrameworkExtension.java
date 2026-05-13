@@ -39,16 +39,21 @@ public class RemoteTestFrameworkExtension implements TestFrameworkExtension, Tes
 
     @Override
     public boolean supportsParameter(Method method, Class<?> parameterType) {
+        Objects.requireNonNull(parameterType, "parameterType cannot be null");
+        Objects.requireNonNull(method, "method cannot be null");
         return isTestOnServer(method) && parameterType.equals(KeycloakSession.class);
     }
 
     @Override
     public boolean shouldExecute(Method testMethod) {
+        Objects.requireNonNull(testMethod, "testMethod cannot be null");
         return isTestOnServer(testMethod);
     }
 
     @Override
     public void execute(Registry registry, Class<?> testClass, Method testMethod) {
+        Objects.requireNonNull(testClass, "testClass cannot be null");
+        Objects.requireNonNull(registry, "registry cannot be null");
         RunOnServerClient value = (RunOnServerClient) registry.getDeployedInstances().stream().filter(i -> i.getRequestedValueType() != null && i.getRequestedValueType().equals(RunOnServerClient.class)).findFirst().get().getValue();
 
         RunTestOnServer runTestOnServer = new RunTestOnServer(testClass.getName(), testMethod.getName());

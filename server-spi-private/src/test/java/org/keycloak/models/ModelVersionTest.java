@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,10 +18,8 @@
 package org.keycloak.models;
 
 import org.keycloak.migration.ModelVersion;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:bill@burkecentral.com">Bill Burke</a>
  * @version $Revision: 1 $
@@ -77,7 +75,7 @@ public class ModelVersionTest {
 
         Assert.assertTrue(version_211CR1.lessThan(version50Snapshot));
 
-        ModelVersion versionPipeline = new ModelVersion("8.0.2-REL-20200130-143126");
+        ModelVersion versionPipeline = new ModelVersion("8.0.2-REL-20200130
         Assert.assertEquals(8, versionPipeline.getMajor());
         Assert.assertEquals(0, versionPipeline.getMinor());
         Assert.assertEquals(2, versionPipeline.getMicro());

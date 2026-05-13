@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,7 +43,7 @@ public class HistogramMeterFilter implements MeterFilter {
         histogramsEnabled = Configuration.isTrue(HttpOptions.HTTP_METRICS_HISTOGRAMS_ENABLED);
         Optional<String> slosOption = Configuration.getOptionalKcValue(HttpOptions.HTTP_METRICS_SLOS.getKey());
         if (slosOption.isPresent()) {
-            slos = Arrays.stream(slosOption.get().split(",")).filter(s -> !s.trim().isEmpty()).mapToDouble(s -> TimeUnit.MILLISECONDS.toNanos(Long.parseLong(s))).toArray();
+            slos = Arrays.stream(slosOption.get().split(",")).filter(s -> !s.isBlank()).mapToDouble(s -> TimeUnit.MILLISECONDS.toNanos(Long.parseLong(s))).toArray();
             if (slos.length == 0) {
                 slos = null;
             }
@@ -52,6 +52,8 @@ public class HistogramMeterFilter implements MeterFilter {
 
     @Override
     public DistributionStatisticConfig configure(Meter.Id id, DistributionStatisticConfig config) {
+        Objects.requireNonNull(config, "config cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
         if (isHttpServerRequests(id)) {
             DistributionStatisticConfig.Builder builder = DistributionStatisticConfig.builder()
                     .percentilesHistogram(histogramsEnabled);

@@ -31,9 +31,8 @@ import org.jgroups.util.Responses;
 import org.jgroups.util.ThreadFactory;
 import org.jgroups.util.UUID;
 import org.jgroups.util.Util;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -60,7 +59,7 @@ public class JdbcPing2Test {
      * with an average of 3.3 seconds in converging.
      */
     @Test
-    @Ignore
+    @Disabled
     public void testConcurrentStartupMultipleTimes() throws Exception {
         int count = 100;
         long sum = 0;

@@ -47,7 +47,7 @@ public class FederatedClientAuthConflictsTest {
 
     @Test
     public void testDuplicatedIssuers() {
-        createIdp("idp1", "http://127.0.0.1:8500", false);
+        createIdp("idp1", "http://127
         createIdp("idp2", "http://127.0.0.1:8500", false);
 
         createClient("myclient", "external1", "idp1");

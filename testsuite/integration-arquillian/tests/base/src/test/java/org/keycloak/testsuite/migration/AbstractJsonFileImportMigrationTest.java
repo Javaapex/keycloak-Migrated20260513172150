@@ -17,9 +17,7 @@
 package org.keycloak.testsuite.migration;
 
 import org.keycloak.representations.idm.RealmRepresentation;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.auth.page.AuthRealm.MASTER;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -34,7 +32,7 @@ public abstract class AbstractJsonFileImportMigrationTest extends AbstractMigrat
     protected RealmRepresentation masterRep;
     protected String masterTestClientId;
 
-    @Before
+    @BeforeEach
     public void beforeMigrationTest() {
         migrationRealm = adminClient.realms().realm(MIGRATION);
         migrationRealm2 = adminClient.realms().realm(MIGRATION2);
@@ -42,7 +40,7 @@ public abstract class AbstractJsonFileImportMigrationTest extends AbstractMigrat
     }
 
     /**
-     * The method will throw javax.ws.rs.NotFoundException in case the realm is not successfully imported
+     * The method will throw jakarta.ws.rs.NotFoundException in case the realm is not successfully imported
      */
     protected void checkRealmsImported() {
         assertThat(migrationRealm.toRepresentation().getRealm(), is(equalTo("Migration")));

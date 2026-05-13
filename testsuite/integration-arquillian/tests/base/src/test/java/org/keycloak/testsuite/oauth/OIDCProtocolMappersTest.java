@@ -77,10 +77,10 @@ import org.keycloak.util.JsonSerialization;
 
 import com.fasterxml.jackson.core.JsonParser;
 import org.hamcrest.CoreMatchers;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.OAuth2Constants.SCOPE_PROFILE;
@@ -121,7 +121,7 @@ public class OIDCProtocolMappersTest extends AbstractKeycloakTest {
     @Rule
     public AssertEvents events = new AssertEvents(this);
 
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         ClientManager.realm(adminClient.realm("test")).clientId("test-app").directAccessGrant(true);
         /*
@@ -137,7 +137,7 @@ public class OIDCProtocolMappersTest extends AbstractKeycloakTest {
         UserProfileUtil.enableUnmanagedAttributes(upResource);
     }
 
-    @After
+    @AfterEach
     public void cleanTestUserAttributes() {
         UserResource userResource = findUserByUsernameId(adminClient.realm("test"), "test-user@localhost");
         UserRepresentation user = userResource.toRepresentation();

@@ -126,7 +126,7 @@ public class KcAdmV2TlsCLITest {
     private String getClientTruststorePath() {
         // Derive client truststore path from the server keystore path which follows the same
         // naming convention: both are in the same directory with predictable names
-        // TODO: the new test framework should expose the client truststore, once that is done, we need to switch to it
+
         String serverPath = managedCertificates.getServerKeyStorePath();
         return serverPath.replace("server-keystore", "client-truststore");
     }

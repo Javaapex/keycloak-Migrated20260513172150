@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -48,6 +48,7 @@ public class Validators {
      * @see #validator(KeycloakSession, String)
      */
     public Validator validator(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return validator(session, id);
     }
 
@@ -71,6 +72,7 @@ public class Validators {
      * @see #validateConfig(KeycloakSession, String, ValidatorConfig)
      */
     public ValidationResult validateConfig(String id, ValidatorConfig config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return validateConfig(session, id, config);
     }
     

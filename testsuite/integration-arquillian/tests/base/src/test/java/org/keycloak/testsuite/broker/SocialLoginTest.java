@@ -64,11 +64,11 @@ import org.keycloak.util.BasicAuthHelper;
 import com.google.common.collect.ImmutableMap;
 import org.jboss.arquillian.graphene.Graphene;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -170,19 +170,19 @@ public class SocialLoginTest extends AbstractKeycloakTest {
     private Provider currentTestProvider = null;
     private AbstractSocialLoginPage currentSocialLoginPage = null;
 
-    @BeforeClass
+    @BeforeAll
     public static void loadConfig() throws Exception {
         assumeTrue(System.getProperties().containsKey(SOCIAL_CONFIG));
         config.load(new FileInputStream(System.getProperty(SOCIAL_CONFIG)));
     }
 
-    @Before
+    @BeforeEach
     public void beforeSocialLoginTest() {
         oauth.realm(REALM);
         createAppClientInRealm(REALM);
     }
 
-    @After
+    @AfterEach
     public void afterSocialLoginTest() {
         currentTestProvider = null;
         oauth.realm("test");
@@ -354,7 +354,7 @@ public class SocialLoginTest extends AbstractKeycloakTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void instagramLogin() throws InterruptedException {
         setTestProvider(INSTAGRAM);
         performLogin();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,7 +24,7 @@ import liquibase.datatype.core.VarcharType;
 import liquibase.exception.DatabaseException;
 
 /**
- * Changes VARCHAR type with size greater than 255 to text type for MySQL 8 and newer.
+ * Changes VARCHAR type with size greater than 255
  * 
  * Resolves Limits on Table Column Count and Row Size for MySQL 8
  */
@@ -37,13 +37,14 @@ public class MySQL8VarcharType extends VarcharType {
 
     @Override
     public DatabaseDataType toDatabaseDataType(Database database) {
+        Objects.requireNonNull(database, "database cannot be null");
         if (database instanceof MySQLDatabase) {
             try {
                 if (database.getDatabaseMajorVersion() >= 8 && getSize() > 255) {
                     return new DatabaseDataType(database.escapeDataTypeName("TEXT"), getSize());
                 }
             } catch (DatabaseException e) {
-                throw new RuntimeException(e);
+                throw new RuntimeException
             }
         }
         return super.toDatabaseDataType(database);

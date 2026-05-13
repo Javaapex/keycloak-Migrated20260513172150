@@ -8,6 +8,7 @@ public class DefaultResourceServerConfig implements ClientConfig {
 
     @Override
     public ClientBuilder configure(ClientBuilder client) {
+        Objects.requireNonNull(client, "client cannot be null");
         return client
                 .clientId(KeycloakModelUtils.generateId())
                 .secret("secret")

@@ -7,6 +7,7 @@ public class BasicUserConfig implements UserConfig {
 
     @Override
     public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
         return user.username("basic-user").password("password").email("basic@localhost").name("First", "Last");
     }
 

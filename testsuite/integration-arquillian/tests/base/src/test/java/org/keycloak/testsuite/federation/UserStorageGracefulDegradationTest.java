@@ -32,10 +32,9 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.storage.UserStorageProvider;
 import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
 import org.keycloak.testsuite.arquillian.annotation.ModelTest;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -55,7 +54,7 @@ public class UserStorageGracefulDegradationTest extends AbstractTestRealmKeycloa
     public void configureTestRealm(RealmRepresentation testRealm) {
     }
 
-    @Before
+    @BeforeEach
     public void addUserStorageProvider() {
         AtomicReference<String> providerIdRef = new AtomicReference<>();
         
@@ -92,7 +91,7 @@ public class UserStorageGracefulDegradationTest extends AbstractTestRealmKeycloa
         failingStorageProviderId = providerIdRef.get();
     }
 
-    @After
+    @AfterEach
     public void removeUserStorageProvider() {
         testingClient.server().run(session -> {
             RealmModel realm = session.realms().getRealm("test");

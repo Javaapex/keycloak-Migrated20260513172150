@@ -42,26 +42,32 @@ public class UIInfoType implements Serializable {
     protected List<LogoType> logo = new ArrayList<>();
 
     public void addDisplayName(LocalizedNameType displayName) {
+        Objects.requireNonNull(displayName, "displayName cannot be null");
         this.displayName.add(displayName);
     }
 
     public void addDescription(LocalizedNameType description) {
+        Objects.requireNonNull(description, "description cannot be null");
         this.description.add(description);
     }
 
     public void addKeywords(KeywordsType keywords) {
+        Objects.requireNonNull(keywords, "keywords cannot be null");
         this.keywords.add(keywords);
     }
 
     public void addInformationURL(LocalizedURIType informationURL) {
+        Objects.requireNonNull(informationURL, "informationURL cannot be null");
         this.informationURL.add(informationURL);
     }
 
     public void addPrivacyStatementURL(LocalizedURIType privacyStatementURL) {
+        Objects.requireNonNull(privacyStatementURL, "privacyStatementURL cannot be null");
         this.privacyStatementURL.add(privacyStatementURL);
     }
 
     public void addLogo(LogoType logo) {
+        Objects.requireNonNull(logo, "logo cannot be null");
         this.logo.add(logo);
     }
 

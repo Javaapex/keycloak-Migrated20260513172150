@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,10 +26,11 @@ import org.keycloak.models.utils.DefaultRequiredActions;
 
 public class MigrateTo12_0_0 implements Migration {
 
-    public static final ModelVersion VERSION = new ModelVersion("12.0.0");
+    public static final ModelVersion VERSION = new ModelVersion("12
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         session.realms()
           .getRealmsStream()
           .map(realm -> realm.getClientByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID))

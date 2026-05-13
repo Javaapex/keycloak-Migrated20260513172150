@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,6 +49,7 @@ public class LockEntryPredicate implements Predicate<Map.Entry<String, Object>> 
 
     @Override
     public boolean test(Map.Entry<String, Object> entry) {
+        Objects.requireNonNull(entry, "entry cannot be null");
         return entry.getValue() instanceof LockEntry lock &&
                 removedNodesAddresses.contains(lock.node());
 

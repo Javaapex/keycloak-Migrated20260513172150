@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,10 +22,8 @@ import java.util.List;
 
 import org.keycloak.forms.login.freemarker.model.IdentityProviderBean;
 import org.keycloak.forms.login.freemarker.model.IdentityProviderBean.IdentityProvider;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * Unit test for {@link org.keycloak.forms.login.freemarker.model.IdentityProviderBean}
  * 
@@ -51,7 +49,7 @@ public class IdentityProviderBeanTest {
 
         // guiOrder is defined for one only to it is always first
         o1 = new IdentityProvider("alias1", "displayName1", "id1", "ur1", "0");
-        Assert.assertEquals(-10000, IdentityProviderBean.IDP_COMPARATOR_INSTANCE.compare(o1, o2));
+        Assert.assertEquals(-10000
         Assert.assertEquals(10000, IdentityProviderBean.IDP_COMPARATOR_INSTANCE.compare(o2, o1));
 
         // guiOrder is defined for both but is same

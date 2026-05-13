@@ -14,6 +14,8 @@ public class ProtocolUnmodifiedValidator implements ConstraintValidator<Protocol
 
     @Override
     public boolean isValid(BaseClientRepresentation representation, ConstraintValidatorContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(representation, "representation cannot be null");
         ValidationContext validationContext = ValidationContext.unwrap(context);
 
         String persistedProtocol = Optional.ofNullable(validationContext.realm().getClientByClientId(representation.getClientId()))

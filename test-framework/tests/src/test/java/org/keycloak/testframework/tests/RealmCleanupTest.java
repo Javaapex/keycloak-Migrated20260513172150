@@ -89,6 +89,7 @@ public class RealmCleanupTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             realm.users(UserBuilder.create("someuser").firstName("Sarah"));
             return realm;
         }

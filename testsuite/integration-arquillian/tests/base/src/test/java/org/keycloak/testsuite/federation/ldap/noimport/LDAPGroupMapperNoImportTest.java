@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,8 +20,8 @@ package org.keycloak.testsuite.federation.ldap.noimport;
 import org.keycloak.testsuite.federation.ldap.LDAPGroupMapperTest;
 
 import org.junit.FixMethodOrder;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.runners.MethodSorters;
 
 /**
@@ -51,7 +51,7 @@ public class LDAPGroupMapperNoImportTest extends LDAPGroupMapperTest {
 
     @Test
     @Override
-    @Ignore
+    @Disabled
     public void test03_importGroupMappings() {
     }
 

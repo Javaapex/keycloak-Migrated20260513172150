@@ -30,7 +30,7 @@ public class CryptoIntegrationTest {
         try {
             return CryptoIntegration.getProvider();
         } catch (IllegalStateException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

@@ -26,8 +26,8 @@ import org.keycloak.testsuite.admin.AdminApiUtil;
 import org.keycloak.testsuite.pages.EmailUpdatePage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public abstract class AbstractAppInitiatedActionUpdateEmailTest extends AbstractAppInitiatedActionTest {
@@ -44,7 +44,7 @@ public abstract class AbstractAppInitiatedActionUpdateEmailTest extends Abstract
 	public void configureTestRealm(RealmRepresentation testRealm) {
 	}
 
-	@Before
+	@BeforeEach
 	public void beforeTest() {
 		AdminApiUtil.removeUserByUsername(managedRealm.admin(), "test-user@localhost");
 		UserRepresentation user = UserBuilder.create().enabled(true).username("test-user@localhost")

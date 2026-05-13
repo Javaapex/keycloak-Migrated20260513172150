@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -84,6 +84,7 @@ public class PermissionTicketAdapter implements PermissionTicket, JpaModel<Permi
 
     @Override
     public void setGrantedTimestamp(Long millis) {
+        Objects.requireNonNull(millis, "millis cannot be null");
         entity.setGrantedTimestamp(millis);
         updatePolicy(this, storeFactory);
     }
@@ -98,7 +99,7 @@ public class PermissionTicketAdapter implements PermissionTicket, JpaModel<Permi
         PolicyEntity policy = entity.getPolicy();
 
         if (policy == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         ResourceServer resourceServer = storeFactory.getResourceServerStore().findById(entity.getResourceServer().getId());
@@ -122,7 +123,7 @@ public class PermissionTicketAdapter implements PermissionTicket, JpaModel<Permi
         ScopeEntity scope = entity.getScope();
 
         if (scope == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return storeFactory.getScopeStore().findById(getResourceServer(), scope.getId());
@@ -130,6 +131,7 @@ public class PermissionTicketAdapter implements PermissionTicket, JpaModel<Permi
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || !(o instanceof PermissionTicket)) return false;
 

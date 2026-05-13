@@ -156,11 +156,11 @@ public class KeycloakUpdateJobDependentResource extends VersionTolerantCRUDKuber
         // mix in the existing state
         var desiredPullSecrets = Optional.ofNullable(builder.buildImagePullSecrets()).orElse(List.of());
         current.getSpec().getTemplate().getSpec().getImagePullSecrets().stream().filter(s -> !desiredPullSecrets.contains(s)).forEach(builder::addToImagePullSecrets);
-        // TODO: if the name is the same, but the volume has changed this merging behavior will be inconsistent / incorrect. For example is someone changes which
+
         // configmap the cache config is using
         var desiredVolumes = Optional.ofNullable(builder.buildVolumes()).orElse(List.of()).stream().map(Volume::getName).collect(Collectors.toSet());
         current.getSpec().getTemplate().getSpec().getVolumes().stream().filter(v -> !desiredVolumes.contains(v.getName())).forEach(builder::addToVolumes);
-        // TODO: what else should get merged - there could be additional stuff from the unsupported PodTemplate
+
 
         addInitContainer(builder, current);
         addContainer(builder, desired);
@@ -219,7 +219,7 @@ public class KeycloakUpdateJobDependentResource extends VersionTolerantCRUDKuber
 
     private static List<String> replaceStartWithUpdateCommand(List<String> currentArgs, List<String> updateArgs) {
         // note that using start-dev via the unsupported podTemplate will fail - that is fine as rolling updates shouldn't apply
-        // TODO: reuse ConfigArgConfigSource parsing, so that we don't confuse what the command is
+
         return Stream.concat(updateArgs.stream(), currentArgs.stream().filter(arg -> !arg.equals("start"))).toList();
     }
 

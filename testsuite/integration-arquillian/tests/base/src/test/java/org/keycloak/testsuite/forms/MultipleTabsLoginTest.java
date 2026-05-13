@@ -81,9 +81,9 @@ import org.apache.http.message.BasicNameValuePair;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.htmlunit.HtmlUnitDriver;
 
@@ -108,7 +108,7 @@ public class MultipleTabsLoginTest extends AbstractChangeImportedUserPasswordsTe
         return true;
     }
 
-    @Before
+    @BeforeEach
     public void setup() {
         UserRepresentation user = UserBuilder.create()
                 .username("login-test")

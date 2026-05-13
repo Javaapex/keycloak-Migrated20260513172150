@@ -19,6 +19,7 @@ public class TestThemeResourceProvider extends ClasspathThemeResourceProviderFac
      */
     @Override
     public boolean isSupported(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return Application.currentApplication() == null;
     }
 }

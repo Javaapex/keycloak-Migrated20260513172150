@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,9 +32,9 @@ import org.keycloak.dom.xmlsec.w3.xmldsig.TransformType;
  * <pre>
  * &lt;complexType name="TransformsType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
- *         &lt;element ref="{http://www.w3.org/2000/09/xmldsig#}Transform" maxOccurs="unbounded"/>
+ *         &lt;element ref="{http://www.w3.org/2000
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -46,10 +46,12 @@ public class TransformsType {
     protected List<TransformType> transform = new ArrayList<>();
 
     public void add(TransformType tt) {
+        Objects.requireNonNull(tt, "tt cannot be null");
         this.transform.add(tt);
     }
 
     public void addAll(List<TransformType> ttlist) {
+        Objects.requireNonNull(ttlist, "ttlist cannot be null");
         this.transform.addAll(ttlist);
     }
 

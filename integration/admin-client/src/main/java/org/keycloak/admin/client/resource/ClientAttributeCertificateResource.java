@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat Inc. and/or its affiliates and other contributors
+ * Copyright 2016
  * as indicated by the @author tags. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
@@ -79,7 +79,7 @@ public interface ClientAttributeCertificateResource {
     /**
      * Get a keystore file for the client, containing private key and public certificate
      *
-     * @param config Keystore configuration as JSON. Parameters "keySize" and "validity" of the config are supported since Keycloak 26.3. Key size is 4096 by default and validity is 3 years by default.
+     * @param config Keystore configuration as JSON. Parameters "keySize" and "validity" of the config are supported since Keycloak 26
      *               For older versions than Keycloak 26.3, the key size is 2048 and validity is 10 years.
      * @return
      */

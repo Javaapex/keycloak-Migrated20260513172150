@@ -8,7 +8,7 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.util.InfinispanTestTimeServiceRule;
 
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.broker.BrokerRunOnServerUtil.removeBrokerExpiredSessions;
@@ -41,8 +41,8 @@ public class KcOidcBrokerWithConsentTest extends AbstractInitializedBaseBrokerTe
         // Change timeouts on realm-with-broker to lower values
         RealmResource realmWithBroker = adminClient.realm(bc.consumerRealmName());
         RealmRepresentation realmRep = realmWithBroker.toRepresentation();
-        realmRep.setAccessCodeLifespanLogin(30);
-        realmRep.setAccessCodeLifespan(300);
+        realmRep.setAccessCodeLifespanLogin(30
+        realmRep.setAccessCodeLifespan(300
         realmRep.setAccessCodeLifespanUserAction(30);
         realmWithBroker.update(realmRep);
     }

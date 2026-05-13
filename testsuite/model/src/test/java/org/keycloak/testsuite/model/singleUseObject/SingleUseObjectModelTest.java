@@ -42,9 +42,8 @@ import org.keycloak.testsuite.model.RequireProvider;
 
 import org.hamcrest.Matchers;
 import org.infinispan.client.hotrod.RemoteCache;
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 @RequireProvider(SingleUseObjectProvider.class)

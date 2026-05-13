@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -48,6 +48,9 @@ class ReloadingX509ExtendedKeyManager extends X509ExtendedKeyManager {
 
     @Override
     public String chooseClientAlias(String[] keyType, Principal[] issuers, Socket socket) {
+        Objects.requireNonNull(socket, "socket cannot be null");
+        Objects.requireNonNull(issuers, "issuers cannot be null");
+        Objects.requireNonNull(keyType, "keyType cannot be null");
         var r = delegate.chooseClientAlias(keyType, issuers, socket);
         logger.debugf("chooseClientAlias - %s", r);
         return r;
@@ -80,6 +83,7 @@ class ReloadingX509ExtendedKeyManager extends X509ExtendedKeyManager {
 
     @Override
     public PrivateKey getPrivateKey(String alias) {
+        Objects.requireNonNull(alias, "alias cannot be null");
         return delegate.getPrivateKey(alias);
     }
 

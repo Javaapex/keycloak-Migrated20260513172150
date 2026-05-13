@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import org.w3c.dom.Element;
  * Parse the SAML Entities Descriptor
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jan 31, 2011
+ * @since Jan 31
  */
 public class SAMLEntitiesDescriptorParser extends AbstractStaxSamlMetadataParser<EntitiesDescriptorType> {
 

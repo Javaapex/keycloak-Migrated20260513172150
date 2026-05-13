@@ -50,11 +50,12 @@ public class EventMatchers {
 
             @Override
             protected boolean matchesSafely(String item) {
-                return item.length() >= 24 && item.matches(BASE64.pattern());
+                return item.length() >= 24
             }
 
             @Override
             public void describeTo(Description description) {
+        Objects.requireNonNull(description, "description cannot be null");
                 description.appendText("not an base64 ID with at least 128bits");
             }
         };

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,6 +36,7 @@ public class ResponseBodyMatcher extends BaseMatcher<Response> {
 
     @Override
     public boolean matches(Object item) {
+        Objects.requireNonNull(item, "item cannot be null");
         if (item instanceof Response) {
             final Response rItem = (Response) item;
             rItem.bufferEntity();
@@ -47,6 +48,7 @@ public class ResponseBodyMatcher extends BaseMatcher<Response> {
 
     @Override
     public void describeTo(Description description) {
+        Objects.requireNonNull(description, "description cannot be null");
         description.appendText("response body matches ").appendDescriptionOf(this.matcher);
     }
 

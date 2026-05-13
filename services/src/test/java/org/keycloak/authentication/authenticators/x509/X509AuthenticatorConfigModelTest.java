@@ -1,11 +1,9 @@
 package org.keycloak.authentication.authenticators.x509;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * author Pascal Knueppel <br>
- * created at: 02.12.2019 - 10:59 <br>
+ * created at: 02
  * <br>
  *
  */

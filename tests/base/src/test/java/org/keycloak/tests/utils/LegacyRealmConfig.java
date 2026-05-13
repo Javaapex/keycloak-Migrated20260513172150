@@ -10,6 +10,7 @@ public abstract class LegacyRealmConfig implements RealmConfig {
 
     @Override
     public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         RealmRepresentation realmRepresentation = realm.build();
         if (realmRepresentation.getUsers() == null) {
             realmRepresentation.setUsers(new LinkedList<>());

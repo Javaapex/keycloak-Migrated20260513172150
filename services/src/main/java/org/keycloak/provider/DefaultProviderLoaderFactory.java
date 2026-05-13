@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,11 +24,15 @@ public class DefaultProviderLoaderFactory implements ProviderLoaderFactory {
 
     @Override
     public boolean supports(String type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return false;
     }
 
     @Override
     public ProviderLoader create(KeycloakDeploymentInfo info, ClassLoader baseClassLoader, String resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
+        Objects.requireNonNull(baseClassLoader, "baseClassLoader cannot be null");
+        Objects.requireNonNull(info, "info cannot be null");
         return new DefaultProviderLoader(info, baseClassLoader);
     }
 

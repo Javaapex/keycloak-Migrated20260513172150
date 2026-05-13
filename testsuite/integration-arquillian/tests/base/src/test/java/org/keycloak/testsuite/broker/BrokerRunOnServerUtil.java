@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -57,7 +57,7 @@ final class BrokerRunOnServerUtil {
             execution.setParentFlow(postBrokerFlow.getId());
             execution.setRequirement(AuthenticationExecutionModel.Requirement.REQUIRED);
             execution.setAuthenticator("auth-otp-form");
-            execution.setPriority(20);
+            execution.setPriority(20
             execution.setAuthenticatorFlow(false);
             realm.addAuthenticatorExecution(execution);
 
@@ -199,7 +199,7 @@ final class BrokerRunOnServerUtil {
                         // Remove first execution (IdpUsernamePasswordForm)
                         .removeExecution(0)
                         // Edit new first execution (Conditional OTP Subflow)
-                        .updateExecution(0, exec -> exec.setPriority(30))
+                        .updateExecution(0, exec -> exec.setPriority(30
                         // Add AutoLink Authenticator as first (It will automatically setup user to authentication context)
                         .addAuthenticatorExecution(AuthenticationExecutionModel.Requirement.REQUIRED, IdpAutoLinkAuthenticatorFactory.PROVIDER_ID, 10)
                         // Add PasswordForm execution

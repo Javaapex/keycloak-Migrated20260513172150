@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,16 +35,19 @@ public class IdentityProviderBuilder extends Builder<IdentityProviderRepresentat
     }
 
     public IdentityProviderBuilder alias(String alias) {
+        Objects.requireNonNull(alias, "alias cannot be null");
         rep.setAlias(alias);
         return this;
     }
 
     public IdentityProviderBuilder providerId(String providerId) {
+        Objects.requireNonNull(providerId, "providerId cannot be null");
         rep.setProviderId(providerId);
         return this;
     }
 
     public IdentityProviderBuilder displayName(String displayName) {
+        Objects.requireNonNull(displayName, "displayName cannot be null");
         rep.setDisplayName(displayName);
         return this;
     }
@@ -65,6 +68,8 @@ public class IdentityProviderBuilder extends Builder<IdentityProviderRepresentat
     }
 
     public IdentityProviderBuilder attribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         rep.setConfig(createIfNull(rep.getConfig(), HashMap::new));
         rep.getConfig().put(name, value);
         return this;

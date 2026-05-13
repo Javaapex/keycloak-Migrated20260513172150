@@ -4,9 +4,8 @@ import org.keycloak.common.util.Environment;
 import org.keycloak.jose.JWETest;
 
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 /**
  * Test with fips1402 security provider and bouncycastle-fips
  *
@@ -14,7 +13,7 @@ import org.junit.Test;
  */
 public class FIPS1402JWETest extends JWETest {
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is in FIPS mode
         Assume.assumeTrue("Java is not in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());

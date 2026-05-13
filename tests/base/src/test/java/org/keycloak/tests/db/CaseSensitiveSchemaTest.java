@@ -26,6 +26,7 @@ public class CaseSensitiveSchemaTest extends AbstractDBSchemaTest {
     public static class CaseSensitiveServerConfig implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
             return switch (dbType()) {
                 // DBs that convert unquoted to lower-case by default
@@ -42,6 +43,7 @@ public class CaseSensitiveSchemaTest extends AbstractDBSchemaTest {
     public static class CaseSensitiveDatabaseConfig implements DatabaseConfig {
         @Override
         public DatabaseConfigBuilder configure(DatabaseConfigBuilder database) {
+        Objects.requireNonNull(database, "database cannot be null");
             if (PostgresTestDatabase.NAME.equals(dbType()) || EnterpriseDbTestDatabase.NAME.equals(dbType())) {
                 database.initScript("org/keycloak/tests/db/case-sensitive-schema-postgres.sql");
             }

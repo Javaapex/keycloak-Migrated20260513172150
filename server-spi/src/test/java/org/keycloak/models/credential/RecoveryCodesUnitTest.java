@@ -23,10 +23,9 @@ import org.keycloak.common.util.Time;
 import org.keycloak.models.utils.RecoveryAuthnCodesUtils;
 
 import org.jboss.logging.Logger;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -40,7 +39,7 @@ public class RecoveryCodesUnitTest {
         Assert.assertFalse(RecoveryAuthnCodesUtils.verifyRecoveryCodeInput("L9RRAUWYKARC", "OnOEi8vsNqnI2s6t2IxU2+A+KrzWAVpR9AHExeQgDzTuoiU1qPzFsOpFIy8wb6EtPEGHKj0ehgHyTbuBTyChhg=="));
     }
 
-    @Ignore
+    @Disabled
     @Test
     public void testPerf() {
         testPerf("Successful code verifications", () ->

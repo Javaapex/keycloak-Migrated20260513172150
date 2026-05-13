@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,6 +46,8 @@ public class ResourceRemovedEvent extends BaseResourceEvent {
 
     @Override
     public void addInvalidations(StoreFactoryCacheManager cache, Set<String> invalidations) {
+        Objects.requireNonNull(invalidations, "invalidations cannot be null");
+        Objects.requireNonNull(cache, "cache cannot be null");
         cache.resourceRemoval(getId(), name, type, uris, owner, scopes, serverId, invalidations);
     }
 }

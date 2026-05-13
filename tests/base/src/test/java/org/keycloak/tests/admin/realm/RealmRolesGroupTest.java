@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class RealmRolesGroupTest extends AbstractRealmRolesTest {
 
     /**
-     * KEYCLOAK-4978 Verifies that Groups assigned to Role are being properly retrieved as members in API endpoint for role membership
+     * KEYCLOAK-4978
      */
     @Test
     public void testGroupsInRole() {

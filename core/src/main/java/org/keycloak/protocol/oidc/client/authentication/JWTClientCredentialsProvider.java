@@ -150,7 +150,7 @@ public class JWTClientCredentialsProvider implements ClientCredentialsProvider {
         this.tokenTimeout = asInt(cfg, "token-timeout", 10);
     }
 
-    // TODO: Generic method for this?
+
     private Integer asInt(Map<String, Object> cfg, String cfgKey, int defaultValue) {
         Object cfgObj = cfg.get(cfgKey);
         if (cfgObj == null) {

@@ -5,7 +5,7 @@ import org.keycloak.common.util.SecretGenerator;
 public class PasswordGenerateUtil {
 
     public static String generatePassword() {
-        return generatePassword(64);
+        return generatePassword(64
     }
 
     public static String generatePassword(int length) {

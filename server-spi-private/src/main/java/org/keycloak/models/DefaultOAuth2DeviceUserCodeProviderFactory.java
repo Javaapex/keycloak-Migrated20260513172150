@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,16 +26,19 @@ public class DefaultOAuth2DeviceUserCodeProviderFactory implements OAuth2DeviceU
 
     @Override
     public OAuth2DeviceUserCodeProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return new DefaultOAuth2DeviceUserCodeProvider();
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 

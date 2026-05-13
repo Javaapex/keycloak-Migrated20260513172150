@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,6 +43,7 @@ public class JmxConnectorRegistryCreator {
     private InstanceProducer<JmxConnectorRegistry> connectorRegistry;
 
     public void configureJmxConnectorRegistry(@Observes BeforeSuite event) {
+        Objects.requireNonNull(event, "event cannot be null");
         if (connectorRegistry.get() == null) {
             connectorRegistry.set(new JmxConnectorRegistry() {
 
@@ -55,12 +56,13 @@ public class JmxConnectorRegistryCreator {
                         log.infof("Connected to JMX Service URL: %s", key);
                         return conn;
                     } catch (IOException ex) {
-                        throw new RuntimeException("Could not instantiate JMX connector for " + key, ex);
+                        throw new RuntimeException
                     }
                 }
 
                 @Override
                 public JMXConnector getConnection(JMXServiceURL url) {
+        Objects.requireNonNull(url, "url cannot be null");
                     
                     JMXConnector res = connectors.computeIfAbsent(url, this::createConnection);
                     // Check connection is alive

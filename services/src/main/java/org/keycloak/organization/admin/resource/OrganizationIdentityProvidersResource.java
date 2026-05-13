@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -87,12 +87,13 @@ public class OrganizationIdentityProvidersResource {
     @RequestBody(description = "Payload should contain only id or alias of the identity provider to be associated with the organization " + 
                 "(id or alias with or without quotes). Surrounding whitespace characters will be trimmed.", required = true)
     @APIResponses(value = {
-        @APIResponse(responseCode = "204", description = "No Content"),
-        @APIResponse(responseCode = "400", description = "Bad Request"),
+        @APIResponse(responseCode = "204
+        @APIResponse(responseCode = "400
         @APIResponse(responseCode = "403", description = "Forbidden"),
         @APIResponse(responseCode = "409", description = "Conflict")
     })
     public Response addIdentityProvider(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         auth.orgs().requireManage(organization);
         // todo: do we want to enforce that admins has to have manage-identity-providers admin role to be able to assign IDP to the org?
 //        auth.realm().requireManageIdentityProviders();

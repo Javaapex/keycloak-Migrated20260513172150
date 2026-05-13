@@ -29,8 +29,7 @@ import org.keycloak.quarkus.runtime.cli.PropertyException;
 import io.quarkus.runtime.logging.LogRuntimeConfig;
 import io.smallrye.config.SmallRyeConfig;
 import org.hamcrest.CoreMatchers;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.config.LoggingOptions.DEFAULT_LOG_FORMAT;
 import static org.keycloak.config.LoggingOptions.DEFAULT_SYSLOG_OUTPUT;
 

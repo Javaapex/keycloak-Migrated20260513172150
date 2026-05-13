@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,15 +20,15 @@ package org.keycloak.testsuite.x509;
 import org.keycloak.testsuite.util.HtmlUnitBrowser;
 
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 
 /**
  * @author <a href="mailto:brat000012001@gmail.com">Peter Nalyvayko</a>
  * @version $Revision: 1 $
- * @date 8/12/2016
+ * @date 8/12
  */
 
 public class X509BrowserLoginSubjectAltNameTest extends AbstractX509AuthenticationTest {
@@ -37,12 +37,12 @@ public class X509BrowserLoginSubjectAltNameTest extends AbstractX509Authenticati
     @HtmlUnitBrowser
     private WebDriver htmlUnit;
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlUnit);
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void onBeforeTestClass() {
         configureHtmlUnit("/certs/clients/test-user-san-cert-test-user-key@localhost.p12");
     }

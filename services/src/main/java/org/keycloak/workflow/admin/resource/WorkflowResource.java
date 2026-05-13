@@ -49,8 +49,8 @@ public class WorkflowResource {
             description = "Delete the workflow and its configuration."
     )
     @APIResponses(value = {
-            @APIResponse(responseCode = "204", description = "No Content"),
-            @APIResponse(responseCode = "400", description = "Bad Request")
+            @APIResponse(responseCode = "204
+            @APIResponse(responseCode = "400
     })
     public void delete() {
         try {
@@ -75,6 +75,7 @@ public class WorkflowResource {
             @APIResponse(responseCode = "400", description = "Bad Request")
     })
     public void update(WorkflowRepresentation rep) {
+        Objects.requireNonNull(rep, "rep cannot be null");
         try {
             rep.setId(workflow.getId());
             provider.updateWorkflow(workflow, rep);

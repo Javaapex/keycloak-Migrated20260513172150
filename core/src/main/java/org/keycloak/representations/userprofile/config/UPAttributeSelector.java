@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,6 +45,7 @@ public class UPAttributeSelector implements Cloneable {
     }
 
     public void setScopes(Set<String> scopes) {
+        Objects.requireNonNull(scopes, "scopes cannot be null");
         this.scopes = scopes;
     }
 
@@ -65,6 +66,7 @@ public class UPAttributeSelector implements Cloneable {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (this == obj) {
             return true;
         }

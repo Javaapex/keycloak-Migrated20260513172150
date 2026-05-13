@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,7 +54,9 @@ public class Result {
         return evaluation;
     }
 
-    public PolicyResult policy(Policy policy) {
+    public PolicyResult policy(Policy policy, Effect effect) {
+        Objects.requireNonNull(effect, "effect cannot be null");
+        Objects.requireNonNull(policy, "policy cannot be null");
         PolicyResult result = results.get(policy.getId());
         
         if (result == null) {

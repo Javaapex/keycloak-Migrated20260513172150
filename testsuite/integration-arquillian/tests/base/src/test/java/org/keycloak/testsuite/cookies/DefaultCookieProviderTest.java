@@ -18,9 +18,9 @@ import org.keycloak.testsuite.client.KeycloakTestingClient;
 
 import org.jboss.resteasy.client.jaxrs.ResteasyClient;
 import org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class DefaultCookieProviderTest extends AbstractKeycloakTest {
@@ -28,14 +28,14 @@ public class DefaultCookieProviderTest extends AbstractKeycloakTest {
     private KeycloakTestingClient testing;
     private SetHeaderFilter filter;
 
-    @Before
+    @BeforeEach
     public void before() {
         filter = new SetHeaderFilter();
         String serverUrl = suiteContext.getAuthServerInfo().getContextRoot().toString() + "/auth";
         testing = createTestingClient(serverUrl);
     }
 
-    @After
+    @AfterEach
     public void after() {
         testing.close();
     }

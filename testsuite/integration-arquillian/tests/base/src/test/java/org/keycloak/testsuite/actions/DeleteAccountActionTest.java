@@ -23,9 +23,9 @@ import org.keycloak.testsuite.pages.ErrorPage;
 import org.keycloak.testsuite.pages.LoginPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Cookie;
 
@@ -45,9 +45,10 @@ public class DeleteAccountActionTest extends AbstractTestRealmKeycloakTest {
 
   @Override
   public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");
   }
 
-  @Before
+  @BeforeEach
   public void setUpAction() {
     UserRepresentation user = ActionUtil.findUserWithAdminClient(adminClient, "test-user@localhost");
     UserBuilder.update(user).requiredActions(DeleteAccount.PROVIDER_ID);

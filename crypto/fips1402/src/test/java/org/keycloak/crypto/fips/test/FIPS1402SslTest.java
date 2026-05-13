@@ -4,11 +4,11 @@ import java.io.InputStream;
 import java.security.KeyStore;
 import java.util.Arrays;
 import java.util.List;
-import javax.net.ssl.KeyManagerFactory;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLEngine;
-import javax.net.ssl.SSLSessionContext;
-import javax.net.ssl.TrustManagerFactory;
+import jakarta.net.ssl.KeyManagerFactory;
+import jakarta.net.ssl.SSLContext;
+import jakarta.net.ssl.SSLEngine;
+import jakarta.net.ssl.SSLSessionContext;
+import jakarta.net.ssl.TrustManagerFactory;
 
 import org.keycloak.common.crypto.CryptoIntegration;
 import org.keycloak.common.util.Environment;
@@ -16,14 +16,13 @@ import org.keycloak.rule.CryptoInitRule;
 
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.jboss.logging.Logger;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.greaterThan;
 
@@ -38,13 +37,13 @@ public class FIPS1402SslTest {
     public static CryptoInitRule cryptoInitRule = new CryptoInitRule();
 
 
-    @BeforeClass
+    @BeforeAll
     public static void dumpSecurityProviders() {
         logger.info(CryptoIntegration.dumpJavaSecurityProviders());
         logger.info(CryptoIntegration.dumpSecurityProperties());
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is in FIPS mode
         Assume.assumeTrue("Java is not in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());
@@ -65,7 +64,7 @@ public class FIPS1402SslTest {
 
     // This works with BCFIPS, but requires addition of security provider "com.sun.net.ssl.internal.ssl.Provider BCFIPS" to Java Security providers
     @Test
-    @Ignore("Skip for now and keep it just for the reference. We can check if we want to test this path with SunX509 algorithm withadditional security provider")
+    @Disabled("Skip for now and keep it just for the reference. We can check if we want to test this path with SunX509 algorithm withadditional security provider")
     public void testPkcs12KeyStoreWithSunX509KeyMgrFactory() throws Exception {
         // PKCS12 keystore works just in non-approved mode
         Assume.assumeFalse(CryptoServicesRegistrar.isInApprovedOnlyMode());
@@ -91,7 +90,7 @@ public class FIPS1402SslTest {
 
     // This works with BCFIPS, but requires addition of security provider "com.sun.net.ssl.internal.ssl.Provider BCFIPS" to Java Security providers
     @Test
-    @Ignore("Skip for now and keep it just for the reference. We can check if we want to test this path with SunX509 algorithm withadditional security provider")
+    @Disabled("Skip for now and keep it just for the reference. We can check if we want to test this path with SunX509 algorithm withadditional security provider")
     public void testBcfksKeyStoreWithSunX509KeyMgrFactory() throws Exception {
         String type = "BCFKS";
         String password = "passwordpassword";

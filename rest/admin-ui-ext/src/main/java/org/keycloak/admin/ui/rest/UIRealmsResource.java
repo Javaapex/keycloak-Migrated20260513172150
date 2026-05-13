@@ -43,7 +43,7 @@ public class UIRealmsResource {
                     " based on what the caller is allowed to view"
     )
     @APIResponse(
-            responseCode = "200",
+            responseCode = "200
             description = "",
             content = {@Content(
                     schema = @Schema(

@@ -46,8 +46,8 @@ import org.keycloak.testsuite.webauthn.pages.WebAuthnRegisterPage;
 import org.keycloak.testsuite.webauthn.utils.SigningInPageUtils;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.virtualauthenticator.VirtualAuthenticatorOptions;
 
@@ -85,7 +85,7 @@ public abstract class AbstractWebAuthnAccountTest extends AbstractAuthTest imple
     protected static final String DEFAULT_FLOW = "browser";
 
     @Override
-    @Before
+    @BeforeEach
     public void setUpVirtualAuthenticator() {
         if (!isDriverFirefox(driver)) {
             webAuthnManager = AbstractWebAuthnVirtualTest.createDefaultVirtualManager(driver, getDefaultOptions());
@@ -93,7 +93,7 @@ public abstract class AbstractWebAuthnAccountTest extends AbstractAuthTest imple
     }
 
     @Override
-    @After
+    @AfterEach
     public void removeVirtualAuthenticator() {
         if (!isDriverFirefox(driver)) {
             webAuthnManager.removeAuthenticator();
@@ -104,7 +104,7 @@ public abstract class AbstractWebAuthnAccountTest extends AbstractAuthTest imple
         return webAuthnManager;
     }
 
-    @Before
+    @BeforeEach
     public void navigateBeforeTest() {
         driver.manage().window().setSize(new Dimension(1920, 1080));
 

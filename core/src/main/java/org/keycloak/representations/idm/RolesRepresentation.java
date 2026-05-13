@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,6 +35,7 @@ public class RolesRepresentation {
     }
 
     public void setRealm(List<RoleRepresentation> realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         this.realm = realm;
     }
 
@@ -43,6 +44,7 @@ public class RolesRepresentation {
     }
 
     public void setClient(Map<String, List<RoleRepresentation>> client) {
+        Objects.requireNonNull(client, "client cannot be null");
         this.client = client;
     }
 

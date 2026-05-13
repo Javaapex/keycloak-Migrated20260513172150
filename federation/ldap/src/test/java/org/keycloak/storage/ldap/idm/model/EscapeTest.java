@@ -18,10 +18,8 @@
 package org.keycloak.storage.ldap.idm.model;
 
 import org.keycloak.storage.ldap.idm.query.EscapeStrategy;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */

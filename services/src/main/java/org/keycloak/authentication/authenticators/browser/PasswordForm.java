@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,6 +43,7 @@ public class PasswordForm extends UsernamePasswordForm implements CredentialVali
 
     @Override
     public void authenticate(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         if (alreadyAuthenticatedUsingPasswordlessCredential(context)) {
             context.success();
             return;
@@ -59,6 +60,9 @@ public class PasswordForm extends UsernamePasswordForm implements CredentialVali
 
     @Override
     public boolean configuredFor(KeycloakSession session, RealmModel realm, UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return user.credentialManager().isConfiguredFor(getCredentialProvider(session).getType())
                 || (isConditionalPasskeysEnabled(user))
                 || alreadyAuthenticatedUsingPasswordlessCredential(session.getContext().getAuthenticationSession());

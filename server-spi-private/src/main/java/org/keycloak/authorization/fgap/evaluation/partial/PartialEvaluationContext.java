@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -71,10 +71,12 @@ public final class PartialEvaluationContext {
     }
 
     public void setAllowedGroups(Set<String> allowedGroups) {
+        Objects.requireNonNull(allowedGroups, "allowedGroups cannot be null");
         this.allowedGroups = allowedGroups;
     }
 
     public void setDeniedGroups(Set<String> deniedGroups) {
+        Objects.requireNonNull(deniedGroups, "deniedGroups cannot be null");
         this.deniedGroups = deniedGroups;
     }
 
@@ -119,18 +121,22 @@ public final class PartialEvaluationContext {
     }
 
     public void setStorage(PartialEvaluationStorageProvider storage) {
+        Objects.requireNonNull(storage, "storage cannot be null");
         this.storage = storage;
     }
 
     public void setCriteriaBuilder(CriteriaBuilder criteriaBuilder) {
+        Objects.requireNonNull(criteriaBuilder, "criteriaBuilder cannot be null");
         this.criteriaBuilder = criteriaBuilder;
     }
 
     public void setCriteriaQuery(CriteriaQuery<?> criteriaQuery) {
+        Objects.requireNonNull(criteriaQuery, "criteriaQuery cannot be null");
         this.criteriaQuery = criteriaQuery;
     }
 
     public void setPath(Path<?> path) {
+        Objects.requireNonNull(path, "path cannot be null");
         this.path = path;
     }
 }

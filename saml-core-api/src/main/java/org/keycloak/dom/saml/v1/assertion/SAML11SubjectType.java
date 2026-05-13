@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,7 +23,7 @@ package org.keycloak.dom.saml.v1.assertion;
  * </sequence> <element ref="saml:SubjectConfirmation"/> </choice> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11SubjectType {
 
@@ -59,6 +59,7 @@ public class SAML11SubjectType {
     }
 
     public void setSubjectConfirmation(SAML11SubjectConfirmationType subjectConfirmation) {
+        Objects.requireNonNull(subjectConfirmation, "subjectConfirmation cannot be null");
         this.subjectConfirmation = subjectConfirmation;
     }
 
@@ -67,6 +68,7 @@ public class SAML11SubjectType {
     }
 
     public void setChoice(SAML11SubjectTypeChoice choice) {
+        Objects.requireNonNull(choice, "choice cannot be null");
         this.choice = choice;
     }
 }

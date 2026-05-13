@@ -199,7 +199,7 @@ public class UserTest extends AbstractScimTest {
     @Test
     @Disabled
     public void testDisplayName() {
-        // TODO: The displayName attribute is currently not supported by the SCIM User resource. We need to decide how to map it to the Keycloak user model and implement support for it.
+
         //       Accordingly to the specs, the displayName can map to the username, the name of the user, or some other attribute that represents "the primary textual
         //       label by which this User is normally displayed by the service provider when presenting it to end-users".
         //       That means that the value of the displayName can be derived from other attributes, but it can also be a separate attribute that can be set independently of the others.

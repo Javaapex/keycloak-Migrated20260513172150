@@ -14,6 +14,7 @@ public class RemoteProvidersSupplier implements Supplier<RemoteProviders, Inject
 
     @Override
     public RemoteProviders getValue(InstanceContext<RemoteProviders, InjectRemoteProviders> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         return new RemoteProviders();
     }
 
@@ -24,6 +25,8 @@ public class RemoteProvidersSupplier implements Supplier<RemoteProviders, Inject
 
     @Override
     public boolean compatible(InstanceContext<RemoteProviders, InjectRemoteProviders> a, RequestedInstance<RemoteProviders, InjectRemoteProviders> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 
@@ -34,6 +37,7 @@ public class RemoteProvidersSupplier implements Supplier<RemoteProviders, Inject
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder serverConfig, InstanceContext<TestDatabase, InjectTestDatabase> instanceContext) {
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
         return serverConfig.dependency("org.keycloak.testframework", "keycloak-test-framework-remote-providers");
     }
 }

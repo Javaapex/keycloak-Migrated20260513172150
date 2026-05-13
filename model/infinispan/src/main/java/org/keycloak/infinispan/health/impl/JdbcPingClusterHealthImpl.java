@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -58,6 +58,7 @@ public class JdbcPingClusterHealthImpl implements ClusterHealth {
 
     @Inject
     public void inject(Transport transport, BlockingManager blockingManager) {
+        Objects.requireNonNull(blockingManager, "blockingManager cannot be null");
         // hacking to avoid creating fields :)
         if (transport == null) {
             logger.debug("Cluster health check disabled. Local mode");

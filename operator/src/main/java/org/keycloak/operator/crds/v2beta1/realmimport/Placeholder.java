@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,11 +43,13 @@ public class Placeholder {
     }
 
     public void setSecret(SecretKeySelector secret) {
+        Objects.requireNonNull(secret, "secret cannot be null");
         this.secret = secret;
     }
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Placeholder that = (Placeholder) o;

@@ -38,8 +38,8 @@ import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.logging.Logger;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -76,7 +76,7 @@ public class SSSDTest extends AbstractBaseSSSDTest {
     public void configureTestRealm(RealmRepresentation testRealm) {
     }
 
-    @Before
+    @BeforeEach
     public void createUserFederation() {
         ComponentRepresentation userFederation = new ComponentRepresentation();
 

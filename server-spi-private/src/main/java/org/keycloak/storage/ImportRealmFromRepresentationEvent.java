@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -60,6 +60,7 @@ public class ImportRealmFromRepresentationEvent implements ProviderEvent {
     }
 
     public void setRealmModel(RealmModel realmModel) {
+        Objects.requireNonNull(realmModel, "realmModel cannot be null");
         this.realmModel = realmModel;
     }
 

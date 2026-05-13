@@ -22,10 +22,8 @@ import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.representations.idm.authorization.ResourceServerRepresentation;
 import org.keycloak.testsuite.exportimport.ExportImportTest;
-
-import org.junit.After;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
@@ -38,7 +36,7 @@ public class ExportImportTestFGAPV2 extends ExportImportTest {
     private final String REALM_NAME = "fgap";
     private final String CUSTOM_CLIENT_ID = "imported-permission-client";
 
-    @After
+    @AfterEach
     public void cleanup() {
         removeRealm(REALM_NAME);
     }

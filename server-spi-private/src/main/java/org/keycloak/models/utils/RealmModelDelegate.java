@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -65,6 +65,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         delegate.setName(name);
     }
 
@@ -73,6 +74,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setDisplayName(String displayName) {
+        Objects.requireNonNull(displayName, "displayName cannot be null");
         delegate.setDisplayName(displayName);
     }
 
@@ -81,6 +83,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setDisplayNameHtml(String displayNameHtml) {
+        Objects.requireNonNull(displayNameHtml, "displayNameHtml cannot be null");
         delegate.setDisplayNameHtml(displayNameHtml);
     }
 
@@ -97,6 +100,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setSslRequired(SslRequired sslRequired) {
+        Objects.requireNonNull(sslRequired, "sslRequired cannot be null");
         delegate.setSslRequired(sslRequired);
     }
 
@@ -141,6 +145,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         delegate.setAttribute(name, value);
     }
 
@@ -165,6 +170,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public Integer getAttribute(String name, Integer defaultValue) {
+        Objects.requireNonNull(defaultValue, "defaultValue cannot be null");
         return delegate.getAttribute(name, defaultValue);
     }
 
@@ -301,6 +307,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setDefaultSignatureAlgorithm(String defaultSignatureAlgorithm) {
+        Objects.requireNonNull(defaultSignatureAlgorithm, "defaultSignatureAlgorithm cannot be null");
         delegate.setDefaultSignatureAlgorithm(defaultSignatureAlgorithm);
     }
 
@@ -472,11 +479,13 @@ public class RealmModelDelegate implements RealmModel {
         delegate.setActionTokenGeneratedByAdminLifespan(seconds);
     }
 
-    public int getActionTokenGeneratedByUserLifespan() {
+    public int getActionTokenGeneratedByUserLifespan(String actionTokenType) {
+        Objects.requireNonNull(actionTokenType, "actionTokenType cannot be null");
         return delegate.getActionTokenGeneratedByUserLifespan();
     }
 
-    public void setActionTokenGeneratedByUserLifespan(int seconds) {
+    public void setActionTokenGeneratedByUserLifespan(String actionTokenType, Integer seconds) {
+        Objects.requireNonNull(seconds, "seconds cannot be null");
         delegate.setActionTokenGeneratedByUserLifespan(seconds);
     }
 
@@ -493,6 +502,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void addRequiredCredential(String cred) {
+        Objects.requireNonNull(cred, "cred cannot be null");
         delegate.addRequiredCredential(cred);
     }
 
@@ -501,6 +511,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setPasswordPolicy(PasswordPolicy policy) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         delegate.setPasswordPolicy(policy);
     }
 
@@ -529,6 +540,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public RoleModel getRoleById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return delegate.getRoleById(id);
     }
 
@@ -537,6 +549,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void addDefaultGroup(GroupModel group) {
+        Objects.requireNonNull(group, "group cannot be null");
         delegate.addDefaultGroup(group);
     }
 
@@ -560,7 +573,8 @@ public class RealmModelDelegate implements RealmModel {
         return delegate.getAlwaysDisplayInConsoleClientsStream();
     }
 
-    public ClientModel addClient(String name) {
+    public ClientModel addClient(String id, String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         return delegate.addClient(name);
     }
 
@@ -593,6 +607,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void updateRequiredCredentials(Set<String> creds) {
+        Objects.requireNonNull(creds, "creds cannot be null");
         delegate.updateRequiredCredentials(creds);
     }
 
@@ -601,6 +616,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setBrowserSecurityHeaders(Map<String, String> headers) {
+        Objects.requireNonNull(headers, "headers cannot be null");
         delegate.setBrowserSecurityHeaders(headers);
     }
 
@@ -609,6 +625,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setSmtpConfig(Map<String, String> smtpConfig) {
+        Objects.requireNonNull(smtpConfig, "smtpConfig cannot be null");
         delegate.setSmtpConfig(smtpConfig);
     }
 
@@ -617,6 +634,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setBrowserFlow(AuthenticationFlowModel flow) {
+        Objects.requireNonNull(flow, "flow cannot be null");
         delegate.setBrowserFlow(flow);
     }
 
@@ -673,10 +691,12 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public AuthenticationFlowModel getFlowByAlias(String alias) {
+        Objects.requireNonNull(alias, "alias cannot be null");
         return delegate.getFlowByAlias(alias);
     }
 
     public AuthenticationFlowModel addAuthenticationFlow(AuthenticationFlowModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         return delegate.addAuthenticationFlow(model);
     }
 
@@ -701,6 +721,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public AuthenticationExecutionModel getAuthenticationExecutionByFlowId(String flowId) {
+        Objects.requireNonNull(flowId, "flowId cannot be null");
         return delegate.getAuthenticationExecutionByFlowId(flowId);
     }
 
@@ -798,6 +819,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void addIdentityProvider(IdentityProviderModel identityProvider) {
+        Objects.requireNonNull(identityProvider, "identityProvider cannot be null");
         delegate.addIdentityProvider(identityProvider);
     }
 
@@ -822,6 +844,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void removeIdentityProviderMapper(IdentityProviderMapperModel mapping) {
+        Objects.requireNonNull(mapping, "mapping cannot be null");
         delegate.removeIdentityProviderMapper(mapping);
     }
 
@@ -834,6 +857,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public IdentityProviderMapperModel getIdentityProviderMapperByName(String brokerAlias, String name) {
+        Objects.requireNonNull(brokerAlias, "brokerAlias cannot be null");
         return delegate.getIdentityProviderMapperByName(brokerAlias, name);
     }
 
@@ -846,6 +870,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void updateComponent(ComponentModel component) {
+        Objects.requireNonNull(component, "component cannot be null");
         delegate.updateComponent(component);
     }
 
@@ -854,6 +879,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void removeComponents(String parentId) {
+        Objects.requireNonNull(parentId, "parentId cannot be null");
         delegate.removeComponents(parentId);
     }
 
@@ -938,6 +964,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setEventsListeners(Set<String> listeners) {
+        Objects.requireNonNull(listeners, "listeners cannot be null");
         delegate.setEventsListeners(listeners);
     }
 
@@ -946,6 +973,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setEnabledEventTypes(Set<String> enabledEventTypes) {
+        Objects.requireNonNull(enabledEventTypes, "enabledEventTypes cannot be null");
         delegate.setEnabledEventTypes(enabledEventTypes);
     }
 
@@ -978,6 +1006,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setDefaultRole(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         delegate.setDefaultRole(role);
     }
 
@@ -1008,6 +1037,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void setSupportedLocales(Set<String> locales) {
+        Objects.requireNonNull(locales, "locales cannot be null");
         delegate.setSupportedLocales(locales);
     }
 
@@ -1019,7 +1049,8 @@ public class RealmModelDelegate implements RealmModel {
         delegate.setDefaultLocale(locale);
     }
 
-    public GroupModel createGroup(String name) {
+    public GroupModel createGroup(String name, GroupModel toParent) {
+        Objects.requireNonNull(toParent, "toParent cannot be null");
         return delegate.createGroup(name);
     }
 
@@ -1044,10 +1075,12 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public Long getGroupsCount(Boolean onlyTopGroups) {
+        Objects.requireNonNull(onlyTopGroups, "onlyTopGroups cannot be null");
         return delegate.getGroupsCount(onlyTopGroups);
     }
 
     public Long getGroupsCountByNameContaining(String search) {
+        Objects.requireNonNull(search, "search cannot be null");
         return delegate.getGroupsCountByNameContaining(search);
     }
 
@@ -1090,6 +1123,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void addDefaultClientScope(ClientScopeModel clientScope, boolean defaultScope) {
+        Objects.requireNonNull(clientScope, "clientScope cannot be null");
         delegate.addDefaultClientScope(clientScope, defaultScope);
     }
 
@@ -1098,6 +1132,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void createOrUpdateRealmLocalizationTexts(String locale, Map<String, String> localizationTexts) {
+        Objects.requireNonNull(localizationTexts, "localizationTexts cannot be null");
         delegate.createOrUpdateRealmLocalizationTexts(locale, localizationTexts);
     }
 
@@ -1138,6 +1173,7 @@ public class RealmModelDelegate implements RealmModel {
     }
 
     public void decreaseRemainingCount(ClientInitialAccessModel clientInitialAccess) {
+        Objects.requireNonNull(clientInitialAccess, "clientInitialAccess cannot be null");
         delegate.decreaseRemainingCount(clientInitialAccess);
     }
 

@@ -18,6 +18,7 @@ public class InfinispanTelemetryFactory extends AbstractComponentFactory impleme
 
     @Override
     public Object construct(String componentName) {
+        Objects.requireNonNull(componentName, "componentName cannot be null");
         CDI<Object> current;
         try {
             current = CDI.current();

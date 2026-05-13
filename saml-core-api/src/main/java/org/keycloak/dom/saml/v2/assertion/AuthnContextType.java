@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ import java.util.Set;
  * <pre>
  * &lt;complexType name="AuthnContextType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;choice>
  *           &lt;sequence>
@@ -70,7 +70,9 @@ public class AuthnContextType implements Serializable {
      *
      * @param aa {@link URI}
      */
-    public void addAuthenticatingAuthority(URI aa) {
+    public void addAuthenticatingAuthority(URI[] aas) {
+        Objects.requireNonNull(aas, "aas cannot be null");
+        Objects.requireNonNull(aa, "aa cannot be null");
         authenticatingAuthority.add(aa);
     }
 
@@ -116,6 +118,7 @@ public class AuthnContextType implements Serializable {
      * @param sequence
      */
     public void setSequence(AuthnContextTypeSequence sequence) {
+        Objects.requireNonNull(sequence, "sequence cannot be null");
         this.sequence = sequence;
     }
 
@@ -173,6 +176,7 @@ public class AuthnContextType implements Serializable {
         }
 
         public void setClassRef(AuthnContextClassRefType classRef) {
+        Objects.requireNonNull(classRef, "classRef cannot be null");
             this.classRef = classRef;
         }
 
@@ -197,6 +201,7 @@ public class AuthnContextType implements Serializable {
         }
 
         public void setAuthnContextDecl(AuthnContextDeclType authnContextDecl) {
+        Objects.requireNonNull(authnContextDecl, "authnContextDecl cannot be null");
             this.authnContextDecl = authnContextDecl;
         }
     }

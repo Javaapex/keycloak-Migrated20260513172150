@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,12 +44,14 @@ public class MariaDBDistTest extends MariaDBTest {
     @Test
     @Launch({"start", AbstractAutoBuildCommand.OPTIMIZED_BUILD_OPTION_LONG, "--spi-connections-jpa-quarkus-migration-strategy=manual", "--spi-connections-jpa-quarkus-initialize-empty=false", "--http-enabled=true", "--hostname-strict=false",})
     public void testKeycloakDbUpdateScript(CLIResult cliResult, RawDistRootPath rawDistRootPath) {
+        Objects.requireNonNull(rawDistRootPath, "rawDistRootPath cannot be null");
+        Objects.requireNonNull(cliResult, "cliResult cannot be null");
         assertManualDbInitialization(cliResult, rawDistRootPath);
     }
 
     @Tag(DistributionTest.STORAGE)
     @Test
-    @Launch({"start", AbstractAutoBuildCommand.OPTIMIZED_BUILD_OPTION_LONG, "--http-enabled=true", "--hostname-strict=false", "--db-pool-max-lifetime=28800"})
+    @Launch({"start", AbstractAutoBuildCommand.OPTIMIZED_BUILD_OPTION_LONG, "--http-enabled=true", "--hostname-strict=false", "--db-pool-max-lifetime=28800
     public void testWarningForTooShortLifetime(CLIResult cliResult) {
         cliResult.assertMessage("set 'db-pool-max-lifetime' to a duration smaller than '28800' seconds.");
     }

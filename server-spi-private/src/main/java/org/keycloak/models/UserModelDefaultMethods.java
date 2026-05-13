@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,6 +30,7 @@ public abstract class UserModelDefaultMethods implements UserModel {
 
     @Override
     public void setFirstName(String firstName) {
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         setSingleAttribute(FIRST_NAME, firstName);
     }
 
@@ -40,6 +41,7 @@ public abstract class UserModelDefaultMethods implements UserModel {
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         setSingleAttribute(LAST_NAME, lastName);
     }
 
@@ -50,7 +52,8 @@ public abstract class UserModelDefaultMethods implements UserModel {
 
     @Override
     public void setEmail(String email) {
-        email = email == null || email.trim().isEmpty() ? null : email.toLowerCase();
+        Objects.requireNonNull(email, "email cannot be null");
+        email = email == null || email.isBlank() ? null : email.toLowerCase();
         setSingleAttribute(EMAIL, email);
     }
 

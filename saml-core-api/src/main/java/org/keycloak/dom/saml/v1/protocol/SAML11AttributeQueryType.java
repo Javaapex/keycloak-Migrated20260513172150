@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import org.keycloak.dom.saml.v1.assertion.SAML11AttributeDesignatorType;
  * <attribute name="Resource" type="anyURI" use="optional"/> </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AttributeQueryType extends SAML11SubjectQueryAbstractType {
 
@@ -44,10 +44,12 @@ public class SAML11AttributeQueryType extends SAML11SubjectQueryAbstractType {
     }
 
     public void setResource(URI resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
         this.resource = resource;
     }
 
     public void add(SAML11AttributeDesignatorType sadt) {
+        Objects.requireNonNull(sadt, "sadt cannot be null");
         this.attributeDesignator.add(sadt);
     }
 

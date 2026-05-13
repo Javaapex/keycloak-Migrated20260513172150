@@ -142,7 +142,7 @@ public class CRLRule extends ExternalResource {
 
             final HeaderMap responseHeaders = exchange.getResponseHeaders();
             responseHeaders.put(Headers.CONTENT_TYPE, "application/pkix-crl");
-            // TODO: Add caching support? CRLs provided by well-known CA usually adds them
+
 
             final Sender responseSender = exchange.getResponseSender();
             responseSender.send(ByteBuffer.wrap(responseBytes));

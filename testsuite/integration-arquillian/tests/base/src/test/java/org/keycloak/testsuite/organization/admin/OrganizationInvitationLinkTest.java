@@ -71,9 +71,9 @@ import org.apache.http.NameValuePair;
 import org.apache.http.client.utils.URLEncodedUtils;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 
@@ -102,12 +102,12 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
     @Page
     protected RegisterPage registerPage;
 
-    @Before
+    @BeforeEach
     public void setDriverTimeout() {
         driver.manage().timeouts().pageLoadTimeout(Duration.ofMinutes(1));
     }
 
-    @Before
+    @BeforeEach
     public void disableSelfRegistration() {
         RealmRepresentation representation = managedRealm.admin().toRepresentation();
         representation.setRegistrationAllowed(false);

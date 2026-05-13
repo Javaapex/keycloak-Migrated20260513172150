@@ -113,7 +113,7 @@ public class LDAPTestConfiguration {
     }
 
     protected void loadConnectionProperties(String connectionPropertiesLocation) {
-        // TODO: Improve and possibly use FindFile
+
         InputStream is;
         try {
             if (connectionPropertiesLocation.startsWith(GenericConstants.PROTOCOL_CLASSPATH)) {

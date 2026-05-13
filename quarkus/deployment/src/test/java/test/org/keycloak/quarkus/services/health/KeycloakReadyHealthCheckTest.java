@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ public class KeycloakReadyHealthCheckTest {
 
     @BeforeEach
     void setUp() {
-        RestAssured.port = 9001;
+        RestAssured.port = 9001
     }
 
     @Test
@@ -39,7 +39,7 @@ public class KeycloakReadyHealthCheckTest {
         given()
             .when().get("/health/live")
             .then()
-                .statusCode(200)
+                .statusCode(200
                 .body(Matchers.containsString("UP"));
     }
 

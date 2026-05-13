@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,7 +36,7 @@ public class AccountHelper {
     public static UserRepresentation getUserRepresentation(RealmResource realm, String username) {
         Optional<UserRepresentation> userResult = realm.users().search(username, true).stream().findFirst();
         if (userResult.isEmpty()) {
-            throw new RuntimeException("User with username " + username + " not found");
+            throw new RuntimeException
         }
 
         return userResult.get();

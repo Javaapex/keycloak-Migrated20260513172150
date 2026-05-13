@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,6 +53,8 @@ public class ClientSessionPersistentChangelogBasedTransaction extends Persistent
     }
 
     public void setUserSessionId(Collection<EmbeddedClientSessionKey> keys, String userSessionId, boolean offline) {
+        Objects.requireNonNull(userSessionId, "userSessionId cannot be null");
+        Objects.requireNonNull(keys, "keys cannot be null");
         keys.stream().map(getUpdates(offline)::get)
                 .filter(Objects::nonNull)
                 .map(SessionUpdatesList::getEntityWrapper)
@@ -85,7 +87,7 @@ public class ClientSessionPersistentChangelogBasedTransaction extends Persistent
             if (wrappedEntity == null) {
                 LOG.debugf("Client-session not found in persister. userSessionId=%s, clientSessionId=%s, clientId=%s, offline=%s",
                         userSession.getId(), key, client.getId(), offline);
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             // Cache does not contain the offline flag value so adding it
@@ -95,7 +97,7 @@ public class ClientSessionPersistentChangelogBasedTransaction extends Persistent
             RealmModel realmFromSession = kcSession.realms().getRealm(wrappedEntity.getEntity().getRealmId());
             if (!realmFromSession.getId().equals(realm.getId())) {
                 LOG.warnf("Realm mismatch for session %s. Expected realm %s, but found realm %s", wrappedEntity.getEntity(), realm.getId(), realmFromSession.getId());
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             myUpdates = new SessionUpdatesList<>(realm, wrappedEntity);
@@ -125,7 +127,7 @@ public class ClientSessionPersistentChangelogBasedTransaction extends Persistent
         if (clientSession == null) {
             LOG.debugf("Client-session not loaded from persister. userSessionId=%s, clientSessionId=%s, clientId=%s, offline=%s",
                     userSession.getId(), clientSessionId, client.getId(), offline);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         SessionEntityWrapper<AuthenticatedClientSessionEntity> authenticatedClientSessionEntitySessionEntityWrapper = importClientSession(realm, client, userSession, clientSession, clientSessionId);
@@ -177,7 +179,7 @@ public class ClientSessionPersistentChangelogBasedTransaction extends Persistent
         if (lifespan == SessionTimeouts.ENTRY_EXPIRED_FLAG || maxIdle == SessionTimeouts.ENTRY_EXPIRED_FLAG) {
             LOG.debugf("Client-session has expired, not importing it. userSessionId=%s, clientSessionId=%s, clientId=%s, offline=%s",
                     userSession.getId(), clientSessionId, client.getId(), offline);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         
         SessionEntityWrapper<AuthenticatedClientSessionEntity> wrapper = new SessionEntityWrapper<>(entity);

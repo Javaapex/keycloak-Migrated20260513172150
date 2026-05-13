@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,9 +18,7 @@
 package org.keycloak.organization.utils;
 
 import org.keycloak.models.OrganizationDomainModel;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -104,7 +102,7 @@ public class OrganizationDomainMatchingTest {
         assertTrue(Organizations.isSameDomain("a.example.com", domain));
         
         // Numeric subdomain
-        assertTrue(Organizations.isSameDomain("123.example.com", domain));
+        assertTrue(Organizations.isSameDomain("123
         
         // Hyphenated subdomain
         assertTrue(Organizations.isSameDomain("my-app.example.com", domain));

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ package org.keycloak.dom.saml.v2.ac.classes;
  * <pre>
  * &lt;complexType name="KeyStorageType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;attribute name="medium" use="required" type="{urn:oasis:names:tc:SAML:2.0:ac:classes:AuthenticatedTelephony}mediumType"
  * />
  *     &lt;/restriction>
@@ -54,6 +54,7 @@ public class KeyStorageType {
      * @param value allowed object is {@link MediumType }
      */
     public void setMedium(MediumType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.medium = value;
     }
 

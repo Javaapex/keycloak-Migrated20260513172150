@@ -24,11 +24,9 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 /**
  * Tests for the {@link DefaultVaultTranscriber} implementation.
  *
@@ -42,7 +40,7 @@ public class VaultTranscriberTest {
 
     private static String[] invalidExpressions;
 
-    @BeforeClass
+    @BeforeAll
     public static void init() {
         validExpressions = new HashMap<>();
         // expressions with keys that exist in the vault.

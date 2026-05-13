@@ -11,9 +11,8 @@ import org.keycloak.models.IdentityProviderMapperSyncMode;
 import org.keycloak.representations.idm.IdentityProviderMapperRepresentation;
 
 import com.google.common.collect.ImmutableMap;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.models.IdentityProviderMapperSyncMode.FORCE;
 import static org.keycloak.models.IdentityProviderMapperSyncMode.IMPORT;
 import static org.keycloak.models.IdentityProviderMapperSyncMode.LEGACY;
@@ -29,7 +28,7 @@ public class HardcodedRoleMapperTest extends AbstractRoleMapperTest {
         return new KcOidcBrokerConfiguration();
     }
 
-    @Before
+    @BeforeEach
     public void setupRealm() {
         super.addClients();
     }

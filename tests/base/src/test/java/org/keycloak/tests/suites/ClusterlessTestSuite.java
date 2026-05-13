@@ -44,6 +44,7 @@ public class ClusterlessTestSuite {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.CLUSTERLESS)
                     .featuresDisabled(Profile.Feature.PERSISTENT_USER_SESSIONS)
                     .externalInfinispanEnabled(true);

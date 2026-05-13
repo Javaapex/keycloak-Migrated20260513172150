@@ -12,11 +12,16 @@ record InfinispanInvitationManager(InvitationManager delegate) implements Invita
 
     @Override
     public OrganizationInvitationModel create(OrganizationModel organization, String email, String firstName, String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
+        Objects.requireNonNull(firstName, "firstName cannot be null");
+        Objects.requireNonNull(email, "email cannot be null");
+        Objects.requireNonNull(organization, "organization cannot be null");
         return delegate().create(organization, email, firstName, lastName);
     }
 
     @Override
     public OrganizationInvitationModel getById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return delegate().getById(id);
     }
 

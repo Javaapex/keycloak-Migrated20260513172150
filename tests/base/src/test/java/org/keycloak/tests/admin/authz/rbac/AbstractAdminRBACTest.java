@@ -152,6 +152,7 @@ abstract class AbstractAdminRBACTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.username("mymasteradmin")
                     .password("password")
                     .email("mymasteradmin@keycloak.org")

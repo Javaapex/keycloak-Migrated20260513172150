@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,8 +19,7 @@ package org.keycloak.testsuite.saml;
 import org.keycloak.testsuite.util.SamlClientBuilder;
 
 import org.apache.http.util.EntityUtils;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.util.SamlClient.Binding;
 
 import static org.hamcrest.MatcherAssert.assertThat;

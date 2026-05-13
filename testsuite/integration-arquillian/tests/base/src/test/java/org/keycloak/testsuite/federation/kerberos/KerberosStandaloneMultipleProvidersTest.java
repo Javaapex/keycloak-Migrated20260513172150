@@ -38,7 +38,7 @@ import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 

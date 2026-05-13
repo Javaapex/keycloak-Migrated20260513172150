@@ -31,10 +31,9 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.keycloak.testsuite.util.FlowUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -55,12 +54,12 @@ public class AuthenticationFlowCallbackProviderTest extends AbstractTestRealmKey
     public void configureTestRealm(RealmRepresentation testRealm) {
     }
 
-    @Before
+    @BeforeEach
     public void setUpFlow() {
         setBrowserFlow();
     }
 
-    @After
+    @AfterEach
     public void revertFlow() {
         BrowserFlowTest.revertFlows(managedRealm.admin(), DEFAULT_FLOW);
     }

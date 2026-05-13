@@ -49,6 +49,7 @@ public class FeaturesDistTest {
 
     @Test
     public void testEnableOnBuild(KeycloakDistribution dist) {
+        Objects.requireNonNull(dist, "dist cannot be null");
         CLIResult cliResult = dist.run(Build.NAME, "--db=dev-file", "--features=preview");
         cliResult.assertBuild();
         assertPreviewFeaturesEnabled(cliResult);
@@ -60,6 +61,7 @@ public class FeaturesDistTest {
     @Test
     @Launch({StartDev.NAME, "--features=preview"})
     public void testEnablePreviewFeatures(CLIResult cliResult) {
+        Objects.requireNonNull(cliResult, "cliResult cannot be null");
         cliResult.assertStartedDevMode();
         assertPreviewFeaturesEnabled(cliResult);
     }

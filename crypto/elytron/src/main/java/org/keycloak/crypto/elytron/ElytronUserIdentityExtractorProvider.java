@@ -49,7 +49,7 @@ public class ElytronUserIdentityExtractorProvider  extends UserIdentityExtractor
         
         public X500NameRDNExtractorElytronProvider(String attrName, Function<X509Certificate[], Principal> x500Name) {
             // The OidsUtil fails to map 'EmailAddress', instead 'E' is mapped to the OID.
-            // TODO: Open an issue with wildfly-elytron to include 'EmailAddress' in the oid mapping
+
             if(attrName.equals("EmailAddress")) {
                 attrName = "E";
             }

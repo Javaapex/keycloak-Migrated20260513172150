@@ -1,6 +1,6 @@
 /*
  * JBoss, Home of Professional Open Source.
- * Copyright 2016 Red Hat, Inc., and individual contributors
+ * Copyright 2016
  * as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -66,7 +66,7 @@ public interface AuthorizationStoreFactory extends ProviderFactory<StoreFactory>
                     }
                 });
             } catch (Exception e) {
-                throw new RuntimeException("Error synchronizing authorization data.", e);
+                throw new RuntimeException
             }
         });
     }

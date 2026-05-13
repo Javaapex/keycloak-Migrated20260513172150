@@ -29,7 +29,7 @@ import org.keycloak.testsuite.webauthn.utils.WebAuthnRealmData;
 import com.webauthn4j.data.AttestationConveyancePreference;
 import com.webauthn4j.data.attestation.statement.NoneAttestationStatement;
 import com.webauthn4j.data.attestation.statement.PackedAttestationStatement;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.virtualauthenticator.Credential;
 

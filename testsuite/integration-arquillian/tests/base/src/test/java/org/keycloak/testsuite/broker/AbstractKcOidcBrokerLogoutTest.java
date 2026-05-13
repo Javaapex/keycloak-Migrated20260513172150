@@ -2,15 +2,13 @@ package org.keycloak.testsuite.broker;
 
 import org.keycloak.admin.client.resource.RealmResource;
 import org.keycloak.representations.idm.UserRepresentation;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.admin.AdminApiUtil.createUserWithAdminClient;
 import static org.keycloak.testsuite.admin.AdminApiUtil.resetUserPassword;
 
 public abstract class AbstractKcOidcBrokerLogoutTest extends AbstractBaseBrokerTest {
 
-    @Before
+    @BeforeEach
     public void createUser() {
         log.debug("creating user for realm " + bc.providerRealmName());
 
@@ -26,7 +24,7 @@ public abstract class AbstractKcOidcBrokerLogoutTest extends AbstractBaseBrokerT
         resetUserPassword(realmResource.users().get(userId), bc.getUserPassword(), false);
     }
 
-    @Before
+    @BeforeEach
     public void addIdentityProviderToProviderRealm() {
         log.debug("adding identity provider to realm " + bc.consumerRealmName());
 
@@ -34,7 +32,7 @@ public abstract class AbstractKcOidcBrokerLogoutTest extends AbstractBaseBrokerT
         realm.identityProviders().create(bc.setUpIdentityProvider()).close();
     }
 
-    @Before
+    @BeforeEach
     public void addClients() {
         addClientsToProviderAndConsumer();
     }

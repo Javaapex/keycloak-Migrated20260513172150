@@ -14,6 +14,7 @@ public class CryptoHelperSupplier implements Supplier<CryptoHelper, InjectCrypto
 
     @Override
     public CryptoHelper getValue(InstanceContext<CryptoHelper, InjectCryptoHelper> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         if (!CryptoIntegration.isInitialised()) {
             CryptoIntegration.setProvider(new DefaultCryptoProvider());
         }
@@ -28,6 +29,8 @@ public class CryptoHelperSupplier implements Supplier<CryptoHelper, InjectCrypto
 
     @Override
     public boolean compatible(InstanceContext<CryptoHelper, InjectCryptoHelper> a, RequestedInstance<CryptoHelper, InjectCryptoHelper> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 

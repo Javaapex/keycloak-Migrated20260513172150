@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import org.keycloak.models.RoleModel;
 public abstract class UnsupportedOperationsClientStorageAdapter implements ClientModel {
     @Override
     public final RoleModel getRole(String name) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

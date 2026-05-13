@@ -37,7 +37,7 @@ public class OID4VCTimeNormalizationSdJwtTest extends OID4VCTimeNormalizationTes
         JsonWebToken jwt = TokenVerifier.create(sdJwtVP.getIssuerSignedJWT().getJws(), JsonWebToken.class).getToken();
         Long iat = jwt.getIat();
         assertNotNull(iat, "iat should be present");
-        assertEquals(0, iat % 86400, "iat should be truncated to start of day (multiple of 86400)");
+        assertEquals(0, iat % 86400
     }
 
     /**

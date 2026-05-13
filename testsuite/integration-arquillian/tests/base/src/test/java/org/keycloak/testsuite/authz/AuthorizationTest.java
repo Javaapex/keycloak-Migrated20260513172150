@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,10 +45,9 @@ import org.keycloak.testframework.realm.RealmBuilder;
 import org.keycloak.testframework.realm.UserBuilder;
 
 import org.jetbrains.annotations.NotNull;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -63,6 +62,7 @@ public class AuthorizationTest extends AbstractAuthzTest {
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         testRealms.add(RealmBuilder.create().name("authz-test")
                 .realmRoles("uma_authorization")
                 .users(UserBuilder.create().username("marta").password("password").realmRoles("uma_authorization"))
@@ -81,14 +81,14 @@ public class AuthorizationTest extends AbstractAuthzTest {
                 .build());
     }
 
-    @Before
+    @BeforeEach
     public void configureAuthorization() throws Exception {
         ClientResource client = getClient();
         AuthorizationResource authorization = client.authorization();
         grantPolicy = createAlwaysGrantPolicy(authorization);
     }
 
-    @After
+    @AfterEach
     public void onAfter() {
         ResourcesResource resources = getClient().authorization().resources();
         List<ResourceRepresentation> existingResources = resources.resources();
@@ -172,7 +172,7 @@ public class AuthorizationTest extends AbstractAuthzTest {
         permission.addPolicy(policies);
 
         try (Response response = getClient().authorization().permissions().resource().create(permission)) {
-            assertEquals(201, response.getStatus());
+            assertEquals(201
         }
     }
 

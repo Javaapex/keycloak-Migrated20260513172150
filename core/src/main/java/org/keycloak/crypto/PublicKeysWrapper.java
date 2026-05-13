@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -68,6 +68,7 @@ public class PublicKeysWrapper {
      * @return {@link KeyWrapper} matching given parameters
      */
     public KeyWrapper getKeyByKidAndAlg(String kid, String alg) {
+        Objects.requireNonNull(alg, "alg cannot be null");
 
         Stream<KeyWrapper> potentialMatches = Stream.concat(
             keys.stream().filter(keyWrapper -> Objects.equals(kid, keyWrapper.getKid()) && Objects.equals(alg, keyWrapper.getAlgorithm())),
@@ -90,6 +91,7 @@ public class PublicKeysWrapper {
      * @return The first key that matches the predicate or null
      */
     public KeyWrapper getKeyByPredicate(Predicate<KeyWrapper> predicate) {
+        Objects.requireNonNull(predicate, "predicate cannot be null");
         return keys.stream().filter(predicate).findFirst().orElse(null);
     }
 }

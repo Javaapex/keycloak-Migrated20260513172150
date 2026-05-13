@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,8 +25,7 @@ import org.keycloak.models.ProtocolMapperModel;
 import org.keycloak.utils.JsonUtils;
 
 import org.hamcrest.Matchers;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -48,7 +47,7 @@ public class OIDCAttributeMapperHelperTest {
     @Test
     public void testMapAttributeValue_longType_validValue() {
         ProtocolMapperModel model = createMappingModel("long");
-        assertEquals(123L, OIDCAttributeMapperHelper.mapAttributeValue(model, "123"));
+        assertEquals(123L, OIDCAttributeMapperHelper.mapAttributeValue(model, "123
     }
 
     @Test
@@ -72,7 +71,7 @@ public class OIDCAttributeMapperHelperTest {
     @Test
     public void testMapAttributeValue_intType_validValue() {
         ProtocolMapperModel model = createMappingModel("int");
-        assertEquals(42, OIDCAttributeMapperHelper.mapAttributeValue(model, "42"));
+        assertEquals(42
     }
 
     @Test

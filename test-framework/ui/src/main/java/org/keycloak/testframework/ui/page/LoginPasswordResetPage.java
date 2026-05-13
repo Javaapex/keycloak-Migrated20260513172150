@@ -21,6 +21,7 @@ public class LoginPasswordResetPage extends AbstractLoginPage {
     }
 
     public void changePassword(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         usernameInput.clear();
         usernameInput.sendKeys(username);
 

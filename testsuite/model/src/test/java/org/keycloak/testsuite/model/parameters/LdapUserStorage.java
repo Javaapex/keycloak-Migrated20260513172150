@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -98,6 +98,8 @@ public class LdapUserStorage extends KeycloakModelParameters {
 
     @Override
     public Statement classRule(Statement base, Description description) {
+        Objects.requireNonNull(description, "description cannot be null");
+        Objects.requireNonNull(base, "base cannot be null");
         return ldapRule.apply(base, description);
     }
 

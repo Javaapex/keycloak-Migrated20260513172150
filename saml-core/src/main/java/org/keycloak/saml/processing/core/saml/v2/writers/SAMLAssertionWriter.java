@@ -158,7 +158,7 @@ public class SAMLAssertionWriter extends BaseWriter {
      * @throws ProcessingException
      */
     public void write(StatementAbstractType statement) throws ProcessingException {
-        // TODO: handle this section
+
         throw logger.notImplementedYet("NYI");
     }
 

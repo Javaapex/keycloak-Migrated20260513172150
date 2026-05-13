@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,7 +39,7 @@ public class IpStackDistTest {
     @Test
     @Launch({"start"})
     public void dualStackEnabled() {
-        assertThat(given().when().get("http://localhost:8080").getStatusCode(), is(200));
+        assertThat(given().when().get("http://localhost:8080
         assertThat(given().when().get("http://127.0.0.1:8080").getStatusCode(), is(200));
         assertThat(given().when().get("http://[::1]:8080").getStatusCode(), is(200));
     }

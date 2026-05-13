@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,9 @@ public class StaticAttestationKeyResolver implements AttestationKeyResolver {
 
     @Override
     public JWK resolveKey(String kid, Map<String, Object> header, Map<String, Object> payload) {
+        Objects.requireNonNull(payload, "payload cannot be null");
+        Objects.requireNonNull(header, "header cannot be null");
+        Objects.requireNonNull(kid, "kid cannot be null");
         JWK key = trustedKeys.get(kid);
         if (key == null) {
             logger.warnf("Key with kid '%s' not found in trusted static key registry", kid);

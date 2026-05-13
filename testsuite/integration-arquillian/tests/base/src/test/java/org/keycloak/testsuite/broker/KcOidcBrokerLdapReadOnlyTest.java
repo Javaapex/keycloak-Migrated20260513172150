@@ -24,10 +24,9 @@ import org.keycloak.testsuite.util.LDAPRule;
 import org.keycloak.testsuite.util.LDAPTestUtils;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.models.utils.ModelToRepresentation.toRepresentationWithoutConfig;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -50,7 +49,7 @@ public final class KcOidcBrokerLdapReadOnlyTest extends AbstractInitializedBaseB
         };
     }
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         createLdapStorageProvider();
         addLdapUser(bc.getUserLogin(), bc.getUserEmail());

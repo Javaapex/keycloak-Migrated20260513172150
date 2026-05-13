@@ -8,9 +8,8 @@ import org.apache.http.client.HttpRequestRetryHandler;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.protocol.HttpContext;
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertNotNull;
 
 public class HttpClientBuilderTest {
@@ -33,6 +32,8 @@ public class HttpClientBuilderTest {
 
             @Override
             public boolean retryRequest(IOException exception, int executionCount, HttpContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(exception, "exception cannot be null");
                 return true;
             }
         });
@@ -54,9 +55,9 @@ public class HttpClientBuilderTest {
 
         RequestConfig requestConfig = getRequestConfig(httpClient);
 
-        Assert.assertEquals("Socket timeout is converted to milliseconds", 2000, requestConfig.getSocketTimeout());
+        Assert.assertEquals("Socket timeout is converted to milliseconds", 2000
         Assert.assertEquals("Connect timeout is converted to milliseconds", 1000, requestConfig.getConnectTimeout());
-        Assert.assertEquals("Connection request timeout is converted to milliseconds", 3000, requestConfig.getConnectionRequestTimeout());
+        Assert.assertEquals("Connection request timeout is converted to milliseconds", 3000
     }
 
     @Test

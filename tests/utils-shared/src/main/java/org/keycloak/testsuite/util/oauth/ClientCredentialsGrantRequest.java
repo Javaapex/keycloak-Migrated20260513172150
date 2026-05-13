@@ -14,6 +14,7 @@ public class ClientCredentialsGrantRequest extends AbstractHttpPostRequest<Clien
     }
 
     public ClientCredentialsGrantRequest dpopProof(String dpopProof) {
+        Objects.requireNonNull(dpopProof, "dpopProof cannot be null");
         header(TokenUtil.TOKEN_TYPE_DPOP, dpopProof);
         return this;
     }

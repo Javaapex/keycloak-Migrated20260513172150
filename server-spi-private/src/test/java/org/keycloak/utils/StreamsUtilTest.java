@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,10 +20,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 public class StreamsUtilTest {
 
     private static final Consumer<Integer> NOOP = o -> {
@@ -120,7 +118,7 @@ public class StreamsUtilTest {
                         o -> Stream.of(1, 2, 3).sorted().peek(integer -> numberOfFetchedElements.incrementAndGet()))
                 .limit(1).forEach(NOOP);
 
-        // Expect actually 1, but always delivery 3 on JDK 21, but will work on JDK 24
+        // Expect actually 1, but always delivery 3 on JDK 21
         // Assert.assertEquals(1, numberOfFetchedElements.get());
 
         numberOfFetchedElements.set(0);

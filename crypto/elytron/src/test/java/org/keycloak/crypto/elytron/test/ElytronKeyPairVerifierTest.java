@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,9 +17,7 @@
 package org.keycloak.crypto.elytron.test;
 
 import org.keycloak.KeyPairVerifierTest;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * Test with default security provider and non-fips bouncycastle
  *
@@ -27,7 +25,7 @@ import org.junit.Before;
  */
 public class ElytronKeyPairVerifierTest extends KeyPairVerifierTest {
 
-    @Before
+    @BeforeEach
     public void initPrivKeys() {
 
         // The parent private key is not in a supported format, using a PKCS#8 formatted key

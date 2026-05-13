@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -151,7 +151,7 @@ public class UserConsentWithUserStorageModelTest {
             ClientStorageProviderModel clientStorage = new ClientStorageProviderModel();
             clientStorage.setProviderId(HardcodedClientStorageProviderFactory.PROVIDER_ID);
             clientStorage.getConfig().putSingle(HardcodedClientStorageProviderFactory.CLIENT_ID, "hardcoded-client");
-            clientStorage.getConfig().putSingle(HardcodedClientStorageProviderFactory.REDIRECT_URI, "http://localhost:8081/*");
+            clientStorage.getConfig().putSingle(HardcodedClientStorageProviderFactory.REDIRECT_URI, "http://localhost:8081
             clientStorage.getConfig().putSingle(HardcodedClientStorageProviderFactory.CONSENT, "true");
             clientStorage.setParentId(realm.getId());
             clientStorageComponent = realm.addComponentModel(clientStorage);
@@ -167,6 +167,7 @@ public class UserConsentWithUserStorageModelTest {
 
     @TestOnServer
     public void basicConsentTest(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
 
         KeycloakModelUtils.runJobInTransaction(session.getKeycloakSessionFactory(), (KeycloakSession currentSessionCT) -> {
             KeycloakSession currentSession = currentSessionCT;

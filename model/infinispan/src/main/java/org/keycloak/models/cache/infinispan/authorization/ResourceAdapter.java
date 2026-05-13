@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -105,6 +105,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
 
     @Override
     public void setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         getDelegateForUpdate();
         cacheSession.registerResourceInvalidation(cached.getId(), name, cached.getType(), cached.getUris(session, modelSupplier), cached.getScopesIds(session, modelSupplier), cached.getResourceServerId(), cached.getOwner());
         updated.setName(name);
@@ -131,6 +132,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
 
     @Override
     public void setIconUri(String iconUri) {
+        Objects.requireNonNull(iconUri, "iconUri cannot be null");
         getDelegateForUpdate();
         updated.setIconUri(iconUri);
 
@@ -149,6 +151,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
 
     @Override
     public void updateUris(Set<String> uris) {
+        Objects.requireNonNull(uris, "uris cannot be null");
         getDelegateForUpdate();
         cacheSession.registerResourceInvalidation(cached.getId(), cached.getName(), cached.getType(), uris, cached.getScopesIds(session, modelSupplier), cached.getResourceServerId(), cached.getOwner());
         updated.updateUris(uris);
@@ -162,6 +165,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
 
     @Override
     public void setType(String type) {
+        Objects.requireNonNull(type, "type cannot be null");
         getDelegateForUpdate();
         cacheSession.registerResourceInvalidation(cached.getId(), cached.getName(), type, cached.getUris(session, modelSupplier), cached.getScopesIds(session, modelSupplier), cached.getResourceServerId(), cached.getOwner());
         updated.setType(type);
@@ -202,6 +206,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
 
     @Override
     public void updateScopes(Set<Scope> scopes) {
+        Objects.requireNonNull(scopes, "scopes cannot be null");
         Resource updated = getDelegateForUpdate();
 
         for (Scope scope : updated.getScopes()) {
@@ -240,7 +245,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
         List<String> values = cached.getAttributes(session, modelSupplier).getOrDefault(name, Collections.emptyList());
 
         if (values.isEmpty()) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return values.get(0);
@@ -253,7 +258,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
         List<String> values = cached.getAttributes(session, modelSupplier).getOrDefault(name, Collections.emptyList());
 
         if (values.isEmpty()) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return Collections.unmodifiableList(values);
@@ -261,6 +266,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
 
     @Override
     public void setAttribute(String name, List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         getDelegateForUpdate();
         updated.setAttribute(name, values);
     }
@@ -273,6 +279,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof Resource)) return false;
 

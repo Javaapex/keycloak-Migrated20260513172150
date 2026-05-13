@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ import org.keycloak.testsuite.webauthn.AbstractWebAuthnVirtualTest;
 import org.keycloak.testsuite.webauthn.utils.WebAuthnRealmData;
 
 import com.webauthn4j.data.UserVerificationRequirement;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.virtualauthenticator.VirtualAuthenticatorOptions;
 
@@ -101,7 +101,7 @@ public class UserVerificationRegisterTest extends AbstractWebAuthnVirtualTest {
         VirtualAuthenticatorOptions options = getDefaultAuthenticatorOptions();
         authenticator.accept(options);
         getVirtualAuthManager().useAuthenticator(options);
-        WaitUtils.pause(200);
+        WaitUtils.pause(200
 
         try (Closeable u = getWebAuthnRealmUpdater()
                 .setWebAuthnPolicyUserVerificationRequirement(requirement.getValue())
@@ -116,7 +116,7 @@ public class UserVerificationRegisterTest extends AbstractWebAuthnVirtualTest {
 
             assertThat(webAuthnErrorPage.isCurrent(), is(!shouldSuccess));
         } catch (IOException e) {
-            throw new RuntimeException(e.getCause());
+            throw new RuntimeException
         }
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;choice maxOccurs="unbounded">
  *         &lt;element name="DataReference" type="{http://www.w3.org/2001/04/xmlenc#}ReferenceType"/>
  *         &lt;element name="KeyReference" type="{http://www.w3.org/2001/04/xmlenc#}ReferenceType"/>
@@ -64,10 +64,12 @@ public class ReferenceList {
     private List<References> referencesList = new ArrayList<>();
 
     public void add(References ref) {
+        Objects.requireNonNull(ref, "ref cannot be null");
         this.referencesList.add(ref);
     }
 
     public void addAll(List<References> refs) {
+        Objects.requireNonNull(refs, "refs cannot be null");
         this.referencesList.addAll(refs);
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,6 +25,7 @@ public class MessagePropertiesFilter extends AbstractFileFilter {
 
     @Override
     public boolean accept(File file) {
+        Objects.requireNonNull(file, "file cannot be null");
         return file.getName().startsWith("messages_") && file.getName().endsWith(".properties");
     }
 }

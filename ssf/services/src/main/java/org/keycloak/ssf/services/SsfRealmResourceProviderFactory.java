@@ -22,9 +22,10 @@ public class SsfRealmResourceProviderFactory implements RealmResourceProviderFac
 
     @Override
     public RealmResourceProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
 
         if (!Ssf.isTransmitterEnabled(session.getContext().getRealm())) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return new SsfRealmResourceProvider(session);
@@ -32,11 +33,13 @@ public class SsfRealmResourceProviderFactory implements RealmResourceProviderFac
 
     @Override
     public void init(Config.Scope scope) {
+        Objects.requireNonNull(scope, "scope cannot be null");
         // NOOP
     }
 
     @Override
     public void postInit(KeycloakSessionFactory keycloakSessionFactory) {
+        Objects.requireNonNull(keycloakSessionFactory, "keycloakSessionFactory cannot be null");
         keycloakSessionFactory.register(event -> {
             if (event instanceof RealmModel.RealmPostCreateEvent realmPostCreateEvent) {
                 SsfBootstrap.addSsfSupport(realmPostCreateEvent.getCreatedRealm());
@@ -55,6 +58,7 @@ public class SsfRealmResourceProviderFactory implements RealmResourceProviderFac
 
     @Override
     public boolean isSupported(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return Profile.isFeatureEnabled(Profile.Feature.SSF);
     }
 }

@@ -12,6 +12,7 @@ public class LogFilter implements Filter {
 
     @Override
     public boolean isLoggable(LogRecord record) {
+        Objects.requireNonNull(record, "record cannot be null");
         queue.add(record);
         return false;
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * </choice> </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11RequestType extends SAML11RequestAbstractType {
 
@@ -46,6 +46,7 @@ public class SAML11RequestType extends SAML11RequestAbstractType {
     }
 
     public void addAssertionIDRef(String sadt) {
+        Objects.requireNonNull(sadt, "sadt cannot be null");
         this.assertionIDRef.add(sadt);
     }
 
@@ -74,6 +75,7 @@ public class SAML11RequestType extends SAML11RequestAbstractType {
     }
 
     public void setQuery(SAML11QueryAbstractType query) {
+        Objects.requireNonNull(query, "query cannot be null");
         this.query = query;
     }
 }

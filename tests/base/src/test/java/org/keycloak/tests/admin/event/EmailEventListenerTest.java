@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat Inc. and/or its affiliates and other contributors
+ * Copyright 2023
  * as indicated by the @author tags. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
@@ -66,6 +66,7 @@ public class EmailEventListenerTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             return realm.eventsListeners(EmailEventListenerProviderFactory.ID);
         }
     }
@@ -74,6 +75,7 @@ public class EmailEventListenerTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.username("test").email("test@local").password("password").emailVerified(true);
         }
     }

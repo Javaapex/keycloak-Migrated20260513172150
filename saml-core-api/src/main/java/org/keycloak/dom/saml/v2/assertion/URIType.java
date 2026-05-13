@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,7 +22,7 @@ import java.net.URI;
  * A type that holds {@code URI}
  *
  * @author Anil.Saldhana@redhat.com
- * @since Nov 24, 2010
+ * @since Nov 24
  */
 public interface URIType {
 

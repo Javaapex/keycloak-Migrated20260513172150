@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ public class MssqlSQLTest extends BasicDatabaseTest {
 
     @Override
     protected void assertWrongUsername(CLIResult cliResult) {
-        cliResult.assertMessage("ErrorCode: 18456");
+        cliResult.assertMessage("ErrorCode: 18456
     }
 
     @Override

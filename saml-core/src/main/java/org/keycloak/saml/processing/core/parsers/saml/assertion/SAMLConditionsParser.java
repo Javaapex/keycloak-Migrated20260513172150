@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import org.keycloak.saml.common.util.StaxParserUtil;
 /**
  * Parse the <conditions> in the saml assertion
  *
- * @since Oct 14, 2010
+ * @since Oct 14
  */
 public class SAMLConditionsParser extends AbstractStaxSamlAssertionParser<ConditionsType> {
 

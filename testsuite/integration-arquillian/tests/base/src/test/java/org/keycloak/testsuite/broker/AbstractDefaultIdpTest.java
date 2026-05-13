@@ -31,8 +31,7 @@ import org.keycloak.models.AuthenticatorConfigModel;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.testsuite.util.FlowUtil;
 import org.keycloak.testsuite.util.UIUtils;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;

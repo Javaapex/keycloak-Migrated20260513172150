@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,7 +21,7 @@ public class ExportOptions {
 
     public static final Option<String> FILE = new OptionBuilder<>("file", String.class)
             .category(OptionCategory.EXPORT)
-            .description("Set the path to a file that will be created with the exported data. To export more than 50000 users, export to a directory with different files instead.")
+            .description("Set the path to a file that will be created with the exported data. To export more than 50000
             .buildTime(false)
             .build();
 
@@ -39,7 +39,7 @@ public class ExportOptions {
 
     public static final Option<Integer> USERS_PER_FILE = new OptionBuilder<>("users-per-file", Integer.class)
             .category(OptionCategory.EXPORT)
-            .defaultValue(50)
+            .defaultValue(50
             .description("Set the number of users per file. It is used only if 'users' is set to 'different_files'.")
             .buildTime(false)
             .build();

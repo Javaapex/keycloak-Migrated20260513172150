@@ -21,6 +21,7 @@ public class OAuthIdentityProviderSupplier implements Supplier<OAuthIdentityProv
 
     @Override
     public OAuthIdentityProvider getValue(InstanceContext<OAuthIdentityProvider, InjectOAuthIdentityProvider> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         HttpServer httpServer = instanceContext.getDependency(HttpServer.class);
         OAuthIdentityProviderConfig config = SupplierHelpers.getInstance(instanceContext.getAnnotation().config());
         OAuthIdentityProviderConfigBuilder configBuilder = new OAuthIdentityProviderConfigBuilder();
@@ -36,6 +37,8 @@ public class OAuthIdentityProviderSupplier implements Supplier<OAuthIdentityProv
 
     @Override
     public boolean compatible(InstanceContext<OAuthIdentityProvider, InjectOAuthIdentityProvider> a, RequestedInstance<OAuthIdentityProvider, InjectOAuthIdentityProvider> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().equals(b.getAnnotation());
     }
 

@@ -708,7 +708,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
             if (!clients.isEmpty()) {
                 String accountClientId = clients.get(0).getId();
                 ClientResource accountClient = realm.clients().get(accountClientId);
-                accountClient.roles().get(MANAGE_ACCOUNT_LINKS).toRepresentation(); //the role should be presented, it'll throw javax.ws.rs.NotFoundException in case the role is not found
+                accountClient.roles().get(MANAGE_ACCOUNT_LINKS).toRepresentation(); //the role should be presented, it'll throw jakarta.ws.rs.NotFoundException in case the role is not found
 
                 Set<RoleRepresentation> roleComposites = accountClient.roles().get(MANAGE_ACCOUNT).getRoleComposites();
                 boolean success = false;
@@ -806,7 +806,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         for (RealmResource realm : realms) {
             //test setup of authorization services
             for (String roleName : Constants.AUTHZ_DEFAULT_AUTHORIZATION_ROLES) {
-                RoleResource role = realm.roles().get(roleName); //throws javax.ws.rs.NotFoundException if not found
+                RoleResource role = realm.roles().get(roleName); //throws jakarta.ws.rs.NotFoundException if not found
 
                 assertFalse(role.toRepresentation().isComposite(), "Role shouldn't be composite should be false.");
 

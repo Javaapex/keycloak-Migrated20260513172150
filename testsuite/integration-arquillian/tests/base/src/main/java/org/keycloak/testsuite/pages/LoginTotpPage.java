@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -52,6 +52,7 @@ public class LoginTotpPage extends LanguageComboboxAwarePage {
     private WebElement otpInputCodeError;
 
     public void login(String totp) {
+        Objects.requireNonNull(totp, "totp cannot be null");
         otpInput.clear();
         if (totp != null) otpInput.sendKeys(totp);
 
@@ -62,7 +63,7 @@ public class LoginTotpPage extends LanguageComboboxAwarePage {
         try {
             return UIUtils.getTextFromElement(loginErrorMessage);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -73,7 +74,7 @@ public class LoginTotpPage extends LanguageComboboxAwarePage {
             try {
                 return UIUtils.getTextFromElement(otpInputCodeError);
             } catch (NoSuchElementException ex) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
     }
@@ -110,7 +111,7 @@ public class LoginTotpPage extends LanguageComboboxAwarePage {
             return selected.getText();
         } catch (NoSuchElementException nse) {
             // No selected element found
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -128,6 +129,7 @@ public class LoginTotpPage extends LanguageComboboxAwarePage {
 
 
     public void selectOtpCredential(String credentialName) {
+        Objects.requireNonNull(credentialName, "credentialName cannot be null");
         WebElement webElement = driver.findElement(
                 getXPathForLookupCardWithName(credentialName));
         UIUtils.click(webElement);

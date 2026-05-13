@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,6 +42,7 @@ public class ClientSessionChangeLogTransaction extends RemoteChangeLogTransactio
      * Wraps a Query project results, where the first argument is the entity, and the second the version.
      */
     public void wrapFromProjection(RemoteAuthenticatedClientSessionEntity entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
         wrap(entity.createCacheKey(), entity, Updater.NO_VERSION);
     }
 
@@ -49,6 +50,7 @@ public class ClientSessionChangeLogTransaction extends RemoteChangeLogTransactio
      * Remove all client sessions belonging to the user session.
      */
     public void removeByUserSessionId(String userSessionId) {
+        Objects.requireNonNull(userSessionId, "userSessionId cannot be null");
         getConditionalRemover().removeByUserSessionId(userSessionId);
         // make cached entities as deleted too
         getClientSessions()

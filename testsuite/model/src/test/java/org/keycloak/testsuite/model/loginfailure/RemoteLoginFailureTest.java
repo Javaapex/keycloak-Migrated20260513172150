@@ -34,10 +34,9 @@ import org.keycloak.testsuite.model.KeycloakModelTest;
 import org.keycloak.testsuite.model.RequireProvider;
 
 import org.infinispan.client.hotrod.RemoteCache;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 @RequireProvider(UserLoginFailureProvider.class)
 @RequireProvider(UserProvider.class)
 @RequireProvider(RealmProvider.class)

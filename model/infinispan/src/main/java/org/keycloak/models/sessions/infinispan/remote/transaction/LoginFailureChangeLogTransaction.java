@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,6 +35,7 @@ public class LoginFailureChangeLogTransaction extends RemoteChangeLogTransaction
     }
 
     public void removeByRealmId(String realmId) {
+        Objects.requireNonNull(realmId, "realmId cannot be null");
         getConditionalRemover().removeByRealmId(realmId);
     }
 }

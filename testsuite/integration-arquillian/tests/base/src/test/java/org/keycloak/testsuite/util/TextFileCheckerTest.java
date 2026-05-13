@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,10 +26,9 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import org.hamcrest.Matchers;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 /**
@@ -45,13 +44,13 @@ public class TextFileCheckerTest {
         return (Stream<String> s) -> s.forEachOrdered(target::add);
     }
 
-    @Before
+    @BeforeEach
     public void before() throws IOException {
         tempFile = File.createTempFile("TextFileCheckerTest-", ".tmp");
         tfc = new TextFileChecker(tempFile.toPath());
     }
 
-    @After
+    @AfterEach
     public void after() throws IOException {
         tempFile.delete();
     }

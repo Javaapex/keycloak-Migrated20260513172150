@@ -165,8 +165,8 @@ import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.logging.Logger;
 import org.jetbrains.annotations.NotNull;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
 import org.junit.jupiter.api.Assertions;
 
@@ -254,7 +254,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
     protected String request;
     protected String requestUri;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         setInitialAccessTokenForDynamicClientRegistration();
         adminClient.realm(REALM_NAME).clientScopes().create(ClientScopeBuilder.create().name(SAMPLE_CLIENT_SCOPE).protocol(OIDCLoginProtocol.LOGIN_PROTOCOL).build());
@@ -267,7 +267,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         reg.auth(Auth.token(token));
     }
 
-    @After
+    @AfterEach
     public void after() throws Exception {
         reg.close();
         revertToBuiltinProfiles();
@@ -834,7 +834,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         return json;
     }
 
-    // TODO: Possibly change this to accept ClientProfilesRepresentation instead of String to have more type-safety.
+
     protected void updateProfiles(String json) throws ClientPolicyException {
         try {
             ClientProfilesRepresentation clientProfiles = JsonSerialization.readValue(json, ClientProfilesRepresentation.class);
@@ -895,7 +895,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         return json;
     }
 
-    // TODO: Possibly change this to accept ClientPoliciesRepresentation instead of String to have more type-safety.
+
     protected void updatePolicies(String json) throws ClientPolicyException {
         try {
             ClientPoliciesRepresentation clientPolicies = json==null ? null : JsonSerialization.readValue(json, ClientPoliciesRepresentation.class);

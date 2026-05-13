@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,7 +35,10 @@ public class NoopTracingProvider implements TracingProvider {
     }
 
     @Override
-    public Span startSpan(String tracerName, String spanName) {
+    public Span startSpan(SpanBuilder builder) {
+        Objects.requireNonNull(builder, "builder cannot be null");
+        Objects.requireNonNull(spanName, "spanName cannot be null");
+        Objects.requireNonNull(tracerName, "tracerName cannot be null");
         return Span.getInvalid();
     }
 
@@ -51,11 +54,15 @@ public class NoopTracingProvider implements TracingProvider {
 
     @Override
     public void error(Throwable error) {
+        Objects.requireNonNull(error, "error cannot be null");
         //noop
     }
 
     @Override
-    public void trace(String tracerName, String spanName, Consumer<Span> execution) {
+    public void trace(Class<?> tracerClass, String spanSuffix, Consumer<Span> execution) {
+        Objects.requireNonNull(spanSuffix, "spanSuffix cannot be null");
+        Objects.requireNonNull(tracerClass, "tracerClass cannot be null");
+        Objects.requireNonNull(execution, "execution cannot be null");
         execution.accept(getCurrentSpan());
     }
 
@@ -76,6 +83,8 @@ public class NoopTracingProvider implements TracingProvider {
 
     @Override
     public Tracer getTracer(String name, String scopeVersion) {
+        Objects.requireNonNull(scopeVersion, "scopeVersion cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         return TracerProvider.noop().get("");
     }
 

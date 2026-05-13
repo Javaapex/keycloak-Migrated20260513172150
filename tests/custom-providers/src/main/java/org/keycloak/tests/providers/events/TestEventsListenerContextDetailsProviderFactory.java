@@ -18,6 +18,7 @@ public class TestEventsListenerContextDetailsProviderFactory implements EventLis
 
     @Override
     public void onEvent(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         DETAILS.add(new Details(event.getRealmName(), event.getClientId()));
     }
 
@@ -27,15 +28,18 @@ public class TestEventsListenerContextDetailsProviderFactory implements EventLis
 
     @Override
     public EventListenerProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return this;
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
     }
 
     @Override
@@ -47,6 +51,8 @@ public class TestEventsListenerContextDetailsProviderFactory implements EventLis
         return "event-queue-context-details";
     }
 
-    public record Details(String realmName, String clientId) {}
+    public record Details(String realmName, String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
+        Objects.requireNonNull(realmName, "realmName cannot be null");}
 
 }

@@ -30,9 +30,8 @@ import org.keycloak.representations.idm.ClientInitialAccessCreatePresentation;
 import org.keycloak.representations.idm.ClientInitialAccessPresentation;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.testsuite.util.TokenSignatureUtil;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -44,7 +43,7 @@ public class InitialAccessTokenTest extends AbstractClientRegistrationTest {
 
     private ClientInitialAccessResource resource;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         super.before();
 

@@ -67,12 +67,13 @@ public class UserVerifiableCredentialResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.USERS)
     @Operation(summary = "Create verifiable credential for the user. Once this is successful, user will be able to issue verifiable credentials of the credential type specified type afterwards")
     @APIResponses(value = {
-            @APIResponse(responseCode = "201", description = "Created", content = @Content(schema = @Schema(implementation = UserVerifiableCredentialRepresentation.class))),
-            @APIResponse(responseCode = "400", description = "Bad request", content = @Content(schema = @Schema(implementation = ErrorRepresentation.class))),
-            @APIResponse(responseCode = "403", description = "Forbidden"),
+            @APIResponse(responseCode = "201
+            @APIResponse(responseCode = "400
+            @APIResponse(responseCode = "403
             @APIResponse(responseCode = "409", description = "Conflict", content = @Content(schema = @Schema(implementation = ErrorRepresentation.class)))
     })
     public UserVerifiableCredentialRepresentation createCredential(UserVerifiableCredentialRepresentation representation) {
+        Objects.requireNonNull(representation, "representation cannot be null");
         auth.users().requireManage(user);
         checkOid4VCIEnabled();
 

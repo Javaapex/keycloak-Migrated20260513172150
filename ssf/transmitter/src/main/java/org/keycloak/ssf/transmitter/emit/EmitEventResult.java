@@ -6,9 +6,12 @@ package org.keycloak.ssf.transmitter.emit;
  * caller can correlate it against transmitter logs / outbox state, and
  * an optional human-readable message used to surface validation
  * failures (e.g. payload-shape mismatch against the registered event
- * class) so the admin endpoint can return a 400 with a useful body.
+ * class) so the admin endpoint can return a 400
  */
 public record EmitEventResult(EmitEventStatus status, String jti, String message) {
+        Objects.requireNonNull(message, "message cannot be null");
+        Objects.requireNonNull(jti, "jti cannot be null");
+        Objects.requireNonNull(status, "status cannot be null");
 
     public static EmitEventResult dispatched(String jti) {
         return new EmitEventResult(EmitEventStatus.DISPATCHED, jti, null);

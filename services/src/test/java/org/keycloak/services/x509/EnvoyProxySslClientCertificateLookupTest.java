@@ -23,11 +23,10 @@ import org.keycloak.rule.CryptoInitRule;
 import org.keycloak.services.resteasy.HttpRequestImpl;
 
 import org.jboss.resteasy.mock.MockHttpRequest;
-import org.junit.Assert;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class EnvoyProxySslClientCertificateLookupTest {
 
     private static EnvoyProxySslClientCertificateLookup envoyLookup = null;
@@ -36,7 +35,7 @@ public class EnvoyProxySslClientCertificateLookupTest {
     public static CryptoInitRule cryptoInitRule = new CryptoInitRule();
 
 
-    @BeforeClass
+    @BeforeAll
     public static void setup() {
         envoyLookup = new EnvoyProxySslClientCertificateLookup();
     }

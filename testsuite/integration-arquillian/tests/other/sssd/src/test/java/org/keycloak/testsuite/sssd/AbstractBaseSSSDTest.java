@@ -36,7 +36,7 @@ import org.apache.commons.configuration.ConfigurationException;
 import org.apache.commons.configuration.PropertiesConfiguration;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
 import org.junit.jupiter.api.Assertions;
 
@@ -67,7 +67,7 @@ public abstract class AbstractBaseSSSDTest extends AbstractTestRealmKeycloakTest
     protected static final String NO_EMAIL_USER = "noemail";
     protected static final String ADMIN_USER = "admin";
 
-    @BeforeClass
+    @BeforeAll
     public static void loadSSSDConfiguration() throws ConfigurationException {
         InputStream is = SSSDTest.class.getClassLoader().getResourceAsStream(sssdConfigPath);
         sssdConfig = new PropertiesConfiguration();

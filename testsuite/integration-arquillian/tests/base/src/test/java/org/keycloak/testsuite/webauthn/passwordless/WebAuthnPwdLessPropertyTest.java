@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,9 +19,8 @@ package org.keycloak.testsuite.webauthn.passwordless;
 
 import org.keycloak.testsuite.arquillian.annotation.IgnoreBrowserDriver;
 import org.keycloak.testsuite.webauthn.WebAuthnPropertyTest;
-
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
 /**
@@ -36,7 +35,7 @@ public class WebAuthnPwdLessPropertyTest extends WebAuthnPropertyTest {
     }
 
     @Override
-    @Ignore("Not usable for Passwordless")
+    @Disabled("Not usable for Passwordless")
     @Test
     public void requiredActionRegistration() {
     }

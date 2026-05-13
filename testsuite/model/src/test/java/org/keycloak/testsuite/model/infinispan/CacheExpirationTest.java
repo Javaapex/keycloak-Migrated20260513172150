@@ -37,8 +37,7 @@ import org.keycloak.testsuite.model.RequireProvider;
 
 import org.infinispan.Cache;
 import org.junit.Assume;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.notNullValue;

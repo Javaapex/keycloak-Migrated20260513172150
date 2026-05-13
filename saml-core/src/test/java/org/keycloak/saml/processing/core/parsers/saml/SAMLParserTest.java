@@ -26,7 +26,7 @@ import java.security.PrivateKey;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
-import javax.xml.namespace.QName;
+import jakarta.xml.namespace.QName;
 
 import org.keycloak.common.crypto.CryptoIntegration;
 import org.keycloak.common.crypto.CryptoProvider;
@@ -82,10 +82,10 @@ import org.keycloak.saml.processing.core.saml.v2.util.XMLTimeUtil;
 
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 import org.w3c.dom.Element;
 
@@ -132,12 +132,12 @@ public class SAMLParserTest {
     @Rule
     public ExpectedException thrown = ExpectedException.none();
 
-    @BeforeClass
+    @BeforeAll
     public static void initCrypto() {
         CryptoIntegration.init(CryptoProvider.class.getClassLoader());
     }
 
-    @Before
+    @BeforeEach
     public void initParser() {
         this.parser = SAMLParser.getInstance();
     }

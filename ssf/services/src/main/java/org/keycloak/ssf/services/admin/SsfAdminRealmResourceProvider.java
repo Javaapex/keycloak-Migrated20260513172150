@@ -14,6 +14,10 @@ public class SsfAdminRealmResourceProvider implements AdminRealmResourceProvider
 
     @Override
     public Object getResource(KeycloakSession session, RealmModel realm, AdminPermissionEvaluator auth, AdminEventBuilder adminEvent) {
+        Objects.requireNonNull(adminEvent, "adminEvent cannot be null");
+        Objects.requireNonNull(auth, "auth cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return new SsfAdminResource(session, realm, auth, adminEvent, SsfTransmitter.of(session));
     }
 

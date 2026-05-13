@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,7 +41,7 @@ public interface WorkflowStepProvider extends Provider {
      * @return the notification subject, or {@code null} if the default subject should be used
      */
     default String getNotificationSubject() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -50,6 +50,6 @@ public interface WorkflowStepProvider extends Provider {
      * @return the notification body, or {@code null} if the default subject should be used
      */
     default String getNotificationMessage() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

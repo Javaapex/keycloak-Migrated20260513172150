@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,7 +16,7 @@
  */
 package org.keycloak.quarkus.runtime.configuration;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
@@ -121,7 +121,7 @@ public class PropertyMappingInterceptor implements ConfigSourceInterceptor {
                 return Stream.of(name);
             }
 
-            List<String> allNames = new ArrayList<String>();
+            List<String> allNames = new ArrayList
             allNames.add(name);
             if (!name.equals(mappedMapper.getTo()) && hasValue(mappedMapper.getTo(), context)) {
                 allNames.add(mappedMapper.getTo());
@@ -207,12 +207,15 @@ public class PropertyMappingInterceptor implements ConfigSourceInterceptor {
                     || key.startsWith(NS_KEYCLOAK_PREFIX) // once we remove Scope.getPropertyNames, this check can be inverted like in hasInferredValue
                     || Optional.ofNullable(context.restart(key)).map(ConfigValue::getValue).isPresent();
         } catch (Exception e) {
+
             return false; // corner case - validation or other failure, we won't report it as having a value
         }
     }
 
     @Override
     public ConfigValue getValue(ConfigSourceInterceptorContext context, String name) {
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(context, "context cannot be null");
         if (Boolean.TRUE.equals(disable.get())) {
             return context.proceed(name);
         }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,22 +46,25 @@ public enum ResourceType {
     }
 
     public Object resolveResource(KeycloakSession session, String id) {
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return resourceResolver.apply(session, id);
     }
 
     public String resolveResourceId(KeycloakSession session, Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         return resourceIdResolver.apply(session, event);
     }
 
     private static String findClientResourceId(KeycloakSession session, String clientClientId) {
         RealmModel realm = session.getContext().getRealm();
         if (realm == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         ClientModel client = realm.getClientByClientId(clientClientId);
         if (client == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return client.getId();

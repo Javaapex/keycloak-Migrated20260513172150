@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -48,6 +48,7 @@ public class VCIssuanceContext {
     }
 
     public VCIssuanceContext setCredentialBody(CredentialBody credentialBody) {
+        Objects.requireNonNull(credentialBody, "credentialBody cannot be null");
         this.credentialBody = credentialBody;
         return this;
     }
@@ -57,6 +58,7 @@ public class VCIssuanceContext {
     }
 
     public VCIssuanceContext setCredentialConfig(SupportedCredentialConfiguration credentialConfig) {
+        Objects.requireNonNull(credentialConfig, "credentialConfig cannot be null");
         this.credentialConfig = credentialConfig;
         return this;
     }
@@ -66,6 +68,7 @@ public class VCIssuanceContext {
     }
 
     public VCIssuanceContext setCredentialRequest(CredentialRequest credentialRequest) {
+        Objects.requireNonNull(credentialRequest, "credentialRequest cannot be null");
         this.credentialRequest = credentialRequest;
         return this;
     }
@@ -75,11 +78,13 @@ public class VCIssuanceContext {
     }
 
     public VCIssuanceContext setAuthResult(AuthenticationManager.AuthResult authResult) {
+        Objects.requireNonNull(authResult, "authResult cannot be null");
         this.authResult = authResult;
         return this;
     }
 
     public VCIssuanceContext setAttestedKeys(List<JWK> attestedKeys) {
+        Objects.requireNonNull(attestedKeys, "attestedKeys cannot be null");
         this.attestedKeys = attestedKeys;
         return this;
     }

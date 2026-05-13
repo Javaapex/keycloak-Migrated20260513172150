@@ -17,9 +17,8 @@ import org.keycloak.representations.idm.IdentityProviderMapperRepresentation;
 import org.keycloak.representations.idm.IdentityProviderRepresentation;
 import org.keycloak.representations.idm.ProtocolMapperRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
-
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -135,25 +134,25 @@ public final class OAuth2BrokerTest extends AbstractAdvancedBrokerTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void differentMappersCanHaveDifferentSyncModes() {
     }
 
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void mapperDoesNotGrantNewRoleFromTokenWithSyncModeImport() {
     }
 
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void mapperGrantsNewRoleFromTokenWithInheritedSyncModeForce() {
     }
 
     @Test
-    @Ignore
+    @Disabled
     @Override
     public void mapperDoesNotGrantNewRoleFromTokenWithInheritedSyncModeImport() {
     }

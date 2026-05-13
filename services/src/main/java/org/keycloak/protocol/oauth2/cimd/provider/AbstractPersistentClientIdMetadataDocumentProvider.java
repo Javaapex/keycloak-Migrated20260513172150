@@ -110,8 +110,7 @@ public abstract class AbstractPersistentClientIdMetadataDocumentProvider<CONFIG 
             //   fetch Client ID Metadata
             //   Client Metadata verification
             //   Client Metadata validation
-            //   Persist Client Metadata (overwrite)
-            //  TODO: if an error occurs, the client metadata should be removed or remain persisted?
+            //   Persist Client Metadata (overwrite);
             //        -> it remains persisted. If client metadata removal by workflow is implemented, the client metadata is automatically removed.
             //        -> therefore, only returns an error response.
             if (existingClientModel.getAttribute(CIMD_CACHE_EXPIRY_TIME_IN_SEC) != null) {

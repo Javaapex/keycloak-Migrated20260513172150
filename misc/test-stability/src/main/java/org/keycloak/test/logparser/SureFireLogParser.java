@@ -11,6 +11,7 @@ public class SureFireLogParser implements LogParser {
 
     @Override
     public boolean supports(List<String> lines) {
+        Objects.requireNonNull(lines, "lines cannot be null");
         return lines.stream().anyMatch(l -> l.contains("org.apache.maven.plugins:maven-surefire-plugin"));
     }
 

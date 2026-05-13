@@ -35,9 +35,9 @@ import io.undertow.server.handlers.BlockingHandler;
 import org.apache.commons.io.IOUtils;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -69,7 +69,7 @@ public class X509OCSPResponderTest extends AbstractX509AuthenticationTest {
     @HtmlUnitBrowser
     private WebDriver htmlUnit;
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlUnit);
     }
@@ -188,7 +188,7 @@ public class X509OCSPResponderTest extends AbstractX509AuthenticationTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void startOCSPResponder() throws Exception {
         ocspResponder = Undertow.builder().addHttpListener(OCSP_RESPONDER_PORT, OCSP_RESPONDER_HOST)
                 .setHandler(new BlockingHandler(
@@ -198,7 +198,7 @@ public class X509OCSPResponderTest extends AbstractX509AuthenticationTest {
         ocspResponder.start();
     }
 
-    @After
+    @AfterEach
     public void stopOCSPResponder() {
         ocspResponder.stop();
     }

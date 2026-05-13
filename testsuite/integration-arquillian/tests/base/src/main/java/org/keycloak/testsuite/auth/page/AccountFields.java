@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -57,20 +57,24 @@ public class AccountFields extends FieldsBase {
     private WebElement lastNameLabel;
 
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         UIUtils.setTextInputValue(usernameInput, username);
     }
 
     public AccountFields setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         UIUtils.setTextInputValue(emailInput, email);
         return this;
     }
 
     public AccountFields setFirstName(String firstName) {
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         UIUtils.setTextInputValue(firstNameInput, firstName);
         return this;
     }
 
     public AccountFields setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         UIUtils.setTextInputValue(lastNameInput, lastName);
         return this;
     }
@@ -173,7 +177,7 @@ public class AccountFields extends FieldsBase {
                 try {
                     return getTextFromElement(firstNameDynamicError);
                 } catch (NoSuchElementException ex) {
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 }
             }
         }
@@ -185,7 +189,7 @@ public class AccountFields extends FieldsBase {
                 try {
                     return getTextFromElement(lastNameDynamicError);
                 } catch (NoSuchElementException ex) {
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 }
             }
         }
@@ -194,7 +198,7 @@ public class AccountFields extends FieldsBase {
             try {
                 return getTextFromElement(emailError);
             } catch (NoSuchElementException e) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
 
@@ -202,7 +206,7 @@ public class AccountFields extends FieldsBase {
             try {
                 return getTextFromElement(usernameError);
             } catch (NoSuchElementException e) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
 
@@ -210,7 +214,7 @@ public class AccountFields extends FieldsBase {
             try {
                 return getTextFromElement(termsError);
             } catch (NoSuchElementException e) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
     }

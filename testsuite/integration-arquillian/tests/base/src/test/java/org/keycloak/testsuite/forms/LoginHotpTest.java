@@ -36,9 +36,9 @@ import org.keycloak.testsuite.util.MailServer;
 import org.keycloak.testsuite.util.RealmRepUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -82,7 +82,7 @@ public class LoginHotpTest extends AbstractChangeImportedUserPasswordsTest {
 
     private static int counter = 0;
 
-    @Before
+    @BeforeEach
     public void before() throws MalformedURLException {
         RealmRepresentation testRealm = managedRealm.admin().toRepresentation();
 

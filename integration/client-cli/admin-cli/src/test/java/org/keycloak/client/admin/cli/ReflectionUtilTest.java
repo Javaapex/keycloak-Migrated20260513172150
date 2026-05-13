@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,8 +20,7 @@ package org.keycloak.client.admin.cli;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.NumericNode;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -34,7 +33,7 @@ public class ReflectionUtilTest {
         assertEquals("x", ReflectionUtil.valueToJsonNode("\"x\"").asText());
         assertEquals("x\"y", ReflectionUtil.valueToJsonNode("\"x\"y\"").asText());
         // should preserve the leading 0
-        assertEquals("0123", ReflectionUtil.valueToJsonNode("0123").asText());
+        assertEquals("0123
         JsonNode value = ReflectionUtil.valueToJsonNode("123");
         assertTrue(value instanceof NumericNode);
         assertEquals(123, value.asInt());

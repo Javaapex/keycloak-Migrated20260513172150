@@ -77,9 +77,9 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.broker.BrokerTestConstants.REALM_CONS_NAME;
@@ -122,7 +122,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
     @Page
     UpdateAccountInformationPage updateAccountInformationPage;
 
-    @Before
+    @BeforeEach
     public void setUpTotp() {
         totp = new TimeBasedOTP();
     }

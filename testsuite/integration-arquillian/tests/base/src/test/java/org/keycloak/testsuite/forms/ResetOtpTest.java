@@ -20,9 +20,8 @@ import org.keycloak.testsuite.pages.LoginPasswordResetPage;
 import org.keycloak.testsuite.pages.ResetOtpPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import static org.wildfly.common.Assert.assertTrue;
 
 public class ResetOtpTest extends AbstractTestRealmKeycloakTest {
@@ -110,7 +109,7 @@ public class ResetOtpTest extends AbstractTestRealmKeycloakTest {
         realmResource = adminClient.realm(testRealm.getRealm());
     }
 
-    @After
+    @AfterEach
     public void afterTest() {
         var realmRep = realmResource.toRepresentation();
         realmRep.setResetCredentialsFlow(DefaultAuthenticationFlows.RESET_CREDENTIALS_FLOW);

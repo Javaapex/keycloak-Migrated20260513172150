@@ -32,7 +32,7 @@ public class ErrorTestingRealmResourceProvider implements RealmResourceProvider 
     @GET
     @Path("uncaught-error")
     public Response uncaughtError() {
-        throw new RuntimeException("Uncaught error");
+        throw new RuntimeException
     }
 
     @Override

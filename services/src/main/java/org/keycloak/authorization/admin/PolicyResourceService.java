@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -80,6 +80,7 @@ public class PolicyResourceService {
     @Produces("application/json")
     @NoCache
     public Response update(String payload) {
+        Objects.requireNonNull(payload, "payload cannot be null");
         if (auth != null) {
             this.auth.realm().requireManageAuthorization(resourceServer);
         }
@@ -150,7 +151,7 @@ public class PolicyResourceService {
     }
 
     protected AbstractPolicyRepresentation toRepresentation(Policy policy, String fields, AuthorizationProvider authorization) {
-        return ModelToRepresentation.toRepresentation(policy, authorization, true, false, fields != null && fields.equals("*"));
+        return ModelToRepresentation.toRepresentation(policy, authorization, true, false, fields != null && "*".equals(fields));
     }
 
     @Path("/dependentPolicies")
@@ -259,7 +260,7 @@ public class PolicyResourceService {
         try {
             representation = JsonSerialization.readValue(payload, PolicyRepresentation.class);
         } catch (IOException cause) {
-            throw new RuntimeException("Failed to deserialize representation", cause);
+            throw new RuntimeException
         }
 
         return representation;

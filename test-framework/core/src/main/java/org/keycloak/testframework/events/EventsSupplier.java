@@ -9,6 +9,7 @@ public class EventsSupplier extends AbstractEventsSupplier<Events, InjectEvents>
 
     @Override
     public Events getValue(InstanceContext<Events, InjectEvents> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         return super.getValue(instanceContext);
     }
 
@@ -19,6 +20,7 @@ public class EventsSupplier extends AbstractEventsSupplier<Events, InjectEvents>
 
     @Override
     public RealmBuilder intercept(RealmBuilder realm, InstanceContext<Events, InjectEvents> instanceContext) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         return realm.eventsEnabled(true);
     }
 

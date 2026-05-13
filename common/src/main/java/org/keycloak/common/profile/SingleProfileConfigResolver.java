@@ -22,6 +22,7 @@ public class SingleProfileConfigResolver implements ProfileConfigResolver {
 
     @Override
     public FeatureConfig getFeatureConfig(String feature) {
+        Objects.requireNonNull(feature, "feature cannot be null");
         Boolean state = features.get(feature);
         if (state == null) {
             return FeatureConfig.UNCONFIGURED;

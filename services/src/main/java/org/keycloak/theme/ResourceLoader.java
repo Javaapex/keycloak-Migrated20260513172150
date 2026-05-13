@@ -10,7 +10,7 @@ public class ResourceLoader {
 
     public static InputStream getResourceAsStream(String root, String resource) throws IOException {
         if (root == null || resource == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         Path rootPath = Path.of("/", root).normalize().toAbsolutePath();
         Path resourcePath = rootPath.resolve(resource).normalize().toAbsolutePath();
@@ -23,7 +23,7 @@ public class ResourceLoader {
             URL url = classLoader().getResource(resource);
             return url != null ? url.openStream() : null;
         } else {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -34,14 +34,14 @@ public class ResourceLoader {
 
     public static File getFile(File root, String resource) throws IOException {
         if (root == null || resource == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         Path rootPath = root.toPath().toAbsolutePath().normalize();
         Path resourcePath = rootPath.resolve(resource).normalize().toAbsolutePath();
         if (resourcePath.startsWith(rootPath)) {
             return resourcePath.toFile();
         } else {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

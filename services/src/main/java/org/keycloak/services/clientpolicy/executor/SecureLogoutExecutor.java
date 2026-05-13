@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,6 +45,7 @@ public class SecureLogoutExecutor implements ClientPolicyExecutorProvider<Secure
 
     @Override
     public void setupConfiguration(Configuration config) {
+        Objects.requireNonNull(config, "config cannot be null");
         this.configuration = config;
     }
 
@@ -62,6 +63,7 @@ public class SecureLogoutExecutor implements ClientPolicyExecutorProvider<Secure
         }
 
         public void setAllowFrontChannelLogout(Boolean allowFrontChannelLogout) {
+        Objects.requireNonNull(allowFrontChannelLogout, "allowFrontChannelLogout cannot be null");
             this.allowFrontChannelLogout = allowFrontChannelLogout;
         }
     }

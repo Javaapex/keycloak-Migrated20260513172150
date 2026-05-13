@@ -92,7 +92,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
             return  scheduledStep.scheduledAt();
         }, Long.class);
 
-        runScheduledSteps(Duration.ofDays(12));
+        runScheduledSteps(Duration.ofDays(12
 
         runOnServer.run((RunOnServer) session -> {
             RealmModel realm = session.getContext().getRealm();

@@ -19,6 +19,7 @@ public class ScimRealmResourceFactory implements RealmResourceProviderFactory, E
 
     @Override
     public RealmResourceProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         RealmModel realm = session.getContext().getRealm();
 
         if (realm.isScimApiEnabled()) {
@@ -42,15 +43,17 @@ public class ScimRealmResourceFactory implements RealmResourceProviderFactory, E
             };
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void init(Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
         factory.toString();
     }
 

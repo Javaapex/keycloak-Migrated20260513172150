@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -76,6 +76,7 @@ final class ServerOptions extends ArrayList<String> {
         return new Predicate<String>() {
             @Override
             public boolean test(String arg) {
+        Objects.requireNonNull(arg, "arg cannot be null");
                 return arg.contains("--cache") || storageConfig == null || !storageConfig.defaultLocalCache();
             }
         }.or(IGNORED_ARGUMENTS);

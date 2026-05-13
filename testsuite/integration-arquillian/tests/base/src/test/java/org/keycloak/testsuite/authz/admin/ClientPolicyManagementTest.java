@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,8 +34,7 @@ import org.keycloak.representations.idm.authorization.Logic;
 import org.keycloak.representations.idm.authorization.PolicyRepresentation;
 import org.keycloak.testframework.realm.ClientBuilder;
 import org.keycloak.testframework.realm.RealmBuilder;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -93,7 +92,7 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
         representation.setDescription("changed");
         representation.setDecisionStrategy(DecisionStrategy.AFFIRMATIVE);
         representation.setLogic(Logic.POSITIVE);
-        representation.setClients(representation.getClients().stream().filter(userName -> !userName.equals("Client A")).collect(Collectors.toSet()));
+        representation.setClients(representation.getClients().stream().filter(userName -> !"Client A".equals(userName)).collect(Collectors.toSet()));
 
         ClientPoliciesResource policies = authorization.policies().client();
         ClientPolicyResource permission = policies.findById(representation.getId());
@@ -101,7 +100,7 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
         permission.update(representation);
         assertRepresentation(representation, permission);
 
-        representation.setClients(representation.getClients().stream().filter(userName -> !userName.equals("Client C")).collect(Collectors.toSet()));
+        representation.setClients(representation.getClients().stream().filter(userName -> !"Client C".equals(userName)).collect(Collectors.toSet()));
 
         permission.update(representation);
         assertRepresentation(representation, permission);

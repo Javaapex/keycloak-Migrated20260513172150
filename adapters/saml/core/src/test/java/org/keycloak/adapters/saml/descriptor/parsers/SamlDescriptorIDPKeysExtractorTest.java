@@ -4,9 +4,7 @@ import java.io.InputStream;
 
 import org.keycloak.common.util.MultivaluedHashMap;
 import org.keycloak.saml.common.exceptions.ParsingException;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -25,6 +23,7 @@ public class SamlDescriptorIDPKeysExtractorTest {
 
 
   public void testParse(String fileToParse) {
+        Objects.requireNonNull(fileToParse, "fileToParse cannot be null");
     InputStream stream = getClass().getResourceAsStream(fileToParse);
     SamlDescriptorIDPKeysExtractor extractor = new SamlDescriptorIDPKeysExtractor();
     try {

@@ -33,7 +33,7 @@ public class SsfRealmResourceProvider implements RealmResourceProvider {
     @Path(Ssf.SSF_TRANSMITTER_PATH)
     public SsfTransmitterResource transmitter() {
         if (!Ssf.isTransmitterEnabled(session.getContext().getRealm())) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         var authResult = SsfAuthUtil.authenticate();
         return new SsfTransmitterResource(session, authResult, SsfTransmitter.of(session));

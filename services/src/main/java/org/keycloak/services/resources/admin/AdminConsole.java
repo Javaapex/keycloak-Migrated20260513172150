@@ -340,7 +340,7 @@ public class AdminConsole {
             map.put("isSecureContext", isSecureContext);
             map.put("serverBaseUrl", serverBaseUrl);
             map.put("adminBaseUrl", adminBaseUrl);
-            // TODO: Some variables are deprecated and only exist to provide backwards compatibility for older themes, they should be removed in a future version.
+
             // Note that these should be removed from the template of the Administration Console as well.
             map.put("authServerUrl", serverBaseUrl); // Superseded by 'serverBaseUrl', remove in the future.
             map.put("authUrl", adminBaseUrl); // Superseded by 'adminBaseUrl', remove in the future.

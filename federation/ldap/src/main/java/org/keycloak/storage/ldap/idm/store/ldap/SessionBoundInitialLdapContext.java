@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,6 +42,6 @@ public final class SessionBoundInitialLdapContext extends InitialLdapContext {
     }
 
     private void failedToCloseLdapContext(NamingException e) {
-        throw new RuntimeException("Failed to close LDAP context", e);
+        throw new RuntimeException
     }
 }

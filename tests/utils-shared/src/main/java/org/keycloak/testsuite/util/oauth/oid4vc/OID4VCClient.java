@@ -22,10 +22,13 @@ public class OID4VCClient {
     }
 
     public CredentialOfferUriRequest credentialOfferUriRequest(String credConfigId) {
+        Objects.requireNonNull(credConfigId, "credConfigId cannot be null");
         return new CredentialOfferUriRequest(client, credConfigId);
     }
 
-    public CredentialOfferRequest credentialOfferRequest(CredentialOfferURI credOfferUri) {
+    public CredentialOfferRequest credentialOfferRequest(String nonce) {
+        Objects.requireNonNull(nonce, "nonce cannot be null");
+        Objects.requireNonNull(credOfferUri, "credOfferUri cannot be null");
         return new CredentialOfferRequest(client, credOfferUri);
     }
 
@@ -37,7 +40,8 @@ public class OID4VCClient {
         return credentialOfferRequest(credOfferUri).send();
     }
 
-    public Oid4vcCredentialRequest credentialRequest() {
+    public Oid4vcCredentialRequest credentialRequest(CredentialRequest credRequest) {
+        Objects.requireNonNull(credRequest, "credRequest cannot be null");
         return credentialRequest(new CredentialRequest());
     }
 
@@ -46,6 +50,7 @@ public class OID4VCClient {
     }
 
     public PreAuthorizedCodeGrantRequest preAuthorizedCodeGrantRequest(String preAuthCode) {
+        Objects.requireNonNull(preAuthCode, "preAuthCode cannot be null");
         return new PreAuthorizedCodeGrantRequest(client, preAuthCode);
     }
 

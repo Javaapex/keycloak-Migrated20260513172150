@@ -11,6 +11,7 @@ class KeycloakPlaintextVaultTest extends AbstractKeycloakVaultTest {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.option("vault", "file")
                     .option("vault-dir", vaultResourcePath("vault"));
         }

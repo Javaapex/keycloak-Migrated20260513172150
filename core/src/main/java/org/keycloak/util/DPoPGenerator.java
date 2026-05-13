@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,7 +46,7 @@ import static org.keycloak.OAuth2Constants.DPOP_JWT_HEADER_TYPE;
  */
 public class DPoPGenerator {
 
-    // TODO: Similar for EC and EdDSA
+
     public static String generateRsaSignedDPoPProof(KeyPair rsaKeyPair, String httpMethod, String endpointURL, String accessToken) {
         JWK jwkRsa = createRsaJwk(rsaKeyPair.getPublic());
         JWSHeader jwsRsaHeader = new JWSHeader(DPOP_DEFAULT_ALGORITHM, DPOP_JWT_HEADER_TYPE, jwkRsa.getKeyId(), jwkRsa);
@@ -62,6 +62,13 @@ public class DPoPGenerator {
 
 
     public String generateSignedDPoPProof(String jti, String htm, String htu, Long iat, JWSHeader jwsHeader, PrivateKey privateKey, String accessToken) {
+        Objects.requireNonNull(accessToken, "accessToken cannot be null");
+        Objects.requireNonNull(privateKey, "privateKey cannot be null");
+        Objects.requireNonNull(jwsHeader, "jwsHeader cannot be null");
+        Objects.requireNonNull(iat, "iat cannot be null");
+        Objects.requireNonNull(htu, "htu cannot be null");
+        Objects.requireNonNull(htm, "htm cannot be null");
+        Objects.requireNonNull(jti, "jti cannot be null");
         DPoP dpop = generateDPoP(jti, htm, htu, iat, accessToken);
         KeyWrapper keyWrapper = getKeyWrapper(jwsHeader, privateKey);
         return sign(jwsHeader, dpop, keyWrapper);

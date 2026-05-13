@@ -20,6 +20,7 @@ public class UserRoleGrantedWorkflowEventProvider extends AbstractWorkflowEventP
 
     @Override
     public boolean supports(ProviderEvent providerEvent) {
+        Objects.requireNonNull(providerEvent, "providerEvent cannot be null");
         return providerEvent instanceof RoleGrantedEvent;
     }
 
@@ -28,11 +29,12 @@ public class UserRoleGrantedWorkflowEventProvider extends AbstractWorkflowEventP
         if (providerEvent instanceof RoleGrantedEvent rge) {
             return rge.getUser().getId();
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public boolean evaluate(WorkflowExecutionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         if (!super.evaluate(context)) {
             return false;
         }

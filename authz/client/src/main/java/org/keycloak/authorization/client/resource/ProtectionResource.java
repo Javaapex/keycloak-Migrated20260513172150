@@ -1,5 +1,5 @@
 /*
- *  Copyright 2016 Red Hat, Inc. and/or its affiliates
+ *  Copyright 2016
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,7 +37,7 @@ public class ProtectionResource {
 
     public ProtectionResource(Http http, ServerConfiguration serverConfiguration, Configuration configuration, TokenCallable pat) {
         if (pat == null) {
-            throw new RuntimeException("No access token was provided when creating client for Protection API.");
+            throw new RuntimeException
         }
 
         this.http = http;
@@ -65,6 +65,7 @@ public class ProtectionResource {
     }
 
     public PolicyResource policy(String resourceId) {
+        Objects.requireNonNull(resourceId, "resourceId cannot be null");
         return new PolicyResource(resourceId, http, serverConfiguration, pat);
     }
 
@@ -75,6 +76,7 @@ public class ProtectionResource {
      * @return the {@link TokenIntrospectionResponse}
      */
     public TokenIntrospectionResponse introspectRequestingPartyToken(String rpt) {
+        Objects.requireNonNull(rpt, "rpt cannot be null");
         return this.http.<TokenIntrospectionResponse>post(serverConfiguration.getIntrospectionEndpoint())
                 .authentication()
                     .client()

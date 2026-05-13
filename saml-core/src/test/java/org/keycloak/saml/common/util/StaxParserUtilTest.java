@@ -18,14 +18,14 @@ package org.keycloak.saml.common.util;
 
 import java.nio.charset.Charset;
 import java.util.NoSuchElementException;
-import javax.xml.stream.XMLEventReader;
-import javax.xml.stream.XMLStreamException;
-import javax.xml.stream.events.Characters;
-import javax.xml.stream.events.EndDocument;
-import javax.xml.stream.events.EndElement;
-import javax.xml.stream.events.StartDocument;
-import javax.xml.stream.events.StartElement;
-import javax.xml.stream.events.XMLEvent;
+import jakarta.xml.stream.XMLEventReader;
+import jakarta.xml.stream.XMLStreamException;
+import jakarta.xml.stream.events.Characters;
+import jakarta.xml.stream.events.EndDocument;
+import jakarta.xml.stream.events.EndElement;
+import jakarta.xml.stream.events.StartDocument;
+import jakarta.xml.stream.events.StartElement;
+import jakarta.xml.stream.events.XMLEvent;
 
 import org.keycloak.saml.common.exceptions.ParsingException;
 import org.keycloak.saml.processing.core.parsers.saml.protocol.SAMLProtocolQNames;
@@ -33,9 +33,9 @@ import org.keycloak.saml.processing.core.parsers.util.HasQName;
 
 import org.apache.commons.io.IOUtils;
 import org.hamcrest.Matcher;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 import org.w3c.dom.Element;
 import org.w3c.dom.Text;

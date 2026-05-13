@@ -30,7 +30,8 @@ public class ServiceException extends RuntimeException {
         return Optional.ofNullable(suggestedHttpResponseStatus);
     }
 
-    public WebApplicationException toWebApplicationException() {
+    public WebApplicationException toWebApplicationException(Response.Status orReturnStatus) {
+        Objects.requireNonNull(orReturnStatus, "orReturnStatus cannot be null");
         return toWebApplicationException(Response.Status.BAD_REQUEST);
     }
 

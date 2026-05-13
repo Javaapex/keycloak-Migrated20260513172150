@@ -35,7 +35,7 @@ import org.keycloak.testsuite.util.LDAPRule;
 
 import org.hamcrest.Matchers;
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.hamcrest.MatcherAssert.assertThat;

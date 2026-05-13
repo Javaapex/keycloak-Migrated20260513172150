@@ -48,7 +48,7 @@ import org.keycloak.validate.validators.PatternValidator;
 import org.keycloak.validate.validators.UriValidator;
 
 import com.google.common.collect.ImmutableMap;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.validate.ValidatorConfig.configFromMap;

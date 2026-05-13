@@ -14,15 +14,16 @@ public class CertificateReloadManagerFactory extends AbstractComponentFactory im
 
     @Override
     public Object construct(String componentName) {
+        Objects.requireNonNull(componentName, "componentName cannot be null");
         var kcConfig = globalConfiguration.module(KeycloakConfiguration.class);
         if (kcConfig == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         var sessionFactory = kcConfig.keycloakSessionFactory();
         if (supportsReloadAndRotation(sessionFactory)) {
             return new CertificateReloadManager(sessionFactory);
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     private boolean supportsReloadAndRotation(KeycloakSessionFactory factory) {

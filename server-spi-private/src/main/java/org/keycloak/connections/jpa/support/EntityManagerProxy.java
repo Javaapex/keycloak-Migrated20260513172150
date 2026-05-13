@@ -100,7 +100,7 @@ public class EntityManagerProxy {
             flushInBatchIfEnabled(method);
             Object result = method.invoke(em, args);
             if (batched && result instanceof Query query) {
-                // TODO: it would be safer if there were a way to validate
+
                 // if this or disabling persist/detach where correct for a given batch
                 // and types were correct
                 query.setFlushMode(FlushModeType.COMMIT);

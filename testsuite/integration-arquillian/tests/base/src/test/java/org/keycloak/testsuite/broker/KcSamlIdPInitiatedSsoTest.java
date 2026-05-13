@@ -51,8 +51,8 @@ import org.keycloak.testsuite.util.SamlClientBuilder;
 import org.keycloak.testsuite.utils.io.IOUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -114,7 +114,7 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void cleanupTestUserInConsumerRealm() {
         final UsersResource users = adminClient.realm(REALM_CONS_NAME).users();
         users.search(CONSUMER_CHOSEN_USERNAME).stream()
@@ -123,14 +123,14 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
           .forEach(Response::close);
     }
 
-    @Before
+    @BeforeEach
     public void initRealmUrls() {
         urlRealmProvider = getAuthRoot() + "/auth/realms/" + REALM_PROV_NAME;
         urlRealmConsumer = getAuthRoot() + "/auth/realms/" + REALM_CONS_NAME;
         urlRealmConsumer2 = getAuthRoot() + "/auth/realms/" + REALM_CONS_NAME + "-2";
     }
 
-    @Before
+    @BeforeEach
     public void resetPrincipalType() {
         IdentityProviderResource idp = adminClient.realm(REALM_CONS_NAME).identityProviders().get("saml-leaf");
         IdentityProviderRepresentation rep = idp.toRepresentation();

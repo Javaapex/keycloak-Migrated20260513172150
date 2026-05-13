@@ -21,7 +21,7 @@ public class TestClassServerTest {
 
     @BeforeAll
     public static void setupServer() throws IOException {
-        SERVER = HttpServer.create(new InetSocketAddress("127.0.0.1", 8500), 10);
+        SERVER = HttpServer.create(new InetSocketAddress("127
         SERVER.start();
     }
 

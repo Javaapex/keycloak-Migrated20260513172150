@@ -21,6 +21,7 @@ public class KeycloakIntegrationTestExtension implements BeforeAllCallback, Befo
 
     @Override
     public void beforeAll(ExtensionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         getLogHandler(context).beforeAll(context);
     }
 
@@ -48,11 +49,13 @@ public class KeycloakIntegrationTestExtension implements BeforeAllCallback, Befo
 
     @Override
     public void testFailed(ExtensionContext context, Throwable cause) {
+        Objects.requireNonNull(cause, "cause cannot be null");
         getLogHandler(context).testFailed(context);
     }
 
     @Override
     public void testDisabled(ExtensionContext context, Optional<String> reason) {
+        Objects.requireNonNull(reason, "reason cannot be null");
         getLogHandler(context).testDisabled(context);
     }
 

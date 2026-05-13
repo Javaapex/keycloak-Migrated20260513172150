@@ -60,10 +60,10 @@ import org.keycloak.testsuite.util.SamlClient.Binding;
 import org.keycloak.testsuite.util.SamlClientBuilder;
 
 import com.google.common.collect.ImmutableMap;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.broker.BrokerTestConstants.IDP_SAML_ALIAS;
@@ -142,7 +142,7 @@ public class LDAPSamlIdPInitiatedVaryingLetterCaseTest extends AbstractLDAPTest 
         managedRealm.admin().components().add(ldapMapper);
     }
 
-    @Before
+    @BeforeEach
     public void setupIdentityProvider() {
         // Configure autolink flow
         AuthenticationFlowRepresentation newFlow = new AuthenticationFlowRepresentation();
@@ -184,7 +184,7 @@ public class LDAPSamlIdPInitiatedVaryingLetterCaseTest extends AbstractLDAPTest 
         getCleanup().addCleanup(idpCreator);
     }
 
-    @Before
+    @BeforeEach
     public void setupClients() {
         getCleanup().addCleanup(Creator.create(managedRealm.admin(), ClientBuilder.create()
           .protocol(SamlProtocol.LOGIN_PROTOCOL)
@@ -204,7 +204,7 @@ public class LDAPSamlIdPInitiatedVaryingLetterCaseTest extends AbstractLDAPTest 
         );
     }
 
-    @After
+    @AfterEach
     public void cleanupUsers() {
         managedRealm.admin().userStorage().removeImportedUsers(ldapModelId);
     }

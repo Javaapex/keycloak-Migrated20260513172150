@@ -25,9 +25,8 @@ import org.keycloak.protocol.oidc.utils.OIDCResponseType;
 import org.keycloak.representations.IDToken;
 import org.keycloak.representations.idm.EventRepresentation;
 import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -37,7 +36,7 @@ import org.junit.jupiter.api.Assertions;
  */
 public class OIDCImplicitResponseTypeIDTokenTest extends AbstractOIDCResponseTypeTest {
 
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         clientManagerBuilder().standardFlow(false).implicitFlow(true);
 

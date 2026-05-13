@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -85,6 +85,8 @@ public class SSSDFederationProvider implements UserStorageProvider,
 
     @Override
     public UserModel getUserByUsername(RealmModel realm, String username) {
+        Objects.requireNonNull(username, "username cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return findOrCreateAuthenticatedUser(realm, username);
     }
 
@@ -107,7 +109,7 @@ public class SSSDFederationProvider implements UserStorageProvider,
 
             if (!model.getId().equals(user.getFederationLink())) {
                 logger.warn("User with username " + username + " already exists, but is not linked to provider [" + model.getName() + "]");
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             } else {
                 UserModel proxied = validateAndProxy(realm, user);
                 if (proxied != null) {
@@ -129,7 +131,7 @@ public class SSSDFederationProvider implements UserStorageProvider,
         Sssd sssd = new Sssd(username, factory.getDbusConnection());
         User sssdUser = sssd.getUser();
         if (sssdUser == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         logger.debugf("Creating SSSD user: %s to local Keycloak storage", username);
@@ -151,16 +153,19 @@ public class SSSDFederationProvider implements UserStorageProvider,
 
     @Override
     public UserModel getUserById(RealmModel realm, String id) {
-        return null;
+        Objects.requireNonNull(id, "id cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public UserModel getUserByEmail(RealmModel realm, String email) {
-        return null;
+        Objects.requireNonNull(email, "email cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
-    public void preRemove(RealmModel realm) {
+    public void preRemove(RealmModel realm, RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         // complete  We don't care about the realm being removed
     }
 
@@ -176,13 +181,16 @@ public class SSSDFederationProvider implements UserStorageProvider,
 
     }
 
-    public boolean isValid(RealmModel realm, UserModel local) {
+    public boolean isValid(RealmModel realm, UserModel user, CredentialInput input) {
+        Objects.requireNonNull(input, "input cannot be null");
+        Objects.requireNonNull(local, "local cannot be null");
         User user = new Sssd(local.getUsername(), factory.getDbusConnection()).getUser();
         return user != null && user.equals(local);
     }
 
     @Override
     public boolean supportsCredentialType(String credentialType) {
+        Objects.requireNonNull(credentialType, "credentialType cannot be null");
         return PasswordCredentialModel.TYPE.equals(credentialType);
     }
 
@@ -204,7 +212,7 @@ public class SSSDFederationProvider implements UserStorageProvider,
         if (isValid(realm, local)) {
             return new ReadonlySSSDUserModelDelegate(local, this);
         } else {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

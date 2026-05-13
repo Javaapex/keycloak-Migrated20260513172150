@@ -21,7 +21,9 @@ public class RequiredDependencies {
         return new RequiredDependencies().add(valueType, ref);
     }
 
-    public RequiredDependencies add(Class<?> valueType) {
+    public RequiredDependencies add(Class<?> valueType, String ref) {
+        Objects.requireNonNull(ref, "ref cannot be null");
+        Objects.requireNonNull(valueType, "valueType cannot be null");
         dependencies.add(new RequiredDependency(valueType, null));
         return this;
     }

@@ -118,7 +118,7 @@ public class ImportUtils {
                     // Delete all masterAdmin apps due to foreign key constraints
                    model.getRealmsStream().forEach(r -> r.setMasterAdminClient(null));
                 }
-                // TODO: For migration between versions, it should be possible to delete just realm but keep it's users
+
                 model.removeRealm(realm.getId());
             }
             session.getContext().setRealm(null);

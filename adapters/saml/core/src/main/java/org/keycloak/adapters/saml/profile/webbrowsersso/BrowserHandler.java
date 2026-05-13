@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,6 +35,7 @@ public class BrowserHandler extends WebBrowserSsoAuthenticationHandler {
 
     @Override
     public AuthOutcome handle(OnSessionCreated onCreateSession) {
+        Objects.requireNonNull(onCreateSession, "onCreateSession cannot be null");
         return doHandle(new SamlInvocationContext(null, null, null), onCreateSession);
     }
 }

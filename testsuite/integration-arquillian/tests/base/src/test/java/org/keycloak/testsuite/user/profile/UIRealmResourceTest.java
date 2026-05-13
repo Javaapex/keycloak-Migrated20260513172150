@@ -59,10 +59,10 @@ import org.keycloak.util.JsonSerialization;
 
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.util.ServerURLs.getAuthServerContextRoot;
@@ -97,7 +97,7 @@ public class UIRealmResourceTest extends AbstractTestRealmKeycloakTest {
     @Rule
     public AssertAdminEvents assertAdminEvents = new AssertAdminEvents(this);
 
-    @BeforeClass
+    @BeforeAll
     public static void initHttpClients() {
         httpClient = Keycloak.getClientProvider().newRestEasyClient(null, null, true);
 
@@ -118,7 +118,7 @@ public class UIRealmResourceTest extends AbstractTestRealmKeycloakTest {
                 .build();
     }
 
-    @AfterClass
+    @AfterAll
     public static void closeHttpClients() {
         if (keycloakAdminClientViewUsers != null) {
             keycloakAdminClientViewUsers.close();

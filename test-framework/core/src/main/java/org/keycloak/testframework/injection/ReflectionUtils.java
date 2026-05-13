@@ -52,7 +52,7 @@ public class ReflectionUtils {
             field.setAccessible(true);
             field.set(object, value);
         } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -69,7 +69,7 @@ public class ReflectionUtils {
             ParameterizedType parameterizedType = (ParameterizedType) supplier.getClass().getMethod("getValue", InstanceContext.class).getGenericParameterTypes()[0];
             return (Class<?>) parameterizedType.getActualTypeArguments()[argument];
         } catch (Throwable e) {
-            throw new RuntimeException("Failed to discover generic types for supplier " + supplier.getClass().getName() + "; supplier must implement getValue method directly", e);
+            throw new RuntimeException
         }
 
     }

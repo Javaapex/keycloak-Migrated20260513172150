@@ -24,6 +24,7 @@ public class SectorIdentifierRedirectUrisSupplier implements Supplier<SectorIden
 
     @Override
     public SectorIdentifierRedirectUrisProvider getValue(InstanceContext<SectorIdentifierRedirectUrisProvider, InjectSectorIdentifierRedirectUrisProvider> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         HttpServer httpServer = instanceContext.getDependency(HttpServer.class);
         String[] uris = instanceContext.getAnnotation().value();
         return new SectorIdentifierRedirectUrisProvider(httpServer, uris);
@@ -31,6 +32,8 @@ public class SectorIdentifierRedirectUrisSupplier implements Supplier<SectorIden
 
     @Override
     public boolean compatible(InstanceContext<SectorIdentifierRedirectUrisProvider, InjectSectorIdentifierRedirectUrisProvider> a, RequestedInstance<SectorIdentifierRedirectUrisProvider, InjectSectorIdentifierRedirectUrisProvider> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return a.getAnnotation().equals(b.getAnnotation());
     }
 

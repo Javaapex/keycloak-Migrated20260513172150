@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -57,6 +57,7 @@ public class ClientAccessTypeCondition extends AbstractClientPolicyConditionProv
         }
 
         public void setType(List<String> type) {
+        Objects.requireNonNull(type, "type cannot be null");
             this.type = type;
         }
     }

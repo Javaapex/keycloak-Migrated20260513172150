@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -65,7 +65,8 @@ public class SamlClientBuilder {
      * Execute the current steps without any work on the final response.
      * @return Client that executed the steps
      */
-    public SamlClient execute() {
+    public SamlClient execute(Consumer<CloseableHttpResponse> resultConsumer) {
+        Objects.requireNonNull(resultConsumer, "resultConsumer cannot be null");
         return execute(resp -> {});
     }
 
@@ -78,7 +79,7 @@ public class SamlClientBuilder {
         final SamlClient samlClient = createSamlClient();
         samlClient.executeAndTransform(r -> {
             resultConsumer.accept(r);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }, steps);
         return samlClient;
     }
@@ -110,7 +111,9 @@ public class SamlClientBuilder {
      * @param step
      * @return This builder
      */
-    public SamlClientBuilder addStep(Step step) {
+    public SamlClientBuilder addStep(Runnable stepWithNoParameters) {
+        Objects.requireNonNull(stepWithNoParameters, "stepWithNoParameters cannot be null");
+        Objects.requireNonNull(step, "step cannot be null");
         steps.add(step);
         return this;
     }
@@ -122,7 +125,7 @@ public class SamlClientBuilder {
     public SamlClientBuilder addStep(Runnable stepWithNoParameters) {
         addStep((client, currentURI, currentResponse, context) -> {
             stepWithNoParameters.run();
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         });
         return this;
     }
@@ -131,10 +134,12 @@ public class SamlClientBuilder {
         return next.apply(this);
     }
 
-    public SamlClientBuilder assertResponse(Matcher<? super CloseableHttpResponse> matcher) {
+    public SamlClientBuilder assertResponse(Consumer<? super CloseableHttpResponse> consumer) {
+        Objects.requireNonNull(consumer, "consumer cannot be null");
+        Objects.requireNonNull(matcher, "matcher cannot be null");
         steps.add((client, currentURI, currentResponse, context) -> {
             assertThat(currentResponse, matcher);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         });
         return this;
     }
@@ -142,7 +147,7 @@ public class SamlClientBuilder {
     public SamlClientBuilder assertResponse(Consumer<? super CloseableHttpResponse> consumer) {
         steps.add((client, currentURI, currentResponse, context) -> {
             consumer.accept(currentResponse);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         });
         return this;
     }
@@ -161,13 +166,18 @@ public class SamlClientBuilder {
     public SamlClientBuilder clearCookies() {
         this.steps.add((client, currentURI, currentResponse, context) -> {
             context.getCookieStore().clear();
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         });
         return this;
     }
 
     /** Creates fresh and issues an AuthnRequest to the SAML endpoint */
-    public CreateAuthnRequestStepBuilder authnRequest(URI authServerSamlUrl, String issuer, String assertionConsumerURL, Binding requestBinding) {
+    public CreateAuthnRequestStepBuilder authnRequest(URI authServerSamlUrl, Document authnRequestDocument, Binding requestBinding) {
+        Objects.requireNonNull(authnRequestDocument, "authnRequestDocument cannot be null");
+        Objects.requireNonNull(requestBinding, "requestBinding cannot be null");
+        Objects.requireNonNull(assertionConsumerURL, "assertionConsumerURL cannot be null");
+        Objects.requireNonNull(issuer, "issuer cannot be null");
+        Objects.requireNonNull(authServerSamlUrl, "authServerSamlUrl cannot be null");
         return addStepBuilder(new CreateAuthnRequestStepBuilder(authServerSamlUrl, issuer, assertionConsumerURL, requestBinding, this));
     }
 
@@ -178,6 +188,7 @@ public class SamlClientBuilder {
 
     /** Issues the given LogoutRequest to the SAML endpoint */
     public CreateLogoutRequestStepBuilder logoutRequest(URI logoutServerSamlUrl, String issuer, Binding requestBinding) {
+        Objects.requireNonNull(logoutServerSamlUrl, "logoutServerSamlUrl cannot be null");
         return addStepBuilder(new CreateLogoutRequestStepBuilder(logoutServerSamlUrl, issuer, requestBinding, this));
     }
 
@@ -187,7 +198,10 @@ public class SamlClientBuilder {
     }
 
     /** Issues the given SAML document to the SAML endpoint */
-    public ModifySamlResponseStepBuilder submitSamlDocument(URI authServerSamlUrl, String samlDocument, Binding binding) {
+    public ModifySamlResponseStepBuilder submitSamlDocument(URI authServerSamlUrl, SAML2Object samlObject, Binding binding) {
+        Objects.requireNonNull(samlObject, "samlObject cannot be null");
+        Objects.requireNonNull(binding, "binding cannot be null");
+        Objects.requireNonNull(samlDocument, "samlDocument cannot be null");
         return addStepBuilder(new ModifySamlResponseStepBuilder(binding, this)
           .targetUri(authServerSamlUrl)
           .documentSupplier(() -> samlDocument)
@@ -218,6 +232,7 @@ public class SamlClientBuilder {
 
     /** Starts IdP-initiated flow for the given client */
     public IdPInitiatedLoginBuilder idpInitiatedLogin(URI authServerSamlUrl, String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         return addStepBuilder(new IdPInitiatedLoginBuilder(authServerSamlUrl, clientId, this));
     }
 
@@ -228,6 +243,7 @@ public class SamlClientBuilder {
 
     /** Returns SAML request or response as replied from server. Note that the redirects are disabled for this to work. */
     public SAMLDocumentHolder getSamlResponse(Binding responseBinding) {
+        Objects.requireNonNull(responseBinding, "responseBinding cannot be null");
         return
           doNotFollowRedirects()
           .executeAndTransform(responseBinding::extractResponse);
@@ -241,10 +257,11 @@ public class SamlClientBuilder {
 
     /** Provide possibility to consume RelayState from saml response. Note that the redirects are disabled for this to work. */
     public SamlClientBuilder assertSamlRelayState(Binding responseBinding, Consumer<String> relayStateConsumer) {
+        Objects.requireNonNull(relayStateConsumer, "relayStateConsumer cannot be null");
         if (responseBinding.equals(Binding.REDIRECT)) doNotFollowRedirects();
         return addStep((client, currentURI, currentResponse, context) -> {
             relayStateConsumer.accept(responseBinding.extractRelayState(currentResponse));
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         });
     }
 
@@ -255,7 +272,9 @@ public class SamlClientBuilder {
           .addStepBuilder(new ModifySamlResponseStepBuilder(responseBinding, this));
     }
 
-    public SamlClientBuilder navigateTo(String httpGetUri) {
+    public SamlClientBuilder navigateTo(AbstractPage page) {
+        Objects.requireNonNull(page, "page cannot be null");
+        Objects.requireNonNull(httpGetUri, "httpGetUri cannot be null");
         steps.add((client, currentURI, currentResponse, context) -> new HttpGet(httpGetUri));
         return this;
     }
@@ -279,7 +298,8 @@ public class SamlClientBuilder {
           });
     }
 
-    public HandleArtifactStepBuilder handleArtifact(URI authServerSamlUrl, String issuer) {
+    public HandleArtifactStepBuilder handleArtifact(HandleArtifactStepBuilder handleArtifactStepBuilder) {
+        Objects.requireNonNull(handleArtifactStepBuilder, "handleArtifactStepBuilder cannot be null");
         return doNotFollowRedirects()
                 .addStepBuilder(new HandleArtifactStepBuilder(authServerSamlUrl, issuer, this));
     }
@@ -288,7 +308,8 @@ public class SamlClientBuilder {
         return doNotFollowRedirects().addStepBuilder(handleArtifactStepBuilder);
     }
 
-    public CreateArtifactMessageStepBuilder artifactMessage(URI authServerSamlUrl, String issuer, Binding requestBinding) {
+    public CreateArtifactMessageStepBuilder artifactMessage(CreateArtifactMessageStepBuilder camb) {
+        Objects.requireNonNull(camb, "camb cannot be null");
         return addStepBuilder(new CreateArtifactMessageStepBuilder(authServerSamlUrl, issuer, requestBinding,this));
     }
 

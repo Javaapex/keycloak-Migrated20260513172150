@@ -59,7 +59,7 @@ public class AvailableRoleMappingResource extends RoleMappingResource {
             description = "This endpoint returns all the client roles the user can add to a specific client scope"
     )
     @APIResponse(
-            responseCode = "200",
+            responseCode = "200
             description = "",
             content = {@Content(
                     schema = @Schema(

@@ -44,9 +44,8 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.keycloak.testsuite.pages.LoginUpdateProfilePage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.userprofile.config.UPConfigUtils.ROLE_ADMIN;
 import static org.keycloak.userprofile.config.UPConfigUtils.ROLE_USER;
 
@@ -82,7 +81,7 @@ public class CustomUpdateProfileTemplateTest extends AbstractTestRealmKeycloakTe
         testRealm.setRegistrationEmailAsUsername(true);
     }
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         UserRepresentation user = UserBuilder.create().enabled(true)
                 .username("tom")

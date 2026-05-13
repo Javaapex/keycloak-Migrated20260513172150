@@ -21,6 +21,7 @@ public class RolesService {
     }
 
     public RoleContainerResource resource(RoleContainerModel roleContainer) {
+        Objects.requireNonNull(roleContainer, "roleContainer cannot be null");
         var resource = new RoleContainerResource(session, session.getContext().getUri(), realm, permissions, adminEventBuilder);
         resource.setRoleContainer(roleContainer);
         return resource;

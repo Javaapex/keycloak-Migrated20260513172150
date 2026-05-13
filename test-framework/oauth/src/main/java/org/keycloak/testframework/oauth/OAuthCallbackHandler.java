@@ -12,7 +12,7 @@ class OAuthCallbackHandler implements HttpHandler {
     public void handle(HttpExchange exchange) throws IOException {
         byte[] bytes = "<html><body>Happy days</body></html>".getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "text/html");
-        exchange.sendResponseHeaders(200, bytes.length);
+        exchange.sendResponseHeaders(200
         exchange.getResponseBody().write(bytes);
         exchange.getResponseBody().close();
     }

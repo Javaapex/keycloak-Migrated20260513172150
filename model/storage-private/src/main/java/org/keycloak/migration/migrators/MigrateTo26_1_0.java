@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ import org.keycloak.models.RealmModel;
  * @author rmartinc
  */
 public class MigrateTo26_1_0 extends RealmMigration {
-public static final ModelVersion VERSION = new ModelVersion("26.1.0");
+public static final ModelVersion VERSION = new ModelVersion("26
 
     @Override
     public ModelVersion getVersion() {
@@ -36,6 +36,8 @@ public static final ModelVersion VERSION = new ModelVersion("26.1.0");
 
     @Override
     public void migrateRealm(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         // add the new service_account scope to the realm
         MigrationProvider migrationProvider = session.getProvider(MigrationProvider.class);
         migrationProvider.addOIDCServiceAccountClientScope(realm);

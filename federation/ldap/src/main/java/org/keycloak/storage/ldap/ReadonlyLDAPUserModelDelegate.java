@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import static org.keycloak.storage.ldap.LDAPStorageProvider.INTERNAL_ATTRIBUTES;
 
 /**
  * Will be good to get rid of this class and use ReadOnlyUserModelDelegate, but it can't be done now due the backwards compatibility.
- * See KEYCLOAK-15139 as an example
+ * See KEYCLOAK-15139
  *
  * @author <a href="mailto:bill@burkecentral.com">Bill Burke</a>
  * @version $Revision: 1 $
@@ -42,6 +42,7 @@ public class ReadonlyLDAPUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         if (!Objects.equals(getUsername(), username)) {
             throw new ReadOnlyException("Federated storage is not writable");
         }
@@ -49,6 +50,7 @@ public class ReadonlyLDAPUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         if (!Objects.equals(getLastName(), lastName)) {
             throw new ReadOnlyException("Federated storage is not writable");
         }
@@ -56,6 +58,7 @@ public class ReadonlyLDAPUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setFirstName(String first) {
+        Objects.requireNonNull(first, "first cannot be null");
         if (!Objects.equals(getFirstName(), first)) {
             throw new ReadOnlyException("Federated storage is not writable");
         }
@@ -63,6 +66,7 @@ public class ReadonlyLDAPUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         if (!Objects.equals(getEmail(), email)) {
             throw new ReadOnlyException("Federated storage is not writable");
         }
@@ -70,11 +74,14 @@ public class ReadonlyLDAPUserModelDelegate extends UserModelDelegate {
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         setAttribute(name, value != null ? List.of(value) : null);
     }
 
     @Override
     public void setAttribute(String name, List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         if (INTERNAL_ATTRIBUTES.contains(name)) {
             super.setAttribute(name, values);
             return;

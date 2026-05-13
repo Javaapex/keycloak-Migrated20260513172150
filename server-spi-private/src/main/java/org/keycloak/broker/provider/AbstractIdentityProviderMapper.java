@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,16 +47,19 @@ public abstract class AbstractIdentityProviderMapper implements IdentityProvider
 
     @Override
     public IdentityProviderMapper create(KeycloakSession session) {
-        return null;
+        Objects.requireNonNull(session, "session cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void init(org.keycloak.Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
         registerConfigSyncEventListenerOnce(factory);
     }
 
@@ -79,11 +82,15 @@ public abstract class AbstractIdentityProviderMapper implements IdentityProvider
 
     @Override
     public void preprocessFederatedIdentity(KeycloakSession session, RealmModel realm, IdentityProviderMapperModel mapperModel, BrokeredIdentityContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(mapperModel, "mapperModel cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
 
     }
 
     @Override
     public void importNewUser(KeycloakSession session, RealmModel realm, UserModel user, IdentityProviderMapperModel mapperModel, BrokeredIdentityContext context) {
+        Objects.requireNonNull(user, "user cannot be null");
 
     }
 

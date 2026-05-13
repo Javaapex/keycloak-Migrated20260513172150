@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,11 +51,13 @@ public class Registration extends LoginActions {
     private WebElement backToLoginLink;
 
     public void register(UserRepresentation user) {
+        Objects.requireNonNull(user, "user cannot be null");
         setValues(user);
         submit();
     }
     
-    public void setValues(UserRepresentation user) {
+    public void setValues(UserRepresentation user, String confirmPassword) {
+        Objects.requireNonNull(confirmPassword, "confirmPassword cannot be null");
         setValues(user, getPasswordOf(user));
     }
 

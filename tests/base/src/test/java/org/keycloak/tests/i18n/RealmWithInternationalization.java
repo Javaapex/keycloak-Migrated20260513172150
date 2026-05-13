@@ -7,6 +7,7 @@ public class RealmWithInternationalization implements RealmConfig {
 
     @Override
     public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         return realm.resetPasswordAllowed(true).internationalizationEnabled(true).supportedLocales("de", "en");
     }
 

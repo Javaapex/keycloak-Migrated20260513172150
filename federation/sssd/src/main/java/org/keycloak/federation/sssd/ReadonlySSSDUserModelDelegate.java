@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,21 +41,26 @@ public class ReadonlySSSDUserModelDelegate extends UserModelDelegate implements 
 
     @Override
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         throw new ReadOnlyException("Federated storage is not writable");
     }
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         throw new ReadOnlyException("Federated storage is not writable");
     }
 
     @Override
     public void setFirstName(String first) {
+        Objects.requireNonNull(first, "first cannot be null");
         throw new ReadOnlyException("Federated storage is not writable");
     }
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         setSpecialAttributesToReadonly(name);
         super.setSingleAttribute(name, value);
     }
@@ -74,6 +79,7 @@ public class ReadonlySSSDUserModelDelegate extends UserModelDelegate implements 
 
     @Override
     public void setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         throw new ReadOnlyException("Federated storage is not writable");
     }
 }

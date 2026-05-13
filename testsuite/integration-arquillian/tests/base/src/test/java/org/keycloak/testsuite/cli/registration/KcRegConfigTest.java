@@ -5,8 +5,7 @@ import java.io.IOException;
 import org.keycloak.client.cli.config.FileConfigHandler;
 import org.keycloak.testsuite.cli.KcRegExec;
 import org.keycloak.testsuite.util.TempFileResource;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.client.cli.util.OsUtil.EOL;
@@ -32,7 +31,7 @@ public class KcRegConfigTest extends AbstractRegCliTest {
             Assertions.assertEquals("Try '" + CMD + " config registration-token --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
             // without --realm
-            exe = execute("config registration-token --config '" + configFile.getName() + "' --server http://localhost:8080/auth");
+            exe = execute("config registration-token --config '" + configFile.getName() + "' --server http://localhost:8080
             assertExitCodeAndStreamSizes(exe, 2, 0, 2);
             Assertions.assertEquals("Required option not specified: --realm", exe.stderrLines().get(0), "error message");
             Assertions.assertEquals("Try '" + CMD + " config registration-token --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
@@ -59,7 +58,7 @@ public class KcRegConfigTest extends AbstractRegCliTest {
                 assertExitCodeAndStreamSizes(exe, 0, 1, 0);
 
             } else {
-                System.out.println("TEST SKIPPED PARTIALLY - This test currently suffers from intermittent failures. Use -Dtest.intermittent=true to run it in full.");
+                System.out.println
             }
 
             // delete non-existent token

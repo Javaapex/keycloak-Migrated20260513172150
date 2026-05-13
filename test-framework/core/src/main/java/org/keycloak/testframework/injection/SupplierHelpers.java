@@ -41,7 +41,7 @@ public class SupplierHelpers {
             declaredConstructor.setAccessible(true);
             return declaredConstructor.newInstance();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -51,7 +51,7 @@ public class SupplierHelpers {
             Class<T> clazz = (Class<T>) SupplierHelpers.class.getClassLoader().loadClass(clazzName);
             return getInstance(clazz);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -68,12 +68,12 @@ public class SupplierHelpers {
                     try {
                         return (T) m.invoke(annotation);
                     } catch (Exception e){
-                        throw new RuntimeException(e);
+                        throw new RuntimeException
                     }
                 }
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static String createName(InstanceContext<?, ?> instanceContext) {

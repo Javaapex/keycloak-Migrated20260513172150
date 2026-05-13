@@ -16,6 +16,8 @@ public class ResourceFilter {
     // Comparison operators
 
     public ResourceFilter eq(String property, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(property, "property cannot be null");
         append(property + " eq " + quote(value));
         return this;
     }

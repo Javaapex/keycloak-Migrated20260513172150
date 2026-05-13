@@ -17,6 +17,8 @@ public class ClientSecretNotBlankValidator implements ConstraintValidator<Client
 
     @Override
     public boolean isValid(OIDCClientRepresentation.Auth auth, ConstraintValidatorContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(auth, "auth cannot be null");
         if (auth != null && isClientSecret(auth.getMethod())) {
             if (StringUtil.isBlank(auth.getSecret())) {
                 context.disableDefaultConstraintViolation();

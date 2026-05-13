@@ -65,16 +65,19 @@ public class ClientAttributeUpdater extends ServerResourceUpdater<ClientAttribut
     }
 
     public ClientAttributeUpdater setClientId(String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         this.rep.setClientId(clientId);
         return this;
     }
 
     public ClientAttributeUpdater setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         this.rep.setName(name);
         return this;
     }
 
     public ClientAttributeUpdater setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.rep.getAttributes().put(name, value);
         if (value != null && !this.origRep.getAttributes().containsKey(name)) {
             this.origRep.getAttributes().put(name, null);
@@ -83,11 +86,13 @@ public class ClientAttributeUpdater extends ServerResourceUpdater<ClientAttribut
     }
 
     public ClientAttributeUpdater setRedirectUris(List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         this.rep.setRedirectUris(values);
         return this;
     }
     
     public ClientAttributeUpdater filterRedirectUris(Predicate<String> filter) {
+        Objects.requireNonNull(filter, "filter cannot be null");
         this.rep.setRedirectUris(this.rep.getRedirectUris().stream().filter(filter).collect(Collectors.toList()));
         return this;
     }
@@ -98,6 +103,7 @@ public class ClientAttributeUpdater extends ServerResourceUpdater<ClientAttribut
     }
 
     public ClientAttributeUpdater setAuthenticationFlowBindingOverrides(Map<String, String> bindings) {
+        Objects.requireNonNull(bindings, "bindings cannot be null");
         rep.setAuthenticationFlowBindingOverrides(bindings);
         if (origRep.getAuthenticationFlowBindingOverrides() == null) {
             origRep.setAuthenticationFlowBindingOverrides(new HashMap<>());
@@ -109,31 +115,37 @@ public class ClientAttributeUpdater extends ServerResourceUpdater<ClientAttribut
     }
 
     public ClientAttributeUpdater setConsentRequired(Boolean consentRequired) {
+        Objects.requireNonNull(consentRequired, "consentRequired cannot be null");
         rep.setConsentRequired(consentRequired);
         return this;
     }
 
     public ClientAttributeUpdater setFrontchannelLogout(Boolean frontchannelLogout) {
+        Objects.requireNonNull(frontchannelLogout, "frontchannelLogout cannot be null");
         rep.setFrontchannelLogout(frontchannelLogout);
         return this;
     }
 
     public ClientAttributeUpdater setFullScopeAllowed(Boolean fullScopeAllowed) {
+        Objects.requireNonNull(fullScopeAllowed, "fullScopeAllowed cannot be null");
         rep.setFullScopeAllowed(fullScopeAllowed);
         return this;
     }
 
     public ClientAttributeUpdater setImplicitFlowEnabled(Boolean implicitFlowEnabled) {
+        Objects.requireNonNull(implicitFlowEnabled, "implicitFlowEnabled cannot be null");
         rep.setImplicitFlowEnabled(implicitFlowEnabled);
         return this;
     }
 
     public ClientAttributeUpdater setDefaultClientScopes(List<String> defaultClientScopes) {
+        Objects.requireNonNull(defaultClientScopes, "defaultClientScopes cannot be null");
         rep.setDefaultClientScopes(defaultClientScopes);
         return this;
     }
 
     public ClientAttributeUpdater setOptionalClientScopes(List<String> optionalClientScopes) {
+        Objects.requireNonNull(optionalClientScopes, "optionalClientScopes cannot be null");
         rep.setOptionalClientScopes(optionalClientScopes);
         return this;
     }
@@ -147,20 +159,24 @@ public class ClientAttributeUpdater extends ServerResourceUpdater<ClientAttribut
     }
 
     public RoleScopeUpdater clientRoleScope(String clientUUID) {
+        Objects.requireNonNull(clientUUID, "clientUUID cannot be null");
         return new RoleScopeUpdater(resource.getScopeMappings().clientLevel(clientUUID));
     }
 
     public ClientAttributeUpdater setAdminUrl(String adminUrl) {
+        Objects.requireNonNull(adminUrl, "adminUrl cannot be null");
         rep.setAdminUrl(adminUrl);
         return this;
     }
 
     public ClientAttributeUpdater setBaseUrl(String baseUrl) {
+        Objects.requireNonNull(baseUrl, "baseUrl cannot be null");
         rep.setBaseUrl(baseUrl);
         return this;
     }
 
     public ClientAttributeUpdater addDefaultClientScope(String clientScope) {
+        Objects.requireNonNull(clientScope, "clientScope cannot be null");
         rep.getDefaultClientScopes().add(clientScope);
         return this;
     }
@@ -176,11 +192,13 @@ public class ClientAttributeUpdater extends ServerResourceUpdater<ClientAttribut
     }
 
     public ClientAttributeUpdater setDirectAccessGrantsEnabled(Boolean directAccessGranted) {
+        Objects.requireNonNull(directAccessGranted, "directAccessGranted cannot be null");
         rep.setDirectAccessGrantsEnabled(directAccessGranted);
         return this;
     }
 
-    public ClientAttributeUpdater setEnabled(Boolean enabled){
+    public ClientAttributeUpdater setEnabled(Boolean enabled) {
+        Objects.requireNonNull(enabled, "enabled cannot be null");
         rep.setEnabled(enabled);
         return this;
     }

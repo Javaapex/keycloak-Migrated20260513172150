@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -97,17 +97,20 @@ public class ClientAdapter implements ClientModel, CachedObject {
     }
 
     public void setWebOrigins(Set<String> webOrigins) {
+        Objects.requireNonNull(webOrigins, "webOrigins cannot be null");
         getDelegateForUpdate();
         updated.setWebOrigins(webOrigins);
     }
 
     @Override
     public void addClientScope(ClientScopeModel clientScope, boolean defaultScope) {
+        Objects.requireNonNull(clientScope, "clientScope cannot be null");
         cacheSession.addClientScopes(getRealm(), this, Collections.singleton(clientScope), defaultScope);
     }
 
     @Override
     public void addClientScopes(Set<ClientScopeModel> clientScopes, boolean defaultScope) {
+        Objects.requireNonNull(clientScopes, "clientScopes cannot be null");
         cacheSession.addClientScopes(getRealm(), this, clientScopes, defaultScope);
     }
 
@@ -137,6 +140,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
     }
 
     public void setRedirectUris(Set<String> redirectUris) {
+        Objects.requireNonNull(redirectUris, "redirectUris cannot be null");
         getDelegateForUpdate();
         updated.setRedirectUris(redirectUris);
     }
@@ -179,11 +183,13 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public void setClientAuthenticatorType(String clientAuthenticatorType) {
+        Objects.requireNonNull(clientAuthenticatorType, "clientAuthenticatorType cannot be null");
         getDelegateForUpdate();
         updated.setClientAuthenticatorType(clientAuthenticatorType);
     }
 
     public boolean validateSecret(String secret) {
+        Objects.requireNonNull(secret, "secret cannot be null");
         return MessageDigest.isEqual(secret.getBytes(), getSecret().getBytes());
     }
 
@@ -202,6 +208,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
     }
 
     public void setRegistrationToken(String registrationToken) {
+        Objects.requireNonNull(registrationToken, "registrationToken cannot be null");
         getDelegateForUpdate();
         updated.setRegistrationToken(registrationToken);
     }
@@ -246,6 +253,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
     }
 
     public void addScopeMapping(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         getDelegateForUpdate();
         updated.addScopeMapping(role);
     }
@@ -281,12 +289,15 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public void setProtocol(String protocol) {
+        Objects.requireNonNull(protocol, "protocol cannot be null");
         getDelegateForUpdate();
         updated.setProtocol(protocol);
     }
 
     @Override
     public void setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         getDelegateForUpdate();
         updated.setAttribute(name, value);
 
@@ -349,12 +360,14 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public ProtocolMapperModel addProtocolMapper(ProtocolMapperModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         getDelegateForUpdate();
         return updated.addProtocolMapper(model);
     }
 
     @Override
     public void removeProtocolMapper(ProtocolMapperModel mapping) {
+        Objects.requireNonNull(mapping, "mapping cannot be null");
         getDelegateForUpdate();
         updated.removeProtocolMapper(mapping);
 
@@ -369,6 +382,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public ProtocolMapperModel getProtocolMapperById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         return cached.getProtocolMapperById(cacheSession.session, modelSupplier, id);
     }
 
@@ -390,6 +404,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public void setClientId(String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         getDelegateForUpdate();
         updated.setClientId(clientId);
     }
@@ -414,6 +429,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public void setDescription(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         getDelegateForUpdate();
         updated.setDescription(description);
     }
@@ -438,6 +454,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public void setManagementUrl(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         getDelegateForUpdate();
         updated.setManagementUrl(url);
     }
@@ -593,6 +610,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public void registerNode(String nodeHost, int registrationTime) {
+        Objects.requireNonNull(nodeHost, "nodeHost cannot be null");
         getDelegateForUpdate();
         updated.registerNode(nodeHost, registrationTime);
     }
@@ -629,6 +647,7 @@ public class ClientAdapter implements ClientModel, CachedObject {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof ClientModel)) return false;
 

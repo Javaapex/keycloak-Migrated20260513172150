@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,7 +38,7 @@ public class HardcodedPublicKeyLoader implements PublicKeyLoader {
     private final KeyWrapper keyWrapper;
 
     public HardcodedPublicKeyLoader(String kid, String encodedKey, String algorithm) {
-        if (encodedKey != null && !encodedKey.trim().isEmpty()) {
+        if (encodedKey != null && !encodedKey.isBlank()) {
             keyWrapper = new KeyWrapper();
             keyWrapper.setKid(kid);
             keyWrapper.setUse(KeyUse.SIG);

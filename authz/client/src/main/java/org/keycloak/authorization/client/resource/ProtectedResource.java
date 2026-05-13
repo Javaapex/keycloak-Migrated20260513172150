@@ -1,7 +1,7 @@
 /*
  * JBoss, Home of Professional Open Source
  *
- * Copyright 2015 Red Hat, Inc. and/or its affiliates.
+ * Copyright 2015
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -92,7 +92,7 @@ public class ProtectedResource {
                 http.<ResourceRepresentation>put(serverConfiguration.getResourceRegistrationEndpoint() + "/" + encodePathAsIs(resource.getId()))
                         .authorizationBearer(pat.call())
                         .json(JsonSerialization.writeValueAsBytes(resource)).execute();
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         };
         try {
@@ -130,11 +130,13 @@ public class ProtectedResource {
      * @param name the resource name
      * @return a {@link ResourceRepresentation}
      */
-    public ResourceRepresentation findByName(String name) {
+    public ResourceRepresentation findByName(String name, String ownerId) {
+        Objects.requireNonNull(ownerId, "ownerId cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         List<ResourceRepresentation> representations = find(null, name, null, configuration.getResource(), null, null, false, true, true, null, null);
 
         if (representations.isEmpty()) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return representations.get(0);
@@ -151,7 +153,7 @@ public class ProtectedResource {
         List<ResourceRepresentation> representations = find(null, name, null, ownerId, null, null, false, true, true, null, null);
 
         if (representations.isEmpty()) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return representations.get(0);
@@ -264,7 +266,7 @@ public class ProtectedResource {
                 http.delete(serverConfiguration.getResourceRegistrationEndpoint() + "/" + encodePathAsIs(id))
                         .authorizationBearer(pat.call())
                         .execute();
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         };
         try {

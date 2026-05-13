@@ -83,8 +83,8 @@ import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.jboss.logging.Logger;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.protocol.ProtocolMapperUtils.USER_SESSION_NOTE;
@@ -123,7 +123,7 @@ public class LightWeightAccessTokenTest extends AbstractClientPoliciesTest {
 
     private static String RESOURCE_SERVER_CLIENT_ID = "resource-server";
     private static String RESOURCE_SERVER_CLIENT_PASSWORD = "password";
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         ClientManager.realm(adminClient.realm(REALM_NAME)).clientId(TEST_CLIENT).directAccessGrant(true).setServiceAccountsEnabled(true);
         ClientManager.realm(adminClient.realm(REALM_NAME)).clientId(RESOURCE_SERVER_CLIENT_ID).directAccessGrant(true);

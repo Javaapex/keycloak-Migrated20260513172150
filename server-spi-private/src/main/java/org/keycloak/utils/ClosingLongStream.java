@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -50,11 +50,13 @@ class ClosingLongStream implements LongStream {
 
     @Override
     public LongStream filter(LongPredicate predicate) {
+        Objects.requireNonNull(predicate, "predicate cannot be null");
         return new ClosingLongStream(delegate.filter(predicate));
     }
 
     @Override
     public LongStream map(LongUnaryOperator mapper) {
+        Objects.requireNonNull(mapper, "mapper cannot be null");
         return new ClosingLongStream(delegate.map(mapper));
     }
 
@@ -90,6 +92,7 @@ class ClosingLongStream implements LongStream {
 
     @Override
     public LongStream peek(LongConsumer action) {
+        Objects.requireNonNull(action, "action cannot be null");
         return new ClosingLongStream(delegate.peek(action));
     }
 
@@ -124,6 +127,7 @@ class ClosingLongStream implements LongStream {
 
     @Override
     public long reduce(long identity, LongBinaryOperator op) {
+        Objects.requireNonNull(op, "op cannot be null");
         long result = delegate.reduce(identity, op);
         close();
         return result;
@@ -249,6 +253,7 @@ class ClosingLongStream implements LongStream {
 
     @Override
     public LongStream onClose(Runnable closeHandler) {
+        Objects.requireNonNull(closeHandler, "closeHandler cannot be null");
         return new ClosingLongStream(delegate.onClose(closeHandler));
     }
 

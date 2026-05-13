@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,6 +39,9 @@ public class LDAPIdentityStoreRegistry {
     private final Map<String, LDAPConfig> ldapStores = new ConcurrentHashMap<>();
 
     public LDAPIdentityStore getLdapStore(KeycloakSession session, ComponentModel ldapModel, Map<ComponentModel, LDAPConfigDecorator> configDecorators) {
+        Objects.requireNonNull(configDecorators, "configDecorators cannot be null");
+        Objects.requireNonNull(ldapModel, "ldapModel cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         // Ldap config might have changed for the realm. In this case, we must re-initialize
         MultivaluedHashMap<String, String> configModel = ldapModel.getConfig();
         LDAPConfig ldapConfig = new LDAPConfig(configModel);

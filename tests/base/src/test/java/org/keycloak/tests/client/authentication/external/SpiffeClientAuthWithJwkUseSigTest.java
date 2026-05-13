@@ -52,7 +52,7 @@ public class SpiffeClientAuthWithJwkUseSigTest extends AbstractClientAuthTest {
         token.id(null);
         token.issuer("https://myissuer");
         token.audience(oAuthClient.getEndpoints().getIssuer());
-        token.exp((long) (Time.currentTime() + 300));
+        token.exp((long) (Time.currentTime() + 300
         token.subject(SpiffeClientAuthTest.EXTERNAL_CLIENT_ID);
         return token;
     }
@@ -61,6 +61,7 @@ public class SpiffeClientAuthWithJwkUseSigTest extends AbstractClientAuthTest {
 
         @Override
         public OAuthIdentityProviderConfigBuilder configure(OAuthIdentityProviderConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.jwkUse(true);
         }
     }

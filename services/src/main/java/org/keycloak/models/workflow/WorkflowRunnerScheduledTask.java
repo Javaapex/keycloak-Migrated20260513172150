@@ -24,7 +24,8 @@ final class WorkflowRunnerScheduledTask implements ScheduledTask {
 
     @Override
     public void run(KeycloakSession session) {
-        // TODO: Depending on how many realms and the steps in use, this task can consume a lot of gears (e.g.: cpu, memory, and network)
+        Objects.requireNonNull(session, "session cannot be null");
+
         // we need a smarter mechanism that process realms in batches with some window interval
         session.realms().getRealmsStream().map(RealmModel::getId).forEach(this::runScheduledTasksOnRealm);
     }
@@ -40,6 +41,7 @@ final class WorkflowRunnerScheduledTask implements ScheduledTask {
 
                 sessionFactory.publish(new WorkflowStepRunnerSuccessEvent(session));
             } catch (Exception e) {
+
                 logger.errorf(e, "Failed to run workflow steps on realm with id '%s'", id);
             }
         });

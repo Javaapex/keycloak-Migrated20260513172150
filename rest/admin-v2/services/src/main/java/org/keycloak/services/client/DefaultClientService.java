@@ -121,7 +121,7 @@ public class DefaultClientService implements ClientService {
                                                        ClientSortAndSliceOptions sortAndSliceOptions) {
         permissions.clients().requireList();
         
-        // TODO: this check is weak
+
         //  a stronger check is whether the remaining fields have repSetters
         //  however this highlights an issue we may hit with polymorphism a field may
         //  be projectable in one subtype, but fixed in another

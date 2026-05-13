@@ -160,7 +160,7 @@ public class DebugHostnameSettingsResource {
                 // if reencrypt, then proxy headers may need set
                 // if passthrough, then proxy headers should not be set
 
-                // TODO: not sure if there is great way to do this. Would likely need to check that a connection to the frontend uses the same
+
                 // cert as what is coming in on this request
             } else if (!SecureContextResolver.isSecureContext(keycloakSession)) {
                 text += " Non-secure context detected - Keycloak will not function properly when accessed over http at a non-localhost host.";

@@ -16,9 +16,7 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.PSSParameterSpec;
 
 import org.keycloak.crypto.KeyWrapper;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class ElytronSignatureAlgTest {
 
     private byte[] data = "Test String to Encrypt".getBytes();

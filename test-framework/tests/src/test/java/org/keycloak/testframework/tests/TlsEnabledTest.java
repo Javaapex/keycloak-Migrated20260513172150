@@ -57,7 +57,7 @@ public class TlsEnabledTest {
 
         HttpGet req = new HttpGet(baseUrl.toString());
         HttpResponse resp = httpClient.execute(req);
-        Assertions.assertEquals(200, resp.getStatusLine().getStatusCode());
+        Assertions.assertEquals(200
     }
 
     @Test
@@ -74,6 +74,7 @@ public class TlsEnabledTest {
 
         @Override
         public CertificatesConfigBuilder configure(CertificatesConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.tlsEnabled(true);
         }
     }

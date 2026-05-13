@@ -17,8 +17,7 @@ import org.keycloak.social.github.GitHubUserAttributeMapper;
 import org.keycloak.testsuite.util.AccountHelper;
 
 import com.google.common.collect.ImmutableMap;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.models.IdentityProviderMapperSyncMode.FORCE;
 import static org.keycloak.models.IdentityProviderMapperSyncMode.IMPORT;
 import static org.keycloak.models.IdentityProviderMapperSyncMode.LEGACY;

@@ -61,9 +61,9 @@ import org.keycloak.testsuite.util.UIUtils;
 import org.keycloak.util.BasicAuthHelper;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 
@@ -93,7 +93,7 @@ public class FlowOverrideTest extends AbstractFlowTest {
 
     private TimeBasedOTP totp = new TimeBasedOTP();
 
-    @Before
+    @BeforeEach
     public void setupFlows() {
         SerializableApplicationData serializedApplicationData = new SerializableApplicationData(oauth.APP_AUTH_ROOT, oauth.APP_ROOT + "/admin", oauth.APP_AUTH_ROOT + "/*");
 

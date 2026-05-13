@@ -42,9 +42,10 @@ public class FipsStrictTestSuite {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.FIPS)
                 .option("fips-mode", "strict")
-                .option("spi-password-hashing-pbkdf2-max-padding-length", "14")
+                .option("spi-password-hashing-pbkdf2-max-padding-length", "14
                 .option("spi-password-hashing-pbkdf2-sha256-max-padding-length", "14")
                 .option("spi-password-hashing-pbkdf2-sha512-max-padding-length", "14")
                 .dependency("org.bouncycastle", "bc-fips")

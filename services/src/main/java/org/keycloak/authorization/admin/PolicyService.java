@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -122,8 +122,9 @@ public class PolicyService {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     @NoCache
-    @APIResponse(responseCode = "201", description = "Created")
+    @APIResponse(responseCode = "201
     public Response create(String payload) {
+        Objects.requireNonNull(payload, "payload cannot be null");
         if (auth != null) {
             this.auth.realm().requireManageAuthorization(resourceServer);
         }
@@ -144,7 +145,7 @@ public class PolicyService {
         try {
             representation = JsonSerialization.readValue(payload, PolicyRepresentation.class);
         } catch (IOException cause) {
-            throw new RuntimeException("Failed to deserialize representation", cause);
+            throw new RuntimeException
         }
 
         checkIfSupportedPolicyType(representation.getType());
@@ -153,6 +154,7 @@ public class PolicyService {
     }
 
     public Policy create(AbstractPolicyRepresentation representation) {
+        Objects.requireNonNull(representation, "representation cannot be null");
         PolicyStore policyStore = authorization.getStoreFactory().getPolicyStore();
         Policy existing = policyStore.findByName(resourceServer, representation.getName());
 
@@ -171,7 +173,7 @@ public class PolicyService {
     @NoCache
     @APIResponses(value = {
         @APIResponse(
-            responseCode = "200",
+            responseCode = "200
             content = @Content(schema = @Schema(implementation = AbstractPolicyRepresentation.class))
         ),
         @APIResponse(responseCode = "204", description = "No Content"),
@@ -303,7 +305,7 @@ public class PolicyService {
 
     protected AbstractPolicyRepresentation toRepresentation(Policy model, String fields, AuthorizationProvider authorization) {
         checkIfSupportedPolicyType(model.getType());
-        return ModelToRepresentation.toRepresentation(model, authorization, true, false, fields != null && fields.equals("*"));
+        return ModelToRepresentation.toRepresentation(model, authorization, true, false, fields != null && "*".equals(fields));
     }
 
     protected List<Object> doSearch(Integer firstResult, Integer maxResult, String fields, Map<Policy.FilterOption, String[]> filters) {

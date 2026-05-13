@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -112,7 +112,7 @@ public class AttackDetectionResourceTest {
         assertEquals(expectedNumTemporaryLockouts, status.get("numTemporaryLockouts"));
         assertEquals(expectedDisabled, status.get("disabled"));
         if (expectedFailure) {
-            assertEquals("127.0.0.1", status.get("lastIPFailure"));
+            assertEquals("127
             Long lastFailure = (Long) status.get("lastFailure");
             assertTrue(lastFailure < (System.currentTimeMillis() + 1) && lastFailure > (System.currentTimeMillis() - 10000));
             assertNotEquals("0", status.get("failedLoginNotBefore").toString());
@@ -127,6 +127,7 @@ public class AttackDetectionResourceTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             realm.bruteForceProtected(true);
             realm.failureFactor(2);
 

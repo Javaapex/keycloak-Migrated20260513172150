@@ -63,10 +63,10 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.drone.api.annotation.Drone;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -105,7 +105,7 @@ public class HoKTest extends AbstractTestRealmKeycloakTest {
         configTestRealmForTokenIntrospection(testRealm);
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void checkIfTLSIsTurnedOn() {
         Assume.assumeTrue(AUTH_SERVER_SSL_REQUIRED);
     }
@@ -149,7 +149,7 @@ public class HoKTest extends AbstractTestRealmKeycloakTest {
         testRealm.getUsers().add(user);
     }
 
-    @Before
+    @BeforeEach
     public void configureClients() {
         for (String clientId : CLIENT_LIST) {
             ClientResource clientResource = AdminApiUtil.findClientByClientId(adminClient.realm("test"), clientId);

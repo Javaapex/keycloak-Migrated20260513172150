@@ -46,7 +46,7 @@ public class DependencyGraphResolver {
         }
 
         if (visiting.contains(dependency)) {
-            throw new RuntimeException("Dependency cycle detected in " + visiting.stream().map(Dependency::toString).collect(Collectors.joining(", ")));
+            throw new RuntimeException
         }
 
         visiting.add(dependency);

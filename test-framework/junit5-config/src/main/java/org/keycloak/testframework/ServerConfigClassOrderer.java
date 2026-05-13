@@ -13,6 +13,7 @@ public class ServerConfigClassOrderer implements ClassOrderer {
 
     @Override
     public void orderClasses(ClassOrdererContext classOrdererContext) {
+        Objects.requireNonNull(classOrdererContext, "classOrdererContext cannot be null");
         classOrdererContext.getClassDescriptors().sort(new ServerConfigComparator());
     }
 
@@ -20,6 +21,8 @@ public class ServerConfigClassOrderer implements ClassOrderer {
 
         @Override
         public int compare(ClassDescriptor o1, ClassDescriptor o2) {
+        Objects.requireNonNull(o2, "o2 cannot be null");
+        Objects.requireNonNull(o1, "o1 cannot be null");
             Optional<KeycloakIntegrationTest> a1 = o1.findAnnotation(KeycloakIntegrationTest.class);
             Optional<KeycloakIntegrationTest> a2 = o2.findAnnotation(KeycloakIntegrationTest.class);
 

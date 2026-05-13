@@ -10,11 +10,9 @@ import java.util.Map;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.util.ReverseProxy;
-
-import org.junit.Ignore;
+import org.junit.jupiter.api.Disabled;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.broker.BrokerTestConstants.IDP_OIDC_ALIAS;
 import static org.keycloak.testsuite.broker.BrokerTestConstants.REALM_CONS_NAME;
 import static org.keycloak.testsuite.broker.BrokerTestTools.waitForPage;
@@ -81,7 +79,7 @@ public final class KcOidcBrokerFrontendUrlTest extends AbstractBrokerTest {
         appPage.assertCurrent();
     }
 
-    @Ignore
+    @Disabled
     @Test
     @Override
     public void loginWithExistingUser() {

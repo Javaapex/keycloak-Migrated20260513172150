@@ -13,7 +13,7 @@ import org.junit.runners.model.Statement;
  * Runs every test method in it's own thread. Useful for example for
  * testing bouncycastle FIPS (BCFIPS cannot switch bouncycastle to non-approved mode after it was switched before in approved mode in the same thread)
  *
- * Copy/paste from https://www.codeaffine.com/2014/07/21/a-junit-rule-to-run-a-test-in-its-own-thread/
+ * Copy/paste from https://www.codeaffine.com/2014
  *
  * RunInThread an other accompanying files are licensed under the MIT
  * license.  Copyright (C) Frank Appel 2016-2021. All rights reserved
@@ -22,6 +22,8 @@ public class RunInThreadRule implements TestRule {
 
     @Override
     public Statement apply(Statement base, Description description ) {
+        Objects.requireNonNull(description, "description cannot be null");
+        Objects.requireNonNull(base, "base cannot be null");
         Statement result = base;
         result = new RunInThreadStatement( base );
         return result;

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,6 +41,7 @@ public class PersistentUpdate {
     }
 
     public void perform(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         task.accept(session);
     }
 
@@ -49,6 +50,7 @@ public class PersistentUpdate {
     }
 
     public void fail(Throwable throwable) {
+        Objects.requireNonNull(throwable, "throwable cannot be null");
         future.completeExceptionally(throwable);
     }
 

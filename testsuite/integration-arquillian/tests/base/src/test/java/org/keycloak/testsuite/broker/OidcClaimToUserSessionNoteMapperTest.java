@@ -26,9 +26,8 @@ import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
 
 import com.google.common.collect.ImmutableMap;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -50,7 +49,7 @@ public class OidcClaimToUserSessionNoteMapperTest extends AbstractIdentityProvid
         return new KcOidcBrokerConfiguration();
     }
 
-    @Before
+    @BeforeEach
     public void setup() {
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
 

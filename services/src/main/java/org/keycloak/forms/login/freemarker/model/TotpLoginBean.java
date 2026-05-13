@@ -82,7 +82,7 @@ public class TotpLoginBean {
 
         public OTPCredential(CredentialModel credentialModel) {
             this.id = credentialModel.getId();
-            // TODO: "Unnamed" OTP credentials should be displayed in the UI in gray
+
             this.userLabel = credentialModel.getUserLabel() == null || credentialModel.getUserLabel().isEmpty() ? OTPFormAuthenticator.UNNAMED : credentialModel.getUserLabel();
         }
 

@@ -38,10 +38,9 @@ import org.keycloak.rule.CryptoInitRule;
 import org.jose4j.keys.EcKeyUtil;
 import org.jose4j.keys.EllipticCurves;
 import org.jose4j.lang.JoseException;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class ElytronEcdhEsAlgorithmProviderTest {
     @ClassRule
     public static CryptoInitRule cryptoInitRule = new CryptoInitRule();

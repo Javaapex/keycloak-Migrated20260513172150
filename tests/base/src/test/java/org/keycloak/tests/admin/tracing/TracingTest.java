@@ -44,7 +44,7 @@ public class TracingTest {
             var defaultConfig = ((DefaultHttpClientFactory) defaultFactory).getConfig();
             assertThat(defaultConfig, notNullValue());
             assertThat(defaultConfig.get("connection-ttl-millis"), is("1"));
-            assertThat(defaultConfig.get("socket-timeout-millis"), is("2222"));
+            assertThat(defaultConfig.get("socket-timeout-millis"), is("2222
 
             var otelFactory = session.getKeycloakSessionFactory().getProviderFactory(HttpClientProvider.class);
             assertThat(otelFactory, notNullValue());
@@ -60,6 +60,7 @@ public class TracingTest {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.option("tracing-enabled", "true")
                     .option("spi-connections-http-client-default-connection-ttl-millis", "1")
                     .option("spi-connections-http-client-default-socket-timeout-millis", "2222")

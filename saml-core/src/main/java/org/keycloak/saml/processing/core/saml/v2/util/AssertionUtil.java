@@ -352,7 +352,7 @@ public class AssertionUtil {
             }
         }
 
-        // TODO: if conditions do not exist, assume the assertion to be everlasting?
+
         return expiry;
     }
 
@@ -387,7 +387,7 @@ public class AssertionUtil {
             }
         }
 
-        // TODO: if conditions do not exist, assume the assertion to be everlasting?
+
         return expiry;
     }
 
@@ -418,7 +418,7 @@ public class AssertionUtil {
             }
         }
 
-        // TODO: if conditions do not exist, assume the assertion to be everlasting?
+
         return expiry;
     }
 
@@ -454,7 +454,7 @@ public class AssertionUtil {
             }
         }
 
-        // TODO: if conditions do not exist, assume the assertion to be everlasting?
+
         return expiry;
     }
 

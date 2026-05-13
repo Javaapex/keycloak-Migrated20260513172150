@@ -26,7 +26,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import javax.net.ssl.SSLPeerUnverifiedException;
+import jakarta.net.ssl.SSLPeerUnverifiedException;
 
 import org.keycloak.models.KeycloakSession;
 import org.keycloak.services.resteasy.ResteasyKeycloakSession;
@@ -41,12 +41,11 @@ import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.util.EntityUtils;
-import org.junit.AfterClass;
-import org.junit.Assert;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 
 public class DefaultHttpClientFactoryTest {
@@ -85,7 +84,7 @@ public class DefaultHttpClientFactoryTest {
             }
         }
 
-        @BeforeClass
+        @BeforeAll
         public static void startHttpServer() throws IOException {
             server = HttpServer.create(new InetSocketAddress(8280), 0);
             server.createContext("/redirect", new RedirectHandler());
@@ -94,7 +93,7 @@ public class DefaultHttpClientFactoryTest {
             server.start();
         }
 
-        @AfterClass
+        @AfterAll
         public static void stopHttpServer() {
             server.stop(0);
         }

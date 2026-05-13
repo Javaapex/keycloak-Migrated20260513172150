@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,7 +56,7 @@ public class RSAProvider implements SignatureProvider {
         try {
             return Signature.getInstance(getJavaAlgorithm(alg));
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -67,7 +67,7 @@ public class RSAProvider implements SignatureProvider {
             signature.update(data);
             return signature.sign();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -76,7 +76,7 @@ public class RSAProvider implements SignatureProvider {
         try {
             certificate = PemUtils.decodeCertificate(cert);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         return verify(input, certificate.getPublicKey());
     }
@@ -95,6 +95,8 @@ public class RSAProvider implements SignatureProvider {
 
     @Override
     public boolean verify(JWSInput input, String key) {
+        Objects.requireNonNull(key, "key cannot be null");
+        Objects.requireNonNull(input, "input cannot be null");
         return verifyViaCertificate(input, key);
     }
 

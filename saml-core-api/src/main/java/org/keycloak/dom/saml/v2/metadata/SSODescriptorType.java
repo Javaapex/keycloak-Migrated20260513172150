@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -65,6 +65,7 @@ public abstract class SSODescriptorType extends RoleDescriptorType {
      * @param endpt
      */
     public void addSingleLogoutService(EndpointType endpt) {
+        Objects.requireNonNull(endpt, "endpt cannot be null");
         this.singleLogoutService.add(endpt);
     }
 
@@ -74,6 +75,7 @@ public abstract class SSODescriptorType extends RoleDescriptorType {
      * @param i
      */
     public void addArtifactResolutionService(IndexedEndpointType i) {
+        Objects.requireNonNull(i, "i cannot be null");
         this.artifactResolutionService.add(i);
     }
 
@@ -92,6 +94,7 @@ public abstract class SSODescriptorType extends RoleDescriptorType {
      * @param s
      */
     public void addNameIDFormat(String s) {
+        Objects.requireNonNull(s, "s cannot be null");
         this.nameIDFormat.add(s);
     }
 

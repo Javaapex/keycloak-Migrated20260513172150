@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Proofs object for Credential Request in OID4VCI (Section 8.2).
  * Contains arrays of different proof types (jwt, di_vp, attestation).
  *
- * @see <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-16.html#name-credential-request">OID4VCI Credential Request</a>
+ * @see <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-16
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Proofs {
@@ -47,6 +47,7 @@ public class Proofs {
     }
 
     public Proofs setJwt(List<String> jwt) {
+        Objects.requireNonNull(jwt, "jwt cannot be null");
         this.jwt = jwt;
         return this;
     }
@@ -56,6 +57,7 @@ public class Proofs {
     }
 
     public Proofs setDiVp(List<DiVpProof> diVp) {
+        Objects.requireNonNull(diVp, "diVp cannot be null");
         this.diVp = diVp;
         return this;
     }
@@ -65,6 +67,7 @@ public class Proofs {
     }
 
     public Proofs setAttestation(List<String> attestation) {
+        Objects.requireNonNull(attestation, "attestation cannot be null");
         this.attestation = attestation;
         return this;
     }
@@ -99,7 +102,7 @@ public class Proofs {
         } else if (attestation != null && !attestation.isEmpty()) {
             return ProofType.ATTESTATION;
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**

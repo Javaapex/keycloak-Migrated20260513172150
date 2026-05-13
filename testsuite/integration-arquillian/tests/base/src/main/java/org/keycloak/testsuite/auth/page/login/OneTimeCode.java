@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,6 +54,7 @@ public class OneTimeCode extends Authenticate {
     }
 
     public void sendCode(String code) {
+        Objects.requireNonNull(code, "code cannot be null");
         setOtp(code);
         submit();
     }
@@ -62,7 +63,7 @@ public class OneTimeCode extends Authenticate {
         try {
             return UIUtils.getTextFromElement(loginErrorMessage);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -70,7 +71,7 @@ public class OneTimeCode extends Authenticate {
         try {
             return UIUtils.getTextFromElement(totpInputCodeError);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -80,6 +81,7 @@ public class OneTimeCode extends Authenticate {
     }
 
     public void setOtp(String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         UIUtils.setTextInputValue(otpInputField, value);
     }
 }

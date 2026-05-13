@@ -10,9 +10,8 @@ import org.keycloak.representations.idm.UserRepresentation;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.broker.BrokerTestTools.getConsumerRoot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -26,12 +25,12 @@ public class UsernameTemplateMapperTest extends AbstractBaseBrokerTest {
         return KcOidcBrokerConfiguration.INSTANCE;
     }
 
-    @Before
+    @BeforeEach
     public void addClients() {
         addClientsToProviderAndConsumer();
     }
 
-    @Before
+    @BeforeEach
     public void addIdentityProviderToConsumerRealm() {
 
         log.debug("adding identity provider to realm " + bc.consumerRealmName());
@@ -47,7 +46,7 @@ public class UsernameTemplateMapperTest extends AbstractBaseBrokerTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void createUserInIdp() {
         idpUserId = createUser(bc.providerRealmName(), bc.getUserLogin(), bc.getUserPassword(), "First", "Last", bc.getUserEmail());
     }

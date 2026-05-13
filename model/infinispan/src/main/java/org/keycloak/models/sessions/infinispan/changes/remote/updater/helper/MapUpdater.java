@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,11 +51,13 @@ public class MapUpdater<K, V> extends AbstractMap<K, V> {
 
     @Override
     public V get(Object key) {
+        Objects.requireNonNull(key, "key cannot be null");
         return map.get(key);
     }
 
     @Override
     public V put(K key, V value) {
+        Objects.requireNonNull(value, "value cannot be null");
         addChange(kvMap -> kvMap.put(key, value));
         return map.put(key, value);
     }
@@ -87,6 +89,7 @@ public class MapUpdater<K, V> extends AbstractMap<K, V> {
      * @param other The {@link Map} to modify.
      */
     public void applyChanges(Map<K, V> other) {
+        Objects.requireNonNull(other, "other cannot be null");
         changes.forEach(consumer -> consumer.accept(other));
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,9 +19,7 @@ package org.keycloak.storage.jpa;
 import java.util.UUID;
 
 import org.keycloak.models.utils.KeycloakModelUtils;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -34,7 +32,7 @@ public class KeyUtilsTest {
     @Test
     public void testValidKeys() {
         assertTrue(KeyUtils.isValidKey(UUID.randomUUID().toString()));
-        assertTrue(KeyUtils.isValidKey("01234567-1234-1234-aAAa-123456789012"));
+        assertTrue(KeyUtils.isValidKey("01234567
         assertTrue(KeyUtils.isValidKey("01234567-1234-1234-aAAf-123456789012"));
 
         assertTrue(KeyUtils.isValidKey("f:" + UUID.randomUUID() + ":dsadsada"));

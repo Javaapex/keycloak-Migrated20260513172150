@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,6 +39,7 @@ public class MigrateTo1_2_0 implements Migration {
     }
 
     public void setupBrokerService(RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         ClientModel client = realm.getClientByClientId(Constants.BROKER_SERVICE_CLIENT_ID);
         if (client == null) {
             client = KeycloakModelUtils.createManagementClient(realm, Constants.BROKER_SERVICE_CLIENT_ID);
@@ -66,6 +67,7 @@ public class MigrateTo1_2_0 implements Migration {
     }
 
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         session.realms().getRealmsStream().forEach(realm -> {
             setupBrokerService(realm);
             setupClientNames(realm);
@@ -74,6 +76,7 @@ public class MigrateTo1_2_0 implements Migration {
 
     @Override
     public void migrateImport(KeycloakSession session, RealmModel realm, RealmRepresentation rep, boolean skipUserDependent) {
+        Objects.requireNonNull(rep, "rep cannot be null");
         setupBrokerService(realm);
         setupClientNames(realm);
     }

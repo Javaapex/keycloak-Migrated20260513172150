@@ -21,16 +21,19 @@ public class FederatedIdentityBuilder extends Builder<FederatedIdentityRepresent
     }
 
     public FederatedIdentityBuilder identityProvider(String identityProvider) {
+        Objects.requireNonNull(identityProvider, "identityProvider cannot be null");
         rep.setIdentityProvider(identityProvider);
         return this;
     }
 
     public FederatedIdentityBuilder userId(String userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
         rep.setUserId(userId);
         return this;
     }
 
     public FederatedIdentityBuilder userName(String userName) {
+        Objects.requireNonNull(userName, "userName cannot be null");
         rep.setUserName(userName);
         return this;
     }

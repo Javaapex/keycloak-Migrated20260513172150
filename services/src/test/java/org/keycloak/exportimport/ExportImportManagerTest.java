@@ -7,10 +7,8 @@ import org.keycloak.provider.Provider;
 import org.keycloak.services.DefaultKeycloakContext;
 import org.keycloak.services.DefaultKeycloakSession;
 import org.keycloak.services.DefaultKeycloakSessionFactory;
-
-import org.junit.After;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -18,7 +16,7 @@ import static org.junit.Assert.assertTrue;
 
 public class ExportImportManagerTest {
 
-    @After
+    @AfterEach
     public void reset() {
         ExportImportConfig.reset();
     }
@@ -30,13 +28,13 @@ public class ExportImportManagerTest {
 
             @Override
             public KeycloakSession create() {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }) {
 
             @Override
             protected DefaultKeycloakContext createKeycloakContext(KeycloakSession session) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
         });
@@ -52,7 +50,7 @@ public class ExportImportManagerTest {
 
             @Override
             protected DefaultKeycloakContext createKeycloakContext(KeycloakSession session) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override

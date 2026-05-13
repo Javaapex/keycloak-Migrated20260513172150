@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,7 @@ import java.util.function.Function;
 import org.keycloak.admin.client.resource.AuthenticationManagementResource;
 import org.keycloak.models.AuthenticationExecutionModel;
 import org.keycloak.representations.idm.AuthenticationExecutionInfoRepresentation;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  *
  * @author <a href="mailto:vramik@redhat.com">Vlastislav Ramik</a>
@@ -39,7 +37,7 @@ public abstract class AbstractCustomAccountManagementTest extends AbstractAccoun
         super.setDefaultPageUriParameters();
     }
     
-    @Before
+    @BeforeEach
     public void beforeTest() {
         authMgmtResource = testRealmResource().flows();
         createAppClientInRealm(testRealmResource().toRepresentation().getRealm());
@@ -73,7 +71,7 @@ public abstract class AbstractCustomAccountManagementTest extends AbstractAccoun
                 return exec;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

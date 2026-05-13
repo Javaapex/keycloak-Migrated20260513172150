@@ -99,12 +99,12 @@ import org.keycloak.tracing.TracingSpi;
 
 import org.hamcrest.Matchers;
 import org.jboss.logging.Logger;
-import org.junit.After;
-import org.junit.Assert;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Assume;
 import org.junit.AssumptionViolatedException;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
 import org.junit.Rule;
 import org.junit.rules.TestRule;
@@ -533,7 +533,7 @@ public abstract class KeycloakModelTest {
         }
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void checkValidParameters() {
         Assume.assumeTrue("keycloak.model.parameters property must be set", MODEL_PARAMETERS.size() > 1);   // Additional parameters have to be set
     }
@@ -544,14 +544,14 @@ public abstract class KeycloakModelTest {
     protected void cleanEnvironment(KeycloakSession s) {
     }
 
-    @Before
+    @BeforeEach
     public final void createEnvironment() {
         setTimeOffset(0);
         USE_DEFAULT_FACTORY = isUseSameKeycloakSessionFactoryForAllThreads();
         KeycloakModelUtils.runJobInTransaction(getFactory(), this::createEnvironment);
     }
 
-    @After
+    @AfterEach
     public final void cleanEnvironment() {
         try {
             if (getFactory() == null) {

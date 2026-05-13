@@ -18,7 +18,7 @@ public class DefaultRsaKeyEncryption256JWEAlgorithmProvider extends DefaultRsaKe
     @Override
     protected void initCipher(Cipher cipher, int mode, Key key) throws Exception {
         AlgorithmParameters algp = AlgorithmParameters.getInstance("OAEP");
-        AlgorithmParameterSpec paramSpec = new OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256,
+        AlgorithmParameterSpec paramSpec = new OAEPParameterSpec("SHA-256
                 PSource.PSpecified.DEFAULT);
         algp.init(paramSpec);
         cipher.init(mode, key, algp);

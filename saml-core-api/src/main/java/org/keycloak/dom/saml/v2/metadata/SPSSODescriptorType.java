@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,7 +36,7 @@ import java.util.List;
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:metadata}AttributeConsumingService" maxOccurs="unbounded"
  * minOccurs="0"/>
  *       &lt;/sequence>
- *       &lt;attribute name="AuthnRequestsSigned" type="{http://www.w3.org/2001/XMLSchema}boolean" />
+ *       &lt;attribute name="AuthnRequestsSigned" type="{http://www.w3.org/2001
  *       &lt;attribute name="WantAssertionsSigned" type="{http://www.w3.org/2001/XMLSchema}boolean" />
  *     &lt;/extension>
  *   &lt;/complexContent>
@@ -63,6 +63,7 @@ public class SPSSODescriptorType extends SSODescriptorType {
      * @param assertionConsumer an endpoint of type {@link IndexedEndpointType}
      */
     public void addAssertionConsumerService(IndexedEndpointType assertionConsumer) {
+        Objects.requireNonNull(assertionConsumer, "assertionConsumer cannot be null");
         this.assertionConsumerService.add(assertionConsumer);
     }
 
@@ -72,6 +73,7 @@ public class SPSSODescriptorType extends SSODescriptorType {
      * @param attributeConsumer an instance of type {@link AttributeConsumingServiceType}
      */
     public void addAttributeConsumerService(AttributeConsumingServiceType attributeConsumer) {
+        Objects.requireNonNull(attributeConsumer, "attributeConsumer cannot be null");
         this.attributeConsumingService.add(attributeConsumer);
     }
 
@@ -126,6 +128,7 @@ public class SPSSODescriptorType extends SSODescriptorType {
      * @param value allowed object is {@link Boolean }
      */
     public void setAuthnRequestsSigned(Boolean value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.authnRequestsSigned = value;
     }
 

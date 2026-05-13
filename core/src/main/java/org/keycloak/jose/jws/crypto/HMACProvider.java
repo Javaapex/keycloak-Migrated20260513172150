@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,7 +54,7 @@ public class HMACProvider implements SignatureProvider {
 
         } catch (NoSuchAlgorithmException e) {
 
-            throw new RuntimeException("Unsupported HMAC algorithm: " + e.getMessage(), e);
+            throw new RuntimeException
         }
     }
 
@@ -65,7 +65,7 @@ public class HMACProvider implements SignatureProvider {
             mac.update(data);
             return mac.doFinal();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -76,7 +76,7 @@ public class HMACProvider implements SignatureProvider {
             mac.update(data);
             return mac.doFinal();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -85,7 +85,7 @@ public class HMACProvider implements SignatureProvider {
             byte[] signature = sign(input.getEncodedSignatureInput().getBytes(StandardCharsets.UTF_8), input.getHeader().getAlgorithm(), key);
             return MessageDigest.isEqual(signature, Base64Url.decode(input.getEncodedSignature()));
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -95,12 +95,14 @@ public class HMACProvider implements SignatureProvider {
             byte[] signature = sign(input.getEncodedSignatureInput().getBytes(StandardCharsets.UTF_8), input.getHeader().getAlgorithm(), sharedSecret);
             return MessageDigest.isEqual(signature, Base64Url.decode(input.getEncodedSignature()));
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
     @Override
     public boolean verify(JWSInput input, String key) {
+        Objects.requireNonNull(key, "key cannot be null");
+        Objects.requireNonNull(input, "input cannot be null");
         return false;
     }
 }

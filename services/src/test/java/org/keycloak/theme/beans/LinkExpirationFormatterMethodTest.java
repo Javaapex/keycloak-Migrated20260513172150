@@ -20,10 +20,9 @@ import java.util.Properties;
 import java.util.stream.Collectors;
 
 import freemarker.template.TemplateModelException;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 /**
  * @author Vlastimil Elias (velias at redhat dot com)
  */
@@ -149,7 +148,7 @@ public class LinkExpirationFormatterMethodTest {
      * {@link java.text.ChoiceFormat}.
      * The code appends the translated properties to the end of the file, and the user can then review the new properties and remove the old.
      */
-    @Ignore
+    @Disabled
     @Test
     public void convert() throws IOException {
         String[] units = { "seconds", "minutes", "hours", "days"};

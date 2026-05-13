@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -59,13 +59,13 @@ public class RoleStorageManager implements RoleProvider {
 
     public static RoleStorageProviderModel getStorageProviderModel(RealmModel realm, String componentId) {
         ComponentModel model = realm.getComponent(componentId);
-        if (model == null) return null;
+        if (model == null) return null; // TODO: Consider returning Optional.empty() instead
         return new RoleStorageProviderModel(model);
     }
 
     public static RoleStorageProvider getStorageProvider(KeycloakSession session, RealmModel realm, String componentId) {
         ComponentModel model = realm.getComponent(componentId);
-        if (model == null) return null;
+        if (model == null) return null; // TODO: Consider returning Optional.empty() instead
         RoleStorageProviderModel storageModel = new RoleStorageProviderModel(model);
         RoleStorageProviderFactory factory = (RoleStorageProviderFactory)session.getKeycloakSessionFactory().getProviderFactory(RoleStorageProvider.class, model.getProviderId());
         if (factory == null) {
@@ -119,7 +119,10 @@ public class RoleStorageManager implements RoleProvider {
     }
 
     @Override
-    public RoleModel addRealmRole(RealmModel realm, String name) {
+    public RoleModel addRealmRole(RealmModel realm, String id, String name) {
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return localStorage().addRealmRole(realm, name);
     }
 
@@ -146,8 +149,8 @@ public class RoleStorageManager implements RoleProvider {
             return localStorage().getRoleById(realm, id);
         }
         RoleLookupProvider provider = (RoleLookupProvider)getStorageProvider(session, realm, storageId.getProviderId());
-        if (provider == null) return null;
-        if (! isStorageProviderEnabled(realm, storageId.getProviderId())) return null;
+        if (provider == null) return null; // TODO: Consider returning Optional.empty() instead
+        if (! isStorageProviderEnabled(realm, storageId.getProviderId())) return null; // TODO: Consider returning Optional.empty() instead
         return provider.getRoleById(realm, id);
     }
 
@@ -165,7 +168,7 @@ public class RoleStorageManager implements RoleProvider {
      * Obtaining roles from an external role storage is time-bounded. In case the external role storage
      * isn't available at least roles from a local storage are returned. For this purpose
      * the <code>org.keycloak.services.DefaultKeycloakSessionFactory#getRoleStorageProviderTimeout()</code> property is used.
-     * Default value is 3000 milliseconds and it's configurable.
+     * Default value is 3000
      * See <code>org.keycloak.services.DefaultKeycloakSessionFactory</code> for details.
      */
     @Override
@@ -181,14 +184,16 @@ public class RoleStorageManager implements RoleProvider {
 
     @Override
     public boolean removeRole(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         if (!StorageId.isLocalStorage(role.getId())) {
-            throw new RuntimeException("Federated roles do not support this operation");
+            throw new RuntimeException
         }
         return localStorage().removeRole(role);
     }
 
     @Override
-    public void removeRoles(RealmModel realm) {
+    public void removeRoles(ClientModel client) {
+        Objects.requireNonNull(client, "client cannot be null");
         localStorage().removeRoles(realm);
     }
 

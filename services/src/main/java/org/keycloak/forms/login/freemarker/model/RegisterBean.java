@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -55,7 +55,7 @@ public class RegisterBean extends AbstractUserProfileBean {
 
     @Override
     protected Stream<String> getAttributeDefaultValues(String name) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
     
     @Override 

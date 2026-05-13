@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import java.util.List;
  * </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AttributeType extends SAML11AttributeDesignatorType {
 
@@ -40,10 +40,12 @@ public class SAML11AttributeType extends SAML11AttributeDesignatorType {
     }
 
     public void add(Object attribValue) {
+        Objects.requireNonNull(attribValue, "attribValue cannot be null");
         this.attributeValues.add(attribValue);
     }
 
     public void addAll(List<Object> attribValueList) {
+        Objects.requireNonNull(attribValueList, "attribValueList cannot be null");
         this.attributeValues.addAll(attribValueList);
     }
 

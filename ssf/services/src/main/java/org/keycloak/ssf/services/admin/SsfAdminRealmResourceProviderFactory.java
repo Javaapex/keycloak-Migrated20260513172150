@@ -26,9 +26,10 @@ public class SsfAdminRealmResourceProviderFactory implements AdminRealmResourceP
 
     @Override
     public AdminRealmResourceProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
 
         if (!Ssf.isTransmitterEnabled(session.getContext().getRealm())) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return new SsfAdminRealmResourceProvider();
@@ -36,11 +37,13 @@ public class SsfAdminRealmResourceProviderFactory implements AdminRealmResourceP
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         // NOOP
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
         // NOOP
     }
 

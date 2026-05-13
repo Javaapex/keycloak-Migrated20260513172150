@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -109,6 +109,7 @@ public class StreamsUtil {
 
             @Override
             public boolean tryAdvance(Consumer<? super Collection<T>> action) {
+        Objects.requireNonNull(action, "action cannot be null");
                 while (buf.size() < chunkSize) {
                     if (!source.tryAdvance(buf::add)) {
                         if (!buf.isEmpty()) {
@@ -127,7 +128,7 @@ public class StreamsUtil {
 
             @Override
             public Spliterator<Collection<T>> trySplit() {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -144,7 +145,7 @@ public class StreamsUtil {
     }
 
     /**
-     * This works around a bug in JDK 21 (but no longer in JDK 24) where a sorted stream has all its elements processed
+     * This works around a bug in JDK 21
      * when used inside of a flatmap and a terminal operation like limit() is used outside of it.
      * See StreamUtilTests.testSortedInsideOfFlatMapShouldRespectTerminalOperation for an example.
      * Possible <a href="https://bugs.openjdk.org/browse/JDK-8196106">JDK-8196106</a> as the reference to the bug.

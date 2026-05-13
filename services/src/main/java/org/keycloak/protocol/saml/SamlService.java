@@ -504,7 +504,7 @@ public class SamlService extends AuthorizationEndpointBase {
             final URI nameIdFormatUri = nameIdPolicy == null ? null : nameIdPolicy.getFormat();
             if (nameIdFormatUri != null && ! samlClient.forceNameIDFormat()) {
                 String nameIdFormat = nameIdFormatUri.toString();
-                // TODO: Handle AllowCreate too, relevant for persistent NameID.
+
                 if (isSupportedNameIdFormat(nameIdFormat)) {
                     authSession.setClientNote(GeneralConstants.NAMEID_FORMAT, nameIdFormat);
                 } else {

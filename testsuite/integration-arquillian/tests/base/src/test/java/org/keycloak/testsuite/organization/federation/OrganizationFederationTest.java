@@ -37,23 +37,22 @@ import org.keycloak.testsuite.federation.ldap.AbstractLDAPTest;
 import org.keycloak.testsuite.organization.admin.AbstractOrganizationTest;
 
 import org.apache.commons.io.FileUtils;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class OrganizationFederationTest extends AbstractOrganizationTest {
 
     private static final File CONFIG_DIR = new File(System.getProperty("auth.server.config.dir", ""));
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         createOrganization("orga");
         createOrganization("orgb");
     }
 
-    @After
+    @AfterEach
     public void onAfter() {
         List<UserRepresentation> users = managedRealm.admin().users().search("member");
 

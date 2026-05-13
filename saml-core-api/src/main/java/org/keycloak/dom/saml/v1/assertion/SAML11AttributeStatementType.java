@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,21 +28,24 @@ import java.util.List;
  * </sequence> </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AttributeStatementType extends SAML11SubjectStatementType {
 
     protected List<SAML11AttributeType> attribute = new ArrayList<>();
 
     public void add(SAML11AttributeType aAttribute) {
+        Objects.requireNonNull(aAttribute, "aAttribute cannot be null");
         this.attribute.add(aAttribute);
     }
 
     public void addAllAttributes(List<SAML11AttributeType> attribList) {
+        Objects.requireNonNull(attribList, "attribList cannot be null");
         this.attribute.addAll(attribList);
     }
 
     public boolean remove(SAML11AttributeType anAttrib) {
+        Objects.requireNonNull(anAttrib, "anAttrib cannot be null");
         return this.attribute.remove(anAttrib);
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,11 +40,12 @@ public class OIDCClientDescriptionConverter implements ClientDescriptionConverte
 
     @Override
     public ClientRepresentation convertToInternal(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         try {
             OIDCClientRepresentation clientOIDC = JsonSerialization.readValue(description, OIDCClientRepresentation.class);
             return DescriptionConverter.toInternal(session, clientOIDC);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

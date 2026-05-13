@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -55,6 +55,7 @@ abstract class AbstractDelegatingSSLSocket extends SSLSocket {
     }
 
     public void setHandshakeApplicationProtocolSelector(BiFunction<SSLSocket, List<String>, String> selector) {
+        Objects.requireNonNull(selector, "selector cannot be null");
         delegate.setHandshakeApplicationProtocolSelector(selector);
     }
 

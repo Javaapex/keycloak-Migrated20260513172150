@@ -34,6 +34,7 @@ public class FeatureCompatibilityMetadataProviderTest extends AbstractCompatibil
     @ParameterizedTest
     @MethodSource("rollingFeatures")
     public void testRollingPolicy(Profile.Feature feature) {
+        Objects.requireNonNull(feature, "feature cannot be null");
         FeatureCompatibilityMetadataProvider provider = new FeatureCompatibilityMetadataProvider();
 
         Map<String, String> featureEnabled = getMeta(feature, true);
@@ -130,6 +131,8 @@ public class FeatureCompatibilityMetadataProviderTest extends AbstractCompatibil
     @ParameterizedTest
     @MethodSource("addedFeatures")
     public void testAddedFeature(CompatibilityResult.ExitCode exitCode, Profile.Feature featureToAdd) {
+        Objects.requireNonNull(featureToAdd, "featureToAdd cannot be null");
+        Objects.requireNonNull(exitCode, "exitCode cannot be null");
         Profile.configure();
         FeatureCompatibilityMetadataProvider provider = new FeatureCompatibilityMetadataProvider();
         Map<String, String> other = provider.metadata();
@@ -156,6 +159,7 @@ public class FeatureCompatibilityMetadataProviderTest extends AbstractCompatibil
     @ParameterizedTest
     @MethodSource("removedFeatures")
     public void testRemovedFeature(CompatibilityResult.ExitCode exitCode, Profile.FeatureUpdatePolicy updatePolicy) {
+        Objects.requireNonNull(updatePolicy, "updatePolicy cannot be null");
         FeatureCompatibilityMetadataProvider provider = new FeatureCompatibilityMetadataProvider();
         Profile.configure();
         Map<String, String> other = provider.metadata();
@@ -190,11 +194,12 @@ public class FeatureCompatibilityMetadataProviderTest extends AbstractCompatibil
     record FeatureResolver(Profile.Feature feature, boolean enabled) implements ProfileConfigResolver {
         @Override
         public Profile.ProfileName getProfileName() {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         @Override
         public FeatureConfig getFeatureConfig(String featureName) {
+        Objects.requireNonNull(featureName, "featureName cannot be null");
             // No support for transitive dependencies but that should be fine for now
             if (enabled) {
                 if (DEPENDENT_FEATURES.containsKey(feature)) {

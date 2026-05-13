@@ -41,8 +41,8 @@ import org.keycloak.testsuite.broker.util.SimpleHttpDefault;
 import org.keycloak.userprofile.UserProfileConstants;
 
 import org.jboss.logging.Logger;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -59,7 +59,7 @@ public class AccountRestServiceReadOnlyAttributesTest extends AbstractRestServic
 
     private static final Logger logger = Logger.getLogger(AccountRestServiceReadOnlyAttributesTest.class);
 
-    @Before
+    @BeforeEach
     public void configureUserProfile() {
         UserProfileResource userProfileRes = managedRealm.admin().users().userProfile();
         UPConfig cfg = userProfileRes.getConfiguration();
@@ -86,7 +86,7 @@ public class AccountRestServiceReadOnlyAttributesTest extends AbstractRestServic
         cfg.addOrReplaceAttribute(createUpAttribute("saml.persistent.name.id.for.foo"));
         cfg.addOrReplaceAttribute(createUpAttribute("saml.persistent.name.id.for._foo_"));
         cfg.addOrReplaceAttribute(createUpAttribute("saml.persistent.name.idafor.foo"));
-        // TODO: Doublecheck this. We should either document that attributes with custom characters are not allowed or we should enable to configure them
+
         // cfg.addOrReplaceAttribute(createUpAttribute("deniedsome/thing"));
         // cfg.addOrReplaceAttribute(createUpAttribute("deniedsome*thing"));
         cfg.addOrReplaceAttribute(createUpAttribute("deniedsomeithing"));
@@ -137,7 +137,7 @@ public class AccountRestServiceReadOnlyAttributesTest extends AbstractRestServic
         testAccountUpdateAttributeExpectFailure("saml.persistent.name.id.for._foo_");
         testAccountUpdateAttributeExpectSuccess("saml.persistent.name.idafor.foo");
 
-        // TODO: Uncomment similarly like above
+
         // Special characters inside should be quoted
         //testAccountUpdateAttributeExpectFailure("deniedsome/thing");
         //testAccountUpdateAttributeExpectFailure("deniedsome*thing");

@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class RealmRolesUserTest extends AbstractRealmRolesTest {
 
     /**
-     * KEYCLOAK-2035 Verifies that Users assigned to Role are being properly retrieved as members in API endpoint for role membership
+     * KEYCLOAK-2035
      */
     @Test
     public void testUsersInRole() {

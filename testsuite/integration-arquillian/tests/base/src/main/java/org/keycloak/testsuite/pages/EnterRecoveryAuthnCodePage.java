@@ -33,6 +33,7 @@ public class EnterRecoveryAuthnCodePage extends LanguageComboboxAwarePage {
     }
 
     public void enterRecoveryAuthnCode(String recoveryCode) {
+        Objects.requireNonNull(recoveryCode, "recoveryCode cannot be null");
         recoveryAuthnCodeTextField.sendKeys(recoveryCode);
     }
 

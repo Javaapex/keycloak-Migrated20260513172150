@@ -1,7 +1,7 @@
 /*
  * JBoss, Home of Professional Open Source
  *
- * Copyright 2015 Red Hat, Inc. and/or its affiliates.
+ * Copyright 2015
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -44,6 +44,7 @@ class JSPolicyProvider implements PolicyProvider {
 
     @Override
     public void evaluate(Evaluation evaluation) {
+        Objects.requireNonNull(evaluation, "evaluation cannot be null");
         Policy policy = evaluation.getPolicy();
         AuthorizationProvider authorization = evaluation.getAuthorizationProvider();
         EvaluatableScriptAdapter adapter = evaluatableScript.apply(authorization, policy);
@@ -57,7 +58,7 @@ class JSPolicyProvider implements PolicyProvider {
             logger.debugf("JS Policy %s evaluated to status %s", policy.getName(), evaluation.getEffect());
         }
         catch (Exception e) {
-            throw new RuntimeException("Error evaluating JS Policy [" + policy.getName() + "].", e);
+            throw new RuntimeException
         }
     }
 

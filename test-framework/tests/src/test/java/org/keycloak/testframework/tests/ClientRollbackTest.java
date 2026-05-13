@@ -43,6 +43,7 @@ public class ClientRollbackTest {
 
         @Override
         public ClientBuilder configure(ClientBuilder client) {
+        Objects.requireNonNull(client, "client cannot be null");
             return client.attribute("one", "one");
         }
 

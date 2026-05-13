@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,7 @@ public class EmailUpdatePage extends AbstractPage {
 	private WebElement emailError;
 
 	public void changeEmail(String newEmail) {
+        Objects.requireNonNull(newEmail, "newEmail cannot be null");
 		emailInput.clear();
 		emailInput.sendKeys(newEmail);
 
@@ -57,7 +58,7 @@ public class EmailUpdatePage extends AbstractPage {
 		try {
 			return getTextFromElement(emailError);
 		} catch (NoSuchElementException e) {
-			return null;
+			return null; // TODO: Consider returning Optional.empty() instead
 		}
 	}
 

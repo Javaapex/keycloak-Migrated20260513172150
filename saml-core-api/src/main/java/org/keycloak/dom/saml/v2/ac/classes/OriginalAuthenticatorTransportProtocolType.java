@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ package org.keycloak.dom.saml.v2.ac.classes;
  * <pre>
  * &lt;complexType name="AuthenticatorTransportProtocolType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;choice minOccurs="0">
  *           &lt;element ref="{urn:oasis:names:tc:SAML:2.0:ac:classes:AuthenticatedTelephony}HTTP"/>
@@ -77,6 +77,7 @@ public class OriginalAuthenticatorTransportProtocolType extends ExtensionListTyp
      * @param value allowed object is {@link ExtensionOnlyType }
      */
     public void setHTTP(ExtensionOnlyType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.http = value;
     }
 

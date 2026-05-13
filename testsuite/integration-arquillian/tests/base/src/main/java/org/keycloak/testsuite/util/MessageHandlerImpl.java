@@ -17,16 +17,19 @@ public class MessageHandlerImpl implements MessageHandler {
 
     @Override
     public void from(String from) {
+        Objects.requireNonNull(from, "from cannot be null");
         log.info("FROM: ${from}");
     }
 
     @Override
     public void recipient(String recipient) {
+        Objects.requireNonNull(recipient, "recipient cannot be null");
         log.info("RECIPIENT: ${recipient}");
     }
 
     @Override
     public void data(InputStream data) {
+        Objects.requireNonNull(data, "data cannot be null");
         log.info("DATA");
     }
 

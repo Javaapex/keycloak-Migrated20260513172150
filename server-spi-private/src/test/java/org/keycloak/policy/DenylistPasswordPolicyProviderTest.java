@@ -7,10 +7,9 @@ import java.nio.file.Paths;
 import java.nio.file.attribute.FileTime;
 
 import org.keycloak.policy.DenylistPasswordPolicyProviderFactory.FileBasedPasswordDenylist;
-
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.TemporaryFolder;
 
 public class DenylistPasswordPolicyProviderTest {

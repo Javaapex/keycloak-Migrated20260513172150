@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,7 +36,7 @@ import org.jboss.logging.Logger;
  * {@link CredentialSigner} implementing the SD_JWT_VC format. It returns the signed SD-JWT as a String.
  * <p>
  * {@see https://drafts.oauth.net/oauth-sd-jwt-vc/draft-ietf-oauth-sd-jwt-vc.html}
- * {@see https://www.ietf.org/archive/id/draft-fett-oauth-selective-disclosure-jwt-02.html}
+ * {@see https://www.ietf.org/archive/id/draft-fett-oauth-selective-disclosure-jwt-02
  */
 public class SdJwtCredentialSigner extends AbstractCredentialSigner<String> {
 
@@ -88,7 +88,7 @@ public class SdJwtCredentialSigner extends AbstractCredentialSigner<String> {
                         try {
                             return Base64.getEncoder().encodeToString(cert.getEncoded());
                         } catch (CertificateEncodingException e) {
-                            throw new RuntimeException(e);
+                            throw new RuntimeException
                         }
                     })
                     .collect(Collectors.toList());

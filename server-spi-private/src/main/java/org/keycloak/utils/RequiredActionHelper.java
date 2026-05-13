@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,7 +37,7 @@ public class RequiredActionHelper {
         RequiredActionFactory providerFactory = (RequiredActionFactory)session.getKeycloakSessionFactory().getProviderFactory(RequiredActionProvider.class, providerId);
 
         if (providerFactory == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         List<ProviderConfigProperty> configMetadata = providerFactory.getConfigMetadata();
@@ -45,7 +45,7 @@ public class RequiredActionHelper {
             return providerFactory;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static RequiredActionFactory lookupConfigurableRequiredActionFactory(KeycloakSession session, String providerId) {

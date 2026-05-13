@@ -32,10 +32,8 @@ import org.keycloak.representations.idm.CredentialRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.testsuite.AbstractKeycloakTest;
-
-import org.junit.After;
-import org.junit.Before;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 /**
  * @author <a href="mailto:sthorger@redhat.com">Stian Thorgersen</a>
  */
@@ -45,12 +43,12 @@ public abstract class AbstractClientRegistrationTest extends AbstractKeycloakTes
 
     ClientRegistration reg;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         reg = ClientRegistration.create().url(suiteContext.getAuthServerInfo().getContextRoot() + "/auth", "test").build();
     }
 
-    @After
+    @AfterEach
     public void after() throws Exception {
         reg.close();
     }

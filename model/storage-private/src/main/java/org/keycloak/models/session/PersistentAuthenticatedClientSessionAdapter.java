@@ -280,7 +280,7 @@ public class PersistentAuthenticatedClientSessionAdapter implements Authenticate
         @JsonProperty("action")
         private String action;
 
-        // TODO: Keeping those just for backwards compatibility. @JsonIgnoreProperties doesn't work on Wildfly - probably due to classloading issues
+
         @JsonProperty("userSessionNotes")
         private Map<String, String> userSessionNotes;
         @JsonProperty("executionStatus")

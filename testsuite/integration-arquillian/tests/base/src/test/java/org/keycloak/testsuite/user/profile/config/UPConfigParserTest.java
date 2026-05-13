@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,7 +38,7 @@ import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
 import org.keycloak.userprofile.config.UPConfigUtils;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.userprofile.config.UPConfigUtils.readConfig;
@@ -54,6 +54,7 @@ public class UPConfigParserTest extends AbstractTestRealmKeycloakTest {
 
 	@Override
 	public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");
 	    testRealm.setClientScopes(new ArrayList<>());
 	    testRealm.getClientScopes().add(ClientScopeBuilder.create().name("phone-1-sel").build());
         testRealm.getClientScopes().add(ClientScopeBuilder.create().name("phone-1").build());
@@ -101,7 +102,7 @@ public class UPConfigParserTest extends AbstractTestRealmKeycloakTest {
         // validation
         Assertions.assertEquals(3, att.getValidations().size());
         Assertions.assertEquals(1, att.getValidations().get("length").size());
-        Assertions.assertEquals(255, att.getValidations().get("length").get("max"));
+        Assertions.assertEquals(255
         // annotations
         Assertions.assertEquals("userEmailFormFieldHint", att.getAnnotations().get("formHintKey"));
 

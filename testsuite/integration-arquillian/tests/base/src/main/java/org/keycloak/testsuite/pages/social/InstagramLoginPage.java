@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,17 +47,19 @@ public class InstagramLoginPage extends AbstractSocialLoginPage {
 
     @Override
     public void login(String user, String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
         try {
             usernameInput.clear();
             usernameInput.sendKeys(user);
             passwordInput.sendKeys(password);
             passwordInput.sendKeys(Keys.RETURN);
-            pause(5000);
+            pause(5000
 
             try {
                 WaitUtils.waitUntilElement(saveInfoBtn).is().visible();
                 saveInfoBtn.click();
-                pause(3000);
+                pause(3000
             }
             catch (NoSuchElementException e) {
                 log.info("'Save info' button not found, ignoring");

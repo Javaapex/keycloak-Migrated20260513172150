@@ -28,8 +28,8 @@ import org.keycloak.util.JsonSerialization;
 
 import org.hamcrest.Matchers;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.cli.KcRegExec.execute;
@@ -42,7 +42,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  */
 public class KcRegCreateTest extends AbstractRegCliTest {
 
-    @Before
+    @BeforeEach
     public void assumeTLSEnabled() {
         Assume.assumeTrue(AUTH_SERVER_SSL_REQUIRED);
     }
@@ -215,7 +215,7 @@ public class KcRegCreateTest extends AbstractRegCliTest {
                 Assertions.assertEquals("Attribute 'redirect_uris' not supported on document type 'default'", exe.stderrLines().get(0), "Error message");
             }
 
-            // TODO: SAML is not tested with FIPS enabled as it does not work. This needs to be revisited when SAML works with FIPS
+
             if (AuthServerTestEnricher.AUTH_SERVER_FIPS_MODE == FipsMode.DISABLED) {
 
                 // test create saml formated xml - format autodetection

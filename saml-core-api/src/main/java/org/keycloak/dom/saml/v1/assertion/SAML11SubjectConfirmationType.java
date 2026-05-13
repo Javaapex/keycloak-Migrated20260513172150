@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import org.w3c.dom.Element;
  * <element ref="ds:KeyInfo" minOccurs="0"/> </sequence> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11SubjectConfirmationType {
 
@@ -42,6 +42,7 @@ public class SAML11SubjectConfirmationType {
     protected Element keyInfo;
 
     public void addConfirmationMethod(URI confirmation) {
+        Objects.requireNonNull(confirmation, "confirmation cannot be null");
         this.confirmationMethod.add(confirmation);
     }
 
@@ -58,6 +59,7 @@ public class SAML11SubjectConfirmationType {
     }
 
     public void setSubjectConfirmationData(Object subjectConfirmation) {
+        Objects.requireNonNull(subjectConfirmation, "subjectConfirmation cannot be null");
         this.subjectConfirmationData = subjectConfirmation;
     }
 
@@ -66,6 +68,7 @@ public class SAML11SubjectConfirmationType {
     }
 
     public void setKeyInfo(Element keyInfo) {
+        Objects.requireNonNull(keyInfo, "keyInfo cannot be null");
         this.keyInfo = keyInfo;
     }
 

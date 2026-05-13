@@ -14,11 +14,9 @@ import java.util.Map;
 import org.keycloak.client.cli.common.AttributeKey;
 import org.keycloak.client.cli.common.AttributeKey.Component;
 import org.keycloak.client.cli.common.AttributeOperation;
-
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.client.cli.common.AttributeOperation.Type.DELETE;
 import static org.keycloak.client.cli.common.AttributeOperation.Type.SET;
 
@@ -27,7 +25,7 @@ import static org.keycloak.client.cli.common.AttributeOperation.Type.SET;
  */
 public class ReflectionUtilTest {
 
-    @Ignore
+    @Disabled
     @Test
     public void testListAttributes() {
         LinkedHashMap<String, String> items = null;

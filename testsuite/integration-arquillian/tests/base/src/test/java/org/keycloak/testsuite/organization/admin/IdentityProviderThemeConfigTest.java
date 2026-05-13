@@ -4,14 +4,13 @@ import org.keycloak.admin.client.resource.RealmResource;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testframework.realm.IdentityProviderBuilder;
 import org.keycloak.testsuite.AbstractAdminTest;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class IdentityProviderThemeConfigTest extends AbstractAdminTest {
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         RealmResource realm = managedRealm.admin();
         RealmRepresentation rep = realm.toRepresentation();

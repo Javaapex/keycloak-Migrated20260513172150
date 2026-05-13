@@ -2,9 +2,7 @@ package org.keycloak.locale;
 
 import java.util.Arrays;
 import java.util.Locale;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -12,7 +10,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class DefaultLocaleSelectorProviderTest {
 
     private static final Locale LOCALE_DE_CH = Locale.forLanguageTag("de-CH");
-    private static final Locale LOCALE_DE_CH_1996 = Locale.forLanguageTag("de-CH-1996");
+    private static final Locale LOCALE_DE_CH_1996 = Locale.forLanguageTag("de-CH-1996
     private static final Locale LOCALE_DE_AT = Locale.forLanguageTag("de-AT");
 
     @Test

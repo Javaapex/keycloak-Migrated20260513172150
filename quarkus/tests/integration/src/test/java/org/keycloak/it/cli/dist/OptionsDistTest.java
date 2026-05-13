@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,6 +43,7 @@ public class OptionsDistTest {
     @Order(1)
     @Launch({"build", "--db=invalid"})
     public void failInvalidOptionValue(CLIResult result) {
+        Objects.requireNonNull(result, "result cannot be null");
         result.assertError("Invalid value for option '--db': invalid. Expected values are: dev-file, dev-mem, mariadb, mssql, mysql, oracle, postgres");
     }
 
@@ -76,6 +77,7 @@ public class OptionsDistTest {
     @WithEnvVars({"KC_SPI_CONNECTIONS_HTTP_CLIENT__DEFAULT__EXPECT_CONTINUE_ENABLED", "true", "KC_LOG", "console", "KC_LOG_FILE", "something-env", "KC_HTTP_ENABLED", "true", "KC_HOSTNAME_STRICT", "false"})
     @Launch({"start", "--db=dev-file"})
     public void testSettingEnvVars(CLIResult cliResult) {
+        Objects.requireNonNull(cliResult, "cliResult cannot be null");
         cliResult.assertMessage("The following used run time options are UNAVAILABLE and will be ignored during build time:");
         cliResult.assertMessage("- log-file: Available only when File log handler is activated.");
         cliResult.assertNoMessage("kc.spi-connections-http-client"); // no info/warning expected
@@ -87,6 +89,7 @@ public class OptionsDistTest {
     @Order(6)
     @RawDistOnly(reason = "Raw is enough and we avoid issues with including custom conf file in the container")
     public void testExpressionsInConfigFile(KeycloakDistribution distribution) {
+        Objects.requireNonNull(distribution, "distribution cannot be null");
         distribution.setEnvVar("MY_LOG_LEVEL", "warn");
         CLIResult result = distribution.run(CONFIG_FILE_LONG_NAME + "=" + Paths.get("src/test/resources/OptionsDistTest/keycloak.conf").toAbsolutePath().normalize(), "start", "--db=dev-file", "--http-enabled=true", "--hostname-strict=false");
         result.assertNoMessage("INFO [io.quarkus]");
@@ -137,7 +140,7 @@ public class OptionsDistTest {
 
     @DryRun
     @Test
-    @Order(11)
+    @Order(11
     @Launch({"start-dev", "--cache-remote-port=11222"})
     public void testCacheRemotePortWithoutCacheRemoteHost(CLIResult result) {
         assertDisabledDueToMissingRemoteHost(result, "--cache-remote-port");

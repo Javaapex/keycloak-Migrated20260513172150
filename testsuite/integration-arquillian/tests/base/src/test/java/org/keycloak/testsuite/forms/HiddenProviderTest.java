@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,7 +23,7 @@ import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
 import org.keycloak.testsuite.pages.LoginPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class HiddenProviderTest extends AbstractTestRealmKeycloakTest {
@@ -34,7 +34,8 @@ public class HiddenProviderTest extends AbstractTestRealmKeycloakTest {
     protected LoginPage loginPage;
 
     @Override
-    public void configureTestRealm(RealmRepresentation testRealm) {        
+    public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");        
         testRealm.addIdentityProvider(IdentityProviderBuilder.create()
                                               .providerId("oidc")
                                               .alias("visible-oidc")

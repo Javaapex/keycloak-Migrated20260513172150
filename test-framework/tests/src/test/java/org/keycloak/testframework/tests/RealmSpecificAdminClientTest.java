@@ -87,6 +87,7 @@ public class RealmSpecificAdminClientTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             realm.clients(ClientBuilder.create("myclient")
                     .secret("mysecret")
                     .directAccessGrantsEnabled(true));

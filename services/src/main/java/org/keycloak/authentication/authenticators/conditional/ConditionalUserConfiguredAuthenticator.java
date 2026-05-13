@@ -17,6 +17,7 @@ public class ConditionalUserConfiguredAuthenticator implements ConditionalAuthen
 
     @Override
     public boolean matchCondition(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return matchConditionInFlow(context, context.getExecution().getParentFlow());
     }
 
@@ -76,6 +77,9 @@ public class ConditionalUserConfiguredAuthenticator implements ConditionalAuthen
 
     @Override
     public void setRequiredActions(KeycloakSession session, RealmModel realm, UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         // Not used
     }
 

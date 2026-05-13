@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,6 +37,8 @@ public class KeycloakSecurityHeadersFilter implements ContainerResponseFilter {
 
     @Override
     public void filter(ContainerRequestContext containerRequestContext, ContainerResponseContext containerResponseContext) {
+        Objects.requireNonNull(containerResponseContext, "containerResponseContext cannot be null");
+        Objects.requireNonNull(containerRequestContext, "containerRequestContext cannot be null");
         KeycloakSession session = KeycloakSessionUtil.getKeycloakSession();
 
         if (session != null) {

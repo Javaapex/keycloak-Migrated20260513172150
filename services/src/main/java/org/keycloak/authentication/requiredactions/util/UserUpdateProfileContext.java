@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,6 +56,7 @@ public class UserUpdateProfileContext implements UpdateProfileContext {
 
     @Override
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         user.setUsername(username);
     }
 
@@ -71,6 +72,7 @@ public class UserUpdateProfileContext implements UpdateProfileContext {
 
     @Override
     public void setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         user.setEmail(email);
     }
 
@@ -81,6 +83,7 @@ public class UserUpdateProfileContext implements UpdateProfileContext {
 
     @Override
     public void setFirstName(String firstName) {
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         user.setFirstName(firstName);
     }
 
@@ -91,6 +94,7 @@ public class UserUpdateProfileContext implements UpdateProfileContext {
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         user.setLastName(lastName);
     }
 
@@ -101,11 +105,14 @@ public class UserUpdateProfileContext implements UpdateProfileContext {
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         user.setSingleAttribute(name, value);
     }
 
     @Override
     public void setAttribute(String key, List<String> value) {
+        Objects.requireNonNull(key, "key cannot be null");
         user.setAttribute(key, value);
     }
 

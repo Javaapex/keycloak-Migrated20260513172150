@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,6 +39,7 @@ public class VaultTestExecutionDecider implements TestExecutionDecider {
 
     @Override
     public ExecutionDecision decide(Method method) {
+        Objects.requireNonNull(method, "method cannot be null");
         TestContext testContext = testContextInstance.get();
         // if test was annotated with EnableVault, check if it has selected the elytron credential store provider.
         if (testContext.getTestClass().isAnnotationPresent(EnableVault.class)) {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="SubjectType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;choice>
  *         &lt;sequence>
  *           &lt;choice>
@@ -70,6 +70,7 @@ public class SubjectType implements Serializable {
      * @param subType
      */
     public void setSubType(STSubType subType) {
+        Objects.requireNonNull(subType, "subType cannot be null");
         this.subType = subType;
     }
 
@@ -97,6 +98,7 @@ public class SubjectType implements Serializable {
      * @param con
      */
     public void addConfirmation(SubjectConfirmationType con) {
+        Objects.requireNonNull(con, "con cannot be null");
         subjectConfirmation.add(con);
     }
 
@@ -118,6 +120,7 @@ public class SubjectType implements Serializable {
         protected List<SubjectConfirmationType> subjectConfirmation = new ArrayList<SubjectConfirmationType>();
 
         public void addBaseID(BaseIDAbstractType base) {
+        Objects.requireNonNull(base, "base cannot be null");
             this.baseID = base;
         }
 
@@ -130,6 +133,7 @@ public class SubjectType implements Serializable {
         }
 
         public void setEncryptedID(EncryptedElementType encryptedID) {
+        Objects.requireNonNull(encryptedID, "encryptedID cannot be null");
             this.encryptedID = encryptedID;
         }
 

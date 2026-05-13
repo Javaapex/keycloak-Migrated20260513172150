@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -101,7 +101,7 @@ public class TracingDeploymentTest extends BaseOperatorTest {
         kc.getSpec().setStartOptimized(false);
 
         var telemetrySpec = new TelemetrySpecBuilder()
-                .withEndpoint("http://0.0.0.0:4320")
+                .withEndpoint("http://0.0.0.0:4320
                 .withServiceName("my-best-keycloak-telemetry")
                 .withProtocol("http/protobuf")
                 .withResourceAttributes(Map.of(
@@ -111,7 +111,7 @@ public class TracingDeploymentTest extends BaseOperatorTest {
 
         var tracingSpec = new TracingSpecBuilder()
                 .withEnabled()
-                .withEndpoint("http://0.0.0.0:4317")
+                .withEndpoint("http://0.0.0.0:4317
                 .withServiceName("my-best-keycloak")
                 .withProtocol("http/protobuf")
                 .withSamplerType("parentbased_traceidratio")

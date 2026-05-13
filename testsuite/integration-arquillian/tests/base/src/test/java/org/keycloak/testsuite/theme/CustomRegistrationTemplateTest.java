@@ -35,9 +35,8 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.keycloak.testsuite.pages.RegisterPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.userprofile.config.UPConfigUtils.ROLE_ADMIN;
 import static org.keycloak.userprofile.config.UPConfigUtils.ROLE_USER;
 
@@ -70,7 +69,7 @@ public class CustomRegistrationTemplateTest extends AbstractTestRealmKeycloakTes
         testRealm.setLoginTheme("address");
     }
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         upConfig = updateUserProfileConfiguration();
     }

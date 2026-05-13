@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,9 +16,7 @@
  */
 
 package org.keycloak.connections.httpclient;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
@@ -34,7 +32,7 @@ public class RetryConfigTest {
         RetryConfig config = new RetryConfig.Builder().build();
         assertEquals(0, config.getMaxRetries());
         assertEquals(1000, config.getInitialBackoffMillis());
-        assertEquals(2.0, config.getBackoffMultiplier(), 0.001);
+        assertEquals(2.0, config.getBackoffMultiplier(), 0.001
         assertEquals(10000, config.getConnectionTimeoutMillis());
         assertEquals(10000, config.getSocketTimeoutMillis());
     }

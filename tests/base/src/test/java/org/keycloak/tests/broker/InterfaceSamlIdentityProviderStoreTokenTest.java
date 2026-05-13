@@ -38,11 +38,12 @@ public interface InterfaceSamlIdentityProviderStoreTokenTest extends InterfaceId
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             realm.identityProviders(IdentityProviderBuilder.create()
                     .providerId(SAMLIdentityProviderFactory.PROVIDER_ID)
                     .alias(IDP_ALIAS)
                     .attribute(IdentityProviderModel.SYNC_MODE, "IMPORT")
-                    .attribute(SAMLIdentityProviderConfig.ENTITY_ID, "http://localhost:8080/realms/default")
+                    .attribute(SAMLIdentityProviderConfig.ENTITY_ID, "http://localhost:8080
                     .attribute(SAMLIdentityProviderConfig.IDP_ENTITY_ID, "http://localhost:8080/realms/" + EXTERNAL_REALM_NAME)
                     .attribute(SAMLIdentityProviderConfig.SINGLE_SIGN_ON_SERVICE_URL, "http://localhost:8080/realms/" + EXTERNAL_REALM_NAME + "/protocol/saml")
                     .attribute(SAMLIdentityProviderConfig.SINGLE_LOGOUT_SERVICE_URL, "http://localhost:8080/realms/" + EXTERNAL_REALM_NAME + "/protocol/saml")

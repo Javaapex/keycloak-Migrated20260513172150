@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,6 +37,7 @@ public class HttpManagementSpec {
     }
 
     public void setPort(Integer port) {
+        Objects.requireNonNull(port, "port cannot be null");
         this.port = port;
     }
 

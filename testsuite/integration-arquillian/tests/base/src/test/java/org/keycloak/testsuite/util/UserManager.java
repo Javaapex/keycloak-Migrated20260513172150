@@ -25,6 +25,7 @@ public class UserManager {
     }
 
     public UserManagerBuilder username(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         return new UserManagerBuilder(findUserByUsernameId(realm, username));
     }
 
@@ -41,18 +42,21 @@ public class UserManager {
         }
 
         public void removeRequiredAction(String action) {
+        Objects.requireNonNull(action, "action cannot be null");
             UserRepresentation user = initializeRequiredActions();
             user.getRequiredActions().remove(action);
             userResource.update(user);
         }
 
         public void addRequiredAction(String... actions) {
+        Objects.requireNonNull(actions, "actions cannot be null");
             UserRepresentation user = initializeRequiredActions();
             user.setRequiredActions(Arrays.asList(actions));
             userResource.update(user);
         }
 
         public void assignRoles(String... roles) {
+        Objects.requireNonNull(roles, "roles cannot be null");
             UserRepresentation user = userResource.toRepresentation();
             if (user != null && user.getRealmRoles() == null) {
                 user.setRealmRoles(new ArrayList<String>());
@@ -62,6 +66,7 @@ public class UserManager {
         }
 
         public void enabled(Boolean enabled) {
+        Objects.requireNonNull(enabled, "enabled cannot be null");
             UserRepresentation user = userResource.toRepresentation();
             user.setEnabled(enabled);
             userResource.update(user);

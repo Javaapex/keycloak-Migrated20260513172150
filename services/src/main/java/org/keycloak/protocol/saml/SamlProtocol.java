@@ -439,7 +439,7 @@ public class SamlProtocol implements LoginProtocol {
         } else if (nameIdFormat.equals(JBossSAMLURIConstants.NAMEID_FORMAT_PERSISTENT.get())) {
             return getPersistentNameId(clientSession, userSession);
         } else if (nameIdFormat.equals(JBossSAMLURIConstants.NAMEID_FORMAT_UNSPECIFIED.get())) {
-            // TODO: Support for persistent NameID (pseudo-random identifier persisted in user object)
+
             return userSession.getUser().getUsername();
         } else {
             return userSession.getUser().getUsername();

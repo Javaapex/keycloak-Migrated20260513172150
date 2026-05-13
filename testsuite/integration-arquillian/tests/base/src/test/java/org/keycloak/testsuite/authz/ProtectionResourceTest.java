@@ -9,10 +9,8 @@ import org.keycloak.common.util.Throwables;
 import org.keycloak.models.utils.KeycloakModelUtils;
 import org.keycloak.representations.idm.authorization.ResourceRepresentation;
 import org.keycloak.representations.idm.authorization.ResourceServerRepresentation;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -21,7 +19,7 @@ public class ProtectionResourceTest extends AbstractResourceServerTest {
 
     private ProtectionResource protection;
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         protection = getAuthzClient().protection("marta", "password");
     }
@@ -53,6 +51,7 @@ public class ProtectionResourceTest extends AbstractResourceServerTest {
             runnable.run();
             fail("Server should fail the request");
         } catch (Exception e) {
+
             Throwable error = e.getCause();
             assertTrue(Throwables.isCausedBy(e, HttpResponseException.class));
             if (!(error instanceof HttpResponseException)) {

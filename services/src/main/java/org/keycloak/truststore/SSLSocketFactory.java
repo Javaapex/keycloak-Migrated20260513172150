@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -114,6 +114,8 @@ public class SSLSocketFactory extends javax.net.ssl.SSLSocketFactory implements 
 
     @Override
     public int compare(Object socketFactory1, Object socketFactory2) {
+        Objects.requireNonNull(socketFactory2, "socketFactory2 cannot be null");
+        Objects.requireNonNull(socketFactory1, "socketFactory1 cannot be null");
         return socketFactory1.equals(socketFactory2) ? 0 : -1;
     }
 }

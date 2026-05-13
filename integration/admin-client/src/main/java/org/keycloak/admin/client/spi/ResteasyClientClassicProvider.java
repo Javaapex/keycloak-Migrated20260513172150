@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,6 +35,8 @@ public class ResteasyClientClassicProvider implements ResteasyClientProvider {
 
     @Override
     public Client newRestEasyClient(Object customJacksonProvider, SSLContext sslContext, boolean disableTrustManager) {
+        Objects.requireNonNull(sslContext, "sslContext cannot be null");
+        Objects.requireNonNull(customJacksonProvider, "customJacksonProvider cannot be null");
         ClientBuilder clientBuilder = ClientBuilderWrapper.create(sslContext, disableTrustManager);
 
         if (customJacksonProvider != null) {

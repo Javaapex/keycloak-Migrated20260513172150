@@ -72,6 +72,7 @@ public class UserCleanupTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.username("testUser")
                     .name("Johnny", "Keycloakey")
                     .password("password")

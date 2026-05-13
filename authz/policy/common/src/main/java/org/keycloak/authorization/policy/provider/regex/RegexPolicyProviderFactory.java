@@ -1,5 +1,5 @@
 /*
- *  Copyright 2021 Red Hat, Inc. and/or its affiliates
+ *  Copyright 2021
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,16 +38,20 @@ public class RegexPolicyProviderFactory implements PolicyProviderFactory<RegexPo
     private RegexPolicyProvider provider = new RegexPolicyProvider(this::toRepresentation);
 
     @Override
-    public PolicyProvider create(KeycloakSession session) {
+    public PolicyProvider create(AuthorizationProvider authorization) {
+        Objects.requireNonNull(authorization, "authorization cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return provider;
     }
 
     @Override
     public void init(Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
     }
 
     @Override
@@ -76,6 +80,7 @@ public class RegexPolicyProviderFactory implements PolicyProviderFactory<RegexPo
 
     @Override
     public RegexPolicyRepresentation toRepresentation(Policy policy, AuthorizationProvider authorization) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         RegexPolicyRepresentation representation = new RegexPolicyRepresentation();
         Map<String, String> config = policy.getConfig();
 
@@ -93,6 +98,7 @@ public class RegexPolicyProviderFactory implements PolicyProviderFactory<RegexPo
 
     @Override
     public void onCreate(Policy policy, RegexPolicyRepresentation representation, AuthorizationProvider authorization) {
+        Objects.requireNonNull(representation, "representation cannot be null");
         updatePolicy(policy, representation);
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * Represents the credential_request_encryption metadata for an OID4VCI Credential Issuer.
- * @see https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-16.html#name-credential-issuer-metadata-p
+ * @see https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-16
  *
  * @author <a href="mailto:Bertrand.Ogen@adorsys.com">Bertrand Ogen</a>
  */
@@ -50,6 +50,7 @@ public class CredentialRequestEncryptionMetadata {
     }
 
     public CredentialRequestEncryptionMetadata setJwks(JSONWebKeySet jwks) {
+        Objects.requireNonNull(jwks, "jwks cannot be null");
         this.jwks = jwks;
         return this;
     }
@@ -59,6 +60,7 @@ public class CredentialRequestEncryptionMetadata {
     }
 
     public CredentialRequestEncryptionMetadata setEncValuesSupported(List<String> encValuesSupported) {
+        Objects.requireNonNull(encValuesSupported, "encValuesSupported cannot be null");
         this.encValuesSupported = encValuesSupported;
         return this;
     }
@@ -68,6 +70,7 @@ public class CredentialRequestEncryptionMetadata {
     }
 
     public CredentialRequestEncryptionMetadata setZipValuesSupported(List<String> zipValuesSupported) {
+        Objects.requireNonNull(zipValuesSupported, "zipValuesSupported cannot be null");
         this.zipValuesSupported = zipValuesSupported;
         return this;
     }
@@ -77,6 +80,7 @@ public class CredentialRequestEncryptionMetadata {
     }
 
     public CredentialRequestEncryptionMetadata setEncryptionRequired(Boolean encryptionRequired) {
+        Objects.requireNonNull(encryptionRequired, "encryptionRequired cannot be null");
         this.encryptionRequired = encryptionRequired;
         return this;
     }

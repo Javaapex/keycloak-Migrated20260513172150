@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,6 +30,7 @@ public class DefaultDataMarshaller implements IdentityProviderDataMarshaller {
 
     @Override
     public String serialize(Object value) {
+        Objects.requireNonNull(value, "value cannot be null");
         if (value instanceof String) {
             return (String) value;
         } else {
@@ -37,7 +38,7 @@ public class DefaultDataMarshaller implements IdentityProviderDataMarshaller {
                 byte[] bytes = JsonSerialization.writeValueAsBytes(value);
                 return Base64Url.encode(bytes);
             } catch (IOException ioe) {
-                throw new RuntimeException(ioe);
+                throw new RuntimeException
             }
         }
     }
@@ -57,7 +58,7 @@ public class DefaultDataMarshaller implements IdentityProviderDataMarshaller {
                 }
             }
         }  catch (IOException ioe) {
-            throw new RuntimeException(ioe);
+            throw new RuntimeException
         }
     }
 }

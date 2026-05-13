@@ -38,9 +38,9 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.keycloak.testsuite.util.UIUtils;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 
@@ -62,7 +62,7 @@ public class AuthenticatorSubflowsTest extends AbstractChangeImportedUserPasswor
     @Page
     protected ErrorPage errorPage;
 
-    @Before
+    @BeforeEach
     public void setupFlows() {
         testingClient.server().run(session -> {
             RealmModel realm = session.realms().getRealmByName("test");

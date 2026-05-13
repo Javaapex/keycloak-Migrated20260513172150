@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,11 +40,14 @@ public class MigrateTo9_0_4 implements Migration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         session.realms().getRealmsStream().forEach(this::checkAuthConfigNullAlias);
     }
 
     @Override
     public void migrateImport(KeycloakSession session, RealmModel realm, RealmRepresentation rep, boolean skipUserDependent) {
+        Objects.requireNonNull(rep, "rep cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
     }
 
     protected void checkAuthConfigNullAlias(RealmModel realm) {

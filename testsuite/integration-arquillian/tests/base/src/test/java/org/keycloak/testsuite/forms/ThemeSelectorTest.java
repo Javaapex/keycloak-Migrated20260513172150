@@ -7,8 +7,7 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.keycloak.theme.ThemeSelectorProvider;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ThemeSelectorTest extends AbstractTestRealmKeycloakTest {

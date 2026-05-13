@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,7 +49,8 @@ public class UpdateEmailPage extends LogoutSessionsPage {
                 && driver.getCurrentUrl().contains("execution=" + UserModel.RequiredAction.UPDATE_EMAIL.name());
     }
 
-    public void changeEmail(String email){
+    public void changeEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         emailInput.clear();
         emailInput.sendKeys(email);
 
@@ -64,7 +65,7 @@ public class UpdateEmailPage extends LogoutSessionsPage {
         try {
             return getTextFromElement(inputErrorEmail);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -88,7 +89,7 @@ public class UpdateEmailPage extends LogoutSessionsPage {
         try {
             return getTextFromElement(feedbackMessage);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

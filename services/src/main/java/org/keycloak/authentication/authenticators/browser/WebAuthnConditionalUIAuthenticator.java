@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,6 +42,7 @@ public class WebAuthnConditionalUIAuthenticator extends WebAuthnPasswordlessAuth
 
     @Override
     public LoginFormsProvider fillContextForm(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         context.form().setAttribute(WebAuthnConstants.ENABLE_WEBAUTHN_CONDITIONAL_UI, Boolean.TRUE);
         return super.fillContextForm(context);
     }
@@ -58,7 +59,8 @@ public class WebAuthnConditionalUIAuthenticator extends WebAuthnPasswordlessAuth
         return errorChallenge.apply(context);
     }
 
-    public boolean isPasskeysEnabled() {
+    public boolean isPasskeysEnabled(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return isPasskeysEnabled(session);
     }
 

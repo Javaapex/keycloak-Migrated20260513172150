@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,7 +45,7 @@ public class QuarkusLiquibaseConnectionProvider extends DefaultLiquibaseConnecti
         try {
             Scope.enter(scopeValues);
         } catch (Exception e) {
-            throw new RuntimeException("Failed to initialize Liquibase: " + e.getMessage(), e);
+            throw new RuntimeException
         }
 
         // disables XML validation

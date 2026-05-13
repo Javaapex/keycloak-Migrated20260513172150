@@ -28,8 +28,8 @@ import org.jboss.resteasy.reactive.NoCache;
  * scope.
  *
  * <p>Privacy-by-default: unknown subjects and unsupported formats
- * return 200/204 in silent mode (the default). Verbose mode
- * (opt-in via SPI config) returns informative 400/404 status codes
+ * return 200
+ * (opt-in via SPI config) returns informative 400
  * for debugging.
  */
 public class SsfSubjectManagementResource {
@@ -70,6 +70,7 @@ public class SsfSubjectManagementResource {
             @APIResponse(responseCode = "404", description = "Stream or subject not found (verbose mode only)")
     })
     public Response addSubject(AddSubjectRequest request) {
+        Objects.requireNonNull(request, "request cannot be null");
 
         if (!SsfAuthUtil.canManage()) {
             return Response.status(Response.Status.UNAUTHORIZED).build();

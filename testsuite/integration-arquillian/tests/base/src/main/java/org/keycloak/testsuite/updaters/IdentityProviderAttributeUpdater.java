@@ -28,6 +28,8 @@ public class IdentityProviderAttributeUpdater {
     }
 
     public IdentityProviderAttributeUpdater setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         if (! originalAttributes.containsKey(name)) {
             this.originalAttributes.put(name, this.rep.getConfig().put(name, value));
         } else {

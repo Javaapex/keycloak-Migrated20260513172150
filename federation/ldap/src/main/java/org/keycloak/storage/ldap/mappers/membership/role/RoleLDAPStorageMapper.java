@@ -214,7 +214,7 @@ public class RoleLDAPStorageMapper extends AbstractLDAPStorageMapper implements 
         }
     }
 
-    // TODO: Possible to merge with GroupMapper and move to common class
+
     public LDAPQuery createRoleQuery(boolean includeMemberAttribute) {
         LDAPQuery ldapQuery = new LDAPQuery(ldapProvider);
 

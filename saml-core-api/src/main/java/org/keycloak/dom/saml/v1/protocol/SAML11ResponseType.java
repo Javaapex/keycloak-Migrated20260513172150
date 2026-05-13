@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import org.keycloak.dom.saml.v1.assertion.SAML11AssertionType;
  * </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11ResponseType extends SAML11ResponseAbstractType {
 
@@ -43,6 +43,7 @@ public class SAML11ResponseType extends SAML11ResponseAbstractType {
     }
 
     public void add(SAML11AssertionType assertion) {
+        Objects.requireNonNull(assertion, "assertion cannot be null");
         this.assertions.add(assertion);
     }
 
@@ -59,6 +60,7 @@ public class SAML11ResponseType extends SAML11ResponseAbstractType {
     }
 
     public void setStatus(SAML11StatusType status) {
+        Objects.requireNonNull(status, "status cannot be null");
         this.status = status;
     }
 }

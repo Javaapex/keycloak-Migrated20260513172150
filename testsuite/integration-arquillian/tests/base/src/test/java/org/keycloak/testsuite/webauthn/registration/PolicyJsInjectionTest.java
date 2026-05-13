@@ -31,8 +31,8 @@ import org.keycloak.testsuite.webauthn.utils.WebAuthnRealmData;
 import org.keycloak.utils.StringUtil;
 
 import org.hamcrest.Matchers;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
 import static org.hamcrest.CoreMatchers.containsString;
@@ -83,7 +83,7 @@ public class PolicyJsInjectionTest extends AbstractWebAuthnVirtualTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void attestationConveyancePreference() {
         final String expectedMessage = getExpectedMessageByDriver(
                 "(value of 'attestation' member of PublicKeyCredentialCreationOptions) is not a valid value for enumeration AttestationConveyancePreference.",
@@ -96,7 +96,7 @@ public class PolicyJsInjectionTest extends AbstractWebAuthnVirtualTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void authenticatorAttachment() {
         final String expectedMessage = getExpectedMessageByDriver(
                 "(value of 'authenticatorAttachment' member of AuthenticatorSelectionCriteria) is not a valid value for enumeration AuthenticatorAttachment.",
@@ -118,7 +118,7 @@ public class PolicyJsInjectionTest extends AbstractWebAuthnVirtualTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void userVerificationRequirement() {
         String expectedMessage = getExpectedMessageByDriver(
                 "(value of 'userVerification' member of AuthenticatorSelectionCriteria) is not a valid value for enumeration UserVerificationRequirement.",

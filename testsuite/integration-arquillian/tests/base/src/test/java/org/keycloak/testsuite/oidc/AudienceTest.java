@@ -40,9 +40,8 @@ import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.admin.AdminApiUtil;
 import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.testsuite.util.ProtocolMapperUtil;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -98,7 +97,7 @@ public class AudienceTest extends AbstractOIDCScopeTest {
         userId = adminClient.realm("test").users().search("john", true).get(0).getId();
     }
 
-    @Before
+    @BeforeEach
     public void beforeTest() {
         // Check if already exists
         ClientScopeResource clientScopeRes = AdminApiUtil.findClientScopeByName(managedRealm.admin(), "audience-scope");

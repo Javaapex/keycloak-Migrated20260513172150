@@ -18,6 +18,7 @@ public class LoadBalancerSupplier implements Supplier<LoadBalancer, InjectLoadBa
 
     @Override
     public LoadBalancer getValue(InstanceContext<LoadBalancer, InjectLoadBalancer> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         KeycloakServer server = instanceContext.getDependency(KeycloakServer.class);
 
         if (server instanceof ClusteredKeycloakServer clusteredKeycloakServer) {
@@ -34,6 +35,8 @@ public class LoadBalancerSupplier implements Supplier<LoadBalancer, InjectLoadBa
 
     @Override
     public boolean compatible(InstanceContext<LoadBalancer, InjectLoadBalancer> a, RequestedInstance<LoadBalancer, InjectLoadBalancer> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 
@@ -44,6 +47,7 @@ public class LoadBalancerSupplier implements Supplier<LoadBalancer, InjectLoadBa
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder serverConfig, InstanceContext<LoadBalancer, InjectLoadBalancer> instanceContext) {
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
         return serverConfig.option("hostname", LoadBalancer.HOSTNAME);
     }
 

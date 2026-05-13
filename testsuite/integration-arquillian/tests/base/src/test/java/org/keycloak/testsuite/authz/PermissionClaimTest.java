@@ -52,10 +52,9 @@ import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.arquillian.annotation.EnableFeature;
 
 import org.hamcrest.Matchers;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -93,7 +92,7 @@ public class PermissionClaimTest extends AbstractAuthzTest {
                 .build());
     }
 
-    @Before
+    @BeforeEach
     public void configureAuthorization() throws Exception {
         ClientResource client = getClient(getRealm());
         AuthorizationResource authorization = client.authorization();
@@ -127,7 +126,7 @@ public class PermissionClaimTest extends AbstractAuthzTest {
         authorization.policies().js().create(denyPolicy).close();
     }
 
-    @After
+    @AfterEach
     public void removeAuthorization() throws Exception {
         ClientResource client = getClient(getRealm());
         ClientRepresentation representation = client.toRepresentation();

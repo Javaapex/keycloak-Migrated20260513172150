@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -77,7 +77,7 @@ public record DefaultInfinispanConnectionProvider(EmbeddedCacheManager cacheMana
     @Override
     public CompletionStage<Void> migrateToProtoStream() {
         // Only the CacheStore (persistence) stores data in binary format and needs to be deleted.
-        // We assume rolling-upgrade between KC 25 and KC 26 is not available, in other words, KC 25 and KC 26 servers are not present in the same cluster.
+        // We assume rolling-upgrade between KC 25
         var stage = CompletionStages.aggregateCompletionStage();
         Arrays.stream(CLUSTERED_CACHE_NAMES)
                 .map(this::getCache)

@@ -50,7 +50,7 @@ public class WorkflowScheduleTest extends AbstractWorkflowTest {
         managedRealm.admin().workflows().create(expectedWorkflow).close();
 
         Awaitility.await()
-                .timeout(Duration.ofSeconds(15))
+                .timeout(Duration.ofSeconds(15
                 .pollInterval(Duration.ofSeconds(1))
                 .untilAsserted(() -> {
                     UserResource user = managedRealm.admin().users().get(userAlice.getId());
@@ -93,6 +93,7 @@ public class WorkflowScheduleTest extends AbstractWorkflowTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             user.username("alice");
             user.password("alice");
             user.name("alice", "alice");

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,6 +40,7 @@ public record ImmutablePersistentClientSessionEntity(
 
     @Override
     public void setUserSessionId(String userSessionId) {
+        Objects.requireNonNull(userSessionId, "userSessionId cannot be null");
         readOnly();
     }
 
@@ -52,6 +53,7 @@ public record ImmutablePersistentClientSessionEntity(
 
     @Override
     public void setClientId(String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         readOnly();
     }
 
@@ -72,6 +74,7 @@ public record ImmutablePersistentClientSessionEntity(
 
     @Override
     public void setData(String data) {
+        Objects.requireNonNull(data, "data cannot be null");
         readOnly();
     }
 

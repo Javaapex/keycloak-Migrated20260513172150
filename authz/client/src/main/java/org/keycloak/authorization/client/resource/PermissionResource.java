@@ -1,7 +1,7 @@
 /*
  * JBoss, Home of Professional Open Source
  *
- * Copyright 2015 Red Hat, Inc. and/or its affiliates.
+ * Copyright 2015
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -56,6 +56,7 @@ public class PermissionResource {
      */
     @Deprecated
     public PermissionResponse forResource(PermissionRequest request) {
+        Objects.requireNonNull(request, "request cannot be null");
         return create(request);
     }
 
@@ -273,7 +274,7 @@ public class PermissionResource {
                         .authorizationBearer(pat.call())
                         .response()
                         .execute();
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         };
         try {
@@ -288,7 +289,7 @@ public class PermissionResource {
      * @param ticketId the permission ticket ID
      */
     public void delete(final String ticketId) {
-        if (ticketId == null || ticketId.trim().isEmpty()) {
+        if (ticketId == null || ticketId.isBlank()) {
             throw new IllegalArgumentException("Permission ticket ID must not be null or empty");
         }
         Callable<Void> callable = new Callable<Void>() {
@@ -298,7 +299,7 @@ public class PermissionResource {
                         .authorizationBearer(pat.call())
                         .response()
                         .execute();
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         };
         try {

@@ -39,16 +39,19 @@ public class ResourceTypeProvider implements ScimResourceTypeProvider<ResourceTy
 
     @Override
     public ResourceType create(ResourceType resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
     public ResourceType update(ResourceType resourceType) {
+        Objects.requireNonNull(resourceType, "resourceType cannot be null");
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
     public ResourceType get(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
@@ -65,6 +68,7 @@ public class ResourceTypeProvider implements ScimResourceTypeProvider<ResourceTy
 
     @Override
     public Long count(SearchRequest searchRequest) {
+        Objects.requireNonNull(searchRequest, "searchRequest cannot be null");
         return getAll(searchRequest).count();
     }
 
@@ -72,7 +76,7 @@ public class ResourceTypeProvider implements ScimResourceTypeProvider<ResourceTy
         ScimResourceTypeProvider<? extends ResourceTypeRepresentation> provider = factory.create(session);
 
         if (EXCLUDED_RESOURCE_TYPES.contains(provider.getResourceType())) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         ResourceType representation = new ResourceType();
@@ -81,7 +85,7 @@ public class ResourceTypeProvider implements ScimResourceTypeProvider<ResourceTy
         try {
             resourceType = provider.getResourceType().getDeclaredConstructor().newInstance();
         } catch (Exception e) {
-            throw new RuntimeException("Could not instantiate resource type representation for provider " + factory.getId(), e);
+            throw new RuntimeException
         }
 
         representation.setId(provider.getName());

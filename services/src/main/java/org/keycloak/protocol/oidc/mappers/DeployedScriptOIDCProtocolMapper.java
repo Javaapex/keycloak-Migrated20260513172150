@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -62,6 +62,7 @@ public class DeployedScriptOIDCProtocolMapper extends ScriptBasedOIDCProtocolMap
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         configProperties = ProviderConfigurationBuilder.create()
                 .property()
                 .name(ProtocolMapperUtils.MULTIVALUED)
@@ -85,6 +86,7 @@ public class DeployedScriptOIDCProtocolMapper extends ScriptBasedOIDCProtocolMap
     }
 
     public void setMetadata(ScriptProviderMetadata metadata) {
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         this.metadata = metadata;
     }
 

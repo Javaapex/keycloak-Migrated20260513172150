@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,6 +45,8 @@ public final class ExecutionExceptionHandler implements CommandLine.IExecutionEx
 
     @Override
     public int handleExecutionException(Exception cause, CommandLine cmd, ParseResult parseResult) {
+        Objects.requireNonNull(parseResult, "parseResult cannot be null");
+        Objects.requireNonNull(cmd, "cmd cannot be null");
         var exception = handleExceptionTransformers(cause);
         if (exception instanceof PropertyException) {
             PrintWriter writer = cmd.getErr();
@@ -63,6 +65,8 @@ public final class ExecutionExceptionHandler implements CommandLine.IExecutionEx
     }
 
     public void error(PrintWriter errorWriter, String message, Throwable cause) {
+        Objects.requireNonNull(message, "message cannot be null");
+        Objects.requireNonNull(errorWriter, "errorWriter cannot be null");
         var exception = handleExceptionTransformers(cause);
         if (message != null) {
             logError(errorWriter, "ERROR: " + message);

@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,6 +54,7 @@ public class CredentialDefinition {
     }
 
     public CredentialDefinition setContext(List<String> context) {
+        Objects.requireNonNull(context, "context cannot be null");
         this.context = context;
         return this;
     }
@@ -63,6 +64,7 @@ public class CredentialDefinition {
     }
 
     public CredentialDefinition setType(List<String> type) {
+        Objects.requireNonNull(type, "type cannot be null");
         this.type = type;
         return this;
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="RequestedAuthnContextType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;choice>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:assertion}AuthnContextClassRef" maxOccurs="unbounded"/>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:assertion}AuthnContextDeclRef" maxOccurs="unbounded"/>
@@ -53,6 +53,7 @@ public class RequestedAuthnContextType {
      * @param str
      */
     public void addAuthnContextClassRef(String str) {
+        Objects.requireNonNull(str, "str cannot be null");
         this.authnContextClassRef.add(str);
     }
 
@@ -129,6 +130,7 @@ public class RequestedAuthnContextType {
      * @param value allowed object is {@link AuthnContextComparisonType }
      */
     public void setComparison(AuthnContextComparisonType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.comparison = value;
     }
 }

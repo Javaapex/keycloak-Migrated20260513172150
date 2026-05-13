@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,10 +30,9 @@ import org.keycloak.storage.UserStorageProviderModel;
 import org.keycloak.storage.ldap.LDAPStorageProviderFactory;
 import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.testsuite.util.LDAPRule;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public final class KcOidcBrokerLdapTest extends AbstractInitializedBaseBrokerTest {
@@ -46,7 +45,7 @@ public final class KcOidcBrokerLdapTest extends AbstractInitializedBaseBrokerTes
     @ClassRule
     public static LDAPRule ldapRule = new LDAPRule();
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         ComponentRepresentation rep = getUserStorageConfiguration();
         Response resp = adminClient.realm(bc.consumerRealmName()).components().add(rep);

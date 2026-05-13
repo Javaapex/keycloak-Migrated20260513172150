@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -64,6 +64,7 @@ public class EventBean {
     }
 
     public String getDetail(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return event.getDetails() != null
                 ? event.getDetails().get(name)
                 : null;

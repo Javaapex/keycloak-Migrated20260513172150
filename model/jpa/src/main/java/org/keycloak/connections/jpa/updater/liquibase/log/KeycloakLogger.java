@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,7 +37,9 @@ public class KeycloakLogger extends AbstractLogger {
     }
 
     @Override
-    public void severe(String message) {
+    public void severe(String message, Throwable e) {
+        Objects.requireNonNull(e, "e cannot be null");
+        Objects.requireNonNull(message, "message cannot be null");
         this.delegate.error(message);
     }
 
@@ -85,6 +87,7 @@ public class KeycloakLogger extends AbstractLogger {
 
     @Override
     public void log(Level level, String message, Throwable e) {
+        Objects.requireNonNull(level, "level cannot be null");
         if (level.equals(Level.OFF)) {
             return;
         } else if (level.equals(Level.SEVERE)) {

@@ -5,7 +5,7 @@ import org.openqa.selenium.logging.LogEntries;
 import org.openqa.selenium.logging.LogEntry;
 
 /**
- * Created by st on 21/03/17.
+ * Created by st on 21
  */
 public class WebDriverLogDumper {
 

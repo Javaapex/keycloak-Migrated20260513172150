@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,6 +33,7 @@ public abstract class DecoyEntry extends DisclosureSpec.DisclosureData {
     }
 
     public String getDisclosureDigest(String hashAlg) {
+        Objects.requireNonNull(hashAlg, "hashAlg cannot be null");
         return SdJwtUtils.encodeNoPad(HashUtils.hash(hashAlg, salt.toString().getBytes()));
     }
 }

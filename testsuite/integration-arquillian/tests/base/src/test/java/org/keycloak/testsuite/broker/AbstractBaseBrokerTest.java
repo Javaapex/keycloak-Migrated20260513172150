@@ -60,8 +60,8 @@ import org.keycloak.testsuite.util.userprofile.UserProfileUtil;
 
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
@@ -186,7 +186,7 @@ public abstract class AbstractBaseBrokerTest extends AbstractKeycloakTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void beforeBrokerTest() {
         RealmRepresentation consumerRealm = bc.createConsumerRealm();
         RealmRepresentation providerRealm = bc.createProviderRealm();
@@ -197,7 +197,7 @@ public abstract class AbstractBaseBrokerTest extends AbstractKeycloakTest {
         UserProfileUtil.enableUnmanagedAttributes(adminClient.realm(providerRealm.getRealm()).users().userProfile());
     }
 
-    @After
+    @AfterEach
     public void cleanupUsers() {
         adminClient.realm(bc.consumerRealmName()).remove();
         adminClient.realm(bc.providerRealmName()).remove();

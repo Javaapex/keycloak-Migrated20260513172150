@@ -19,6 +19,7 @@ public class ClientAuthenticatedWorkflowEventProvider extends AbstractWorkflowEv
 
     @Override
     public boolean supports(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         return EventType.CLIENT_LOGIN.equals(event.getType());
     }
 }

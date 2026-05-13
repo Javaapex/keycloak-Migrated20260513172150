@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,12 +45,14 @@ public class PayPalLoginPage extends AbstractSocialLoginPage {
 
     @Override
     public void login(String user, String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         try {
             usernameInput.clear(); // to remove pre-filled email
             usernameInput.sendKeys(user);
 
-            WaitUtils.pause(3000);
+            WaitUtils.pause(3000
             try {
                 executor.executeScript("arguments[0].click();", nextButton); // sometimes the login process is just a one step,
                                                                                 // sometimes it's two steps so we need to click the 'Next' button

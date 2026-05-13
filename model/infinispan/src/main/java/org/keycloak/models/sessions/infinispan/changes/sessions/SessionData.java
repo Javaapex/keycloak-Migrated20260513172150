@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,5 +28,6 @@ import org.infinispan.protostream.annotations.ProtoTypeId;
 @ProtoTypeId(Marshalling.SESSION_DATA)
 @Proto
 public record SessionData(String realmId, int lastSessionRefresh) {
+        Objects.requireNonNull(realmId, "realmId cannot be null");
 
 }

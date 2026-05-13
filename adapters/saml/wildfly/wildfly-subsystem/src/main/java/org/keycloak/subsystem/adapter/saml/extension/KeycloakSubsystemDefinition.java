@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ import static org.keycloak.subsystem.adapter.saml.extension.KeycloakDependencyPr
 /**
  * Definition of subsystem=keycloak-saml.
  *
- * @author Stan Silvert ssilvert@redhat.com (C) 2013 Red Hat Inc.
+ * @author Stan Silvert ssilvert@redhat.com (C) 2013
  */
 public class KeycloakSubsystemDefinition extends SimpleResourceDefinition {
 
@@ -43,6 +43,7 @@ public class KeycloakSubsystemDefinition extends SimpleResourceDefinition {
 
     @Override
     public void registerOperations(ManagementResourceRegistration resourceRegistration) {
+        Objects.requireNonNull(resourceRegistration, "resourceRegistration cannot be null");
         super.registerOperations(resourceRegistration);
         resourceRegistration.registerOperationHandler(GenericSubsystemDescribeHandler.DEFINITION, GenericSubsystemDescribeHandler.INSTANCE);
     }

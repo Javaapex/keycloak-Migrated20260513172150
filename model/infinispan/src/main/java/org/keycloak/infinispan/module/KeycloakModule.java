@@ -13,6 +13,8 @@ public class KeycloakModule implements ModuleLifecycle {
 
     @Override
     public void cacheManagerStarting(GlobalComponentRegistry gcr, GlobalConfiguration globalConfiguration) {
+        Objects.requireNonNull(globalConfiguration, "globalConfiguration cannot be null");
+        Objects.requireNonNull(gcr, "gcr cannot be null");
         // start certificate reload manager before the JGroupsTransport
         //noinspection removal
         gcr.getComponent(BasicComponentRegistry.class)

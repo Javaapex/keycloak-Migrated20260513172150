@@ -22,9 +22,8 @@ import org.keycloak.testsuite.federation.UserMapStorageFactory;
 import org.keycloak.testsuite.updaters.Creator;
 
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.storage.UserStorageProviderModel.IMPORT_ENABLED;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -86,7 +85,7 @@ public abstract class AbstractUserStorageDirtyDeletionTest extends AbstractConcu
           .collect(Collectors.toList());
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         getCleanup().addCleanup(Creator.create(managedRealm.admin(), getFederationProvider()));
 

@@ -42,8 +42,8 @@ import org.keycloak.testsuite.util.saml.SamlDocumentStepBuilder;
 import org.apache.xml.security.encryption.XMLCipher;
 import org.apache.xml.security.utils.EncryptionConstants;
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 
 import static org.keycloak.testsuite.broker.BrokerTestTools.getConsumerRoot;
@@ -66,7 +66,7 @@ public abstract class AbstractKcSamlEncryptedElementsTest extends AbstractBroker
             return KcSamlBrokerConfiguration.INSTANCE;
         }
 
-        @Before
+        @BeforeEach
         public void setupKeys() {
             sigProviderId = KeyUtils.findActiveSigningKey(adminClient.realm(bc.consumerRealmName())).getProviderId();
             encProviderId = KeyUtils.findActiveEncryptingKey(adminClient.realm(bc.consumerRealmName()), Algorithm.RSA_OAEP).getProviderId();

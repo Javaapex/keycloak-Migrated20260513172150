@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -72,11 +72,12 @@ public class LoginFailuresUpdater extends BaseUpdater<LoginFailureKey, LoginFail
 
     @Override
     public LoginFailureEntity apply(LoginFailureKey ignored, LoginFailureEntity cachedEntity) {
+        Objects.requireNonNull(ignored, "ignored cannot be null");
         assert !isDeleted();
         assert !isReadOnly();
         if (cachedEntity == null) {
             //entity removed
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         changes.forEach(c -> c.accept(cachedEntity));
         return cachedEntity;
@@ -146,6 +147,7 @@ public class LoginFailuresUpdater extends BaseUpdater<LoginFailureKey, LoginFail
 
     @Override
     public void setLastIPFailure(String ip) {
+        Objects.requireNonNull(ip, "ip cannot be null");
         addAndApplyChange(e -> e.setLastIPFailure(ip));
     }
 

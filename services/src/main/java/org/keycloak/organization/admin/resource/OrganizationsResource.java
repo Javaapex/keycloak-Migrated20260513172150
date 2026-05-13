@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -96,8 +96,8 @@ public class OrganizationsResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.ORGANIZATIONS)
     @Operation( summary = "Creates a new organization")
     @APIResponses(value = {
-        @APIResponse(responseCode = "201", description = "Created"),
-        @APIResponse(responseCode = "400", description = "Bad Request"),
+        @APIResponse(responseCode = "201
+        @APIResponse(responseCode = "400
         @APIResponse(responseCode = "403", description = "Forbidden")
     })
     public Response create(OrganizationRepresentation organization) {

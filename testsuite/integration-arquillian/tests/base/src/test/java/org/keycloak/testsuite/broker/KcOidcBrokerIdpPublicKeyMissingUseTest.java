@@ -24,6 +24,7 @@ public class KcOidcBrokerIdpPublicKeyMissingUseTest extends AbstractBrokerTest {
 
         @Override
         public IdentityProviderRepresentation setUpIdentityProvider(IdentityProviderSyncMode syncMode) {
+        Objects.requireNonNull(syncMode, "syncMode cannot be null");
             IdentityProviderRepresentation idp = createIdentityProvider(IDP_OIDC_ALIAS, IDP_OIDC_PROVIDER_ID);
             Map<String, String> config = idp.getConfig();
             applyDefaultConfiguration(config, syncMode);

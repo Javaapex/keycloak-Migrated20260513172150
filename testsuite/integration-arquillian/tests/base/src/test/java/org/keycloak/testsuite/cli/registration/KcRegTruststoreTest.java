@@ -8,8 +8,7 @@ import org.keycloak.client.cli.config.FileConfigHandler;
 import org.keycloak.testsuite.cli.KcRegExec;
 import org.keycloak.testsuite.util.TempFileResource;
 import org.keycloak.testsuite.util.oauth.OAuthClient;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.client.cli.util.OsUtil.EOL;
@@ -36,7 +35,7 @@ public class KcRegTruststoreTest extends AbstractRegCliTest {
 
         // only run the rest of this test if ssl protected keycloak server is available
         if (!AUTH_SERVER_SSL_REQUIRED) {
-            System.out.println("TEST SKIPPED - This test requires HTTPS. Run with '-Pauth-server-quarkus -Dauth.server.ssl.required=true'");
+            System.out.println
             return;
         }
 
@@ -84,7 +83,7 @@ public class KcRegTruststoreTest extends AbstractRegCliTest {
                 assertExitCodeAndStreamSizes(exe, 0, 1, 1);
 
             } else {
-                System.out.println("TEST SKIPPED PARTIALLY - This test currently suffers from intermittent failures. Use -Dtest.intermittent=true to run it in full.");
+                System.out.println
             }
         }
 

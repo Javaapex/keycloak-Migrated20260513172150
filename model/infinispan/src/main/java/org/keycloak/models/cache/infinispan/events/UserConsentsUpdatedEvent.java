@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,8 @@ public class UserConsentsUpdatedEvent extends InvalidationEvent implements UserC
 
     @Override
     public void addInvalidations(UserCacheManager userCache, Set<String> invalidations) {
+        Objects.requireNonNull(invalidations, "invalidations cannot be null");
+        Objects.requireNonNull(userCache, "userCache cannot be null");
         userCache.consentInvalidation(getId(), invalidations);
     }
 

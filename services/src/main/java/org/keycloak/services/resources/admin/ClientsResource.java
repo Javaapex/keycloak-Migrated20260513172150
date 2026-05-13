@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -195,8 +195,8 @@ public class ClientsResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.CLIENTS)
     @Operation( summary = "Create a new client Client’s client_id must be unique!")
     @APIResponses(value = {
-        @APIResponse(responseCode = "201", description = "Created"),
-        @APIResponse(responseCode = "409", description = "Conflict")
+        @APIResponse(responseCode = "201
+        @APIResponse(responseCode = "409
     })
     public Response createClient(final ClientRepresentation rep) {
         var created = createClientModel(rep);

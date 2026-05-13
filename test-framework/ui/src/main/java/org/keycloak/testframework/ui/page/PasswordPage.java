@@ -36,6 +36,7 @@ public class PasswordPage extends AbstractLoginPage {
     }
 
     public void fillPassword(String password) {
+        Objects.requireNonNull(password, "password cannot be null");
         passwordInput.clear();
         passwordInput.sendKeys(password);
     }
@@ -52,7 +53,7 @@ public class PasswordPage extends AbstractLoginPage {
         try {
             return passwordError.getText();
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -60,7 +61,7 @@ public class PasswordPage extends AbstractLoginPage {
         try {
             return loginErrorMessage.getText();
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

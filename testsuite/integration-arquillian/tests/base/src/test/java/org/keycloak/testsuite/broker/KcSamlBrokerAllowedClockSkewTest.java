@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import org.keycloak.testsuite.util.SamlClient;
 import org.keycloak.testsuite.util.SamlClientBuilder;
 
 import org.hamcrest.Matchers;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 
 import static org.keycloak.testsuite.broker.BrokerTestTools.getConsumerRoot;
@@ -67,7 +67,7 @@ public class KcSamlBrokerAllowedClockSkewTest extends AbstractInitializedBaseBro
 
           .login().user(bc.getUserLogin(), bc.getUserPassword()).build()
 
-          .addStep(() -> KcSamlBrokerAllowedClockSkewTest.this.timeOffSet.set(-30)) // offset to the past to invalidate the request
+          .addStep(() -> KcSamlBrokerAllowedClockSkewTest.this.timeOffSet.set(-30
           .processSamlResponse(SamlClient.Binding.POST)    // Response from producer IdP should fail
             .build()
             .execute(hr -> assertThat(hr, statusCodeIsHC(Response.Status.BAD_REQUEST)));
@@ -76,7 +76,7 @@ public class KcSamlBrokerAllowedClockSkewTest extends AbstractInitializedBaseBro
     @Test
     public void loginClientExpiredResponseFromIdPWithClockSkew() throws Exception {
         try (Closeable idpUpdater = new IdentityProviderAttributeUpdater(identityProviderResource)
-                .setAttribute(SAMLIdentityProviderConfig.ALLOWED_CLOCK_SKEW, "60")
+                .setAttribute(SAMLIdentityProviderConfig.ALLOWED_CLOCK_SKEW, "60
                 .update()) {
 
             AuthnRequestType loginRep = SamlClient.createLoginRequestDocument(AbstractSamlTest.SAML_CLIENT_ID_SALES_POST, getConsumerRoot() + "/sales-post/saml", null);

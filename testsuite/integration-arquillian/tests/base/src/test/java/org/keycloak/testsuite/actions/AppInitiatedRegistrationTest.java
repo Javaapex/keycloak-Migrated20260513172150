@@ -9,8 +9,8 @@ import org.keycloak.testsuite.pages.AppPage;
 import org.keycloak.testsuite.pages.RegisterPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class AppInitiatedRegistrationTest extends AbstractTestRealmKeycloakTest {
@@ -23,9 +23,10 @@ public class AppInitiatedRegistrationTest extends AbstractTestRealmKeycloakTest 
 
     @Override
     public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         AdminApiUtil.removeUserByUsername(managedRealm.admin(), "test-user@localhost");
     }

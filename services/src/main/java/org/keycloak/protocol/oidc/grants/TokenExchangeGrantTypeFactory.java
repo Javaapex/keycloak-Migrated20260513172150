@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,11 +44,13 @@ public class TokenExchangeGrantTypeFactory implements OAuth2GrantTypeFactory, En
 
     @Override
     public OAuth2GrantType create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return new TokenExchangeGrantType();
     }
 
     @Override
     public boolean isSupported(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return     Profile.isFeatureEnabled(Profile.Feature.TOKEN_EXCHANGE)
                 || Profile.isFeatureEnabled(Profile.Feature.TOKEN_EXCHANGE_STANDARD_V2);
     }
@@ -59,6 +61,7 @@ public class TokenExchangeGrantTypeFactory implements OAuth2GrantTypeFactory, En
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
     }
 
     @Override

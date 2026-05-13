@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,10 +37,12 @@ public class ClientPolicyRepresentation extends AbstractPolicyRepresentation {
     }
 
     public void setClients(Set<String> clients) {
+        Objects.requireNonNull(clients, "clients cannot be null");
         this.clients = clients;
     }
 
     public void addClient(String... id) {
+        Objects.requireNonNull(id, "id cannot be null");
         if (this.clients == null) {
             this.clients = new HashSet<>();
         }

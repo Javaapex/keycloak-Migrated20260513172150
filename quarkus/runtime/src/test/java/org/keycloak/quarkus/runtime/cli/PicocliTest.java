@@ -36,8 +36,8 @@ import org.keycloak.quarkus.runtime.configuration.AbstractConfigurationTest;
 import org.keycloak.quarkus.runtime.configuration.PersistedConfigSource;
 
 import org.apache.commons.io.FileUtils;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import picocli.CommandLine;
 import picocli.CommandLine.Help;
 
@@ -377,7 +377,7 @@ public class PicocliTest extends AbstractConfigurationTest {
         assertFalse(nonRunningPicocli.reaug);
     }
 
-    @Ignore("Not valid until db is required for production")
+    @Disabled("Not valid until db is required for production")
     @Test
     public void testDBRequiredAutoBuild() {
         build("build", "--db=dev-file");

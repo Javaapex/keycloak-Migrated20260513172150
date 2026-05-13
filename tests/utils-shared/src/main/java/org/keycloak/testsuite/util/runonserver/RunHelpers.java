@@ -20,7 +20,7 @@ import org.keycloak.testframework.remote.providers.runonserver.FetchOnServerWrap
 import org.keycloak.testframework.remote.providers.runonserver.RunOnServer;
 
 /**
- * Created by st on 26.01.17.
+ * Created by st on 26
  */
 public class RunHelpers {
 

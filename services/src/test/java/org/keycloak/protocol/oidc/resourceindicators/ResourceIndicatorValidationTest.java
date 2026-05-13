@@ -1,8 +1,6 @@
 package org.keycloak.protocol.oidc.resourceindicators;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 public class ResourceIndicatorValidationTest {
 
     @Test
@@ -15,7 +13,7 @@ public class ResourceIndicatorValidationTest {
     @Test
     public void testValidResourceIndicatorUrls() {
         assertValid("https://something");
-        assertValid("https://something:8080");
+        assertValid("https://something:8080
         assertValid("https://something:8080/something");
         assertValid("https://something/something");
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import org.keycloak.models.UserSessionProvider;
 
 public class MigrateTo26_4_0 extends RealmMigration {
 
-    public static final ModelVersion VERSION = new ModelVersion("26.4.0");
+    public static final ModelVersion VERSION = new ModelVersion("26
 
     @Override
     public ModelVersion getVersion() {
@@ -36,6 +36,7 @@ public class MigrateTo26_4_0 extends RealmMigration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         UserSessionProvider provider = session.getProvider(UserSessionProvider.class);
         if (provider != null) {
             provider.migrate(VERSION.toString());
@@ -45,6 +46,7 @@ public class MigrateTo26_4_0 extends RealmMigration {
 
     @Override
     public void migrateRealm(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
     }
 
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ public interface ClientTypeProvider extends Provider {
     // Return client types for the model returned
     ClientType getClientType(ClientTypeRepresentation clientTypeRep, ClientType parent);
 
-    // TODO:client-types type-safety here. The returned clientType should have correctly casted client type configuration
+
     // Used when creating/updating clientType. The JSON configuration is validated to be checked if it matches the good format for client type
     ClientTypeRepresentation checkClientTypeConfig(ClientTypeRepresentation clientType) throws ClientTypeException;
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,6 +54,8 @@ public class UserSessionManager {
     }
 
     public void createOrUpdateOfflineSession(AuthenticatedClientSessionModel clientSession, UserSessionModel userSession) {
+        Objects.requireNonNull(userSession, "userSession cannot be null");
+        Objects.requireNonNull(clientSession, "clientSession cannot be null");
         UserModel user = userSession.getUser();
 
         // Create and persist offline userSession if we don't have one
@@ -75,6 +77,8 @@ public class UserSessionManager {
 
 
     public UserSessionModel findOfflineUserSession(RealmModel realm, String userSessionId) {
+        Objects.requireNonNull(userSessionId, "userSessionId cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return kcSession.sessions().getOfflineUserSession(realm, userSessionId);
     }
 
@@ -132,6 +136,7 @@ public class UserSessionManager {
     }
 
     public boolean isOfflineTokenAllowed(ClientSessionContext clientSessionCtx) {
+        Objects.requireNonNull(clientSessionCtx, "clientSessionCtx cannot be null");
         RoleModel offlineAccessRole = clientSessionCtx.getClientSession().getRealm().getRole(Constants.OFFLINE_ACCESS_ROLE);
         if (offlineAccessRole == null) {
             ServicesLogger.LOGGER.roleNotInRealm(Constants.OFFLINE_ACCESS_ROLE);
@@ -162,7 +167,7 @@ public class UserSessionManager {
 
     // Check if userSession has any offline clientSessions attached to it. Remove userSession if not
     private void checkOfflineUserSessionHasClientSessions(RealmModel realm, UserModel user, UserSessionModel userSession) {
-        // TODO: Might need optimization to prevent loading client sessions from cache
+
         if (! userSession.getAuthenticatedClientSessions().isEmpty()) {
             return;
         }
@@ -173,8 +178,16 @@ public class UserSessionManager {
         kcSession.sessions().removeOfflineUserSession(realm, userSession);
     }
 
-    public UserSessionModel createUserSession(RealmModel realm, UserModel user, String loginUsername, String ipAddress,
-                                              String authMethod, boolean rememberMe, String brokerSessionId, String brokerUserId) {
+    public UserSessionModel createUserSession(String id, RealmModel realm, UserModel user, String loginUsername, String ipAddress,
+                                              String authMethod, boolean rememberMe, String brokerSessionId, String brokerUserId,
+                                              UserSessionModel.SessionPersistenceState persistenceState) {
+        Objects.requireNonNull(persistenceState, "persistenceState cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(brokerUserId, "brokerUserId cannot be null");
+        Objects.requireNonNull(brokerSessionId, "brokerSessionId cannot be null");
+        Objects.requireNonNull(authMethod, "authMethod cannot be null");
+        Objects.requireNonNull(ipAddress, "ipAddress cannot be null");
+        Objects.requireNonNull(loginUsername, "loginUsername cannot be null");
         return createUserSession(null, realm, user, loginUsername, ipAddress, authMethod, rememberMe, brokerSessionId, brokerUserId, UserSessionModel.SessionPersistenceState.PERSISTENT);
     }
 

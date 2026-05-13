@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ import java.net.URI;
  * <pre>
  * &lt;complexType name="ReferenceType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;any/>
  *       &lt;/sequence>
@@ -53,6 +53,7 @@ public class ReferenceType {
     }
 
     public void setReference(Object reference) {
+        Objects.requireNonNull(reference, "reference cannot be null");
         this.reference = reference;
     }
 

@@ -35,6 +35,8 @@ public class OAuthClient extends AbstractOAuthClient<OAuthClient> {
 
     @Override
     public void fillLoginForm(String username, String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(username, "username cannot be null");
         LoginPage loginPage = new LoginPage(managedWebDriver);
         PageFactory.initElements(driver, loginPage);
         loginPage.fillLogin(username, password);

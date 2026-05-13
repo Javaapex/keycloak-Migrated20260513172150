@@ -2,9 +2,7 @@ package org.keycloak.models;
 
 import java.util.Arrays;
 import java.util.List;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.models.BrowserSecurityHeaders.CONTENT_SECURITY_POLICY;
 import static org.keycloak.models.BrowserSecurityHeaders.CONTENT_SECURITY_POLICY_REPORT_ONLY;
 import static org.keycloak.models.BrowserSecurityHeaders.REFERRER_POLICY;

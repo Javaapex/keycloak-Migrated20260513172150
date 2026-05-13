@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import java.math.BigInteger;
  * <pre>
  * &lt;complexType name="TimeSyncTokenType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;attribute name="DeviceType" use="required" type="{urn:oasis:names:tc:SAML:2.0:ac:classes:AuthenticatedTelephony}DeviceTypeType"
  * />
  *       &lt;attribute name="SeedLength" use="required" type="{http://www.w3.org/2001/XMLSchema}integer" />
@@ -61,6 +61,7 @@ public class TimeSyncTokenType {
      * @param value allowed object is {@link DeviceTypeType }
      */
     public void setDeviceType(DeviceTypeType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.deviceType = value;
     }
 

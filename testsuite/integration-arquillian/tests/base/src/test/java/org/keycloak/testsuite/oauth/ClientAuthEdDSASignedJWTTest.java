@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,9 +19,7 @@ package org.keycloak.testsuite.oauth;
 
 import org.keycloak.crypto.Algorithm;
 import org.keycloak.testsuite.util.KeyUtils;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:takashi.norimatsu.ws@hitachi.com">Takashi Norimatsu</a>
  */
@@ -60,7 +58,7 @@ public class ClientAuthEdDSASignedJWTTest extends AbstractClientAuthSignedJWTTes
     @Override
     protected String getKeyAlgorithmFromJwaAlgorithm(String jwaAlgorithm, String curve) {
         if (!Algorithm.EdDSA.equals(jwaAlgorithm)) {
-            throw new RuntimeException("Unsupported signature algorithm: " + jwaAlgorithm);
+            throw new RuntimeException
         }
         switch (curve) {
             case Algorithm.Ed25519:
@@ -68,7 +66,7 @@ public class ClientAuthEdDSASignedJWTTest extends AbstractClientAuthSignedJWTTes
             case Algorithm.Ed448:
                 return Algorithm.Ed448;
             default :
-                throw new RuntimeException("Unsupported signature curve " + curve);
+                throw new RuntimeException
         }
     }
 }

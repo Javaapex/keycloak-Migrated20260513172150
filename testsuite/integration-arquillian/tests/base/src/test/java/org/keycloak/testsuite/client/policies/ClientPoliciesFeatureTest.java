@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,8 +30,7 @@ import org.keycloak.services.clientpolicy.executor.SecureResponseTypeExecutorFac
 import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
 import org.keycloak.testsuite.arquillian.annotation.DisableFeature;
 import org.keycloak.testsuite.arquillian.annotation.UncaughtServerErrorExpected;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.common.Profile.Feature.CLIENT_POLICIES;
@@ -47,6 +46,7 @@ public class ClientPoliciesFeatureTest extends AbstractTestRealmKeycloakTest  {
 
     @Override
     public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");
     }
 
     @Test
@@ -70,6 +70,7 @@ public class ClientPoliciesFeatureTest extends AbstractTestRealmKeycloakTest  {
                 fail("Feature is available, but at this moment should be disabled");
 
         } catch (Exception e) {
+
             if (shouldWork) {
                 e.printStackTrace();
                 fail("Feature is not available");

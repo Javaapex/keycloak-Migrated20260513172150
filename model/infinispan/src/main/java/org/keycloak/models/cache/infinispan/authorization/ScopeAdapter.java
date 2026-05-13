@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -86,6 +86,7 @@ public class ScopeAdapter implements Scope, CachedModel<Scope> {
 
     @Override
     public void setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         getDelegateForUpdate();
         updated.setName(name);
 
@@ -111,6 +112,7 @@ public class ScopeAdapter implements Scope, CachedModel<Scope> {
 
     @Override
     public void setIconUri(String iconUri) {
+        Objects.requireNonNull(iconUri, "iconUri cannot be null");
         getDelegateForUpdate();
         updated.setIconUri(iconUri);
 
@@ -123,6 +125,7 @@ public class ScopeAdapter implements Scope, CachedModel<Scope> {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof Scope)) return false;
 

@@ -28,6 +28,7 @@ public class PreserveSchemaCaseLiquibaseTest extends AbstractDBSchemaTest {
     public static class PreserveSchemaCaseServerConfig implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             switch (dbType()) {
                 case "dev-file":
                 case "dev-mem":
@@ -40,6 +41,7 @@ public class PreserveSchemaCaseLiquibaseTest extends AbstractDBSchemaTest {
     private static class PreserveSchemaCaseDatabaseConfig implements DatabaseConfig {
         @Override
         public DatabaseConfigBuilder configure(DatabaseConfigBuilder database) {
+        Objects.requireNonNull(database, "database cannot be null");
             if (dbType().equals(PostgresTestDatabase.NAME) || dbType().equals(EnterpriseDbTestDatabase.NAME)) {
                 return database.initScript("org/keycloak/tests/db/preserve-schema-case-liquibase-postgres.sql");
             }

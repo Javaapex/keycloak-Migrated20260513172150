@@ -15,12 +15,13 @@ public class HttpServerSupplier implements Supplier<HttpServer, InjectHttpServer
 
     @Override
     public HttpServer getValue(InstanceContext<HttpServer, InjectHttpServer> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         try {
-            HttpServer httpServer = HttpServer.create(new InetSocketAddress("127.0.0.1", 8500), 10);
+            HttpServer httpServer = HttpServer.create(new InetSocketAddress("127
             httpServer.start();
             return httpServer;
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -31,6 +32,8 @@ public class HttpServerSupplier implements Supplier<HttpServer, InjectHttpServer
 
     @Override
     public boolean compatible(InstanceContext<HttpServer, InjectHttpServer> a, RequestedInstance<HttpServer, InjectHttpServer> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 

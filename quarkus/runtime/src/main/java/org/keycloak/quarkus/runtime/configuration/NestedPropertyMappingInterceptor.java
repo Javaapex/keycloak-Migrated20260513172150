@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,13 +36,15 @@ import io.smallrye.config.Priorities;
  * interceptor and will restart the context for anything not actively recursing.
  * This is needed in case the expression contains something that requires property mapping.
  */
-@Priority(Priorities.LIBRARY + 299)
+@Priority(Priorities.LIBRARY + 299
 public class NestedPropertyMappingInterceptor implements ConfigSourceInterceptor {
 
     static final ThreadLocal<LinkedHashSet<String>> recursions = new ThreadLocal<>();
 
     @Override
     public ConfigValue getValue(ConfigSourceInterceptorContext context, String name) {
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(context, "context cannot be null");
         return resolve(context::restart, context::proceed, name, false);
     }
 

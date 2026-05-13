@@ -32,10 +32,8 @@ import org.keycloak.models.RealmModel;
 import org.keycloak.services.managers.ApplianceBootstrap;
 import org.keycloak.testsuite.model.KeycloakModelTest;
 import org.keycloak.testsuite.model.RequireProvider;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 @RequireProvider(value = ImportProvider.class)
 public class ImportModelTest extends KeycloakModelTest {
 

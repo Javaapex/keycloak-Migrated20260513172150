@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,7 +33,7 @@ public class MigrateTo24_0_3 extends RealmMigration {
 
     private static final Logger LOG = Logger.getLogger(MigrateTo24_0_3.class);
 
-    public static final ModelVersion VERSION = new ModelVersion("24.0.3");
+    public static final ModelVersion VERSION = new ModelVersion("24
 
     @Override
     public ModelVersion getVersion() {
@@ -42,6 +42,8 @@ public class MigrateTo24_0_3 extends RealmMigration {
 
     @Override
     public void migrateRealm(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         DefaultRequiredActions.addDeleteCredentialAction(realm);
     }
 }

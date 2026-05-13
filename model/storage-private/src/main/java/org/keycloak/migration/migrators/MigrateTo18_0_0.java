@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ import org.jboss.logging.Logger;
  */
 public class MigrateTo18_0_0 implements Migration {
 
-    public static final ModelVersion VERSION = new ModelVersion("18.0.0");
+    public static final ModelVersion VERSION = new ModelVersion("18
 
     private static final Logger LOG = Logger.getLogger(MigrateTo18_0_0.class);
 
@@ -45,6 +45,7 @@ public class MigrateTo18_0_0 implements Migration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         if (Profile.isFeatureEnabled(Profile.Feature.STEP_UP_AUTHENTICATION)) {
             session.realms().getRealmsStream().forEach(realm -> migrateRealm(session, realm));
         }
@@ -52,6 +53,8 @@ public class MigrateTo18_0_0 implements Migration {
 
     @Override
     public void migrateImport(KeycloakSession session, RealmModel realm, RealmRepresentation rep, boolean skipUserDependent) {
+        Objects.requireNonNull(rep, "rep cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         migrateRealm(session, realm);
     }
 

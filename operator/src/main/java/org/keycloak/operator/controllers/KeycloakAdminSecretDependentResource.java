@@ -31,6 +31,9 @@ public class KeycloakAdminSecretDependentResource extends KubernetesDependentRes
         @Override
         public boolean isMet(DependentResource<Secret, Keycloak> dependentResource, Keycloak primary,
                 Context<Keycloak> context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(primary, "primary cannot be null");
+        Objects.requireNonNull(dependentResource, "dependentResource cannot be null");
             return !hasCustomAdminSecret(primary);
         }
     }

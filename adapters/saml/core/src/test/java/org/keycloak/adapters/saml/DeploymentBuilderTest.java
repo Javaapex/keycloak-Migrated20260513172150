@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,10 +23,8 @@ import java.io.InputStream;
 
 import org.keycloak.adapters.saml.config.parsers.DeploymentBuilder;
 import org.keycloak.adapters.saml.config.parsers.ResourceLoader;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -38,6 +36,7 @@ public class DeploymentBuilderTest {
         SamlDeployment deployment = new DeploymentBuilder().build(is, new ResourceLoader() {
             @Override
             public InputStream getResourceAsStream(String resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
                 return this.getClass().getClassLoader().getResourceAsStream(resource);
             }
         });

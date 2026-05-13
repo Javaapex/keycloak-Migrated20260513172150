@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -80,6 +80,7 @@ public class ValidationContext {
      * @return
      */
     public Validator validator(String validatorId) {
+        Objects.requireNonNull(validatorId, "validatorId cannot be null");
         return Validators.validator(session, validatorId);
     }
 
@@ -89,6 +90,7 @@ public class ValidationContext {
      * @param error
      */
     public void addError(ValidationError error) {
+        Objects.requireNonNull(error, "error cannot be null");
         if (errors == null)
             errors = new LinkedHashSet<>();
         errors.add(error);

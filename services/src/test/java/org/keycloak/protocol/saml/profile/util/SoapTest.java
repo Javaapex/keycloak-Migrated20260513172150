@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,11 +51,11 @@ import com.sun.net.httpserver.HttpServer;
 import org.apache.commons.io.IOUtils;
 import org.hamcrest.CoreMatchers;
 import org.hamcrest.MatcherAssert;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.runners.MethodSorters;
 import org.w3c.dom.Document;
 
@@ -78,15 +78,15 @@ public class SoapTest {
                 exchange.getResponseHeaders().putAll(exchange.getRequestHeaders());
                 try ( InputStream is = exchange.getRequestBody();
                         OutputStream os = exchange.getResponseBody()) {
-                    exchange.sendResponseHeaders(200, Long.parseLong(exchange.getRequestHeaders().getFirst(HttpHeaders.CONTENT_LENGTH)));
+                    exchange.sendResponseHeaders(200
                     IOUtils.copy(is, os);
                 }
             }
-            exchange.sendResponseHeaders(400, 0);
+            exchange.sendResponseHeaders(400
         }
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void startHttpServer() throws IOException {
         server = HttpServer.create(new InetSocketAddress(8280), 0);
         server.createContext("/", new MyHandler());
@@ -94,7 +94,7 @@ public class SoapTest {
         server.start();
     }
 
-    @AfterClass
+    @AfterAll
     public static void stopHttpServer() {
         server.stop(0);
     }
@@ -146,12 +146,13 @@ public class SoapTest {
         Config.init(new Config.ConfigProvider() {
             @Override
             public String getProvider(String spi) {
-                return null;
+        Objects.requireNonNull(spi, "spi cannot be null");
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public String getDefaultProvider(String spi) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override

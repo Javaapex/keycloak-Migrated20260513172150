@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,6 +41,10 @@ public class KeycloakSamlClientInstallation implements ClientInstallationProvide
 
     @Override
     public Response generateInstallation(KeycloakSession session, RealmModel realm, ClientModel client, URI baseUri) {
+        Objects.requireNonNull(baseUri, "baseUri cannot be null");
+        Objects.requireNonNull(client, "client cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         SamlClient samlClient = new SamlClient(client);
         StringBuilder buffer = new StringBuilder();
         buffer.append("<keycloak-saml-adapter>\n");
@@ -159,11 +163,13 @@ public class KeycloakSamlClientInstallation implements ClientInstallationProvide
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 

@@ -173,6 +173,7 @@ public class PermissionsWithRemovalTest extends AbstractPermissionsTest {
                     Object o = m.invoke(rep);
                     assertNull(o, "Expected " + m.getName() + " to be null");
                 } catch (Exception e) {
+
                     fail(e.getMessage());
                 }
             }

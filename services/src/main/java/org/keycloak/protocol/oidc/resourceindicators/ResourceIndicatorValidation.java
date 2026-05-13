@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 public class ResourceIndicatorValidation {
 
-    private static final Pattern URN_REGEX = Pattern.compile("^urn:[a-z0-9][a-z0-9-]{0,31}:([a-z0-9()+,-.:=@;$_!*']|%[0-9a-f]{2})++$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern URN_REGEX = Pattern.compile("^urn:[a-z0-9][a-z0-9-]{0,31
 
     private ResourceIndicatorValidation() {
     }

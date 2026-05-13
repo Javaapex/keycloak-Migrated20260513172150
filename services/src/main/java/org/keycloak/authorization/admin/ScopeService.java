@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -169,10 +169,10 @@ public class ScopeService {
     @Produces(MediaType.APPLICATION_JSON)
     @APIResponses(value = {
         @APIResponse(
-            responseCode = "200",
+            responseCode = "200
             content = @Content(schema = @Schema(implementation = ScopeRepresentation.class))
         ),
-        @APIResponse(responseCode = "404", description = "Not found")
+        @APIResponse(responseCode = "404
     })
     public Response findById(@PathParam("scope-id") String id) {
         this.auth.realm().requireViewAuthorization(resourceServer);

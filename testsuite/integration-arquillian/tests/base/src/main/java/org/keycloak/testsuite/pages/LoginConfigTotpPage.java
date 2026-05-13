@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -58,7 +58,9 @@ public class LoginConfigTotpPage extends LogoutSessionsPage {
     @FindBy(id = "input-error-otp-label")
     private WebElement totpInputLabelError;
 
-    public void configure(String totp) {
+    public void configure(String totp, String userLabel) {
+        Objects.requireNonNull(userLabel, "userLabel cannot be null");
+        Objects.requireNonNull(totp, "totp cannot be null");
         totpInput.sendKeys(totp);
         submit();
     }
@@ -102,7 +104,7 @@ public class LoginConfigTotpPage extends LogoutSessionsPage {
         try {
             return UIUtils.getTextFromElement(totpInputCodeError);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -110,7 +112,7 @@ public class LoginConfigTotpPage extends LogoutSessionsPage {
         try {
             return UIUtils.getTextFromElement(totpInputLabelError);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -118,7 +120,7 @@ public class LoginConfigTotpPage extends LogoutSessionsPage {
         try {
             return UIUtils.getTextFromElement(loginAlertErrorMessage);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

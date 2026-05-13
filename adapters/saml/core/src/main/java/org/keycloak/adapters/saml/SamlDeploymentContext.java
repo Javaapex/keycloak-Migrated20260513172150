@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,6 +36,7 @@ public class SamlDeploymentContext {
     }
 
     public SamlDeployment resolveDeployment(HttpFacade facade) {
+        Objects.requireNonNull(facade, "facade cannot be null");
         if (deployment != null) {
             return deployment;
         } else {

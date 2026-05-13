@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -87,6 +87,7 @@ public class AuthenticatedClientSessionUpdater extends BaseUpdater<ClientSession
 
     @Override
     public RemoteAuthenticatedClientSessionEntity apply(ClientSessionKey uuid, RemoteAuthenticatedClientSessionEntity entity) {
+        Objects.requireNonNull(uuid, "uuid cannot be null");
         initNotes(entity);
         notesUpdater.applyChanges(entity.getNotes());
         changes.forEach(change -> change.accept(entity));
@@ -151,6 +152,7 @@ public class AuthenticatedClientSessionUpdater extends BaseUpdater<ClientSession
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return notesUpdater.get(name);
     }
 
@@ -176,6 +178,7 @@ public class AuthenticatedClientSessionUpdater extends BaseUpdater<ClientSession
 
     @Override
     public void setRedirectUri(String uri) {
+        Objects.requireNonNull(uri, "uri cannot be null");
         addAndApplyChange(entity -> entity.setRedirectUri(uri));
     }
 
@@ -196,6 +199,7 @@ public class AuthenticatedClientSessionUpdater extends BaseUpdater<ClientSession
 
     @Override
     public void setAction(String action) {
+        Objects.requireNonNull(action, "action cannot be null");
         addAndApplyChange(entity -> entity.setAction(action));
     }
 
@@ -206,6 +210,7 @@ public class AuthenticatedClientSessionUpdater extends BaseUpdater<ClientSession
 
     @Override
     public void setProtocol(String method) {
+        Objects.requireNonNull(method, "method cannot be null");
         addAndApplyChange(entity -> entity.setProtocol(method));
     }
 
@@ -273,6 +278,7 @@ public class AuthenticatedClientSessionUpdater extends BaseUpdater<ClientSession
 
         @Override
         public AuthenticatedClientSessionUpdater create(ClientSessionKey key, RemoteAuthenticatedClientSessionEntity entity) {
+        Objects.requireNonNull(key, "key cannot be null");
             return new AuthenticatedClientSessionUpdater(key, Objects.requireNonNull(entity), NO_VERSION, offline, UpdaterState.CREATED);
         }
 

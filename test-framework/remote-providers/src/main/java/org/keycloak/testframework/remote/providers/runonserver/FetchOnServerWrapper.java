@@ -1,7 +1,7 @@
 package org.keycloak.testframework.remote.providers.runonserver;
 
 /**
- * Created by st on 26.01.17.
+ * Created by st on 26
  */
 public interface FetchOnServerWrapper<T> {
 

@@ -33,8 +33,7 @@ import org.keycloak.testsuite.util.MailServer;
 
 import org.jboss.arquillian.graphene.page.Page;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.actions.AbstractAppInitiatedActionTest.SUCCESS;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -109,7 +109,7 @@ public interface GroupResource {
      * @param briefRepresentation if {@code true}, each returned subgroup representation will only contain basic information
      *                           (id, name, path, and parentId). If {@code false}, the complete representations of the subgroups
      *                            are returned (include role mappings and attributes).
-     * @param subGroupsCount if {@code true}, the count of subgroups is returned for each subgroup. Defaults to true. Parameter supported since Keycloak 26.3. For older versions, it is always true.
+     * @param subGroupsCount if {@code true}, the count of subgroups is returned for each subgroup. Defaults to true. Parameter supported since Keycloak 26
      */
     @GET
     @Path("children")
@@ -123,7 +123,7 @@ public interface GroupResource {
      * Get the paginated list of subgroups belonging to this group, filtered according to the specified parameters.
      *
      * @param search a {@code String} representing either an exact group name or a partial name. If empty or {@code null}
-     *              then all subgroups of this group are returned. Parameter available since Keycloak server 25. Will be ignored on older Keycloak versions with the default value null.
+     *              then all subgroups of this group are returned. Parameter available since Keycloak server 25
      * @param exact if {@code true}, the subgroups will be searched using exact match for the {@code search} param. If false
      *              or {@code null}, the method returns all subgroups that partially match the specified name. Parameter available since Keycloak server 25. Will be ignored on older Keycloak versions with the default value null.
      * @param first the position of the first result to be returned.

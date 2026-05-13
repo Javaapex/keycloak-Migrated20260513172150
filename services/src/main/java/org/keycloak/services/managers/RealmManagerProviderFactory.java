@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,15 +39,18 @@ import org.keycloak.storage.SetDefaultsForNewRealm;
 public class RealmManagerProviderFactory implements ProviderFactory<RealmManagerProviderFactory>, Provider {
     @Override
     public RealmManagerProviderFactory create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         throw new ModelException("This shouldn't be instantiated, this should only listen to events");
     }
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
         factory.register(event -> {
             if (event instanceof ImportRealmFromRepresentationEvent) {
                 ImportRealmFromRepresentationEvent importRealmFromRepresentationEvent = (ImportRealmFromRepresentationEvent) event;

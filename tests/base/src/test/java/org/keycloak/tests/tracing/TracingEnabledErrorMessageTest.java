@@ -26,6 +26,6 @@ public class TracingEnabledErrorMessageTest {
         oauth.openLoginForm();
         errorPage.assertCurrent();
 
-        assertThat(errorPage.getTraceId(), matchesPattern(".*: [0-9a-f]{32}"));
+        assertThat(errorPage.getTraceId(), matchesPattern(".*: [0-9a-f]{32
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2022. Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -69,6 +69,7 @@ public class UserCredentialManager extends AbstractStorageManager<UserStoragePro
 
     @Override
     public boolean isValid(List<CredentialInput> inputs) {
+        Objects.requireNonNull(inputs, "inputs cannot be null");
         if (!isValid(user)) {
             return false;
         }
@@ -112,6 +113,7 @@ public class UserCredentialManager extends AbstractStorageManager<UserStoragePro
 
     @Override
     public void updateStoredCredential(CredentialModel cred) {
+        Objects.requireNonNull(cred, "cred cannot be null");
         throwExceptionIfInvalidUser(user);
         getStoreForUser(user).updateCredential(realm, user, cred);
     }
@@ -124,6 +126,7 @@ public class UserCredentialManager extends AbstractStorageManager<UserStoragePro
 
     @Override
     public boolean removeStoredCredentialById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         throwExceptionIfInvalidUser(user);
         return getStoreForUser(user).removeStoredCredential(realm, user, id);
     }
@@ -164,17 +167,22 @@ public class UserCredentialManager extends AbstractStorageManager<UserStoragePro
 
     @Override
     public CredentialModel getStoredCredentialByNameAndType(String name, String type) {
+        Objects.requireNonNull(type, "type cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         return getStoreForUser(user).getStoredCredentialByNameAndType(realm, user, name, type);
     }
 
     @Override
     public boolean moveStoredCredentialTo(String id, String newPreviousCredentialId) {
+        Objects.requireNonNull(newPreviousCredentialId, "newPreviousCredentialId cannot be null");
         throwExceptionIfInvalidUser(user);
         return getStoreForUser(user).moveCredentialTo(realm, user, id, newPreviousCredentialId);
     }
 
     @Override
     public void updateCredentialLabel(String credentialId, String userLabel) {
+        Objects.requireNonNull(userLabel, "userLabel cannot be null");
+        Objects.requireNonNull(credentialId, "credentialId cannot be null");
         throwExceptionIfInvalidUser(user);
         CredentialModel credential = getStoredCredentialById(credentialId);
         credential.setUserLabel(userLabel);
@@ -183,6 +191,7 @@ public class UserCredentialManager extends AbstractStorageManager<UserStoragePro
 
     @Override
     public void disableCredentialType(String credentialType) {
+        Objects.requireNonNull(credentialType, "credentialType cannot be null");
         if (!StorageId.isLocalStorage(user.getId())) throwExceptionIfInvalidUser(user);
         if (user.isFederated()) {
             UserStorageProviderModel model = getStorageProviderModel(realm, user.getFederationLink());
@@ -243,6 +252,7 @@ public class UserCredentialManager extends AbstractStorageManager<UserStoragePro
 
     @Override
     public CredentialModel createCredentialThroughProvider(CredentialModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         throwExceptionIfInvalidUser(user);
         return session.getKeycloakSessionFactory()
                 .getProviderFactoriesStream(CredentialProvider.class)
@@ -303,7 +313,7 @@ public class UserCredentialManager extends AbstractStorageManager<UserStoragePro
 
     private void throwExceptionIfInvalidUser(UserModel user) {
         if (!isValid(user)) {
-            throw new RuntimeException("You can not manage credentials for this user");
+            throw new RuntimeException
         }
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ import java.net.URI;
  * <pre>
  * &lt;complexType name="AdditionalMetadataLocationType">
  *   &lt;simpleContent>
- *     &lt;extension base="&lt;http://www.w3.org/2001/XMLSchema>anyURI">
+ *     &lt;extension base="&lt;http://www.w3.org/2001
  *       &lt;attribute name="namespace" use="required" type="{http://www.w3.org/2001/XMLSchema}anyURI" />
  *     &lt;/extension>
  *   &lt;/simpleContent>
@@ -56,6 +56,7 @@ public class AdditionalMetadataLocationType {
      * @param value allowed object is {@link URI }
      */
     public void setValue(URI value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.value = value;
     }
 

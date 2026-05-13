@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,11 +36,13 @@ public class ResponseStatusCodeMatcher extends BaseMatcher<Response> {
 
     @Override
     public boolean matches(Object item) {
+        Objects.requireNonNull(item, "item cannot be null");
         return (item instanceof Response) && this.matcher.matches(((Response) item).getStatus());
     }
 
     @Override
     public void describeTo(Description description) {
+        Objects.requireNonNull(description, "description cannot be null");
         description.appendText("response status code matches ").appendDescriptionOf(this.matcher);
     }
 

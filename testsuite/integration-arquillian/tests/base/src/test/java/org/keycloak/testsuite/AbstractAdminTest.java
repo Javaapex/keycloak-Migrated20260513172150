@@ -33,7 +33,7 @@ import org.keycloak.testsuite.util.TestCleanup;
 import org.keycloak.util.JsonSerialization;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
 
 /**
@@ -80,7 +80,7 @@ public abstract class AbstractAdminTest extends AbstractTestRealmKeycloakTest {
         testRealms.add(adminRealmRep);
     }
 
-    @Before
+    @BeforeEach
     public void setRealm() {
         realm = adminClient.realm(REALM_NAME);
         realmId = realm.toRepresentation().getId();

@@ -68,7 +68,7 @@ public final class URLUtils {
         ExpectedCondition<Boolean> condition = (WebDriver driver) -> {
             String[] urlParts = driver.getCurrentUrl().split("\\?", 2);
             if (urlParts.length != 2) {
-                throw new RuntimeException("Current URL doesn't contain query string");
+                throw new RuntimeException
             }
             List<String> queryParts = Arrays.asList(urlParts[1].split("&"));
 
@@ -110,7 +110,7 @@ public final class URLUtils {
         if (m.find()) {
             return m.group(1);
         } else {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

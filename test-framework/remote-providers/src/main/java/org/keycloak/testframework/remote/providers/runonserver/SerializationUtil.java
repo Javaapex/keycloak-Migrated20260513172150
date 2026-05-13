@@ -10,7 +10,7 @@ import java.io.ObjectStreamClass;
 import java.util.Base64;
 
 /**
- * Created by st on 26.01.17.
+ * Created by st on 26
  */
 public class SerializationUtil {
 
@@ -23,7 +23,7 @@ public class SerializationUtil {
 
             return Base64.getEncoder().encodeToString(os.toByteArray());
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -40,7 +40,7 @@ public class SerializationUtil {
 
             return ois.readObject();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -54,9 +54,9 @@ public class SerializationUtil {
             return "EXCEPTION:" + Base64.getEncoder().encodeToString(os.toByteArray());
         } catch (NotSerializableException e) {
             // when the exception can't be serialized, at least log the original exception, so it can be analyzed
-            throw new RuntimeException("Unable to serialize exception due to not serializable class " + e.getMessage(), t);
+            throw new RuntimeException
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -68,7 +68,7 @@ public class SerializationUtil {
             ObjectInputStream ois = new ObjectInputStream(is);
             return (Throwable) ois.readObject();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

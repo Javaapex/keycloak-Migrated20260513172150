@@ -41,6 +41,7 @@ public class ManagedUser extends ManagedTestResource {
     }
 
     public void updateWithCleanup(UserUpdate... updates) {
+        Objects.requireNonNull(updates, "updates cannot be null");
         UserRepresentation rep = admin().toRepresentation();
         cleanup().resetToOriginalRepresentation(rep);
 

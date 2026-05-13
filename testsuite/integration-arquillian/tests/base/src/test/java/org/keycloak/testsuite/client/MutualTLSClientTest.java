@@ -28,8 +28,8 @@ import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.message.BasicNameValuePair;
 import org.junit.Assume;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -92,7 +92,7 @@ public class MutualTLSClientTest extends AbstractTestRealmKeycloakTest {
       // ATTR_SUBJECT_DN will be set in the individual tests based on the requested Subject DN Format
    }
 
-   @BeforeClass
+   @BeforeAll
    public static void sslRequired() {
       Assume.assumeTrue("\"auth.server.ssl.required\" is required for Mutual TLS tests", sslRequired);
    }

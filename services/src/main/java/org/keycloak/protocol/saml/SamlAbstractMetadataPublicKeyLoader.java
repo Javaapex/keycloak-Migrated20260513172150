@@ -117,7 +117,7 @@ public abstract class SamlAbstractMetadataPublicKeyLoader implements PublicKeyLo
                                 }
                             }
                         }
-                        // TODO: parse if KeyValue is defined without cert???
+
                         if (kid != null && cert != null) {
                             break;
                         }

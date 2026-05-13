@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,6 +51,7 @@ public class DefaultScriptingProvider implements ScriptingProvider {
      */
     @Override
     public InvocableScriptAdapter prepareInvocableScript(ScriptModel scriptModel, ScriptBindingsConfigurer bindingsConfigurer) {
+        Objects.requireNonNull(bindingsConfigurer, "bindingsConfigurer cannot be null");
         final AbstractEvaluatableScriptAdapter evaluatable = prepareEvaluatableScript(scriptModel);
         return evaluatable.prepareInvokableScript(bindingsConfigurer);
     }
@@ -66,7 +67,7 @@ public class DefaultScriptingProvider implements ScriptingProvider {
             throw new IllegalArgumentException("script must not be null");
         }
 
-        if (scriptModel.getCode() == null || scriptModel.getCode().trim().isEmpty()) {
+        if (scriptModel.getCode() == null || scriptModel.getCode().isBlank()) {
             throw new IllegalArgumentException("script must not be null or empty");
         }
 
@@ -89,6 +90,11 @@ public class DefaultScriptingProvider implements ScriptingProvider {
 
     @Override
     public ScriptModel createScript(String realmId, String mimeType, String scriptName, String scriptCode, String scriptDescription) {
+        Objects.requireNonNull(scriptDescription, "scriptDescription cannot be null");
+        Objects.requireNonNull(scriptCode, "scriptCode cannot be null");
+        Objects.requireNonNull(scriptName, "scriptName cannot be null");
+        Objects.requireNonNull(mimeType, "mimeType cannot be null");
+        Objects.requireNonNull(realmId, "realmId cannot be null");
         return new Script(null /* scriptId */, realmId, scriptName, mimeType, scriptCode, scriptDescription);
     }
 

@@ -55,9 +55,9 @@ import org.keycloak.testsuite.util.oauth.OAuthClient;
 import org.keycloak.util.JsonSerialization;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.auth.page.AuthRealm.TEST;
@@ -95,7 +95,7 @@ public class LoginTotpTest extends AbstractChangeImportedUserPasswordsTest {
 
     private int lifespan;
 
-    @Before
+    @BeforeEach
     public void before() throws MalformedURLException {
         totp = new TimeBasedOTP();
     }

@@ -42,10 +42,9 @@ import org.keycloak.models.credential.PasswordCredentialModel;
 import org.keycloak.services.managers.RealmManager;
 import org.keycloak.storage.UserStorageUtil;
 import org.keycloak.testsuite.AbstractAuthTest;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -61,7 +60,7 @@ public class FederatedStorageExportImportTest extends AbstractAuthTest {
     private String exportFileAbsolutePath;
     private String exportDirAbsolutePath;
 
-    @Before
+    @BeforeEach
     public void setDirs() {
         File baseDir = new File(System.getProperty("auth.server.config.dir", "target"));
 
@@ -79,7 +78,7 @@ public class FederatedStorageExportImportTest extends AbstractAuthTest {
     }
 
 
-    @After
+    @AfterEach
     public void cleanup() {
         try {
             testRealmResource().remove();

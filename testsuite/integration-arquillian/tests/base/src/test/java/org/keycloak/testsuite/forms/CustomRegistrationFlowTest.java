@@ -32,9 +32,9 @@ import org.keycloak.testsuite.pages.LoginPasswordUpdatePage;
 import org.keycloak.testsuite.pages.RegisterPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -47,7 +47,7 @@ public class CustomRegistrationFlowTest extends AbstractFlowTest {
     public void configureTestRealm(RealmRepresentation testRealm) {
     }
 
-    @Before
+    @BeforeEach
     public void configureFlow() {
         AuthenticationFlowRepresentation flow = AuthenticationFlowBuilder.create()
                                                            .alias("dummy registration")

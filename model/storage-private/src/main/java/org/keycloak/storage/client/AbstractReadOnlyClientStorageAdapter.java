@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,18 +36,21 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void setClientId(String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
 
     @Override
     public void setName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
 
     @Override
     public void setDescription(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
@@ -66,6 +69,7 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void setWebOrigins(Set<String> webOrigins) {
+        Objects.requireNonNull(webOrigins, "webOrigins cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
@@ -83,6 +87,7 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void setRedirectUris(Set<String> redirectUris) {
+        Objects.requireNonNull(redirectUris, "redirectUris cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
@@ -101,6 +106,7 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void setManagementUrl(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
@@ -131,30 +137,35 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void setClientAuthenticatorType(String clientAuthenticatorType) {
+        Objects.requireNonNull(clientAuthenticatorType, "clientAuthenticatorType cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
 
     @Override
     public void setSecret(String secret) {
+        Objects.requireNonNull(secret, "secret cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
 
     @Override
     public void setRegistrationToken(String registrationToken) {
+        Objects.requireNonNull(registrationToken, "registrationToken cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
 
     @Override
     public void setProtocol(String protocol) {
+        Objects.requireNonNull(protocol, "protocol cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
 
     @Override
     public void setAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
@@ -167,12 +178,14 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void removeAuthenticationFlowBindingOverride(String binding) {
+        Objects.requireNonNull(binding, "binding cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
 
     @Override
     public void setAuthenticationFlowBindingOverride(String binding, String flowId) {
+        Objects.requireNonNull(flowId, "flowId cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
@@ -221,11 +234,13 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void addClientScope(ClientScopeModel clientScope, boolean defaultScope) {
+        Objects.requireNonNull(clientScope, "clientScope cannot be null");
         throw new ReadOnlyException("client is read only for this update");
     }
 
     @Override
     public void addClientScopes(Set<ClientScopeModel> clientScopes, boolean defaultScope) {
+        Objects.requireNonNull(clientScopes, "clientScopes cannot be null");
         throw new ReadOnlyException("client is read only for this update");
     }
 
@@ -242,11 +257,13 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public ProtocolMapperModel addProtocolMapper(ProtocolMapperModel model) {
+        Objects.requireNonNull(model, "model cannot be null");
         throw new ReadOnlyException("client is read only for this update");
     }
 
     @Override
     public void removeProtocolMapper(ProtocolMapperModel mapping) {
+        Objects.requireNonNull(mapping, "mapping cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }
@@ -265,6 +282,7 @@ public abstract class AbstractReadOnlyClientStorageAdapter extends AbstractClien
 
     @Override
     public void addScopeMapping(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         throw new ReadOnlyException("client is read only for this update");
 
     }

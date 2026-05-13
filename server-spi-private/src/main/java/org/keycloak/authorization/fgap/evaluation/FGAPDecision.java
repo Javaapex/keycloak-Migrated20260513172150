@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,16 +38,19 @@ class FGAPDecision implements Decision<Evaluation> {
 
     @Override
     public void onDecision(Evaluation evaluation) {
+        Objects.requireNonNull(evaluation, "evaluation cannot be null");
         decision.onDecision(new FGAPEvaluation(evaluation, scopesGrantedByResource));
     }
 
     @Override
     public void onError(Throwable cause) {
+        Objects.requireNonNull(cause, "cause cannot be null");
         decision.onError(cause);
     }
 
     @Override
-    public void onComplete() {
+    public void onComplete(ResourcePermission permission) {
+        Objects.requireNonNull(permission, "permission cannot be null");
         decision.onComplete();
     }
 
@@ -58,6 +61,7 @@ class FGAPDecision implements Decision<Evaluation> {
 
     @Override
     public boolean isEvaluated(String scope) {
+        Objects.requireNonNull(scope, "scope cannot be null");
         return decision.isEvaluated(scope);
     }
 }

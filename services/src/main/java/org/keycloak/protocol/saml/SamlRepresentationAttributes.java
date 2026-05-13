@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ public class SamlRepresentationAttributes {
     }
 
     public String getCanonicalizationMethod() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_CANONICALIZATION_METHOD_ATTRIBUTE);
     }
 
@@ -40,54 +40,54 @@ public class SamlRepresentationAttributes {
     }
 
     public String getSignatureAlgorithm() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_SIGNATURE_ALGORITHM);
     }
 
     public String getNameIDFormat() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_NAME_ID_FORMAT_ATTRIBUTE);
 
     }
 
     public String getIncludeAuthnStatement() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_AUTHNSTATEMENT);
 
     }
 
     public String getForceNameIDFormat() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_FORCE_NAME_ID_FORMAT_ATTRIBUTE);
     }
 
     public String getAllowEcpFlow() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_ALLOW_ECP_FLOW);
     }
 
     public String getSamlArtifactBinding() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_ARTIFACT_BINDING);
     }
 
     public String getSamlServerSignature() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_SERVER_SIGNATURE);
     }
 
     public String getAddExtensionsElementWithKeyInfo() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_SERVER_SIGNATURE_KEYINFO_EXT);
     }
 
     public String getForcePostBinding() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_FORCE_POST_BINDING);
 
     }
     public String getClientSignature() {
-        if (getAttributes() == null) return null;
+        if (getAttributes() == null) return null; // TODO: Consider returning Optional.empty() instead
         return getAttributes().get(SamlConfigAttributes.SAML_CLIENT_SIGNATURE_ATTRIBUTE);
 
     }

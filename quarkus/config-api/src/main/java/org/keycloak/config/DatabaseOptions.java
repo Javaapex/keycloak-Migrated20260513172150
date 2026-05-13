@@ -109,7 +109,7 @@ public class DatabaseOptions {
     public static final Option<Integer> DB_SQL_LOG_SLOW_QUERIES = new OptionBuilder<>("db-log-slow-queries-threshold", Integer.class)
             .category(OptionCategory.DATABASE)
             .description("Log SQL statements slower than the configured threshold with logger org.hibernate.SQL_SLOW and log-level info.")
-            .defaultValue(10000)
+            .defaultValue(10000
             .build();
 
     public static final Option<Boolean> DB_ENABLED_DATASOURCE = new OptionBuilder<>("db-enabled-<datasource>", Boolean.class)

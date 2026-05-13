@@ -4,16 +4,14 @@ import java.net.URI;
 
 import org.keycloak.models.credential.OTPCredentialModel;
 import org.keycloak.models.utils.HmacOTP;
-
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 public class OtpPolicyTest {
 
     OTPPolicy totpPolicy;
 
-    @Before
+    @BeforeEach
     public void setup() {
         totpPolicy = new OTPPolicy();
         totpPolicy.setAlgorithm(HmacOTP.HMAC_SHA1);

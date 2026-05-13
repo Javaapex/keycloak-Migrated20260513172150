@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,11 +40,14 @@ public class IdentityProvidersPartialImport extends AbstractPartialImport<Identi
 
     @Override
     public String getName(IdentityProviderRepresentation idpRep) {
+        Objects.requireNonNull(idpRep, "idpRep cannot be null");
         return idpRep.getAlias();
     }
 
     @Override
     public String getModelId(RealmModel realm, KeycloakSession session, IdentityProviderRepresentation idpRep) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return session.identityProviders().getByAlias(getName(idpRep)).getInternalId();
     }
 

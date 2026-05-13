@@ -99,9 +99,9 @@ import org.keycloak.util.JsonSerialization;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.hamcrest.CoreMatchers;
 import org.junit.Assume;
-import org.junit.Ignore;
+import org.junit.jupiter.api.Disabled;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.protocol.oidc.grants.ciba.channel.AuthenticationChannelResponse.Status.CANCELLED;
@@ -448,7 +448,7 @@ public class CIBATest extends AbstractClientPoliciesTest {
     }
 
     @Test
-    @Ignore("Should never happen because the AD does not send any information about the user but only the status of the authentication")
+    @Disabled("Should never happen because the AD does not send any information about the user but only the status of the authentication")
     public void testDifferentUserAuthenticated() throws Exception {
         ClientResource clientResource = null;
         ClientRepresentation clientRep = null;

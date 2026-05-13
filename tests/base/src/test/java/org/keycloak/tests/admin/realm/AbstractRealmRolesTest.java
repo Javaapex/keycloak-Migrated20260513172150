@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,6 +46,7 @@ public class AbstractRealmRolesTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder builder) {
+        Objects.requireNonNull(builder, "builder cannot be null");
             builder.groups(GroupBuilder.create("test-role-group").path("/test-role-group"));
             builder.users(UserBuilder.create("test-role-member").name("Test", "Role User").
                     email("test-role-member@test-role-member.com").realmRoles("default-roles-default").emailVerified(true).requiredActions());

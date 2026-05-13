@@ -38,9 +38,9 @@ import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -67,7 +67,7 @@ public class X509DirectGrantTest extends AbstractX509AuthenticationTest {
     @HtmlUnitBrowser
     private WebDriver htmlUnit;
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlUnit);
     }
@@ -325,7 +325,7 @@ public class X509DirectGrantTest extends AbstractX509AuthenticationTest {
 
 
     @Test
-    @Ignore
+    @Disabled
     public void loginFailedTemporarilyDisabledUser() throws Exception {
 
         loginForceTemporaryAccountLock();

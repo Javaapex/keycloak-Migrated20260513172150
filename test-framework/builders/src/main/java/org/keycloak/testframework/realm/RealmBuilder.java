@@ -39,33 +39,39 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder id(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         rep.setId(id);
         return this;
     }
 
     public RealmBuilder name(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         rep.setRealm(name);
         return this;
     }
 
     public RealmBuilder displayName(String displayName) {
+        Objects.requireNonNull(displayName, "displayName cannot be null");
         rep.setDisplayName(displayName);
         return this;
     }
 
     @Deprecated
     public RealmBuilder publicKey(String publicKey) {
+        Objects.requireNonNull(publicKey, "publicKey cannot be null");
         rep.setPublicKey(publicKey);
         return this;
     }
 
     @Deprecated
     public RealmBuilder privateKey(String privateKey) {
+        Objects.requireNonNull(privateKey, "privateKey cannot be null");
         rep.setPrivateKey(privateKey);
         return this;
     }
 
     public RealmBuilder clients(ClientRepresentation... clients) {
+        Objects.requireNonNull(clients, "clients cannot be null");
         rep.setClients(combine(rep.getClients(), clients));
         return this;
     }
@@ -76,6 +82,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder users(UserRepresentation... users) {
+        Objects.requireNonNull(users, "users cannot be null");
         rep.setUsers(combine(rep.getUsers(), users));
         return this;
     }
@@ -86,6 +93,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder groups(String... groups) {
+        Objects.requireNonNull(groups, "groups cannot be null");
         rep.setGroups(combine(GroupBuilder::create, rep.getGroups(), groups));
         return this;
     }
@@ -96,17 +104,20 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder defaultGroups(String... groupsNames) {
+        Objects.requireNonNull(groupsNames, "groupsNames cannot be null");
         rep.setDefaultGroups(combine(rep.getDefaultGroups(), groupsNames));
         return this;
     }
 
     public RealmBuilder roles(String... roleNames) {
+        Objects.requireNonNull(roleNames, "roleNames cannot be null");
         rep.setRoles(createIfNull(rep.getRoles(), RolesRepresentation::new));
         rep.getRoles().setRealm(combine(RoleBuilder::create, rep.getRoles().getRealm(), roleNames));
         return this;
     }
 
     public RealmBuilder realmRoles(String... realmRoles) {
+        Objects.requireNonNull(realmRoles, "realmRoles cannot be null");
         rep.setRoles(createIfNull(rep.getRoles(), RolesRepresentation::new));
         rep.getRoles().setRealm(combine(RoleBuilder::create, rep.getRoles().getRealm(), realmRoles));
         return this;
@@ -125,6 +136,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder clientRoles(String client, String... clientRoles) {
+        Objects.requireNonNull(clientRoles, "clientRoles cannot be null");
         rep.setRoles(createIfNull(rep.getRoles(), RolesRepresentation::new));
         rep.getRoles().setClient(combine(RoleBuilder::create, rep.getRoles().getClient(), client, clientRoles));
         return this;
@@ -137,11 +149,13 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder authenticationFlows(AuthenticationFlowBuilder... authenticationFlows) {
+        Objects.requireNonNull(authenticationFlows, "authenticationFlows cannot be null");
         rep.setAuthenticationFlows(combine(rep.getAuthenticationFlows(), authenticationFlows));
         return this;
     }
 
     public RealmBuilder identityProviders(IdentityProviderRepresentation... identityProviders) {
+        Objects.requireNonNull(identityProviders, "identityProviders cannot be null");
         rep.setIdentityProviders(combine(rep.getIdentityProviders(), identityProviders));
         return this;
     }
@@ -152,6 +166,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder identityProviderMappers(IdentityProviderMapperRepresentation... identityProviderMappers) {
+        Objects.requireNonNull(identityProviderMappers, "identityProviderMappers cannot be null");
         rep.setIdentityProviderMappers(combine(rep.getIdentityProviderMappers(), identityProviderMappers));
         return this;
     }
@@ -177,6 +192,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder defaultSignatureAlgorithm(String algorithm) {
+        Objects.requireNonNull(algorithm, "algorithm cannot be null");
         rep.setDefaultSignatureAlgorithm(algorithm);
         return this;
     }
@@ -202,6 +218,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder enabledEventTypes(String... enabledEventTypes) {
+        Objects.requireNonNull(enabledEventTypes, "enabledEventTypes cannot be null");
         rep.setEnabledEventTypes(combine(rep.getEnabledEventTypes(), enabledEventTypes));
         return this;
     }
@@ -212,6 +229,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder eventsListeners(String... eventListeners) {
+        Objects.requireNonNull(eventListeners, "eventListeners cannot be null");
         rep.setEventsListeners(combine(rep.getEventsListeners(), eventListeners));
         return this;
     }
@@ -237,16 +255,20 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder supportedLocales(String... supportedLocales) {
+        Objects.requireNonNull(supportedLocales, "supportedLocales cannot be null");
         rep.setSupportedLocales(combine(rep.getSupportedLocales(), supportedLocales));
         return this;
     }
 
     public RealmBuilder defaultLocale(String locale) {
+        Objects.requireNonNull(locale, "locale cannot be null");
         rep.setDefaultLocale(locale);
         return this;
     }
 
     public RealmBuilder smtp(String host, int port, String from) {
+        Objects.requireNonNull(from, "from cannot be null");
+        Objects.requireNonNull(host, "host cannot be null");
         Map<String, String> config = new HashMap<>();
         config.put("host", host);
         config.put("port", Integer.toString(port));
@@ -266,6 +288,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder refreshTokenMaxReuse(Integer refreshTokenMaxReuse) {
+        Objects.requireNonNull(refreshTokenMaxReuse, "refreshTokenMaxReuse cannot be null");
         rep.setRefreshTokenMaxReuse(refreshTokenMaxReuse);
         return this;
     }
@@ -276,26 +299,31 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder ssoSessionIdleTimeout(Integer ssoSessionIdleTimeout) {
+        Objects.requireNonNull(ssoSessionIdleTimeout, "ssoSessionIdleTimeout cannot be null");
         rep.setSsoSessionIdleTimeout(ssoSessionIdleTimeout);
         return this;
     }
 
     public RealmBuilder ssoSessionIdleTimeoutRememberMe(Integer ssoSessionIdleTimeoutRememberMe) {
+        Objects.requireNonNull(ssoSessionIdleTimeoutRememberMe, "ssoSessionIdleTimeoutRememberMe cannot be null");
         rep.setSsoSessionIdleTimeoutRememberMe(ssoSessionIdleTimeoutRememberMe);
         return this;
     }
 
     public RealmBuilder ssoSessionMaxLifespan(Integer ssoSessionMaxLifespan) {
+        Objects.requireNonNull(ssoSessionMaxLifespan, "ssoSessionMaxLifespan cannot be null");
         rep.setSsoSessionMaxLifespan(ssoSessionMaxLifespan);
         return this;
     }
 
     public RealmBuilder ssoSessionMaxLifespanRememberMe(Integer ssoSessionMaxLifespanRememberMe) {
+        Objects.requireNonNull(ssoSessionMaxLifespanRememberMe, "ssoSessionMaxLifespanRememberMe cannot be null");
         rep.setSsoSessionMaxLifespanRememberMe(ssoSessionMaxLifespanRememberMe);
         return this;
     }
 
     public RealmBuilder clientSessionMaxLifespan(Integer clientSessionMaxLifespan) {
+        Objects.requireNonNull(clientSessionMaxLifespan, "clientSessionMaxLifespan cannot be null");
         rep.setClientSessionMaxLifespan(clientSessionMaxLifespan);
         return this;
     }
@@ -326,6 +354,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder clientSessionIdleTimeout(Integer clientSessionIdleTimeout) {
+        Objects.requireNonNull(clientSessionIdleTimeout, "clientSessionIdleTimeout cannot be null");
         rep.setClientSessionIdleTimeout(clientSessionIdleTimeout);
         return this;
     }
@@ -361,6 +390,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder otpType(String type) {
+        Objects.requireNonNull(type, "type cannot be null");
         rep.setOtpPolicyType(type);
         return this;
     }
@@ -381,6 +411,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder passwordPolicy(String passwordPolicy) {
+        Objects.requireNonNull(passwordPolicy, "passwordPolicy cannot be null");
         rep.setPasswordPolicy(passwordPolicy);
         return this;
     }
@@ -401,6 +432,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder sslRequired(String sslRequired) {
+        Objects.requireNonNull(sslRequired, "sslRequired cannot be null");
         rep.setSslRequired(sslRequired);
         return this;
     }
@@ -421,6 +453,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder clientPolicy(ClientPolicyRepresentation clientPolicyRep) {
+        Objects.requireNonNull(clientPolicyRep, "clientPolicyRep cannot be null");
         ClientPoliciesRepresentation clientPolicies = rep.getParsedClientPolicies();
         if (clientPolicies == null) {
             clientPolicies = new ClientPoliciesRepresentation();
@@ -437,6 +470,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder clientProfile(ClientProfileRepresentation clientProfileRep) {
+        Objects.requireNonNull(clientProfileRep, "clientProfileRep cannot be null");
         ClientProfilesRepresentation clientProfiles = rep.getParsedClientProfiles();
         if (clientProfiles == null) {
             clientProfiles = new ClientProfilesRepresentation();
@@ -448,11 +482,13 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder browserFlow(String browserFlow) {
+        Objects.requireNonNull(browserFlow, "browserFlow cannot be null");
         rep.setBrowserFlow(browserFlow);
         return this;
     }
 
     public RealmBuilder requiredActions(RequiredActionProviderRepresentation... requiredActions) {
+        Objects.requireNonNull(requiredActions, "requiredActions cannot be null");
         rep.setRequiredActions(combine(rep.getRequiredActions(), requiredActions));
         return this;
     }
@@ -463,46 +499,55 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder webAuthnPolicySignatureAlgorithms(List<String> algorithms) {
+        Objects.requireNonNull(algorithms, "algorithms cannot be null");
         rep.setWebAuthnPolicySignatureAlgorithms(algorithms);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyAttestationConveyancePreference(String preference) {
+        Objects.requireNonNull(preference, "preference cannot be null");
         rep.setWebAuthnPolicyAttestationConveyancePreference(preference);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyAuthenticatorAttachment(String attachment) {
+        Objects.requireNonNull(attachment, "attachment cannot be null");
         rep.setWebAuthnPolicyAuthenticatorAttachment(attachment);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyRequireResidentKey(String residentKey) {
+        Objects.requireNonNull(residentKey, "residentKey cannot be null");
         rep.setWebAuthnPolicyRequireResidentKey(residentKey);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyUserVerificationRequirement(String requirement) {
+        Objects.requireNonNull(requirement, "requirement cannot be null");
         rep.setWebAuthnPolicyUserVerificationRequirement(requirement);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyRpEntityName(String entityName) {
+        Objects.requireNonNull(entityName, "entityName cannot be null");
         rep.setWebAuthnPolicyRpEntityName(entityName);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyRpId(String rpId) {
+        Objects.requireNonNull(rpId, "rpId cannot be null");
         rep.setWebAuthnPolicyRpId(rpId);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyCreateTimeout(Integer timeout) {
+        Objects.requireNonNull(timeout, "timeout cannot be null");
         rep.setWebAuthnPolicyCreateTimeout(timeout);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyAvoidSameAuthenticatorRegister(Boolean register) {
+        Objects.requireNonNull(register, "register cannot be null");
         rep.setWebAuthnPolicyAvoidSameAuthenticatorRegister(register);
         return this;
     }
@@ -553,11 +598,13 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder webAuthnPolicyPasswordlessMediation(String mediation) {
+        Objects.requireNonNull(mediation, "mediation cannot be null");
         rep.setWebAuthnPolicyPasswordlessMediation(mediation);
         return this;
     }
 
     public RealmBuilder webAuthnPolicyAcceptableAaguids(List<String> aaguids) {
+        Objects.requireNonNull(aaguids, "aaguids cannot be null");
         rep.setWebAuthnPolicyAcceptableAaguids(aaguids);
         return this;
     }
@@ -568,17 +615,21 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
     }
 
     public RealmBuilder attribute(String key, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         rep.setAttributes(createIfNull(rep.getAttributes(), HashMap::new));
         rep.getAttributes().put(key, value);
         return this;
     }
 
     public RealmBuilder attributes(RealmAttributesBuilder attributes) {
+        Objects.requireNonNull(attributes, "attributes cannot be null");
         combineMap(rep.getAttributes(), attributes.build());
         return this;
     }
 
     public RealmBuilder clientScopes(ClientScopeRepresentation... clientScopes) {
+        Objects.requireNonNull(clientScopes, "clientScopes cannot be null");
         rep.setClientScopes(combine(rep.getClientScopes(), clientScopes));
         return this;
     }
@@ -598,6 +649,7 @@ public class RealmBuilder extends Builder<RealmRepresentation> {
      * @deprecated
      */
     public RealmBuilder update(RealmUpdate... update) {
+        Objects.requireNonNull(update, "update cannot be null");
         Arrays.stream(update).forEach(u -> u.update(rep));
         return this;
     }

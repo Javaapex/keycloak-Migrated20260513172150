@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="SPKIDataType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence maxOccurs="unbounded">
  *         &lt;element name="SPKISexp" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/>
  *         &lt;any/>
@@ -46,6 +46,7 @@ public class SPKIDataType {
     protected List<Object> spkiSexpAndAny = new ArrayList<>();
 
     public void addSPKI(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         this.spkiSexpAndAny.add(obj);
     }
 

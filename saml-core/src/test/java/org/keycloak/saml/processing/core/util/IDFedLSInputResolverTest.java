@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,12 +19,11 @@ package org.keycloak.saml.processing.core.util;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import javax.xml.XMLConstants;
-import javax.xml.validation.SchemaFactory;
+import jakarta.xml.XMLConstants;
+import jakarta.xml.validation.SchemaFactory;
 
 import org.keycloak.saml.common.util.SecurityActions;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.ls.LSInput;
 import org.w3c.dom.ls.LSResourceResolver;
 
@@ -43,6 +42,11 @@ public class IDFedLSInputResolverTest {
             
             @Override
             public LSInput resolveResource(String type, String namespaceURI, String publicId, String systemId, String baseURI) {
+        Objects.requireNonNull(baseURI, "baseURI cannot be null");
+        Objects.requireNonNull(systemId, "systemId cannot be null");
+        Objects.requireNonNull(publicId, "publicId cannot be null");
+        Objects.requireNonNull(namespaceURI, "namespaceURI cannot be null");
+        Objects.requireNonNull(type, "type cannot be null");
                 LSInput input = idFedLSInputResolver.resolveResource(type, namespaceURI, publicId, systemId, baseURI);
                 
                 if(input == null) {
@@ -56,7 +60,7 @@ public class IDFedLSInputResolverTest {
                 try {
                     is.close();
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    throw new RuntimeException
                 }
                 
                 return input;

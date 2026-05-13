@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates and other contributors as indicated by the @author tags.
+ * Copyright 2025
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
  *
@@ -71,6 +71,7 @@ public abstract class AbstractScimTest {
         UPAttribute upAttribute = new UPAttribute("scim." + name, Map.of(ANNOTATION_SCIM_SCHEMA_ATTRIBUTE, Optional.ofNullable(customSchema).map(new Function<String, String>() {
             @Override
             public String apply(String s) {
+        Objects.requireNonNull(s, "s cannot be null");
                 return s + ":";
             }
         }).orElse("") + name));

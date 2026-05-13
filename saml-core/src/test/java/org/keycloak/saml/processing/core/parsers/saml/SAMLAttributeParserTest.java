@@ -3,16 +3,14 @@ package org.keycloak.saml.processing.core.parsers.saml;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLEventReader;
+import jakarta.xml.namespace.QName;
+import jakarta.xml.stream.XMLEventReader;
 
 import org.keycloak.dom.saml.v2.assertion.AttributeType;
 import org.keycloak.saml.common.parsers.AbstractParser;
 import org.keycloak.saml.processing.core.parsers.saml.assertion.SAMLAttributeParser;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 public class SAMLAttributeParserTest {
 
     private static String XML_DOC_TEMPLATE = "<samlp:AttributeQuery\n" +

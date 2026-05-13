@@ -13,10 +13,9 @@ import org.keycloak.models.KeycloakSession;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.io.IOUtils;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 public class OpenshiftV4IdentityProviderTest {
 
     private final String TEST_OAUTH_METADATA_FILE = "/org/keycloak/test/social/openshift/OpenshiftV4-oauth-metadata.json";
@@ -25,7 +24,7 @@ public class OpenshiftV4IdentityProviderTest {
     private String authMetadata;
     private Map<String, String> oauthMetadataMap;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         oauthMetadataFile = OpenshiftV4IdentityProviderTest.class.getResource(TEST_OAUTH_METADATA_FILE);
         authMetadata = IOUtils.toString(oauthMetadataFile, StandardCharsets.UTF_8);

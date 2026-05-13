@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,6 +40,7 @@ public class DisableUserStepProvider implements WorkflowStepProvider {
 
     @Override
     public void run(WorkflowExecutionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         RealmModel realm = session.getContext().getRealm();
         UserModel user = session.users().getUserById(realm, context.getResourceId());
 

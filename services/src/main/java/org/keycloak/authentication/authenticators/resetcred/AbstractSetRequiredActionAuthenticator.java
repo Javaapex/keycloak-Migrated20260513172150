@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,7 @@ public abstract class AbstractSetRequiredActionAuthenticator implements Authenti
 
     @Override
     public void action(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
 
     }
 
@@ -48,12 +49,15 @@ public abstract class AbstractSetRequiredActionAuthenticator implements Authenti
 
     @Override
     public void setRequiredActions(KeycloakSession session, RealmModel realm, UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
 
     }
 
     @Override
     public String getReferenceCategory() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -73,7 +77,7 @@ public abstract class AbstractSetRequiredActionAuthenticator implements Authenti
 
     @Override
     public List<ProviderConfigProperty> getConfigProperties() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -88,11 +92,13 @@ public abstract class AbstractSetRequiredActionAuthenticator implements Authenti
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 

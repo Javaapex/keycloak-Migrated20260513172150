@@ -30,6 +30,7 @@ public class OpenTelemetrySpan<T> implements InfinispanSpan<T> {
 
     @Override
     public void recordException(Throwable throwable) {
+        Objects.requireNonNull(throwable, "throwable cannot be null");
         span.setStatus(StatusCode.ERROR, "Error during the cache request processing");
         span.recordException(throwable);
     }

@@ -43,7 +43,7 @@ public class RunOnServerRealmResourceProvider implements RealmResourceProvider {
                 return result != null ? JsonSerialization.writeValueAsString(result) : null;
             } else if (o instanceof RunOnServer r) {
                 r.run(session);
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             } else {
                 throw new IllegalArgumentException("Can't handle serialized class: " + o.getClass().getName());
             }

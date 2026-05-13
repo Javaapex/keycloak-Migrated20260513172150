@@ -33,7 +33,7 @@ abstract class AbstractKeycloakVaultTest {
     protected static String vaultResourcePath(String resource) {
         URL url = AbstractKeycloakVaultTest.class.getResource(resource);
         if (url == null) {
-            throw new RuntimeException("Unable to find vault resource: " + resource);
+            throw new RuntimeException
         }
         return url.getPath();
     }

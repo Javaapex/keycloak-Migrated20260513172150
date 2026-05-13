@@ -39,10 +39,9 @@ import org.keycloak.testsuite.updaters.UserAttributeUpdater;
 import org.keycloak.testsuite.util.Matchers;
 import org.keycloak.testsuite.util.SamlClient;
 import org.keycloak.testsuite.util.SamlClientBuilder;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.saml.RoleMapperTest.createSamlProtocolMapper;
@@ -64,14 +63,14 @@ public class AudienceProtocolMappersTest extends AbstractSamlTest {
 
     private ProtocolMappersUpdater pmu;
 
-    @Before
+    @BeforeEach
     public void cleanMappersAndScopes() {
         this.pmu = ClientAttributeUpdater.forClient(adminClient, REALM_NAME, SAML_CLIENT_ID_EMPLOYEE_2).protocolMappers()
                 .clear()
                 .update();
     }
 
-    @After
+    @AfterEach
     public void revertCleanMappersAndScopes() throws IOException {
         this.pmu.close();
     }

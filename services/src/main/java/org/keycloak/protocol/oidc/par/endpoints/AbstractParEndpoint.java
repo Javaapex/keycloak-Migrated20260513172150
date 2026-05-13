@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -85,7 +85,7 @@ public abstract class AbstractParEndpoint {
         byte[] hash;
 
         try {
-            hash = MessageDigest.getInstance("SHA-256").digest(inputData.getBytes(StandardCharsets.UTF_8));
+            hash = MessageDigest.getInstance("SHA-256
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalArgumentException("Error calculating hash");
         }

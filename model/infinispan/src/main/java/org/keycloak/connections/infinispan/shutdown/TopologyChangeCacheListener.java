@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -65,6 +65,7 @@ public class TopologyChangeCacheListener {
 
     @TopologyChanged
     public void onTopologyChange(TopologyChangedEvent<?, ?> event) {
+        Objects.requireNonNull(event, "event cannot be null");
         listener.check();
     }
 

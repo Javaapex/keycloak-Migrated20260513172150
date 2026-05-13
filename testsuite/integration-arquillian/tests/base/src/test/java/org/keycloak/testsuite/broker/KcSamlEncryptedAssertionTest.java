@@ -18,9 +18,9 @@
 package org.keycloak.testsuite.broker;
 
 import java.security.PublicKey;
-import javax.crypto.SecretKey;
-import javax.crypto.spec.SecretKeySpec;
-import javax.xml.namespace.QName;
+import jakarta.crypto.SecretKey;
+import jakarta.crypto.spec.SecretKeySpec;
+import jakarta.xml.namespace.QName;
 
 import org.keycloak.saml.RandomSecret;
 import org.keycloak.saml.common.constants.JBossSAMLConstants;

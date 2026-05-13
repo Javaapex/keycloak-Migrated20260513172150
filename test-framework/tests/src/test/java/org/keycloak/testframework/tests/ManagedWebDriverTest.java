@@ -75,6 +75,7 @@ public class ManagedWebDriverTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.username("user").password("password").email("user@localhost").name("User", "Last");
         }
     }

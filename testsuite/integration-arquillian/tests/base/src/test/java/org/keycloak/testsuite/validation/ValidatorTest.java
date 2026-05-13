@@ -1,6 +1,6 @@
 /*
  *
- *  * Copyright 2021  Red Hat, Inc. and/or its affiliates
+ *  * Copyright 2021
  *  * and other contributors as indicated by the @author tags.
  *  *
  *  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,9 +30,7 @@ import org.keycloak.testframework.remote.providers.runonserver.RunOnServer;
 import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
 import org.keycloak.validate.BuiltinValidators;
 import org.keycloak.validate.ValidationContext;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -42,6 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class ValidatorTest extends AbstractTestRealmKeycloakTest {
     @Override
     public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");
         testRealm.user("alice");
     }
 
@@ -60,7 +59,7 @@ public class ValidatorTest extends AbstractTestRealmKeycloakTest {
         assertTrue(BuiltinValidators.dateValidator().validate("", new ValidationContext(session)).isValid());
 
         // defaults to Locale.ENGLISH as per default locale selector
-        assertFalse(BuiltinValidators.dateValidator().validate("13/12/2021", new ValidationContext(session)).isValid());
+        assertFalse(BuiltinValidators.dateValidator().validate("13
         assertFalse(BuiltinValidators.dateValidator().validate("13/12/21", new ValidationContext(session)).isValid());
         assertTrue(BuiltinValidators.dateValidator().validate("12/13/21", new ValidationContext(session)).isValid());
         assertTrue(BuiltinValidators.dateValidator().validate("12/13/2021", new ValidationContext(session)).isValid());

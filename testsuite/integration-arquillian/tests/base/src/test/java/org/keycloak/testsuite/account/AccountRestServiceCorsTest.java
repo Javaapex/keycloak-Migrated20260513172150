@@ -27,10 +27,10 @@ import org.keycloak.testsuite.util.WebDriverLogDumper;
 
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.JavascriptExecutor;
 
 import static org.hamcrest.CoreMatchers.containsString;
@@ -51,14 +51,14 @@ public class AccountRestServiceCorsTest extends AbstractTestRealmKeycloakTest {
     private CloseableHttpClient client;
     private JavascriptExecutor executor;
 
-    @Before
+    @BeforeEach
     public void before() {
         client = HttpClientBuilder.create().build();
         oauth.client("direct-grant", "password");
         executor = (JavascriptExecutor) driver;
     }
 
-    @After
+    @AfterEach
     public void after() {
         try {
             client.close();

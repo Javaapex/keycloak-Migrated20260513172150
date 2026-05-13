@@ -13,11 +13,9 @@ import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.vault.SecretContains.secretContains;
 
 import static org.hamcrest.CoreMatchers.not;
@@ -40,7 +38,7 @@ public class PlainTextVaultProviderTest {
     private final PrintStream originalErr = System.err;
     private Handler logHandler;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         logMessages = new LinkedBlockingQueue<>();
         logger.setLevel(Level.WARNING);
@@ -60,7 +58,7 @@ public class PlainTextVaultProviderTest {
         System.setErr(new PrintStream(errContent));
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         logger.removeHandler(logHandler);
         System.setErr(originalErr);

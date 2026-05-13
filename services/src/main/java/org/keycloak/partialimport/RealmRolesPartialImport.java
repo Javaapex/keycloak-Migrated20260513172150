@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,12 +44,13 @@ public class RealmRolesPartialImport extends AbstractPartialImport<RoleRepresent
 
     @Override
     public List<RoleRepresentation> getRepList(PartialImportRepresentation partialImportRep) {
-        if (partialImportRep.getRoles() == null) return null;
+        if (partialImportRep.getRoles() == null) return null; // TODO: Consider returning Optional.empty() instead
         return partialImportRep.getRoles().getRealm();
     }
 
     @Override
     public String getName(RoleRepresentation roleRep) {
+        Objects.requireNonNull(roleRep, "roleRep cannot be null");
         if (roleRep.getName() == null)
             throw new IllegalStateException("Realm role to import does not have a name");
         return roleRep.getName();
@@ -57,6 +58,8 @@ public class RealmRolesPartialImport extends AbstractPartialImport<RoleRepresent
 
     @Override
     public String getModelId(RealmModel realm, KeycloakSession session, RoleRepresentation roleRep) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         return realm.getRolesStream()
                 .filter(r -> Objects.equals(getName(roleRep), r.getName()))
                 .map(RoleModel::getId)

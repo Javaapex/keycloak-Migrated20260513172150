@@ -41,9 +41,9 @@ import org.keycloak.testsuite.updaters.RealmAttributeUpdater;
 import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.representations.idm.CredentialRepresentation.PASSWORD;
@@ -149,12 +149,12 @@ public class PasswordAgePolicyTest extends AbstractAuthTest {
                 .build());
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         user = createUser(createUserRepresentation("test_user"));
     }
 
-    @After
+    @AfterEach
     public void after() {
         user.remove();
     }

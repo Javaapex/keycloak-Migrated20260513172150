@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,7 +54,10 @@ public class VerifyProfilePage extends AbstractPage {
     private WebElement loginAlertErrorMessage;
 
 
-    public void update(String firstName, String lastName) {
+    public void update(String firstName, String lastName, String department) {
+        Objects.requireNonNull(department, "department cannot be null");
+        Objects.requireNonNull(lastName, "lastName cannot be null");
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         firstNameInput.clear();
         if (firstName != null) {
             firstNameInput.sendKeys(firstName);
@@ -78,6 +81,7 @@ public class VerifyProfilePage extends AbstractPage {
     }
 
     public void updateEmail(String email, String firstName, String lastName) {
+        Objects.requireNonNull(email, "email cannot be null");
 
         emailInput.clear();
         if (emailInput != null) {
@@ -101,11 +105,12 @@ public class VerifyProfilePage extends AbstractPage {
         try {
             return UIUtils.getTextFromElement(loginAlertErrorMessage);
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
     public String getLabelForField(String fieldId) {
+        Objects.requireNonNull(fieldId, "fieldId cannot be null");
         return driver.findElement(By.cssSelector("label[for="+fieldId+"]")).getText().replaceAll("\\s\\*$", "");
     }
 

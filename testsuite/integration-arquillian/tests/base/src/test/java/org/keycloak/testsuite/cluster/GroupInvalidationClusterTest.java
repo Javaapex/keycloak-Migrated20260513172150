@@ -17,8 +17,7 @@ import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.testsuite.arquillian.ContainerInfo;
 
 import org.apache.commons.lang.RandomStringUtils;
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.Assert.assertNames;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class GroupInvalidationClusterTest extends AbstractInvalidationClusterTestWithTestRealm<GroupRepresentation, GroupResource> {
 
-    @Before
+    @BeforeEach
     public void setExcludedComparisonFields() {
         excludedComparisonFields.add("subGroups");
     }

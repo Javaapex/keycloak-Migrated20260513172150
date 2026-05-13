@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,7 +47,7 @@ class BackchannelAuthenticationEndpointSignedRequestParser extends BackchannelAu
         JOSE jwt = JOSEParser.parse(signedAuthReq);
 
         if (jwt instanceof JWE) {
-            throw new RuntimeException("Encrypted request object is not allowed");
+            throw new RuntimeException
         }
 
         JWSInput input = (JWSInput) jwt;
@@ -57,25 +57,25 @@ class BackchannelAuthenticationEndpointSignedRequestParser extends BackchannelAu
         Algorithm requestedSignatureAlgorithm = config.getBackchannelAuthRequestSigningAlg(client);
 
         if (headerAlgorithm == null) {
-            throw new RuntimeException("Signed algorithm not specified");
+            throw new RuntimeException
         }
         if (header.getAlgorithm() == Algorithm.none) {
-            throw new RuntimeException("None signed algorithm is not allowed");
+            throw new RuntimeException
         }
         SignatureProvider signatureProvider = session.getProvider(SignatureProvider.class, headerAlgorithm.name());
         if (signatureProvider == null) {
-            throw new RuntimeException("Not found provider for the algorithm " + headerAlgorithm.name());
+            throw new RuntimeException
         }
         if (!signatureProvider.isAsymmetricAlgorithm()) {
-            throw new RuntimeException("Signed algorithm is not allowed");
+            throw new RuntimeException
         }
         if (requestedSignatureAlgorithm == null || requestedSignatureAlgorithm != headerAlgorithm) {
-            throw new RuntimeException("Client requested algorithm not registered in advance or request signed with different algorithm other than client requested algorithm");
+            throw new RuntimeException
         }
 
         this.requestParams = session.tokens().decodeClientJWT(signedAuthReq, client, JsonNode.class);
         if (this.requestParams == null) {
-            throw new RuntimeException("Failed to verify signature");
+            throw new RuntimeException
         }
 
         session.setAttribute(BackchannelAuthenticationEndpointRequestParser.CIBA_SIGNED_AUTHENTICATION_REQUEST, requestParams);
@@ -85,7 +85,7 @@ class BackchannelAuthenticationEndpointSignedRequestParser extends BackchannelAu
     protected String getParameter(String paramName) {
         JsonNode val = this.requestParams.get(paramName);
         if (val == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         } else if (val.isValueNode()) {
             return val.asText();
         } else {

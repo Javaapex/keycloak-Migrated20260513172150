@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,7 +40,8 @@ class OrganizationPermissions implements OrganizationPermissionEvaluator {
     }
 
     @Override
-    public boolean canManage() {
+    public boolean canManage(OrganizationModel organization) {
+        Objects.requireNonNull(organization, "organization cannot be null");
         if (root.hasOneAdminRole(AdminRoles.MANAGE_ORGANIZATIONS, AdminRoles.MANAGE_REALM)) {
             return true;
         }

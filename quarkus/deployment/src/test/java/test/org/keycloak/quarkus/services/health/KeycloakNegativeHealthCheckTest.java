@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,11 +47,11 @@ public class KeycloakNegativeHealthCheckTest {
         Mockito.when(agroalDataSource.getMetrics()).thenReturn(metrics);
         Mockito.when(dataSourceHealthCheck.call()).thenReturn(HealthCheckResponse.down("down"));
 
-        RestAssured.port = 9001;
+        RestAssured.port = 9001
         given()
                 .when().get("/health/ready")
                 .then()
-                .statusCode(503)
+                .statusCode(503
                 .body(Matchers.allOf(Matchers.containsString("DOWN"), Matchers.containsString(KeycloakReadyHealthCheck.FAILING_SINCE)));
 
         // now have an active connection, failing since should be cleared

@@ -72,6 +72,7 @@ public class DockerAuthV2ProtocolFactory extends AbstractLoginProtocolFactory im
 
     @Override
     public boolean isSupported(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return Profile.isFeatureEnabled(Profile.Feature.DOCKER);
     }
 

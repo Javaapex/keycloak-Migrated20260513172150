@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,7 +54,7 @@ public interface OrganizationIdentityProviderResource {
      * @param max the maximum number of results to return
      * @param briefRepresentation if true, return brief group representation; otherwise return full representation
      * @return a stream of organization groups associated with the organization
-     * @since Keycloak server 26.6.0
+     * @since Keycloak server 26
      */
     @Path("groups")
     @GET

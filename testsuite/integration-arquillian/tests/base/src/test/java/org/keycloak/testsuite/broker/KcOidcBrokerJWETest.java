@@ -49,8 +49,7 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 
 import com.google.common.collect.ImmutableMap;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static java.util.Optional.ofNullable;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

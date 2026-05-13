@@ -80,7 +80,7 @@ public class AssertEvents implements TestRule {
         return new Statement() {
             @Override
             public void evaluate() throws Throwable {
-                // TODO: Ideally clear the queue just before testClass rather then before each method
+
                 clear();
                 base.evaluate();
                 // TODO Test should fail if there are leftover events

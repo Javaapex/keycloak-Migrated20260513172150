@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,11 +32,11 @@ public class ClientRegistrationTester {
     public static void main(String[] args) throws ClientRegistrationException {
         ClientRepresentation rep = createRep1();
 
-        ClientRegistration reg = ClientRegistration.create().url("http://localhost:8081/auth", "test").build();
+        ClientRegistration reg = ClientRegistration.create().url("http://localhost:8081
 
         try {
             ClientRepresentation createdRep = reg.create(rep);
-            System.out.println("Created client: " + createdRep.getClientId());
+            System.out.println
         } catch (ClientRegistrationException ex) {
             HttpErrorException httpEx = (HttpErrorException) ex.getCause();
             System.err.println("HttpException when registering client. Status=" + httpEx.getStatusLine().getStatusCode() + ", Details=" + httpEx.getErrorResponse());
@@ -46,7 +46,7 @@ public class ClientRegistrationTester {
 
     private static ClientRepresentation createRep1() {
         ClientRepresentation rep = new ClientRepresentation();
-        rep.setRedirectUris(Arrays.asList("http://localhost:8080/app"));
+        rep.setRedirectUris(Arrays.asList("http://localhost:8080
         rep.setDefaultRoles(new String[] { "foo-role" });
         return rep;
     }

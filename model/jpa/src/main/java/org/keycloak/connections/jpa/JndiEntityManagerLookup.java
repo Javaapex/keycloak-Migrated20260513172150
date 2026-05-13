@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,7 +34,7 @@ public class JndiEntityManagerLookup {
         try {
             factory = (EntityManagerFactory)new InitialContext().lookup(entityManagerFactoryJndiName);
         } catch (NamingException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         EntityManager em = factory.createEntityManager();
         session.getTransactionManager().enlist(new JpaKeycloakTransaction(em));

@@ -26,8 +26,7 @@ import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testframework.realm.RealmBuilder;
 import org.keycloak.testsuite.events.TestEventsListenerProviderFactory;
 import org.keycloak.testsuite.util.AssertAdminEvents;
-
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
 
 
@@ -45,7 +44,7 @@ public abstract class AbstractAuthenticationTest extends AbstractKeycloakTest {
     @Rule
     public AssertAdminEvents assertAdminEvents = new AssertAdminEvents(this);
 
-    @Before
+    @BeforeEach
     public void before() {
         realmResource = adminClient.realms().realm(REALM_NAME);
         authMgmtResource = realmResource.flows();

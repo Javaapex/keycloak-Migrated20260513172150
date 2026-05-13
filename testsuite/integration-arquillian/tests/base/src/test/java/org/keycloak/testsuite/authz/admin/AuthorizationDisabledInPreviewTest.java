@@ -24,10 +24,8 @@ import org.keycloak.common.Profile;
 import org.keycloak.testsuite.AbstractClientTest;
 import org.keycloak.testsuite.ProfileAssume;
 import org.keycloak.testsuite.arquillian.annotation.UncaughtServerErrorExpected;
-
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -36,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  */
 public class AuthorizationDisabledInPreviewTest extends AbstractClientTest {
 
-    @BeforeClass
+    @BeforeAll
     public static void enabled() {
         ProfileAssume.assumeFeatureDisabled(Profile.Feature.AUTHORIZATION);
     }

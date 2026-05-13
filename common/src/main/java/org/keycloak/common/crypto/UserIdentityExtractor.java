@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Analytical Graphics, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,7 +24,7 @@ import java.security.cert.X509Certificate;
 /**
  * @author <a href="mailto:pnalyvayko@agi.com">Peter Nalyvayko</a>
  * @version $Revision: 1 $
- * @date 7/30/2016
+ * @date 7/30
  */
 
 public interface UserIdentityExtractor {

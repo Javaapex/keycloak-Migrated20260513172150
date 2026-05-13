@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,18 +24,18 @@ import org.keycloak.protocol.oidc.utils.OIDCResponseType;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.testsuite.AbstractTestRealmKeycloakTest;
 import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
-
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class OAuthRedirectUriStateTest extends AbstractTestRealmKeycloakTest {
 
     @Override
     public void configureTestRealm(RealmRepresentation testRealm) {
+        Objects.requireNonNull(testRealm, "testRealm cannot be null");
     }
 
-    @Before
+    @BeforeEach
     public void clientConfiguration() {
         oauth.client("test-app", "password");
         oauth.responseType(OIDCResponseType.CODE);
@@ -49,7 +49,7 @@ public class OAuthRedirectUriStateTest extends AbstractTestRealmKeycloakTest {
         try {
             url = new URL(driver.getCurrentUrl());
         } catch (MalformedURLException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         Assertions.assertTrue(url.getQuery().contains("state=" + state));
     }
@@ -61,6 +61,6 @@ public class OAuthRedirectUriStateTest extends AbstractTestRealmKeycloakTest {
 
     @Test
     public void testJsonStateParameter() {
-        assertStateReflected("%7B%22csrf_token%22%3A%2B%22hlvZNIsWyqdkEhbjlQIia0ty2YY4TXat%22%2C%2B%22destination%22%3A%2B%22eyJhbGciOiJIUzI1NiJ9.Imh0dHA6Ly9sb2NhbGhvc3Q6NTAwMC9wcml2YXRlIg.T18WeIV29komDl8jav-3bSnUZDlMD8VOfIrd2ikP5zE%22%7D");
+        assertStateReflected("%7B%22csrf_token%22
     }
 }

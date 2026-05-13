@@ -22,10 +22,13 @@ public class BaseRepresentation {
 
     @JsonAnySetter
     public void setAdditionalField(String name, Object value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         this.additionalFields.put(name, value);
     }
 
     public void setAdditionalFields(Map<String, Object> additionalFields) {
+        Objects.requireNonNull(additionalFields, "additionalFields cannot be null");
         this.additionalFields = additionalFields;
     }
 }

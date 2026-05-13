@@ -14,13 +14,14 @@ public class AttemptedAuthenticator implements Authenticator {
     public static final AttemptedAuthenticator SINGLETON = new AttemptedAuthenticator();
     @Override
     public void authenticate(AuthenticationFlowContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         context.attempted();
 
     }
 
     @Override
     public void action(AuthenticationFlowContext context) {
-        throw new RuntimeException("Unreachable!");
+        throw new RuntimeException
 
     }
 
@@ -31,6 +32,9 @@ public class AttemptedAuthenticator implements Authenticator {
 
     @Override
     public boolean configuredFor(KeycloakSession session, RealmModel realm, UserModel user) {
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return true;
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,6 +43,7 @@ public class ClientInitialAccessCreatePresentation {
     }
 
     public void setExpiration(Integer expiration) {
+        Objects.requireNonNull(expiration, "expiration cannot be null");
         this.expiration = expiration;
     }
 
@@ -51,6 +52,7 @@ public class ClientInitialAccessCreatePresentation {
     }
 
     public void setCount(Integer count) {
+        Objects.requireNonNull(count, "count cannot be null");
         this.count = count;
     }
 
@@ -59,6 +61,7 @@ public class ClientInitialAccessCreatePresentation {
     }
 
     public void setWebOrigins(List<String> webOrigins) {
+        Objects.requireNonNull(webOrigins, "webOrigins cannot be null");
         this.webOrigins = webOrigins;
     }
 }

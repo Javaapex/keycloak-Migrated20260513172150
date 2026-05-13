@@ -11,8 +11,7 @@ import org.keycloak.testsuite.updaters.IdentityProviderAttributeUpdater;
 import org.keycloak.testsuite.util.SamlClient;
 import org.keycloak.testsuite.util.SamlClient.Binding;
 import org.keycloak.testsuite.util.SamlClientBuilder;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -56,7 +55,7 @@ public final class KcSamlCustomEntityIdBrokerTest extends AbstractBrokerTest {
                     }
                     catch (Exception ex)
                     {
-                        throw new RuntimeException(ex);
+                        throw new RuntimeException
                     }
                   })
                   .build()
@@ -91,7 +90,7 @@ public final class KcSamlCustomEntityIdBrokerTest extends AbstractBrokerTest {
                     }
                     catch (Exception ex)
                     {
-                        throw new RuntimeException(ex);
+                        throw new RuntimeException
                     }
                   })
                   .build()

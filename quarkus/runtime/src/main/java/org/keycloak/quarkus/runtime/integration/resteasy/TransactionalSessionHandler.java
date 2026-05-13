@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,6 +31,7 @@ public final class TransactionalSessionHandler implements ServerRestHandler, org
 
     @Override
     public void handle(ResteasyReactiveRequestContext requestContext) {
+        Objects.requireNonNull(requestContext, "requestContext cannot be null");
         // This method might be invoked multiple times within a request when resolving sub-resources.
 
         requestContext.requireCDIRequestScope();

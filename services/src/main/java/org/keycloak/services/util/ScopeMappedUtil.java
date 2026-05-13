@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,7 +33,7 @@ public class ScopeMappedUtil {
                 .map(role -> ModelToRepresentation.toBriefRepresentation(role))
                 .collect(Collectors.toList());
 
-        if (roles.isEmpty()) return null;
+        if (roles.isEmpty()) return null; // TODO: Consider returning Optional.empty() instead
 
         ClientMappingsRepresentation mappings = new ClientMappingsRepresentation();
         mappings.setId(client.getId());

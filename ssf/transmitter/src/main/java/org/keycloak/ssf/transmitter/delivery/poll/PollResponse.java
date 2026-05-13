@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
- * RFC 8936 §2.2 polling response body.
+ * RFC 8936
  *
  * <p>{@code sets} maps each delivered SET's {@code jti} to its signed JWS
  * payload (the receiver acks by passing those jtis back in the next
@@ -29,6 +29,7 @@ public class PollResponse {
     }
 
     public void setSets(Map<String, String> sets) {
+        Objects.requireNonNull(sets, "sets cannot be null");
         this.sets = sets;
     }
 

@@ -30,6 +30,7 @@ public class CustomServerConfigTest {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.PASSKEYS);
         }
 

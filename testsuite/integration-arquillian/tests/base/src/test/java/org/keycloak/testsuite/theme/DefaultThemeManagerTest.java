@@ -10,8 +10,8 @@ import org.keycloak.testsuite.AbstractKeycloakTest;
 import org.keycloak.theme.Theme;
 
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -23,7 +23,7 @@ public class DefaultThemeManagerTest extends AbstractKeycloakTest {
 
     private static final String THEME_NAME = "environment-agnostic";
 
-    @Before
+    @BeforeEach
     public void setUp() {
         testingClient.server().run(session -> {
             System.setProperty("existing_system_property", "Keycloak is awesome");

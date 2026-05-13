@@ -42,6 +42,7 @@ public class KeycloakMismatchedInputExceptionHandler implements ExceptionMapper<
      */
     @Override
     public Response toResponse(MismatchedInputException exception) {
+        Objects.requireNonNull(exception, "exception cannot be null");
         return KeycloakErrorHandler.getResponse(session, exception);
     }
 }

@@ -228,7 +228,7 @@ public class KeycloakClientTest extends BaseOperatorTest {
             kc.getSpec().getAdditionalOptions().add(new ValueOrSecret("https-management-client-auth", "none"));
         }
 
-        // TODO: for the sake of testing, this uses the built-in bootstrap admin
+
         // we don't expect users to do this
         initCustomBootstrapAdminServiceAccount(kc);
         deployKeycloak(k8sclient, kc, true);

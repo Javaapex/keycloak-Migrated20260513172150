@@ -7,8 +7,7 @@ import org.keycloak.client.admin.cli.v2.CliJsonOutputHighlighter;
 import org.keycloak.client.cli.util.OutputUtil;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.client.admin.cli.v2.CliJsonOutputHighlighter.COLOR_BOOLEAN;
 import static org.keycloak.client.admin.cli.v2.CliJsonOutputHighlighter.COLOR_KEY;
 import static org.keycloak.client.admin.cli.v2.CliJsonOutputHighlighter.COLOR_NULL;

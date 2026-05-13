@@ -16,6 +16,7 @@ public class InfinispanExternalServerSupplier implements Supplier<InfinispanServ
 
     @Override
     public InfinispanServer getValue(InstanceContext<InfinispanServer, InjectInfinispanServer> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         InfinispanServer server = InfinispanExternalServer.create();
         getLogger().info("Starting Infinispan Server");
 
@@ -34,6 +35,8 @@ public class InfinispanExternalServerSupplier implements Supplier<InfinispanServ
 
     @Override
     public boolean compatible(InstanceContext<InfinispanServer, InjectInfinispanServer> a, RequestedInstance<InfinispanServer, InjectInfinispanServer> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 
@@ -44,6 +47,7 @@ public class InfinispanExternalServerSupplier implements Supplier<InfinispanServ
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder config, InstanceContext<InfinispanServer, InjectInfinispanServer> instanceContext) {
+        Objects.requireNonNull(config, "config cannot be null");
         InfinispanServer ispnServer = instanceContext.getValue();
 
         return config.options(ispnServer.serverConfig());

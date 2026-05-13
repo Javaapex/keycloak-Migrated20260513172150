@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -97,12 +97,13 @@ public class OrganizationMemberResource {
     @RequestBody(description = "Payload should contain only id of the user to be added to the organization (UUID with or without quotes). " +
             "Surrounding whitespace characters will be trimmed.", required = true)
     @APIResponses(value = {
-        @APIResponse(responseCode = "201", description = "Created"),
-        @APIResponse(responseCode = "400", description = "Bad Request"),
+        @APIResponse(responseCode = "201
+        @APIResponse(responseCode = "400
         @APIResponse(responseCode = "403", description = "Forbidden"),
         @APIResponse(responseCode = "409", description = "Conflict")
     })
     public Response addMember(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         auth.orgs().requireManage(organization);
         id = id.trim().replaceAll("^\"|\"$", ""); // fixes https://github.com/keycloak/keycloak/issues/34401
 

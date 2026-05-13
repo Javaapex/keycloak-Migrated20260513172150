@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,6 +22,7 @@ public class DefaultSecurityHeadersProviderFactory implements SecurityHeadersPro
 
     @Override
     public SecurityHeadersProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return new DefaultSecurityHeadersProvider(session);
     }
 

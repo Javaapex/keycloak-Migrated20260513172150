@@ -56,7 +56,7 @@ public class SsfTransmitterResource {
     }
 
     /**
-     * RFC 8936 polling endpoint per SSF §6.1.2. Sub-resource locator —
+     * RFC 8936
      * the stream-id and client-id path parameters are consumed by
      * {@link SsfStreamPollResource#poll}. The receiver-facing URL shape
      * is {@code /ssf/transmitter/receivers/{clientId}/streams/{streamId}/poll},

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,16 +35,19 @@ public class SAML2RequestedAuthnContextBuilder {
     }
 
     public SAML2RequestedAuthnContextBuilder setComparison(AuthnContextComparisonType comparison) {
+        Objects.requireNonNull(comparison, "comparison cannot be null");
         this.comparison = comparison;
         return this;
     }
 
     public SAML2RequestedAuthnContextBuilder addAuthnContextClassRef(String authnContextClassRef) {
+        Objects.requireNonNull(authnContextClassRef, "authnContextClassRef cannot be null");
         this.requestedAuthnContextClassRefList.add(authnContextClassRef);
         return this;
     }
 
     public SAML2RequestedAuthnContextBuilder addAuthnContextDeclRef(String authnContextDeclRef) {
+        Objects.requireNonNull(authnContextDeclRef, "authnContextDeclRef cannot be null");
         this.requestedAuthnContextDeclRefList.add(authnContextDeclRef);
         return this;
     }

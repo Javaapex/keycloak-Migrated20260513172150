@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,7 +51,7 @@ public class LDAPDn {
         // Thus, if a new group is created, it will contain an empty uniqueMember attribute
         // Later on, when adding members, this empty attribute will be kept
         // Keycloak must be able to process it, properly, w/o throwing an ArrayIndexOutOfBoundsException
-        if(dnString.trim().isEmpty()) {
+        if(dnString.isBlank()) {
             return new LDAPDn();
         }
 
@@ -68,6 +68,7 @@ public class LDAPDn {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (!(obj instanceof LDAPDn)) {
             return false;
         }
@@ -92,7 +93,7 @@ public class LDAPDn {
         if (ldapName.size() > 0) {
             return new RDN(ldapName.getRdn(ldapName.size() - 1));
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -106,10 +107,11 @@ public class LDAPDn {
             LdapName parent = (LdapName) ldapName.getPrefix(ldapName.size() - 1);
             return new LDAPDn(parent);
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public boolean isDescendantOf(LDAPDn expectedParentDn) {
+        Objects.requireNonNull(expectedParentDn, "expectedParentDn cannot be null");
         LDAPDn parent = getParentDn();
         if (parent == null) {
             return false;
@@ -117,7 +119,10 @@ public class LDAPDn {
         return parent.ldapName.startsWith(expectedParentDn.ldapName);
     }
 
-    public void addFirst(String rdnName, String rdnValue) {
+    public void addFirst(RDN entry) {
+        Objects.requireNonNull(entry, "entry cannot be null");
+        Objects.requireNonNull(rdnValue, "rdnValue cannot be null");
+        Objects.requireNonNull(rdnName, "rdnName cannot be null");
         try {
             ldapName.add(rdnName + "=" + Rdn.escapeValue(rdnValue));
         } catch (NamingException e) {
@@ -168,6 +173,7 @@ public class LDAPDn {
          * @return
          */
         public String getAttrValue(String attrName) {
+        Objects.requireNonNull(attrName, "attrName cannot be null");
             try {
                 Attribute attr = rdn.toAttributes().get(attrName);
                 if (attr != null) {
@@ -176,13 +182,14 @@ public class LDAPDn {
                         return value.toString();
                     }
                 }
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             } catch (NamingException e) {
                 throw new IllegalStateException(e);
             }
         }
 
         public void setAttrValue(String attrName, String newAttrValue) {
+        Objects.requireNonNull(newAttrValue, "newAttrValue cannot be null");
             try {
                 Attributes attrs = rdn.toAttributes();
                 Attribute attr = attrs.get(attrName);

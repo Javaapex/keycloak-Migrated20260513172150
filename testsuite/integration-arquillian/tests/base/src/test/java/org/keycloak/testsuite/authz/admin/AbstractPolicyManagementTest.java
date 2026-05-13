@@ -39,10 +39,8 @@ import org.keycloak.testframework.realm.RealmBuilder;
 import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.AbstractKeycloakTest;
 import org.keycloak.testsuite.ProfileAssume;
-
-import org.junit.Before;
-import org.junit.BeforeClass;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import static org.keycloak.common.Profile.Feature.AUTHORIZATION;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -55,7 +53,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public abstract class AbstractPolicyManagementTest extends AbstractKeycloakTest {
 
-    @BeforeClass
+    @BeforeAll
     public static void enabled() {
         ProfileAssume.assumeFeatureEnabled(AUTHORIZATION);
     }
@@ -77,7 +75,7 @@ public abstract class AbstractPolicyManagementTest extends AbstractKeycloakTest 
                         .directAccessGrantsEnabled());
     }
 
-    @Before
+    @BeforeEach
     public void configureAuthorization() throws Exception {
         createResourcesAndScopes();
         RealmResource realm = getRealm();

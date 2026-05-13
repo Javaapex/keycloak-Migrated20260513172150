@@ -22,10 +22,8 @@ import org.keycloak.spi.infinispan.CacheRemoteConfigProviderSpi;
 import org.keycloak.spi.infinispan.JGroupsCertificateProviderSpi;
 import org.keycloak.spi.infinispan.impl.remote.DefaultCacheRemoteConfigProviderFactory;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.After;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.infinispan.compatibility.CachingEmbeddedMetadataProvider.CONFIG_FILE_NOT_FOUND;
 import static org.keycloak.infinispan.compatibility.CachingEmbeddedMetadataProvider.majorMinorOf;
 import static org.keycloak.quarkus.runtime.configuration.compatibility.DatabaseCompatibilityMetadataProvider.UNSUPPORTED_CHANGES_HASH_KEY;
@@ -46,7 +44,7 @@ public class UpdateCompatibilityPicocliTest extends AbstractConfigurationTest {
         return new NonRunningPicocli().launch(args);
     }
 
-    @After
+    @AfterEach
     @Override
     public void onAfter() {
         super.onAfter();

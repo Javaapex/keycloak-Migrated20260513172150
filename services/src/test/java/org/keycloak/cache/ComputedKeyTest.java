@@ -1,8 +1,7 @@
 package org.keycloak.cache;
 
 import java.util.Map;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class ComputedKeyTest {

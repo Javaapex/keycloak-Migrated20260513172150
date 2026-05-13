@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,8 @@ public class UserSessionTransaction implements NonBlockingTransaction {
 
     @Override
     public void asyncCommit(AggregateCompletionStage<Void> stage, Consumer<DatabaseUpdate> databaseUpdates) {
+        Objects.requireNonNull(databaseUpdates, "databaseUpdates cannot be null");
+        Objects.requireNonNull(stage, "stage cannot be null");
         userSessions.asyncCommit(stage, databaseUpdates);
         clientSessions.asyncCommit(stage, databaseUpdates);
         offlineUserSessions.asyncCommit(stage, databaseUpdates);
@@ -70,6 +72,7 @@ public class UserSessionTransaction implements NonBlockingTransaction {
     }
 
     public void removeAllSessionsByRealmId(String realmId) {
+        Objects.requireNonNull(realmId, "realmId cannot be null");
         clientSessions.getConditionalRemover().removeByRealmId(realmId);
         userSessions.getConditionalRemover().removeByRealmId(realmId);
         offlineClientSessions.getConditionalRemover().removeByRealmId(realmId);
@@ -82,11 +85,13 @@ public class UserSessionTransaction implements NonBlockingTransaction {
     }
 
     public void removeAllSessionByUserId(String realmId, String userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
         userSessions.getConditionalRemover().removeByUserId(realmId, userId);
         clientSessions.getConditionalRemover().removeByUserId(realmId, userId);
     }
 
     public void removeUserSessionById(String userSessionId, boolean offline) {
+        Objects.requireNonNull(userSessionId, "userSessionId cannot be null");
         getUserSessions(offline).remove(userSessionId);
         getClientSessions(offline).removeByUserSessionId(userSessionId);
     }

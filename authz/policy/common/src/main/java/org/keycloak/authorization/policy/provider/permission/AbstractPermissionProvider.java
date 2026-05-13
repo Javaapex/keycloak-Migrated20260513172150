@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,7 @@ public abstract class AbstractPermissionProvider implements PolicyProvider {
 
     @Override
     public void evaluate(Evaluation evaluation) {
+        Objects.requireNonNull(evaluation, "evaluation cannot be null");
         AuthorizationProvider authorization = evaluation.getAuthorizationProvider();
         DefaultEvaluation defaultEvaluation = DefaultEvaluation.class.cast(evaluation);
         Map<Policy, Map<Object, Decision.Effect>> decisionCache = defaultEvaluation.getDecisionCache();
@@ -54,7 +55,7 @@ public abstract class AbstractPermissionProvider implements PolicyProvider {
                 PolicyProvider policyProvider = authorization.getProvider(associatedPolicy.getType());
 
                 if (policyProvider == null) {
-                    throw new RuntimeException("No policy provider found for policy [" + associatedPolicy.getType() + "]");
+                    throw new RuntimeException
                 }
 
                 policyProvider.evaluate(defaultEvaluation);

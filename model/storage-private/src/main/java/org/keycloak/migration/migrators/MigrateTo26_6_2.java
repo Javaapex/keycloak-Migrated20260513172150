@@ -9,7 +9,7 @@ import org.keycloak.models.RealmModel;
 
 public class MigrateTo26_6_2 extends RealmMigration {
 
-    public static final ModelVersion VERSION = new ModelVersion("26.6.2");
+    public static final ModelVersion VERSION = new ModelVersion("26
 
     @Override
     public ModelVersion getVersion() {
@@ -19,6 +19,8 @@ public class MigrateTo26_6_2 extends RealmMigration {
 
     @Override
     public void migrateRealm(KeycloakSession session, RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         AdminPermissionsSchema.SCHEMA.addResourceTypeScope(session, realm, AdminPermissionsSchema.GROUPS_RESOURCE_TYPE, AdminPermissionsSchema.MANAGE_MEMBERSHIP_OF_MEMBERS);
     }
 }

@@ -44,8 +44,8 @@ import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 
@@ -98,9 +98,9 @@ public class LDAPMSADMapperTest extends AbstractLDAPTest {
     protected LoginPasswordUpdatePage passwordUpdatePage;
 
 
-    // TODO: This is skipped as it requires that MSAD server is set to not allow weak passwords (There needs to be pwdProperties=1 set on MSAD side).
-    // TODO: Currently we can't rely on it. See KEYCLOAK-4276
-    @Ignore
+
+
+    @Disabled
     @Test
     public void test01RegisterUserWithWeakPasswordFirst() {
         oauth.openLoginForm();

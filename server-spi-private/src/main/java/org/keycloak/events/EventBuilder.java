@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -110,12 +110,15 @@ public class EventBuilder {
     }
 
     public EventBuilder realm(RealmModel realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         event.setRealmId(realm == null ? null : realm.getId());
         event.setRealmName(realm == null ? null : realm.getName());
         return this;
     }
 
-    public EventBuilder client(ClientModel client) {
+    public EventBuilder client(String clientId) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
+        Objects.requireNonNull(client, "client cannot be null");
         event.setClientId(client == null ? null : client.getClientId());
         return this;
     }
@@ -125,7 +128,9 @@ public class EventBuilder {
         return this;
     }
 
-    public EventBuilder user(UserModel user) {
+    public EventBuilder user(String userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
         event.setUserId(user == null ? null : user.getId());
         return this;
     }
@@ -135,7 +140,9 @@ public class EventBuilder {
         return this;
     }
 
-    public EventBuilder session(UserSessionModel session) {
+    public EventBuilder session(String sessionId) {
+        Objects.requireNonNull(sessionId, "sessionId cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         event.setSessionId(session == null ? null : session.getId());
         return this;
     }
@@ -146,16 +153,20 @@ public class EventBuilder {
     }
 
     public EventBuilder ipAddress(String ipAddress) {
+        Objects.requireNonNull(ipAddress, "ipAddress cannot be null");
         event.setIpAddress(ipAddress);
         return this;
     }
 
     public EventBuilder event(EventType e) {
+        Objects.requireNonNull(e, "e cannot be null");
         event.setType(e);
         return this;
     }
 
     public EventBuilder detail(String key, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         if (value == null || value.equals("")) {
             return this;
         }
@@ -225,6 +236,7 @@ public class EventBuilder {
     }
 
     public void error(String error) {
+        Objects.requireNonNull(error, "error cannot be null");
         if (Objects.isNull(event.getType())) {
             throw new IllegalStateException("Attempted to define event error without first setting the event type");
         }

@@ -7,6 +7,7 @@ public class MicrosoftAuthenticatorOTPProvider implements OTPApplicationProvider
 
     @Override
     public OTPApplicationProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return this;
     }
 
@@ -22,6 +23,7 @@ public class MicrosoftAuthenticatorOTPProvider implements OTPApplicationProvider
 
     @Override
     public boolean supports(OTPPolicy policy) {
+        Objects.requireNonNull(policy, "policy cannot be null");
         if (policy.getDigits() != 6) {
             return false;
         }
@@ -30,7 +32,7 @@ public class MicrosoftAuthenticatorOTPProvider implements OTPApplicationProvider
             return false;
         }
 
-        return policy.getType().equals("totp") && policy.getPeriod() == 30;
+        return policy.getType().equals("totp") && policy.getPeriod() == 30
     }
 
     @Override

@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,6 +44,7 @@ public class RemoteCacheStats {
     }
 
     public void setStores(Integer stores) {
+        Objects.requireNonNull(stores, "stores cannot be null");
         this.stores = stores;
     }
 
@@ -52,6 +53,7 @@ public class RemoteCacheStats {
     }
 
     public void setGlobalStores(Integer globalStores) {
+        Objects.requireNonNull(globalStores, "globalStores cannot be null");
         this.globalStores = globalStores;
     }
 
@@ -62,6 +64,8 @@ public class RemoteCacheStats {
 
     @JsonAnySetter
     public void setOtherStats(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         otherStats.put(name, value);
     }
 }

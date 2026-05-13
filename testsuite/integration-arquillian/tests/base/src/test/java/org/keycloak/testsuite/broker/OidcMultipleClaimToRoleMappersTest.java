@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import com.google.common.collect.ImmutableMap;
  * Runs the same tests as {@link OidcClaimToRoleMapperTest} but using multiple OIDC mappers that map different IDP claims
  * to the same {@code Keycloak} role.
  * <p/>
- * This class aims to test the fix for {@code KEYCLOAK-8730}. When configuring two or more mappers that map different IDP
+ * This class aims to test the fix for {@code KEYCLOAK-8730
  * attributes to the same {@code Keycloak} role, the user would sometimes not be granted the expected {@code Keycloak} role
  * depending on the order in which the mappers would run. For example, consider a scenario where mapper A maps IDP role 'x'
  * to the role 'keycloak' and mapper B maps IDP role 'y' to the same role 'keycloak'. The user only has role 'x' in the IDP,

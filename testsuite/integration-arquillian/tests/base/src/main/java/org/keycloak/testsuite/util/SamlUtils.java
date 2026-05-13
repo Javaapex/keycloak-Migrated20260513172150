@@ -35,6 +35,7 @@ public class SamlUtils {
         ResourceLoader loader = new ResourceLoader() {
             @Override
             public InputStream getResourceAsStream(String resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
                 return getClass().getResourceAsStream("/adapter-test/keycloak-saml/" + client + resource);
             }
         };

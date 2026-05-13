@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,7 +42,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class WebAuthnRegisterPage extends AbstractLoginPage {
 
     public static final long ALERT_CHECK_TIMEOUT = 3; //seconds
-    public static final long ALERT_DEFAULT_TIMEOUT = 60; //seconds
+    public static final long ALERT_DEFAULT_TIMEOUT = 60
 
     @FindBy(id = "registerWebAuthn")
     private WebElement registerButton;
@@ -68,6 +68,7 @@ public class WebAuthnRegisterPage extends AbstractLoginPage {
     }
 
     public void registerWebAuthnCredential(String authenticatorLabel) {
+        Objects.requireNonNull(authenticatorLabel, "authenticatorLabel cannot be null");
         if (!isRegisterAlertPresent(ALERT_DEFAULT_TIMEOUT)) {
             throw new TimeoutException("Cannot register Passkey due to missing prompt for registration");
         }

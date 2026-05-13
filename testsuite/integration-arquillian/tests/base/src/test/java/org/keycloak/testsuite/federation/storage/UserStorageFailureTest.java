@@ -61,9 +61,9 @@ import org.hamcrest.MatcherAssert;
 import org.jboss.arquillian.container.test.api.ContainerController;
 import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.arquillian.test.api.ArquillianResource;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.storage.CacheableStorageProviderModel.CACHE_POLICY;
@@ -102,7 +102,7 @@ public class UserStorageFailureTest extends AbstractTestRealmKeycloakTest {
     }
 
 
-    @Before
+    @BeforeEach
     public void addProvidersBeforeTest() {
         ComponentRepresentation memProvider = new ComponentRepresentation();
         memProvider.setName("failure");

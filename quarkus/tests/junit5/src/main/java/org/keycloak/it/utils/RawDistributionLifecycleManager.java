@@ -19,8 +19,8 @@ public class RawDistributionLifecycleManager implements QuarkusTestResourceLifec
                 false,
                 true,
                 false,
-                8080);
-        return null;
+                8080
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

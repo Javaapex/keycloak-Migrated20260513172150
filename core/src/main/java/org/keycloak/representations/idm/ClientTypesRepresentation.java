@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,6 +46,7 @@ public class ClientTypesRepresentation {
     }
 
     public void setRealmClientTypes(List<ClientTypeRepresentation> realmClientTypes) {
+        Objects.requireNonNull(realmClientTypes, "realmClientTypes cannot be null");
         this.realmClientTypes = realmClientTypes;
     }
 
@@ -54,6 +55,7 @@ public class ClientTypesRepresentation {
     }
 
     public void setGlobalClientTypes(List<ClientTypeRepresentation> globalClientTypes) {
+        Objects.requireNonNull(globalClientTypes, "globalClientTypes cannot be null");
         this.globalClientTypes = globalClientTypes;
     }
 }

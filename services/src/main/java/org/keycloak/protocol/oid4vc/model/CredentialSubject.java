@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,10 +43,13 @@ public class CredentialSubject {
 
     @JsonAnySetter
     public void setClaims(String name, Object claim) {
+        Objects.requireNonNull(claim, "claim cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         claims.put(name, claim);
     }
 
     public CredentialSubject setClaims(Map<String, Object> claims) {
+        Objects.requireNonNull(claims, "claims cannot be null");
         this.claims = claims;
         return this;
     }

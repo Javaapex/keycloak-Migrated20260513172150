@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -50,6 +50,8 @@ class RemoteInfinispanKeycloakTransaction<K, V, R extends ConditionalRemover<K, 
 
     @Override
     public void asyncCommit(AggregateCompletionStage<Void> stage, Consumer<DatabaseUpdate> databaseUpdates) {
+        Objects.requireNonNull(databaseUpdates, "databaseUpdates cannot be null");
+        Objects.requireNonNull(stage, "stage cannot be null");
         conditionalRemover.executeRemovals(cache, stage);
         tasks.values().stream()
                 .filter(this::shouldCommitOperation)
@@ -63,6 +65,9 @@ class RemoteInfinispanKeycloakTransaction<K, V, R extends ConditionalRemover<K, 
     }
 
     public void put(K key, V value, long lifespan, TimeUnit timeUnit) {
+        Objects.requireNonNull(timeUnit, "timeUnit cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         logger.tracef("Adding %s.put(%S)", cache.getName(), key);
 
         if (tasks.containsKey(key)) {
@@ -144,7 +149,7 @@ class RemoteInfinispanKeycloakTransaction<K, V, R extends ConditionalRemover<K, 
          * Updates the operation with a new value and lifespan only if {@link #hasValue()} returns {@code true}.
          */
         default Operation<K, V> update(V newValue, int newLifespan, TimeUnit newTimeUnit) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         /**
@@ -162,7 +167,7 @@ class RemoteInfinispanKeycloakTransaction<K, V, R extends ConditionalRemover<K, 
         }
 
         default V getValue() {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         K getCacheKey();
@@ -252,7 +257,7 @@ class RemoteInfinispanKeycloakTransaction<K, V, R extends ConditionalRemover<K, 
 
         @Override
         public Object getCacheKey() {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         @Override

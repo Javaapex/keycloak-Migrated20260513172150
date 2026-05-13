@@ -38,9 +38,9 @@ public class InvalidQueryParameterFilter implements ContainerRequestFilter {
 
     /**
      * Unsafe character values we can safely assume is a bad request:
-     * NUL	U+0000	Breaks encoding (esp. UTF-8)
+     * NUL	U+0000
      * ESC  U+001B  Can lead to strange behavior in ANSI terminals
-     * ... or any other character below 0x20 excluding TAB (09) or LF/CR (0A/0D).
+     * ... or any other character below 0x20 excluding TAB (09
      *
      * @param input the value to check if contains unsafe characters
      * @return true if the input contains at least one of the unsafe characters

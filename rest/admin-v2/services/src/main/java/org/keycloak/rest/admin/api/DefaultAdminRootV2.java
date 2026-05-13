@@ -19,6 +19,7 @@ public class DefaultAdminRootV2 implements AdminRootV2 {
 
   @Override
   public AdminApi adminApi(String realmName) {
+        Objects.requireNonNull(realmName, "realmName cannot be null");
     checkApiEnabled();
     return new DefaultAdminApi(session, realmName);
   }

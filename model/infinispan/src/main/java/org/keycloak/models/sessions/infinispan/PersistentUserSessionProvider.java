@@ -330,7 +330,7 @@ public class PersistentUserSessionProvider implements UserSessionProvider, Sessi
 
     @Override
     public UserSessionModel getUserSessionByBrokerSessionId(RealmModel realm, String brokerSessionId) {
-        // TODO: consider returning a list as it is not guaranteed to be unique, and might be active for different users
+
         return this.getUserSessionsStream(realm, UserSessionPredicate.create(realm.getId()).brokerSessionId(brokerSessionId), false)
                 .findFirst().orElse(null);
     }
@@ -523,7 +523,7 @@ public class PersistentUserSessionProvider implements UserSessionProvider, Sessi
 
     @Override
     public int getStartupTime(RealmModel realm) {
-        // TODO: take realm.getNotBefore() into account?
+
         return session.getProvider(ClusterProvider.class).getClusterStartupTime();
     }
 

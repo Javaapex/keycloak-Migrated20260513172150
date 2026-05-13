@@ -51,6 +51,7 @@ public class CustomConfigBuilderTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             return realm.update(r -> {
                 if (r.getGroups() == null) {
                     r.setGroups(new LinkedList<>());
@@ -67,6 +68,7 @@ public class CustomConfigBuilderTest {
 
         @Override
         public ClientBuilder configure(ClientBuilder client) {
+        Objects.requireNonNull(client, "client cannot be null");
             return client.bearerOnly(true);
         }
     }
@@ -75,6 +77,7 @@ public class CustomConfigBuilderTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.enabled(false);
         }
     }

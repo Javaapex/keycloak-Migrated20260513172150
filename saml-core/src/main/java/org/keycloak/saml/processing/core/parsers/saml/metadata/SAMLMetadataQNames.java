@@ -43,7 +43,7 @@ public enum SAMLMetadataQNames implements HasQName {
     ORGANIZATION_NAME("OrganizationName"),
     ORGANIZATION("Organization"),
     ORGANIZATION_URL("OrganizationURL"),
-    ORGANIZATION_URL_ALT("OrganizationUrl"),    // non-standard: KEYCLOAK-4040,
+    ORGANIZATION_URL_ALT("OrganizationUrl"),    // non-standard: KEYCLOAK-4040
     PDP_DESCRIPTOR("PDPDescriptor"),
     REQUESTED_ATTRIBUTE("RequestedAttribute"),
     ROLE_DESCRIPTOR("RoleDescriptor"),
@@ -115,7 +115,8 @@ public enum SAMLMetadataQNames implements HasQName {
     }
 
     @Override
-    public QName getQName() {
+    public QName getQName(String prefix) {
+        Objects.requireNonNull(prefix, "prefix cannot be null");
         return qName;
     }
 

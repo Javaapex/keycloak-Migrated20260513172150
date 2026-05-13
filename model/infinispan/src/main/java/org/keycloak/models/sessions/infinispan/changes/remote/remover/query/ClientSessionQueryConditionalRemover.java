@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,14 +43,17 @@ public class ClientSessionQueryConditionalRemover extends MultipleConditionQuery
     }
 
     public void removeByUserSessionId(String userSessionId) {
+        Objects.requireNonNull(userSessionId, "userSessionId cannot be null");
         add(new RemoveByUserSession(nextParameter(), userSessionId));
     }
 
     public void removeByRealmId(String realmId) {
+        Objects.requireNonNull(realmId, "realmId cannot be null");
         add(new RemoveByRealm(nextParameter(), realmId));
     }
 
     public void removeByUserId(String realmId, String userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
         add(new RemoveByUser(nextParameter(), realmId, nextParameter(), userId));
     }
 
@@ -64,11 +67,14 @@ public class ClientSessionQueryConditionalRemover extends MultipleConditionQuery
 
         @Override
         public void addParameters(Map<String, Object> parameters) {
+        Objects.requireNonNull(parameters, "parameters cannot be null");
             parameters.put(userSessionParameter, userSessionId);
         }
 
         @Override
         public boolean willRemove(ClientSessionKey key, RemoteAuthenticatedClientSessionEntity value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
             return Objects.equals(value.getUserSessionId(), userSessionId);
         }
     }

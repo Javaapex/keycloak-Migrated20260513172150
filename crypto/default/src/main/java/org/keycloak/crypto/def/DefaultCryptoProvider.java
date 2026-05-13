@@ -80,7 +80,7 @@ public class DefaultCryptoProvider implements CryptoProvider {
 
     @Override
     public int order() {
-        return 200;
+        return 200
     }
 
     @Override
@@ -104,6 +104,7 @@ public class DefaultCryptoProvider implements CryptoProvider {
 
     @Override
     public ECParameterSpec createECParams(String curveName) {
+        Objects.requireNonNull(curveName, "curveName cannot be null");
         ECNamedCurveParameterSpec spec = ECNamedCurveTable.getParameterSpec(curveName);
         return new ECNamedCurveSpec("prime256v1", spec.getCurve(), spec.getG(), spec.getN());
     }
@@ -163,7 +164,7 @@ public class DefaultCryptoProvider implements CryptoProvider {
 
     @Override
     public CertificateFactory getX509CertFactory() throws CertificateException, NoSuchProviderException {
-        return CertificateFactory.getInstance("X.509", BouncyIntegration.PROVIDER);
+        return CertificateFactory.getInstance("X.509
     }
 
     @Override
@@ -187,6 +188,7 @@ public class DefaultCryptoProvider implements CryptoProvider {
 
     @Override
     public SSLSocketFactory wrapFactoryForTruststore(SSLSocketFactory delegate) {
+        Objects.requireNonNull(delegate, "delegate cannot be null");
         return delegate;
     }
 }

@@ -76,10 +76,10 @@ import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.logging.Logger;
-import org.junit.AfterClass;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
@@ -162,18 +162,18 @@ public abstract class AbstractX509AuthenticationTest extends AbstractTestRealmKe
         return true;
     }
 
-    @Before
+    @BeforeEach
     public void validateConfiguration() {
         Assume.assumeTrue(AUTH_SERVER_SSL_REQUIRED);
     }
 
 
-    @BeforeClass
+    @BeforeAll
     public static void onBeforeTestClass() {
         configureHtmlUnit("/client.p12");
     }
 
-    @AfterClass
+    @AfterAll
     public static void onAfterTestClass() {
         systemProperties.forEach(SetSystemProperty::revert);
     }
@@ -219,7 +219,7 @@ public abstract class AbstractX509AuthenticationTest extends AbstractTestRealmKe
         return authServerHome;
     }
 
-    @Before
+    @BeforeEach
     public void onBefore() {
         configureUserProfile();
         configureFlows();

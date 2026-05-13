@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates and other contributors as indicated by the @author tags.
+ * Copyright 2025
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
  *
@@ -30,6 +30,7 @@ public class WorkflowEventListener implements EventListenerProvider, ProviderEve
 
     @Override
     public void onEvent(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         session.getAllProviders(WorkflowEventProvider.class).stream()
                 .map(provider -> provider.create(event))
                 .filter(Objects::nonNull)

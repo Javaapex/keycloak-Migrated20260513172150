@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,7 +33,8 @@ public abstract class AbstractClientAuthenticator implements ClientAuthenticator
     protected final Logger logger = Logger.getLogger(getClass());
 
     @Override
-    public ClientAuthenticator create() {
+    public ClientAuthenticator create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return this;
     }
 
@@ -49,11 +50,13 @@ public abstract class AbstractClientAuthenticator implements ClientAuthenticator
 
     @Override
     public void init(Config.Scope config) {
+        Objects.requireNonNull(config, "config cannot be null");
 
     }
 
     @Override
     public void postInit(KeycloakSessionFactory factory) {
+        Objects.requireNonNull(factory, "factory cannot be null");
 
     }
 
@@ -64,6 +67,6 @@ public abstract class AbstractClientAuthenticator implements ClientAuthenticator
 
     @Override
     public String getReferenceCategory() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

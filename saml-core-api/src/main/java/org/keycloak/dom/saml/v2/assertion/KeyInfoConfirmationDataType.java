@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import org.w3c.dom.Element;
  *   &lt;complexContent>
  *     &lt;restriction base="{urn:oasis:names:tc:SAML:2.0:assertion}SubjectConfirmationDataType">
  *       &lt;sequence>
- *         &lt;element ref="{http://www.w3.org/2000/09/xmldsig#}KeyInfo" maxOccurs="unbounded"/>
+ *         &lt;element ref="{http://www.w3.org/2000
  *       &lt;/sequence>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -46,6 +46,7 @@ public class KeyInfoConfirmationDataType extends SubjectConfirmationDataType {
     }
 
     public void setKeyInfo(Element keyInfo) {
+        Objects.requireNonNull(keyInfo, "keyInfo cannot be null");
         this.keyInfo = keyInfo;
     }
 }

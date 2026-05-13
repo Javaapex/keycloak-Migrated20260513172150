@@ -24,10 +24,9 @@ import org.keycloak.common.VerificationException;
 import org.keycloak.common.util.Time;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.OID4VCConstants.CLAIM_NAME_EXP;
 import static org.keycloak.OID4VCConstants.CLAIM_NAME_IAT;
 import static org.keycloak.OID4VCConstants.CLAIM_NAME_NBF;
@@ -57,14 +56,14 @@ public class TimeClaimVerifierTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void updateTimeOffset() {
         int currentTime = Time.currentTime();
         Time.setOffset(TIMESTAMP2021 - currentTime); // Move time to 2021-01-01 00:00:00 UTC
         this.CURRENT_TIMESTAMP = Time.currentTime();
     }
 
-    @After
+    @AfterEach
     public void revertTimeOffset() {
         Time.setOffset(0);
     }

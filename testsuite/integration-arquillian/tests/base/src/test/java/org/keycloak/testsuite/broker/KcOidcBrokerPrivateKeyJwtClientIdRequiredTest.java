@@ -37,9 +37,7 @@ import org.keycloak.testframework.realm.AuthenticationExecutionBuilder;
 import org.keycloak.testframework.realm.AuthenticationFlowBuilder;
 import org.keycloak.testsuite.broker.oidc.ClientIdRequiredJWTClientAuthenticator;
 import org.keycloak.testsuite.util.KeyUtils;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.AbstractAuthenticationTest.findFlowByAlias;
 import static org.keycloak.testsuite.broker.BrokerTestConstants.IDP_OIDC_ALIAS;
 import static org.keycloak.testsuite.broker.BrokerTestConstants.IDP_OIDC_PROVIDER_ID;
@@ -53,7 +51,7 @@ import static org.keycloak.testsuite.broker.BrokerTestTools.createIdentityProvid
 public class KcOidcBrokerPrivateKeyJwtClientIdRequiredTest extends AbstractBrokerTest {
 
     @Override
-    @Before
+    @BeforeEach
     public void beforeBrokerTest() {
         super.beforeBrokerTest();
         RealmResource realmResource = adminClient.realm(bc.providerRealmName());

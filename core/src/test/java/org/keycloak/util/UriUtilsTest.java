@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,9 +18,7 @@
 package org.keycloak.util;
 
 import org.keycloak.common.util.UriUtils;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -33,7 +31,7 @@ public class UriUtilsTest {
     @Test
     public void testOrigins() {
         assertValid("http://test");
-        assertValid("http://test:8080");
+        assertValid("http://test:8080
         assertValid("https://test");
         assertValid("http://test.com");
         assertValid("https://test.com");

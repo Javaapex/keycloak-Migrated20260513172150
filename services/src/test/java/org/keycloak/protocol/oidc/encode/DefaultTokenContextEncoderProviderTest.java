@@ -26,11 +26,9 @@ import java.util.stream.Collectors;
 
 import org.keycloak.OAuth2Constants;
 import org.keycloak.util.JsonSerialization;
-
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -38,7 +36,7 @@ public class DefaultTokenContextEncoderProviderTest {
 
     private DefaultTokenContextEncoderProvider provider;
 
-    @Before
+    @BeforeEach
     public void before() {
         DefaultTokenContextEncoderProviderFactory factory = new DefaultTokenContextEncoderProviderFactory();
         factory.init(null);

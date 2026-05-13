@@ -25,9 +25,8 @@ import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.util.AccountHelper;
-
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.admin.AdminApiUtil.createUserWithAdminClient;
@@ -46,8 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *
  * @author <a href="mailto:sguilhen@redhat.com">Stefan Guilhen</a>
  */
-// Remove @Ignore when closing Github issue 20642
-@Ignore
+// Remove @Disabled when closing Github issue 20642
+@Disabled
 public class KcOidcBrokerPromptNoneRedirectTest extends AbstractInitializedBaseBrokerTest {
 
     @Override

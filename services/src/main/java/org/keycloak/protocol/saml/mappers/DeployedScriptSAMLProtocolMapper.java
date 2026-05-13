@@ -49,6 +49,7 @@ public class DeployedScriptSAMLProtocolMapper extends ScriptBasedMapper {
     }
 
     public void setMetadata(ScriptProviderMetadata metadata) {
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         this.metadata = metadata;
     }
 

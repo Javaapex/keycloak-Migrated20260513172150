@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import java.util.List;
  * <element ref="saml:Assertion"/> </choice> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11EvidenceType {
 
@@ -35,14 +35,17 @@ public class SAML11EvidenceType {
     protected List<SAML11AssertionType> assertions = new ArrayList<>();
 
     public void add(String condition) {
+        Objects.requireNonNull(condition, "condition cannot be null");
         this.assertionIDReference.add(condition);
     }
 
     public void addAllAssertionIDReference(List<String> theassertionIDReference) {
+        Objects.requireNonNull(theassertionIDReference, "theassertionIDReference cannot be null");
         this.assertionIDReference.addAll(theassertionIDReference);
     }
 
     public boolean remove(String assertionIDReference) {
+        Objects.requireNonNull(assertionIDReference, "assertionIDReference cannot be null");
         return this.assertionIDReference.remove(assertionIDReference);
     }
 
@@ -55,6 +58,7 @@ public class SAML11EvidenceType {
     }
 
     public void addAllAssertionType(List<SAML11AssertionType> theassertions) {
+        Objects.requireNonNull(theassertions, "theassertions cannot be null");
         this.assertions.addAll(theassertions);
     }
 

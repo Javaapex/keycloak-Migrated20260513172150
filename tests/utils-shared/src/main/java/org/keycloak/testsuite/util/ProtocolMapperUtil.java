@@ -151,7 +151,7 @@ public class ProtocolMapperUtil {
                 return mapper;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static ProtocolMapperRepresentation createScriptMapper(String name,

@@ -176,13 +176,13 @@ public class KcAdmV2KeystoreCLITest {
     }
 
     private String getClientKeystorePath() {
-        // TODO: we should skip to the test framework methods once they are introduced
+
         String serverPath = managedCertificates.getServerKeyStorePath();
         return serverPath.replace("server-keystore", "client-keystore");
     }
 
     private String getClientTruststorePath() {
-        // TODO: we should skip to the test framework methods once they are introduced
+
         String serverPath = managedCertificates.getServerKeyStorePath();
         return serverPath.replace("server-keystore", "client-truststore");
     }

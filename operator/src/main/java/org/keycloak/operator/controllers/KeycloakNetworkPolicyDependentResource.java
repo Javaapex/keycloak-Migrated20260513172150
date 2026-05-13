@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -62,6 +62,9 @@ public class KeycloakNetworkPolicyDependentResource extends VersionTolerantCRUDK
         @Override
         public boolean isMet(DependentResource<NetworkPolicy, Keycloak> dependentResource, Keycloak primary,
                              Context<Keycloak> context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(primary, "primary cannot be null");
+        Objects.requireNonNull(dependentResource, "dependentResource cannot be null");
             return NetworkPolicySpec.isNetworkPolicyEnabled(primary);
         }
     }

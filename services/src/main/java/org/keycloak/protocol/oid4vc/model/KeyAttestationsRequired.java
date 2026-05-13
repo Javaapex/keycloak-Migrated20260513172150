@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Key attestation requirements on key storage and user authentication's attack resistance.
  *
  * @author <a href="mailto:Ingrid.Kamga@adorsys.com">Ingrid Kamga</a>
- * @see <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-15.html#name-credential-issuer-metadata-p">
+ * @see <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-15
  * Credential Issuer Metadata Parameters</a>
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -63,6 +63,7 @@ public class KeyAttestationsRequired {
     }
 
     public KeyAttestationsRequired setKeyStorage(List<String> keyStorage) {
+        Objects.requireNonNull(keyStorage, "keyStorage cannot be null");
         this.keyStorage = keyStorage;
         return this;
     }
@@ -72,12 +73,14 @@ public class KeyAttestationsRequired {
     }
 
     public KeyAttestationsRequired setUserAuthentication(List<String> userAuthentication) {
+        Objects.requireNonNull(userAuthentication, "userAuthentication cannot be null");
         this.userAuthentication = userAuthentication;
         return this;
     }
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         KeyAttestationsRequired that = (KeyAttestationsRequired) o;

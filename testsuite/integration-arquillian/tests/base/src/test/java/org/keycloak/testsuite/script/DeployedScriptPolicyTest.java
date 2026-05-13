@@ -50,10 +50,9 @@ import org.jboss.arquillian.container.test.api.TargetsContainer;
 import org.jboss.shrinkwrap.api.ShrinkWrap;
 import org.jboss.shrinkwrap.api.asset.StringAsset;
 import org.jboss.shrinkwrap.api.spec.JavaArchive;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.common.Profile.Feature.SCRIPTS;
 import static org.keycloak.testsuite.arquillian.DeploymentTargetModifier.AUTH_SERVER_CURRENT;
 
@@ -68,7 +67,7 @@ public class DeployedScriptPolicyTest extends AbstractAuthzTest {
 
     private static final String SCRIPT_DEPLOYMENT_NAME = "scripts.jar";
 
-    // Managed to make sure that archive is deployed once in @BeforeClass stage and undeployed once in @AfterClass stage
+    // Managed to make sure that archive is deployed once in @BeforeAll stage and undeployed once in @AfterAll stage
     @Deployment(name = SCRIPT_DEPLOYMENT_NAME, managed = true, testable = false)
     @TargetsContainer(AUTH_SERVER_CURRENT)
     public static JavaArchive deploy() throws IOException {
@@ -84,7 +83,7 @@ public class DeployedScriptPolicyTest extends AbstractAuthzTest {
                 .addAsResource(new StringAsset("$evaluation.deny();"), "policy-deny.js");
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void verifyEnvironment() {
         ContainerAssume.assumeNotAuthServerUndertow();
     }
@@ -104,7 +103,7 @@ public class DeployedScriptPolicyTest extends AbstractAuthzTest {
                 .build());
     }
 
-    @Before
+    @BeforeEach
     public void onBefore() throws Exception {
         AuthorizationResource authorization = getAuthorizationResource();
         authorization.resources().create(new ResourceRepresentation("Default Resource"));

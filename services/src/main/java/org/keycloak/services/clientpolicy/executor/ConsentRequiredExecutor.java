@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -55,6 +55,7 @@ public class ConsentRequiredExecutor implements ClientPolicyExecutorProvider<Con
 
     @Override
     public void setupConfiguration(ConsentRequiredExecutor.Configuration config) {
+        Objects.requireNonNull(config, "config cannot be null");
         this.configuration = config;
     }
 
@@ -72,6 +73,7 @@ public class ConsentRequiredExecutor implements ClientPolicyExecutorProvider<Con
         }
 
         public void setAutoConfigure(Boolean autoConfigure) {
+        Objects.requireNonNull(autoConfigure, "autoConfigure cannot be null");
             this.autoConfigure = autoConfigure;
         }
     }

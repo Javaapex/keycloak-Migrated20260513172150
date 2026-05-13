@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,7 @@ import java.util.Map;
 
 import org.keycloak.urls.UrlType;
 import org.keycloak.utils.ScopeUtil;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
@@ -36,10 +34,10 @@ public class HostnameV2ProviderFactoryTest {
     @Test
     public void hostnameUrlValidationTest() throws IOException{
         assertHostname("https://my-example.com/auth.this", true);
-        assertHostname("https://my-example.com:8080", true);
+        assertHostname("https://my-example.com:8080
         assertHostname("https://my-example.com/auth%20this", true);
         assertHostname("my-example.com", true);
-        assertHostname("192.196.0.0", true);
+        assertHostname("192
         assertHostname("[2001:0000:130F:0000:0000:09C0:876A:130B]", true);
 
         assertHostname("https://my-example.com?auth.this", false);

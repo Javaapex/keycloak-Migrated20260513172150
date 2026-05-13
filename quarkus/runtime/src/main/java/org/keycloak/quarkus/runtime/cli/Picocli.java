@@ -535,7 +535,7 @@ public class Picocli {
 
     public static Properties getNonPersistedBuildTimeOptions() {
         Properties properties = new Properties();
-        // TODO: could get only non-persistent property names
+
         Configuration.getPropertyNames().forEach(name -> {
             boolean quarkus = false;
             PropertyMapper<?> mapper = PropertyMappers.getMapper(name);
@@ -548,7 +548,7 @@ public class Picocli {
                     return;
                 }
             } else if (name.startsWith(MicroProfileConfigProvider.NS_QUARKUS)) {
-                // TODO: this is not correct - we are including runtime properties here, but at least they
+
                 // are already coming from a file
                 quarkus = true;
             } else if (!PropertyMappers.isSpiBuildTimeProperty(name)) {
@@ -875,7 +875,7 @@ public class Picocli {
         var current = getNonPersistedBuildTimeOptions();
         var persisted = Configuration.getRawPersistedProperties();
 
-        // TODO: order is not well defined here
+
 
         current.forEach((key, value) -> {
             String persistedValue = persisted.get(key);

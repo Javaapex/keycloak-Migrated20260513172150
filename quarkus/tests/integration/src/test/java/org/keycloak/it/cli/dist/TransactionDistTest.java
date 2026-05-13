@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -57,7 +57,7 @@ public class TransactionDistTest {
     @Test
     void testNonNumberTransactionTimeout(KeycloakDistribution dist) {
         var result = dist.run("start-dev", "--transaction-default-timeout=abc");
-        result.assertError("Invalid duration format 'abc' for option 'transaction-default-timeout'. May be an ISO 8601 duration value, an integer number of seconds, or an integer followed by one of [ms, h, m, s, d].");
+        result.assertError("Invalid duration format 'abc' for option 'transaction-default-timeout'. May be an ISO 8601
         result = dist.run("start-dev", "--transaction-setup-timeout=def");
         result.assertError("Invalid duration format 'def' for option 'transaction-setup-timeout'. May be an ISO 8601 duration value, an integer number of seconds, or an integer followed by one of [ms, h, m, s, d].");
     }

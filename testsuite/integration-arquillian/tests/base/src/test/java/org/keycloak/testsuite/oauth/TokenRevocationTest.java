@@ -63,10 +63,10 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.message.BasicNameValuePair;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.AbstractAdminTest.loadJson;
@@ -107,7 +107,7 @@ public class TokenRevocationTest extends AbstractKeycloakTest {
         testRealms.add(realm.build());
     }
 
-    @Before
+    @BeforeEach
     public void beforeTest() {
         // Create client configuration
         realm = adminClient.realm("test");
@@ -119,7 +119,7 @@ public class TokenRevocationTest extends AbstractKeycloakTest {
         restHttpClient = HttpClientBuilder.create().build();
     }
 
-    @After
+    @AfterEach
     public void afterTest() throws IOException {
         userInfoClient.close();
         restHttpClient.close();

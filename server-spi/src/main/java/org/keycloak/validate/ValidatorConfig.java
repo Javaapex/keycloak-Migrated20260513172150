@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -72,6 +72,7 @@ public class ValidatorConfig {
     }
 
     public boolean containsKey(String key) {
+        Objects.requireNonNull(key, "key cannot be null");
         return config.containsKey(key);
     }
 
@@ -88,6 +89,7 @@ public class ValidatorConfig {
     }
 
     public Object getOrDefault(String key, Object defaultValue) {
+        Objects.requireNonNull(defaultValue, "defaultValue cannot be null");
         return config.getOrDefault(key, defaultValue);
     }
 
@@ -233,7 +235,10 @@ public class ValidatorConfig {
             return ValidatorConfig.configFromMap(this.config);
         }
 
-        public ValidatorConfigBuilder config(String name, Object value) {
+        public ValidatorConfigBuilder config(Map<String, Object> values) {
+        Objects.requireNonNull(values, "values cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
             config.put(name, value);
             return this;
         }

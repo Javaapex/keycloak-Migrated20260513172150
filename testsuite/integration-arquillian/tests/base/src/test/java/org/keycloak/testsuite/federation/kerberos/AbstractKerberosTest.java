@@ -25,12 +25,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
-import javax.naming.Context;
-import javax.naming.NamingException;
-import javax.naming.directory.Attributes;
-import javax.naming.directory.DirContext;
-import javax.naming.directory.InitialDirContext;
-import javax.security.sasl.Sasl;
+import jakarta.naming.Context;
+import jakarta.naming.NamingException;
+import jakarta.naming.directory.Attributes;
+import jakarta.naming.directory.DirContext;
+import jakarta.naming.directory.InitialDirContext;
+import jakarta.security.sasl.Sasl;
 
 import jakarta.ws.rs.core.Response;
 
@@ -80,9 +80,9 @@ import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.resteasy.client.jaxrs.ResteasyClient;
 import org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder;
 import org.jboss.resteasy.client.jaxrs.engines.ApacheHttpClient43Engine;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
 import org.junit.jupiter.api.Assertions;
 
@@ -145,12 +145,12 @@ public abstract class AbstractKerberosTest extends AbstractAuthTest {
         return adminClient.realm("test");
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void checkKerberosSupportedByAuthServer() {
         KerberosUtils.assumeKerberosSupportExpected();
     }
 
-    @Before
+    @BeforeEach
     @Override
     public void beforeAbstractKeycloakTest() throws Exception {
         super.beforeAbstractKeycloakTest();
@@ -171,7 +171,7 @@ public abstract class AbstractKerberosTest extends AbstractAuthTest {
         resp.close();
     }
 
-    @After
+    @AfterEach
     @Override
     public void afterAbstractKeycloakTest() throws Exception {
         cleanupApacheHttpClient();

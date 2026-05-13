@@ -30,10 +30,9 @@ import org.keycloak.securityprofile.SecurityProfileProviderFactory;
 import org.keycloak.services.resteasy.ResteasyKeycloakSession;
 import org.keycloak.services.resteasy.ResteasyKeycloakSessionFactory;
 import org.keycloak.utils.ScopeUtil;
-
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameters;
@@ -62,7 +61,7 @@ public class DefaultSecurityProfileProverFactoryTest {
         this.name = name;
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void beforeClass() {
         Profile.defaults();
         CryptoIntegration.init(CryptoProvider.class.getClassLoader());

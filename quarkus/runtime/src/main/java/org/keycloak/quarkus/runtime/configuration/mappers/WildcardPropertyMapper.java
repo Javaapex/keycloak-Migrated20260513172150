@@ -114,10 +114,10 @@ public class WildcardPropertyMapper<T> extends PropertyMapper<T> {
         if (!this.option.isSynthetic() && key.startsWith(fromPrefix)) {
             result = key.substring(fromPrefix.length());
         } else if (key.startsWith(toPrefix) && key.endsWith(toSuffix)) {
-            // TODO: this presumes that the quarkus value is quoted
+
             result = key.substring(toPrefix.length(), key.length() - toSuffix.length());
         }
-        // TODO: it would be nice to warn the user for property file or env entries that look
+
         // like they should be wildcards, but aren't allowed
         return Optional.ofNullable(result).filter(WildcardPropertyMapper::isValidWildcardValue);
     }

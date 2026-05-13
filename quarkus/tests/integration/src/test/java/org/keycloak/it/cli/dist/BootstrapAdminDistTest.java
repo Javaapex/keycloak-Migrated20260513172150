@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -96,7 +96,7 @@ public class BootstrapAdminDistTest {
         rawDist.setManualStop(true);
         rawDist.run("start-dev");
 
-        CLIResult adminResult = rawDist.kcadm("get", "clients", "--server", "http://localhost:8080", "--realm", "master", "--client", "admin", "--secret", "admin123");
+        CLIResult adminResult = rawDist.kcadm("get", "clients", "--server", "http://localhost:8080
 
         assertEquals(0, adminResult.exitCode());
         assertTrue(adminResult.getOutput().contains("clientId"));

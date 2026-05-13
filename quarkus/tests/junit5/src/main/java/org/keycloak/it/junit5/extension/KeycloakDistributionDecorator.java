@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,6 +40,7 @@ public class KeycloakDistributionDecorator implements KeycloakDistribution {
 
     @Override
     public CLIResult run(List<String> rawArgs) {
+        Objects.requireNonNull(rawArgs, "rawArgs cannot be null");
         List<String> args = new ArrayList<>(rawArgs);
         args.addAll(List.of(config.defaultOptions()));
         setEnvVar("KC_SHUTDOWN_DELAY", "0s");
@@ -88,6 +89,8 @@ public class KeycloakDistributionDecorator implements KeycloakDistribution {
 
     @Override
     public void setQuarkusProperty(String key, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         delegate.setQuarkusProperty(key, value);
     }
 
@@ -103,11 +106,14 @@ public class KeycloakDistributionDecorator implements KeycloakDistribution {
 
     @Override
     public void copyOrReplaceFileFromClasspath(String file, Path distDir) {
+        Objects.requireNonNull(distDir, "distDir cannot be null");
+        Objects.requireNonNull(file, "file cannot be null");
         delegate.copyOrReplaceFileFromClasspath(file, distDir);
     }
 
     @Override
     public void removeProperty(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         delegate.removeProperty(name);
     }
 
@@ -118,6 +124,7 @@ public class KeycloakDistributionDecorator implements KeycloakDistribution {
 
     @Override
     public void copyOrReplaceFile(Path file, Path targetFile) {
+        Objects.requireNonNull(targetFile, "targetFile cannot be null");
         delegate.copyOrReplaceFile(file, targetFile);
     }
 

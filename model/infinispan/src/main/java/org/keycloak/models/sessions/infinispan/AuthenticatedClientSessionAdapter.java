@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -95,10 +95,12 @@ public class AuthenticatedClientSessionAdapter implements AuthenticatedClientSes
 
     @Override
     public void setRedirectUri(String uri) {
+        Objects.requireNonNull(uri, "uri cannot be null");
         ClientSessionUpdateTask task = new ClientSessionUpdateTask() {
 
             @Override
             public void runUpdate(AuthenticatedClientSessionEntity entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
                 entity.setRedirectUri(uri);
             }
 
@@ -169,6 +171,7 @@ public class AuthenticatedClientSessionAdapter implements AuthenticatedClientSes
 
     @Override
     public void setAction(String action) {
+        Objects.requireNonNull(action, "action cannot be null");
         ClientSessionUpdateTask task = new ClientSessionUpdateTask() {
 
             @Override
@@ -193,6 +196,7 @@ public class AuthenticatedClientSessionAdapter implements AuthenticatedClientSes
 
     @Override
     public void setProtocol(String method) {
+        Objects.requireNonNull(method, "method cannot be null");
         ClientSessionUpdateTask task = new ClientSessionUpdateTask() {
 
             @Override
@@ -212,11 +216,13 @@ public class AuthenticatedClientSessionAdapter implements AuthenticatedClientSes
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return entity.getNotes().get(name);
     }
 
     @Override
     public void setNote(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         ClientSessionUpdateTask task = new ClientSessionUpdateTask() {
 
             @Override

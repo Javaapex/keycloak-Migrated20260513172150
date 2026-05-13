@@ -38,7 +38,7 @@ public class ArtifactBindingUtils {
     }
 
     /**
-     * Computes 20 bytes long byte identifier of the given string, for example, from entityId
+     * Computes 20
      *
      * @param identifierFrom String that will be turned into an identifier
      * @return SHA-1 hash of the given identifierFrom
@@ -48,7 +48,7 @@ public class ArtifactBindingUtils {
             MessageDigest sha1Digester = MessageDigest.getInstance("SHA-1");
             return sha1Digester.digest(identifierFrom.getBytes(StandardCharsets.UTF_8));
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("JVM does not support required cryptography algorithms: SHA-1/SHA1PRNG.", e);
+            throw new RuntimeException
         }
     }
 }

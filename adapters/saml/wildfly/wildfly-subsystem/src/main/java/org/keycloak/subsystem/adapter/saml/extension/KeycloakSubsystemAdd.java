@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ import org.jboss.dmr.ModelNode;
 /**
  * The Keycloak subsystem add update handler.
  *
- * @author Stan Silvert ssilvert@redhat.com (C) 2013 Red Hat Inc.
+ * @author Stan Silvert ssilvert@redhat.com (C) 2013
  */
 class KeycloakSubsystemAdd extends AbstractBoottimeAddStepHandler {
 

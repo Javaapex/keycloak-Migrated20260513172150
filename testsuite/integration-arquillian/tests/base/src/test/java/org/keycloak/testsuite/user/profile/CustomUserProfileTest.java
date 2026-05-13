@@ -1,6 +1,6 @@
 /*
  *
- *  * Copyright 2021  Red Hat, Inc. and/or its affiliates
+ *  * Copyright 2021
  *  * and other contributors as indicated by the @author tags.
  *  *
  *  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,9 +32,7 @@ import org.keycloak.userprofile.UserProfile;
 import org.keycloak.userprofile.UserProfileContext;
 import org.keycloak.userprofile.UserProfileProvider;
 import org.keycloak.userprofile.config.UPConfigUtils;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;

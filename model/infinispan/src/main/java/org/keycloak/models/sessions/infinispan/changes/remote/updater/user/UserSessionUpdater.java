@@ -69,6 +69,8 @@ public class UserSessionUpdater extends BaseUpdater<String, RemoteUserSessionEnt
 
     @Override
     public RemoteUserSessionEntity apply(String ignored, RemoteUserSessionEntity userSessionEntity) {
+        Objects.requireNonNull(userSessionEntity, "userSessionEntity cannot be null");
+        Objects.requireNonNull(ignored, "ignored cannot be null");
         initNotes(userSessionEntity);
         changes.forEach(change -> change.accept(userSessionEntity));
         notesUpdater.applyChanges(userSessionEntity.getNotes());
@@ -154,6 +156,7 @@ public class UserSessionUpdater extends BaseUpdater<String, RemoteUserSessionEnt
 
     @Override
     public void removeAuthenticatedClientSessions(Collection<String> removedClientUUIDS) {
+        Objects.requireNonNull(removedClientUUIDS, "removedClientUUIDS cannot be null");
         if (removedClientUUIDS == null || removedClientUUIDS.isEmpty()) {
             return;
         }
@@ -162,11 +165,13 @@ public class UserSessionUpdater extends BaseUpdater<String, RemoteUserSessionEnt
 
     @Override
     public AuthenticatedClientSessionModel getAuthenticatedClientSessionByClient(String clientUUID) {
+        Objects.requireNonNull(clientUUID, "clientUUID cannot be null");
         return clientSessions.get(clientUUID);
     }
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return notesUpdater.get(name);
     }
 
@@ -196,11 +201,17 @@ public class UserSessionUpdater extends BaseUpdater<String, RemoteUserSessionEnt
 
     @Override
     public void setState(State state) {
+        Objects.requireNonNull(state, "state cannot be null");
         addAndApplyChange(userSessionEntity -> userSessionEntity.setState(state));
     }
 
     @Override
     public void restartSession(RealmModel realm, UserModel user, String loginUsername, String ipAddress, String authMethod, boolean rememberMe, String brokerSessionId, String brokerUserId) {
+        Objects.requireNonNull(brokerUserId, "brokerUserId cannot be null");
+        Objects.requireNonNull(brokerSessionId, "brokerSessionId cannot be null");
+        Objects.requireNonNull(authMethod, "authMethod cannot be null");
+        Objects.requireNonNull(ipAddress, "ipAddress cannot be null");
+        Objects.requireNonNull(loginUsername, "loginUsername cannot be null");
         this.realm = realm;
         this.user = user;
         changes.clear();
@@ -264,6 +275,7 @@ public class UserSessionUpdater extends BaseUpdater<String, RemoteUserSessionEnt
 
         @Override
         public UserSessionUpdater create(String key, RemoteUserSessionEntity entity) {
+        Objects.requireNonNull(key, "key cannot be null");
             return new UserSessionUpdater(key, Objects.requireNonNull(entity), NO_VERSION, offline, UpdaterState.CREATED);
         }
 

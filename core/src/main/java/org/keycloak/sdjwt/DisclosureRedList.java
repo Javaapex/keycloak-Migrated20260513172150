@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,10 +43,12 @@ public class DisclosureRedList {
     }
 
     public boolean isRedListedClaimName(SdJwtClaimName claimName) {
+        Objects.requireNonNull(claimName, "claimName cannot be null");
         return redListClaimNames.contains(claimName);
     }
 
     public boolean containsRedListedClaimNames(Collection<SdJwtClaimName> claimNames) {
+        Objects.requireNonNull(claimNames, "claimNames cannot be null");
         return !redListClaimNames.isEmpty() && !claimNames.isEmpty()
                 && !Collections.disjoint(redListClaimNames, claimNames);
     }

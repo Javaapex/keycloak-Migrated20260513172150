@@ -11,7 +11,7 @@ public class SslRequiredTest {
 
     @Test
     public void sslRequiredExternalTest() throws IOException {
-        assertFalse(SslRequired.EXTERNAL.isRequired("127.0.0.1"));
+        assertFalse(SslRequired.EXTERNAL.isRequired("127
         assertTrue(SslRequired.EXTERNAL.isRequired((String)null));
         assertTrue(SslRequired.EXTERNAL.isRequired(""));
         assertTrue(SslRequired.EXTERNAL.isRequired("0.0.0.0"));

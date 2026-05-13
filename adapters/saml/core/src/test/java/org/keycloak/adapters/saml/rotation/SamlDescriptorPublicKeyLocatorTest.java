@@ -28,9 +28,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.stream.XMLStreamException;
-import javax.xml.stream.XMLStreamWriter;
+import jakarta.xml.parsers.ParserConfigurationException;
+import jakarta.xml.stream.XMLStreamException;
+import jakarta.xml.stream.XMLStreamWriter;
 
 import org.keycloak.common.util.Time;
 import org.keycloak.rotation.KeyLocator;
@@ -43,11 +43,11 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 import org.apache.http.impl.client.HttpClients;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.Element;
 
 /**
@@ -88,7 +88,7 @@ public class SamlDescriptorPublicKeyLocatorTest {
         }
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void startHttpServer() throws IOException {
         server = HttpServer.create(new InetSocketAddress(8280), 0);
         server.createContext("/", new MyHandler());
@@ -96,12 +96,12 @@ public class SamlDescriptorPublicKeyLocatorTest {
         server.start();
     }
 
-    @AfterClass
+    @AfterAll
     public static void stopHttpServer() {
         server.stop(0);
     }
 
-    @After
+    @AfterEach
     public void resetTest() {
         signingCertificates.clear();
         Time.setOffset(0);

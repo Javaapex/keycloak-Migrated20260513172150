@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,10 +22,10 @@ import org.keycloak.authentication.authenticators.x509.X509AuthenticatorConfigMo
 import org.keycloak.testsuite.util.HtmlUnitBrowser;
 
 import org.jboss.arquillian.drone.api.annotation.Drone;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 
 /**
@@ -41,12 +41,12 @@ public class X509SingleCertificateBrowserCRLTest extends AbstractX509Authenticat
     @HtmlUnitBrowser
     private WebDriver htmlunit;
 
-    @Before
+    @BeforeEach
     public void replaceTheDefaultDriver() {
         replaceDefaultWebDriver(htmlunit);
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void onBeforeTestClass() {
         // configure single certificate without CA cert
         configureHtmlUnit("/client-ca.jks", "secret", "jks");

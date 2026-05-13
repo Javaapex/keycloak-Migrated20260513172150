@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -98,8 +98,8 @@ public class RoleByIdResource extends RoleResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.ROLES_BY_ID)
     @Operation(summary = "Get a specific role's representation")
     @APIResponses(value = {
-        @APIResponse(responseCode = "200", description = "", content = @Content(schema = @Schema(implementation = RoleRepresentation.class))),
-        @APIResponse(responseCode = "403", description = "Forbidden")
+        @APIResponse(responseCode = "200
+        @APIResponse(responseCode = "403
     })
     public RoleRepresentation getRole(final @Parameter(description = "id of role") @PathParam("role-id") String id) {
         RoleModel roleModel = getRoleModel(id);

@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 Red Hat, Inc. and/or its affiliates
+ * Copyright 2020
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -48,10 +48,12 @@ public class EventListenerTransaction extends AbstractKeycloakTransaction {
     }
 
     public void addAdminEvent(AdminEvent adminEvent, boolean includeRepresentation) {
+        Objects.requireNonNull(adminEvent, "adminEvent cannot be null");
         adminEventsToSend.add(new AdminEventEntry(adminEvent, includeRepresentation));
     }
 
     public void addEvent(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         eventsToSend.add(event);
     }
 

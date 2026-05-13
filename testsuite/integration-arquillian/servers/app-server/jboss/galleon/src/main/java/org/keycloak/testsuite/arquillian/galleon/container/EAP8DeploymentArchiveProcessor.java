@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,6 +29,8 @@ public class EAP8DeploymentArchiveProcessor implements ApplicationArchiveProcess
 
     @Override
     public void process(Archive<?> archive, TestClass testClass) {
+        Objects.requireNonNull(testClass, "testClass cannot be null");
+        Objects.requireNonNull(archive, "archive cannot be null");
         if (DeploymentArchiveProcessorUtils.checkRunOnServerDeployment(archive)) return;
 
         modifyWebXML(archive, testClass);

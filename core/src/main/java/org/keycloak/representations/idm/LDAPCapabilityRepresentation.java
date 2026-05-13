@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import org.keycloak.common.util.ObjectUtil;
  * Value object to represent an OID (object identifier) as used to describe LDAP schema, extension and features.
  * See <a href="https://ldap.com/ldap-oid-reference-guide/">LDAP OID Reference Guide</a>.
  *
- * @author Lars Uffmann, 2020-05-13
+ * @author Lars Uffmann, 2020
  * @since 11.0
  */
 public class LDAPCapabilityRepresentation {

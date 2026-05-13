@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,6 +56,7 @@ public class AuthorizationDetails implements Serializable {
     }
 
     public void setClientScope(ClientScopeModel clientScope) {
+        Objects.requireNonNull(clientScope, "clientScope cannot be null");
         this.clientScope = clientScope;
     }
 
@@ -64,6 +65,7 @@ public class AuthorizationDetails implements Serializable {
     }
 
     public void setSource(AuthorizationRequestSource source) {
+        Objects.requireNonNull(source, "source cannot be null");
         this.source = source;
     }
 
@@ -72,6 +74,7 @@ public class AuthorizationDetails implements Serializable {
     }
 
     public void setAuthorizationDetails(AuthorizationDetailsJSONRepresentation authorizationDetails) {
+        Objects.requireNonNull(authorizationDetails, "authorizationDetails cannot be null");
         this.authorizationDetails = authorizationDetails;
     }
 
@@ -91,11 +94,12 @@ public class AuthorizationDetails implements Serializable {
         if (authorizationDetails != null && isDynamicScope()) {
             return authorizationDetails.getDynamicScopeParamFromCustomData();
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         AuthorizationDetails that = (AuthorizationDetails) o;

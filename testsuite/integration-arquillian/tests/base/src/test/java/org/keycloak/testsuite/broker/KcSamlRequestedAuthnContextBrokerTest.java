@@ -14,7 +14,7 @@ import org.keycloak.testsuite.util.SamlClient.Binding;
 import org.keycloak.testsuite.util.SamlClientBuilder;
 
 import org.hamcrest.Matchers;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
@@ -61,7 +61,7 @@ public final class KcSamlRequestedAuthnContextBrokerTest extends AbstractBrokerT
                     }
                     catch (Exception ex)
                     {
-                        throw new RuntimeException(ex);
+                        throw new RuntimeException
                     }
                   })
                   .build()
@@ -96,7 +96,7 @@ public final class KcSamlRequestedAuthnContextBrokerTest extends AbstractBrokerT
                     }
                     catch (Exception ex)
                     {
-                        throw new RuntimeException(ex);
+                        throw new RuntimeException
                     }
                   })
                   .build()
@@ -142,7 +142,7 @@ public final class KcSamlRequestedAuthnContextBrokerTest extends AbstractBrokerT
                     }
                     catch (Exception ex)
                     {
-                        throw new RuntimeException(ex);
+                        throw new RuntimeException
                     }
                   })
                   .build()
@@ -188,7 +188,7 @@ public final class KcSamlRequestedAuthnContextBrokerTest extends AbstractBrokerT
                     }
                     catch (Exception ex)
                     {
-                        throw new RuntimeException(ex);
+                        throw new RuntimeException
                     }
                   })
                   .build()
@@ -233,7 +233,7 @@ public final class KcSamlRequestedAuthnContextBrokerTest extends AbstractBrokerT
                     }
                     catch (Exception ex)
                     {
-                        throw new RuntimeException(ex);
+                        throw new RuntimeException
                     }
                   })
                   .build()

@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -50,14 +50,17 @@ public class PasswordFields extends FieldsBase {
     private WebElement confirmPasswordLabel;
 
     public void setPassword(String password) {
+        Objects.requireNonNull(password, "password cannot be null");
         UIUtils.setTextInputValue(passwordInput, password);
     }
 
     public void setNewPassword(String newPassword) {
+        Objects.requireNonNull(newPassword, "newPassword cannot be null");
         UIUtils.setTextInputValue(newPasswordInput, newPassword);
     }
 
     public void setConfirmPassword(String confirmPassword) {
+        Objects.requireNonNull(confirmPassword, "confirmPassword cannot be null");
         UIUtils.setTextInputValue(confirmPasswordInput, confirmPassword);
     }
 
@@ -116,7 +119,7 @@ public class PasswordFields extends FieldsBase {
             try {
                 return getTextFromElement(passwordError);
             } catch (NoSuchElementException e) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
 
@@ -124,7 +127,7 @@ public class PasswordFields extends FieldsBase {
             try {
                 return getTextFromElement(passwordConfirmError);
             } catch (NoSuchElementException e) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
     }

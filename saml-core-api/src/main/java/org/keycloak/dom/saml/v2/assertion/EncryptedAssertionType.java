@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,7 +22,7 @@ import org.w3c.dom.Element;
  * Assertion that is encrypted
  *
  * @author Anil.Saldhana@redhat.com
- * @since Nov 24, 2010
+ * @since Nov 24
  */
 public class EncryptedAssertionType extends EncryptedElementType {
 
@@ -35,6 +35,6 @@ public class EncryptedAssertionType extends EncryptedElementType {
     }
 
     public String getID() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

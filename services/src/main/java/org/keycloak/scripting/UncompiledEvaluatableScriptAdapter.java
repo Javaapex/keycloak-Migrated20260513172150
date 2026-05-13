@@ -42,7 +42,7 @@ class UncompiledEvaluatableScriptAdapter extends AbstractEvaluatableScriptAdapte
         try {
             return getEngine().eval(getCode(), context);
         } catch (ScriptException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 }

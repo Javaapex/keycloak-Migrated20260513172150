@@ -42,10 +42,8 @@ import org.keycloak.testsuite.admin.AdminApiUtil;
 import org.keycloak.testsuite.broker.util.SimpleHttpDefault;
 import org.keycloak.testsuite.util.userprofile.UserProfileUtil;
 import org.keycloak.userprofile.UserProfileContext;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.account.AccountRestServiceTest.assertUserProfileAttributeMetadata;
 import static org.keycloak.testsuite.account.AccountRestServiceTest.getUserProfileAttributeMetadata;
 import static org.keycloak.testsuite.util.userprofile.UserProfileUtil.PERMISSIONS_ADMIN_EDITABLE;
@@ -71,7 +69,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class AccountRestServiceWithUserProfileTest extends AbstractRestServiceTest {
     
     @Override
-    @Before
+    @BeforeEach
     public void before() {
         super.before();
         setUserProfileConfiguration(null);

@@ -47,9 +47,9 @@ import org.keycloak.testsuite.pages.UpdateAccountInformationPage;
 import org.keycloak.testsuite.util.AccountHelper;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.storage.UserStorageProviderModel.IMPORT_ENABLED;
@@ -94,7 +94,7 @@ public class AccountLinkTest extends AbstractKeycloakTest {
 
     }
 
-    @Before
+    @BeforeEach
     public void beforeBrokerTest() {
         if (testContext.isInitialized()) {
             return;
@@ -142,7 +142,7 @@ public class AccountLinkTest extends AbstractKeycloakTest {
     }
 
     @Test
-    @Ignore // Ignore should be removed by https://github.com/keycloak/keycloak/issues/20441
+    @Disabled // Ignore should be removed by https://github.com/keycloak/keycloak/issues/20441
     public void testAccountLinkWithUserStorageProvider() {
 
         String childUsername = PassThroughFederatedUserStorageProvider.PASSTHROUGH_USERNAME;

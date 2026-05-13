@@ -42,10 +42,8 @@ import org.keycloak.representations.idm.ProtocolMapperRepresentation;
 import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.testsuite.organization.admin.AbstractOrganizationTest;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.containsString;
@@ -60,7 +58,7 @@ import static org.hamcrest.Matchers.startsWith;
 
 public class OrganizationGroupMembershipOIDCMapperTest extends AbstractOrganizationTest {
 
-    @Before
+    @BeforeEach
     public void addGroupMapper() {
         // Reset to defaults
         setMapperConfig(ProtocolMapperUtils.MULTIVALUED, null);

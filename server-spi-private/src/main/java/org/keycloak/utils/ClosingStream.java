@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -60,6 +60,7 @@ class ClosingStream<R> implements Stream<R> {
 
     @Override
     public IntStream mapToInt(ToIntFunction<? super R> mapper) {
+        Objects.requireNonNull(mapper, "mapper cannot be null");
         return new ClosingIntStream(delegate.mapToInt(mapper));
     }
 
@@ -80,6 +81,7 @@ class ClosingStream<R> implements Stream<R> {
 
     @Override
     public IntStream flatMapToInt(Function<? super R, ? extends IntStream> mapper) {
+        Objects.requireNonNull(R, "R cannot be null");
         return new ClosingIntStream(delegate.flatMapToInt(mapper));
     }
 
@@ -125,6 +127,7 @@ class ClosingStream<R> implements Stream<R> {
 
     @Override
     public void forEach(Consumer<? super R> action) {
+        Objects.requireNonNull(action, "action cannot be null");
         delegate.forEach(action);
         close();
     }
@@ -151,6 +154,8 @@ class ClosingStream<R> implements Stream<R> {
 
     @Override
     public R reduce(R identity, BinaryOperator<R> accumulator) {
+        Objects.requireNonNull(accumulator, "accumulator cannot be null");
+        Objects.requireNonNull(identity, "identity cannot be null");
         R result = delegate.reduce(identity, accumulator);
         close();
         return result;
@@ -207,6 +212,7 @@ class ClosingStream<R> implements Stream<R> {
 
     @Override
     public boolean anyMatch(Predicate<? super R> predicate) {
+        Objects.requireNonNull(predicate, "predicate cannot be null");
         boolean result = delegate.anyMatch(predicate);
         close();
         return result;

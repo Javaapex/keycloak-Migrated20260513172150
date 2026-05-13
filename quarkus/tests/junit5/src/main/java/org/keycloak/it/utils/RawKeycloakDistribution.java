@@ -162,7 +162,7 @@ public final class RawKeycloakDistribution implements KeycloakDistribution {
         ProcessBuilder pb = new ProcessBuilder(allArgs);
         ProcessBuilder builder = pb.directory(distPath.resolve("bin").toFile());
 
-        // TODO: it is possible to debug kcadm, but it's more involved
+
         /*if (debug) {
             builder.environment().put("DEBUG_SUSPEND", "y");
         }*/

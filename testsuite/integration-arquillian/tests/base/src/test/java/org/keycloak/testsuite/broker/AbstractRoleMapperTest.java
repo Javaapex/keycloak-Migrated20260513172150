@@ -22,9 +22,8 @@ import org.keycloak.testframework.realm.RoleBuilder;
 import org.keycloak.testsuite.util.AccountHelper;
 
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.aMapWithSize;
 import static org.hamcrest.Matchers.contains;
@@ -65,7 +64,7 @@ public abstract class AbstractRoleMapperTest extends AbstractIdentityProviderMap
     protected void updateUser() {
     }
 
-    @Before
+    @BeforeEach
     public void init() {
         mapperIdsWithName = new ConcurrentHashMap<>();
 

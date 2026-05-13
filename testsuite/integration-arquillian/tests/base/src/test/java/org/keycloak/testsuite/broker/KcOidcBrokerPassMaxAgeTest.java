@@ -8,9 +8,8 @@ import org.keycloak.models.IdentityProviderModel;
 import org.keycloak.models.IdentityProviderSyncMode;
 import org.keycloak.representations.idm.IdentityProviderRepresentation;
 import org.keycloak.testsuite.broker.oidc.TestKeycloakOidcIdentityProviderFactory;
-
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.testsuite.broker.BrokerTestConstants.IDP_OIDC_ALIAS;
@@ -48,7 +47,7 @@ public class KcOidcBrokerPassMaxAgeTest extends AbstractBrokerTest {
 
     @Override
     @Test
-    @Ignore
+    @Disabled
     public void testLogInAsUserInIDP() {
         // super.testLogInAsUserInIDP();
     }

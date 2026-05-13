@@ -1,6 +1,6 @@
 /*
  *
- *  * Copyright 2021  Red Hat, Inc. and/or its affiliates
+ *  * Copyright 2021
  *  * and other contributors as indicated by the @author tags.
  *  *
  *  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,13 +45,21 @@ public final class UserProfileMetadata implements Cloneable {
     }
 
     public void addAttributes(List<AttributeMetadata> metadata) {
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         if (attributes == null) {
             attributes = new ArrayList<>();
         }
         attributes.addAll(metadata);
     }
 
-    public AttributeMetadata addAttribute(AttributeMetadata metadata) {
+    public AttributeMetadata addAttribute(String name, int guiOrder, List<AttributeValidatorMetadata> validator, Predicate<AttributeContext> selector, Predicate<AttributeContext> writeAllowed, Predicate<AttributeContext> required, Predicate<AttributeContext> readAllowed) {
+        Objects.requireNonNull(selector, "selector cannot be null");
+        Objects.requireNonNull(required, "required cannot be null");
+        Objects.requireNonNull(validators, "validators cannot be null");
+        Objects.requireNonNull(readAllowed, "readAllowed cannot be null");
+        Objects.requireNonNull(writeAllowed, "writeAllowed cannot be null");
+        Objects.requireNonNull(validator, "validator cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         addAttributes(Arrays.asList(metadata));
         return metadata;
     }
@@ -111,6 +119,7 @@ public final class UserProfileMetadata implements Cloneable {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof UserProfileMetadata)) return false;
 

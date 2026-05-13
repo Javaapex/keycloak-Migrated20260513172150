@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import java.util.List;
  * use="required"/> </extension> </complexContent> </complexType>
  *
  * @author Anil.Saldhana@redhat.com
- * @since Jun 22, 2011
+ * @since Jun 22
  */
 public class SAML11AuthorizationDecisionStatementType extends SAML11SubjectStatementType {
 
@@ -57,6 +57,7 @@ public class SAML11AuthorizationDecisionStatementType extends SAML11SubjectState
     }
 
     public void addAction(SAML11ActionType action) {
+        Objects.requireNonNull(action, "action cannot be null");
         this.actions.add(action);
     }
 
@@ -73,6 +74,7 @@ public class SAML11AuthorizationDecisionStatementType extends SAML11SubjectState
     }
 
     public void setEvidence(SAML11EvidenceType evidence) {
+        Objects.requireNonNull(evidence, "evidence cannot be null");
         this.evidence = evidence;
     }
 }

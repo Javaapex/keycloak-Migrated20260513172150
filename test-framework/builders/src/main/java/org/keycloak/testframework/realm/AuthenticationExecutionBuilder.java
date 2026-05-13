@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,21 +34,25 @@ public class AuthenticationExecutionBuilder extends Builder<AuthenticationExecut
     }
 
     public AuthenticationExecutionBuilder id(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         rep.setId(id);
         return this;
     }
 
     public AuthenticationExecutionBuilder parentFlow(String parentFlow) {
+        Objects.requireNonNull(parentFlow, "parentFlow cannot be null");
         rep.setParentFlow(parentFlow);
         return this;
     }
 
     public AuthenticationExecutionBuilder requirement(String requirement) {
+        Objects.requireNonNull(requirement, "requirement cannot be null");
         rep.setRequirement(requirement);
         return this;
     }
 
     public AuthenticationExecutionBuilder authenticator(String authenticator) {
+        Objects.requireNonNull(authenticator, "authenticator cannot be null");
         rep.setAuthenticator(authenticator);
         return this;
     }

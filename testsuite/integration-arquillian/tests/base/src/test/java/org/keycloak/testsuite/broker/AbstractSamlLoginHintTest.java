@@ -1,8 +1,7 @@
 package org.keycloak.testsuite.broker;
 
 import org.keycloak.protocol.oidc.OIDCLoginProtocol;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;

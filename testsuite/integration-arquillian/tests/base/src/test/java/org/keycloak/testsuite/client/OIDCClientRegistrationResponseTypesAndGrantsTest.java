@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,8 +38,8 @@ import org.keycloak.util.JsonSerialization;
 
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.OAuth2Constants.AUTHORIZATION_CODE;
@@ -63,7 +63,7 @@ import static org.hamcrest.Matchers.containsInAnyOrder;
  */
 public class OIDCClientRegistrationResponseTypesAndGrantsTest extends AbstractClientRegistrationTest {
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         super.before();
 

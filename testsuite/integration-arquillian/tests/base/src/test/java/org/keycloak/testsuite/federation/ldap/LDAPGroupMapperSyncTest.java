@@ -49,11 +49,11 @@ import org.keycloak.testsuite.util.LDAPTestUtils;
 
 import org.jboss.logging.Logger;
 import org.junit.Assume;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 
@@ -104,7 +104,7 @@ public class LDAPGroupMapperSyncTest extends AbstractLDAPTest {
 
 
 
-    @Before
+    @BeforeEach
     public void before() {
         testingClient.server().run(session -> {
             LDAPTestContext ctx = LDAPTestContext.init(session);
@@ -411,7 +411,7 @@ public class LDAPGroupMapperSyncTest extends AbstractLDAPTest {
 
 
     // KEYCLOAK-8253 - Test if synchronization of large number of LDAP groups takes linear time
-    @Ignore("This test is not suitable for regular CI testing due to higher time / performance demand")
+    @Disabled("This test is not suitable for regular CI testing due to higher time / performance demand")
     @Test
     public void test07_ldapGroupsSyncHasLinearTimeComplexity() throws Exception {
         // Count of LDAP groups to test the duration of the sync operation. Defaults to 30k unless overridden via system property

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Red Hat, Inc. and/or its affiliates
+ * Copyright 2019
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,10 +38,9 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.keycloak.testsuite.pages.PushTheButtonPage;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:n1330@me.com">Tomohiro Nagai</a>
  */
@@ -62,7 +61,7 @@ public class AuthenticatorSubflowsTest2 extends AbstractChangeImportedUserPasswo
     @Page
     protected PushTheButtonPage pushTheButtonPage;
 
-    @Before
+    @BeforeEach
     public void setupFlows() {
         testingClient.server().run(session -> {
             RealmModel realm = session.realms().getRealmByName("test");

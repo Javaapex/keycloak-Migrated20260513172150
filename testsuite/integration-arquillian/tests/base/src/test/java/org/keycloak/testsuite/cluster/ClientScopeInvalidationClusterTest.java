@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -64,7 +64,7 @@ public class ClientScopeInvalidationClusterTest extends AbstractInvalidationClus
             return entityResource(entity, node).toRepresentation();
         } catch (NotFoundException nfe) {
             // expected when client scope doesn't exist
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

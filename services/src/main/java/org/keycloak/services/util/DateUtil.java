@@ -7,7 +7,7 @@ import java.time.ZoneOffset;
 public class DateUtil {
 
     /**
-     * Parses a string timestamp or date to an Epoch timestamp in milliseconds (number of milliseconds since January 1, 1970, 00:00:00 GMT);
+     * Parses a string timestamp or date to an Epoch timestamp in milliseconds (number of milliseconds since January 1, 1970
      * if the date is a ISO-8601 extended local date format, the time at the beginning of the day is returned.
      *
      * @param date the date in ISO-8601 extended local date format

@@ -21,6 +21,7 @@ public class ServiceExceptionMapper implements ExceptionMapper<ServiceException>
 
     @Override
     public Response toResponse(ServiceException exception) {
+        Objects.requireNonNull(exception, "exception cannot be null");
         return KeycloakErrorHandler.getResponse(session, exception.toWebApplicationException());
     }
 }

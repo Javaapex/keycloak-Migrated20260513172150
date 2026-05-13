@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,6 +37,7 @@ public class GroupPathWithoutGroupClaimPolicyTest extends GroupPathPolicyTest {
 
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
+        Objects.requireNonNull(testRealms, "testRealms cannot be null");
         ProtocolMapperRepresentation groupProtocolMapper = new ProtocolMapperRepresentation();
 
         groupProtocolMapper.setName("groups");

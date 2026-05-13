@@ -21,6 +21,10 @@ public class ErrorListener extends BaseErrorListener {
     public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
                             int line, int charPositionInLine,
                             String msg, RecognitionException e) {
+        Objects.requireNonNull(e, "e cannot be null");
+        Objects.requireNonNull(msg, "msg cannot be null");
+        Objects.requireNonNull(offendingSymbol, "offendingSymbol cannot be null");
+        Objects.requireNonNull(recognizer, "recognizer cannot be null");
         hasErrors = true;
         errorMessages.add(String.format("position %d: %s", charPositionInLine, msg));
     }

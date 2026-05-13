@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -68,6 +68,8 @@ public class InfinispanUserLoginFailureProvider implements UserLoginFailureProvi
 
     @Override
     public UserLoginFailureModel getUserLoginFailure(RealmModel realm, String userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         log.tracef("getUserLoginFailure(%s, %s)%s", realm, userId, getShortStackTrace());
 
         LoginFailureKey key = new LoginFailureKey(realm.getId(), userId);

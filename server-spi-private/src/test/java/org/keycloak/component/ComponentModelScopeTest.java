@@ -4,9 +4,7 @@ import java.util.Set;
 
 import org.keycloak.Config.AbstractScope;
 import org.keycloak.Config.Scope;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 
@@ -17,28 +15,30 @@ public class ComponentModelScopeTest {
 
             @Override
             public Scope scope(String... scope) {
-                return null;
+        Objects.requireNonNull(scope, "scope cannot be null");
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Scope root() {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Set<String> getPropertyNames() {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public String get(String key) {
-                if (key.equals("base")) {
+        Objects.requireNonNull(key, "key cannot be null");
+                if ("base".equals(key)) {
                     return "x, y";
                 }
-                if (key.equals("int")) {
+                if ("int".equals(key)) {
                     return "1";
                 }
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         };
 

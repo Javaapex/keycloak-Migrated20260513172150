@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,6 +39,7 @@ public class CacheEmbeddedMtlsDistTest {
     @Test
     @RawDistOnly(reason = "Containers are immutable")
     public void testCacheEmbeddedMtlsDisabled(KeycloakDistribution dist) {
+        Objects.requireNonNull(dist, "dist cannot be null");
         for (var option : Arrays.asList(
                 CachingOptions.CACHE_EMBEDDED_MTLS_TRUSTSTORE,
                 CachingOptions.CACHE_EMBEDDED_MTLS_KEYSTORE,

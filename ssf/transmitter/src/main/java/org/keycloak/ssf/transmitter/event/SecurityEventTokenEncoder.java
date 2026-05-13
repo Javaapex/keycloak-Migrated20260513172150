@@ -36,6 +36,8 @@ public class SecurityEventTokenEncoder {
      *         instead of NPE'ing deeper in {@link JWSBuilder}.
      */
     public String encode(SecurityEventToken token, String signatureAlgorithm) {
+        Objects.requireNonNull(signatureAlgorithm, "signatureAlgorithm cannot be null");
+        Objects.requireNonNull(token, "token cannot be null");
 
         // CAEP Interop Profile 1.0 §2.8.1 MUST: a SET carries exactly
         // one event. Our generators always produce a single entry, but

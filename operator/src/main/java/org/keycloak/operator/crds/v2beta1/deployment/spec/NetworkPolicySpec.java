@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -72,6 +72,7 @@ public class NetworkPolicySpec {
     }
 
     public void setHttpRules(List<NetworkPolicyPeer> httpRules) {
+        Objects.requireNonNull(httpRules, "httpRules cannot be null");
         this.httpRules = httpRules;
     }
 
@@ -80,6 +81,7 @@ public class NetworkPolicySpec {
     }
 
     public void setHttpsRules(List<NetworkPolicyPeer> httpsRules) {
+        Objects.requireNonNull(httpsRules, "httpsRules cannot be null");
         this.httpsRules = httpsRules;
     }
 
@@ -88,6 +90,7 @@ public class NetworkPolicySpec {
     }
 
     public void setManagementRules(List<NetworkPolicyPeer> managementRules) {
+        Objects.requireNonNull(managementRules, "managementRules cannot be null");
         this.managementRules = managementRules;
     }
 

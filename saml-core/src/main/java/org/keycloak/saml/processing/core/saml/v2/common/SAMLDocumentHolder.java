@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ import org.w3c.dom.Document;
  * Users of this class need to make it threadsafe by having one instance per thread (ThreadLocal)
  *
  * @author Anil.Saldhana@redhat.com
- * @since Aug 13, 2009
+ * @since Aug 13
  */
 public class SAMLDocumentHolder {
 
@@ -51,6 +51,7 @@ public class SAMLDocumentHolder {
     }
 
     public void setSamlObject(SAML2Object samlObject) {
+        Objects.requireNonNull(samlObject, "samlObject cannot be null");
         this.samlObject = samlObject;
     }
 
@@ -59,6 +60,7 @@ public class SAMLDocumentHolder {
     }
 
     public void setSamlDocument(Document samlDocument) {
+        Objects.requireNonNull(samlDocument, "samlDocument cannot be null");
         this.samlDocument = samlDocument;
     }
 }

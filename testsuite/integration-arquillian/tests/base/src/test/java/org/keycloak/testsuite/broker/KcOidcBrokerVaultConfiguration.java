@@ -14,6 +14,7 @@ public class KcOidcBrokerVaultConfiguration extends KcOidcBrokerConfiguration {
 
     @Override
     public IdentityProviderRepresentation setUpIdentityProvider(IdentityProviderSyncMode syncMode) {
+        Objects.requireNonNull(syncMode, "syncMode cannot be null");
         IdentityProviderRepresentation idpRep = super.setUpIdentityProvider(syncMode);
 
         idpRep.getConfig().put("clientSecret", VAULT_CLIENT_SECRET);

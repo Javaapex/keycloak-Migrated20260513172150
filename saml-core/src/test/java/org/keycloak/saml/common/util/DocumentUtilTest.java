@@ -6,10 +6,8 @@ import java.util.List;
 import java.util.concurrent.BrokenBarrierException;
 import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.atomic.AtomicReference;
-import javax.xml.parsers.ParserConfigurationException;
-
-import org.junit.Test;
-
+import jakarta.xml.parsers.ParserConfigurationException;
+import org.junit.jupiter.api.Test;
 public class DocumentUtilTest {
   /**
    * Verifies that {@link DocumentUtil#getDocumentBuilder()} can be called from many threads

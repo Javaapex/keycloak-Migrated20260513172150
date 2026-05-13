@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,7 +36,7 @@ import java.util.List;
  *       &lt;sequence>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:assertion}Audience" maxOccurs="unbounded" minOccurs="0"/>
  *       &lt;/sequence>
- *       &lt;attribute name="Count" type="{http://www.w3.org/2001/XMLSchema}nonNegativeInteger" />
+ *       &lt;attribute name="Count" type="{http://www.w3.org/2001
  *     &lt;/extension>
  *   &lt;/complexContent>
  * &lt;/complexType>
@@ -54,6 +54,7 @@ public class ProxyRestrictionType extends ConditionAbstractType {
      * @param a
      */
     public void addAudience(URI a) {
+        Objects.requireNonNull(a, "a cannot be null");
         this.audience.add(a);
     }
 
@@ -88,6 +89,7 @@ public class ProxyRestrictionType extends ConditionAbstractType {
      * @param value allowed object is {@link BigInteger }
      */
     public void setCount(BigInteger value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.count = value;
     }
 }

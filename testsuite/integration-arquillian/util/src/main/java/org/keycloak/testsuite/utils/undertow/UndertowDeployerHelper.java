@@ -156,7 +156,7 @@ public class UndertowDeployerHelper {
 
             @Override
             public void close() throws IOException {
-                // TODO: Should close open streams?
+
             }
 
         };

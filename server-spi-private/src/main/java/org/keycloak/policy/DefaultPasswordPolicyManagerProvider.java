@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,13 +38,16 @@ public class DefaultPasswordPolicyManagerProvider implements PasswordPolicyManag
 
     @Override
     public PolicyError validate(RealmModel realm, UserModel user, String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         for (PasswordPolicyProvider p : getProviders(realm, session)) {
             PolicyError policyError = p.validate(realm, user, password);
             if (policyError != null) {
                 return policyError;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -55,7 +58,7 @@ public class DefaultPasswordPolicyManagerProvider implements PasswordPolicyManag
                 return policyError;
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

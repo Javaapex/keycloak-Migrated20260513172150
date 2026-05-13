@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -40,6 +40,7 @@ public class EmbeddedUserSessionExpirationListener extends BaseUserSessionExpira
 
     @CacheEntryExpired
     public void onSessionExpired(CacheEntryExpiredEvent<?, SessionEntityWrapper<UserSessionEntity>> event) {
+        Objects.requireNonNull(event, "event cannot be null");
         UserSessionEntity entity = event.getValue().getEntity();
         sendExpirationEvent(entity.getId(), entity.getUser(), entity.getRealmId());
     }

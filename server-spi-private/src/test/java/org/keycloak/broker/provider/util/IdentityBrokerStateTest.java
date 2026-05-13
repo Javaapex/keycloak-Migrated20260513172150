@@ -5,11 +5,8 @@ import java.io.IOException;
 import org.keycloak.models.ClientModel;
 import org.keycloak.models.RealmModel;
 import org.keycloak.protocol.ClientData;
-
-import org.junit.Assert;
-import org.junit.Test;
-
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 public class IdentityBrokerStateTest {
 
     @Test

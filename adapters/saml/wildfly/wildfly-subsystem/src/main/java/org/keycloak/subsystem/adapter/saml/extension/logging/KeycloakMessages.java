@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,7 +22,7 @@ import org.jboss.logging.annotations.MessageBundle;
 /**
  * This interface to be fleshed out later when error messages are fully externalized.
  *
- * @author Stan Silvert ssilvert@redhat.com (C) 2012 Red Hat Inc.
+ * @author Stan Silvert ssilvert@redhat.com (C) 2012
  */
 @MessageBundle(projectCode = "KEYCLOAK")
 public interface KeycloakMessages {

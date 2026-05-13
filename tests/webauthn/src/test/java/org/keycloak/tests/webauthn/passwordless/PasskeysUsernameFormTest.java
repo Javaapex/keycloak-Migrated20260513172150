@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -74,6 +74,7 @@ public class PasskeysUsernameFormTest extends AbstractWebAuthnVirtualTest {
     @ParameterizedTest
     @ValueSource(strings = {"conditional", "optional"})
     public void webauthnLoginWithDiscoverableKey(String mediation) {
+        Objects.requireNonNull(mediation, "mediation cannot be null");
         getVirtualAuthManager().useAuthenticator(DefaultVirtualAuthOptions.PASSKEYS.getOptions());
 
         // set passwordless policy for discoverable keys

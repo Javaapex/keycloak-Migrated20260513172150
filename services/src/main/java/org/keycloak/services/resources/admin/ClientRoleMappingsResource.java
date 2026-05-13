@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -170,7 +170,7 @@ public class ClientRoleMappingsResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Tag(name = KeycloakOpenAPI.Admin.Tags.CLIENT_ROLE_MAPPINGS)
     @Operation( summary = "Add client-level roles to the user or group role mapping")
-    @APIResponse(responseCode = "204", description = "No Content")
+    @APIResponse(responseCode = "204
     public void addClientRoleMapping(List<RoleRepresentation> roles) {
         managePermission.require();
 

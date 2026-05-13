@@ -12,9 +12,7 @@ import org.keycloak.representations.idm.MappingsRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.testframework.realm.UserBuilder;
-
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 import static org.keycloak.testsuite.admin.AdminApiUtil.createUserAndResetPasswordWithAdminClient;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -30,7 +28,7 @@ public abstract class AbstractIdentityProviderMapperTest extends AbstractBaseBro
 
     protected RealmResource realm;
 
-    @Before
+    @BeforeEach
     public void addClients() {
         addClientsToProviderAndConsumer();
         realm = adminClient.realm(bc.consumerRealmName());

@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,6 +36,7 @@ public class RoleScopeUpdater extends ServerResourceUpdater<RoleScopeUpdater, Ro
     }
 
     public RoleScopeUpdater add(RoleRepresentation representation) {
+        Objects.requireNonNull(representation, "representation cannot be null");
         rep.add(representation);
         return this;
     }
@@ -46,6 +47,7 @@ public class RoleScopeUpdater extends ServerResourceUpdater<RoleScopeUpdater, Ro
     }
 
     public RoleScopeUpdater removeByName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         for (Iterator<RoleRepresentation> it = rep.iterator(); it.hasNext();) {
             RoleRepresentation mapper = it.next();
             if (name.equals(mapper.getName())) {

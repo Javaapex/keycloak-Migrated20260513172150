@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -81,9 +81,10 @@ public abstract class KeycloakLogFilter implements Filter {
 
     @Override
     public boolean isLoggable(LogRecord record) {
+        Objects.requireNonNull(record, "record cannot be null");
         // The ARJUNA012125 messages are logged and then thrown.
         // As those messages might later be caught and handled, this is an antipattern so we prevent logging them.
-        // https://narayana.zulipchat.com/#narrow/channel/323714-users/topic/Message.20.22ARJUNA012125.22.20implements.20log-and-throw.20antipattern
+        // https://narayana.zulipchat.com/#narrow/channel/323714
         if (Objects.equals(record.getLevel(), Level.WARNING) && record.getLoggerName().equals("com.arjuna.ats.arjuna") && record.getMessage().startsWith("ARJUNA012125:")) {
             return false;
         }

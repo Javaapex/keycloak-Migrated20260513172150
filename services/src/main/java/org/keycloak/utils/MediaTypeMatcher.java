@@ -25,6 +25,7 @@ public class MediaTypeMatcher {
                 }
             }
         } catch (Exception e) {
+
             // illegal state, or illegal argument are possible
             logger.debug("Could not determine if the media type is accepted", e);
         }

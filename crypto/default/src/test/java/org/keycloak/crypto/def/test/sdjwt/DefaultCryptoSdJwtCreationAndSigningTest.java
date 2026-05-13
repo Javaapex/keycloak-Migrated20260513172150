@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,15 +22,14 @@ import org.keycloak.common.util.Environment;
 import org.keycloak.sdjwt.SdJwtCreationAndSigningTest;
 
 import org.junit.Assume;
-import org.junit.Before;
-
+import org.junit.jupiter.api.BeforeEach;
 /**
  * @author Pascal Knueppel
- * @since 13.11.2025
+ * @since 13
  */
 public class DefaultCryptoSdJwtCreationAndSigningTest extends SdJwtCreationAndSigningTest {
 
-    @Before
+    @BeforeEach
     public void before() {
         // Run this test just if java is not in FIPS mode
         Assume.assumeFalse("Java is in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());

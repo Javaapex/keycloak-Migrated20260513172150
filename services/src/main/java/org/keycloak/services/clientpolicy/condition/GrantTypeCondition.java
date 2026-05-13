@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -57,6 +57,7 @@ public class GrantTypeCondition extends AbstractClientPolicyConditionProvider<Gr
         }
 
         public void setGrantTypes(List<String> grantTypes) {
+        Objects.requireNonNull(grantTypes, "grantTypes cannot be null");
             this.grantTypes = grantTypes;
         }
     }

@@ -10,6 +10,7 @@ public class TestRealmUserConfig implements UserConfig {
 
     @Override
     public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
         return user.username("test-user@localhost")
                 .password("password")
                 .email("test-user@localhost")

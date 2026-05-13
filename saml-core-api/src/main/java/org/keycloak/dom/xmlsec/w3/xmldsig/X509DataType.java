@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,10 +30,10 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="X509DataType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence maxOccurs="unbounded">
  *         &lt;choice>
- *           &lt;element name="X509IssuerSerial" type="{http://www.w3.org/2000/09/xmldsig#}X509IssuerSerialType"/>
+ *           &lt;element name="X509IssuerSerial" type="{http://www.w3.org/2000
  *           &lt;element name="X509SKI" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/>
  *           &lt;element name="X509SubjectName" type="{http://www.w3.org/2001/XMLSchema}string"/>
  *           &lt;element name="X509Certificate" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/>
@@ -51,6 +51,7 @@ public class X509DataType {
     protected List<Object> x509IssuerSerialOrX509SKIOrX509SubjectName = new ArrayList<>();
 
     public void add(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         this.x509IssuerSerialOrX509SKIOrX509SubjectName.add(obj);
     }
 

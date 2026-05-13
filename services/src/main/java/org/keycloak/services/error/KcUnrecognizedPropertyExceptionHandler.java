@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,6 +46,7 @@ public class KcUnrecognizedPropertyExceptionHandler implements ExceptionMapper<U
      */
     @Override
     public Response toResponse(UnrecognizedPropertyException exception) {
+        Objects.requireNonNull(exception, "exception cannot be null");
         final String message = String.format("Invalid json representation for %s. Unrecognized field \"%s\" at line %s column %s.",
                 exception.getReferringClass().getSimpleName(), exception.getPropertyName(),
                 exception.getLocation().getLineNr(), exception.getLocation().getColumnNr());

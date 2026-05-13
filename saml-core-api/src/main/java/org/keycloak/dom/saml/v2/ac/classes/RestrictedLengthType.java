@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ package org.keycloak.dom.saml.v2.ac.classes;
  *     &lt;restriction base="{urn:oasis:names:tc:SAML:2.0:ac:classes:AuthenticatedTelephony}LengthType">
  *       &lt;attribute name="min" use="required">
  *         &lt;simpleType>
- *           &lt;restriction base="{http://www.w3.org/2001/XMLSchema}integer">
+ *           &lt;restriction base="{http://www.w3.org/2001
  *             &lt;minInclusive value="3"/>
  *           &lt;/restriction>
  *         &lt;/simpleType>

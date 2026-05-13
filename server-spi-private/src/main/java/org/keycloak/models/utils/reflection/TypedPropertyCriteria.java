@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,10 +54,12 @@ public class TypedPropertyCriteria implements PropertyCriteria {
     }
 
     public boolean fieldMatches(Field f) {
+        Objects.requireNonNull(f, "f cannot be null");
         return match(f.getType());
     }
 
     public boolean methodMatches(Method m) {
+        Objects.requireNonNull(m, "m cannot be null");
         return match(m.getReturnType());
     }
 

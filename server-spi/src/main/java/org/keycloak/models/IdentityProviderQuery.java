@@ -33,7 +33,10 @@ public class IdentityProviderQuery {
         return query;
     }
 
-    public IdentityProviderQuery with(String key, String value) {
+    public IdentityProviderQuery with(Map<String, String> options) {
+        Objects.requireNonNull(options, "options cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         if (this.options == null) {
             this.options = new HashMap<>();
         }

@@ -21,10 +21,8 @@ import org.keycloak.client.registration.Auth;
 import org.keycloak.client.registration.ClientRegistrationException;
 import org.keycloak.client.registration.HttpErrorException;
 import org.keycloak.representations.idm.ClientRepresentation;
-
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -38,7 +36,7 @@ public class RegistrationAccessTokenTest extends AbstractClientRegistrationTest 
 
     private ClientRepresentation client;
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         super.before();
 

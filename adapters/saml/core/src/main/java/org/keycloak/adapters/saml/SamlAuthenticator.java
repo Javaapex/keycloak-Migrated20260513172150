@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,6 +49,7 @@ public abstract class SamlAuthenticator {
         return this.handler.handle(new OnSessionCreated() {
             @Override
             public void onSessionCreated(SamlSession samlSession) {
+        Objects.requireNonNull(samlSession, "samlSession cannot be null");
                 completeAuthentication(samlSession);
             }
         });

@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,10 +15,8 @@
  * limitations under the License.
  */
 package org.keycloak.userprofile.validator;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author Vlastimil Elias <velias@redhat.com>
  */
@@ -52,7 +50,7 @@ public class PersonNameProhibitedCharactersValidatorTest {
         assertValid("as tr");
 
         //crazy but existing name ;-)
-        assertValid("X \u00C6 A-12");
+        assertValid("X \u00C6 A-12
     }
     
     @Test

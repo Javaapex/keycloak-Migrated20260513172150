@@ -1,5 +1,5 @@
 /*
- *  Copyright 2016 Red Hat, Inc. and/or its affiliates
+ *  Copyright 2016
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,7 +39,8 @@ public class HttpMethodResponse<R> {
         return this.method.execute(new HttpResponseProcessor<R>() {
             @Override
             public R process(byte[] entity) {
-                return null;
+        Objects.requireNonNull(entity, "entity cannot be null");
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         });
     }
@@ -54,7 +55,7 @@ public class HttpMethodResponse<R> {
                         try {
                             return JsonSerialization.readValue(entity, responseType);
                         } catch (IOException e) {
-                            throw new RuntimeException("Error parsing JSON response.", e);
+                            throw new RuntimeException
                         }
                     }
                 });
@@ -72,7 +73,7 @@ public class HttpMethodResponse<R> {
                         try {
                             return (R) JsonSerialization.readValue(new ByteArrayInputStream(entity), responseType);
                         } catch (IOException e) {
-                            throw new RuntimeException("Error parsing JSON response.", e);
+                            throw new RuntimeException
                         }
                     }
                 });

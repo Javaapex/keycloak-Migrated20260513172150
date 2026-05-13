@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,7 +21,7 @@ import liquibase.statement.core.UpdateStatement;
 import liquibase.structure.core.Table;
 
 /**
- * <p>Migration class to update themes for those who had upgraded to 22.0.0 already.</p>
+ * <p>Migration class to update themes for those who had upgraded to 22
  */
 public class JpaUpdate22_0_5_UpdateAccountTheme extends CustomKeycloakTask {
 

@@ -24,8 +24,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import javax.naming.AuthenticationException;
-import javax.naming.directory.SearchControls;
+import jakarta.naming.AuthenticationException;
+import jakarta.naming.directory.SearchControls;
 
 import jakarta.ws.rs.core.Response;
 
@@ -85,7 +85,7 @@ import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 

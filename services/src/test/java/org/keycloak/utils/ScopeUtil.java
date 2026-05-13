@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,8 +24,7 @@ import org.keycloak.utils.JsonConfigProvider.JsonScope;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.Assert;
-
+import org.junit.jupiter.api.Assertions;
 public class ScopeUtil {
 
     public static JsonScope createScope(Map<String, String> properties) {
@@ -36,7 +35,7 @@ public class ScopeUtil {
         } catch (IOException e) {
             Assert.fail("Could not parse json");
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     static String json(Map<String, String> properties) {

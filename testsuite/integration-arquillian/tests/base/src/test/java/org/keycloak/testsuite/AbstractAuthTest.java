@@ -30,7 +30,7 @@ import org.keycloak.testsuite.auth.page.login.SAMLPostLogin;
 import org.keycloak.testsuite.auth.page.login.SAMLRedirectLogin;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.Cookie;
 
 import static org.keycloak.representations.idm.CredentialRepresentation.PASSWORD;
@@ -75,7 +75,7 @@ public abstract class AbstractAuthTest extends AbstractKeycloakTest {
         testRealmPage.setAuthRealm(TEST);
     }
 
-    @Before
+    @BeforeEach
     public void beforeAuthTest() {
         testRealmLoginPage.setAuthRealm(testRealmPage);
         oauth.realm("test");

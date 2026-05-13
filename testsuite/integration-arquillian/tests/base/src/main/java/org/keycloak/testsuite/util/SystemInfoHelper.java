@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,7 +47,7 @@ public class SystemInfoHelper {
 
 
     private static String toMB(long bytes) {
-        return bytes / 1024 / 1024 + " MB";
+        return bytes / 1024
     }
 
 }

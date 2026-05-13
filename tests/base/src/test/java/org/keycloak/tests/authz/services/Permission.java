@@ -32,6 +32,7 @@ public final class Permission {
         }
 
         public Builder resource(String resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
             permission.resources = Set.of(resource);
             return this;
         }

@@ -75,6 +75,7 @@ public final class SsfTransmitterContext {
      * without overriding the entire context.
      */
     public OutboxStore outboxStore(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return outboxStoreFactory.apply(session);
     }
 

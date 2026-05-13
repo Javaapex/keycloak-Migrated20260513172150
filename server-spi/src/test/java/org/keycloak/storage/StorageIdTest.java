@@ -17,9 +17,7 @@
 package org.keycloak.storage;
 
 import org.keycloak.component.ComponentModel;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;

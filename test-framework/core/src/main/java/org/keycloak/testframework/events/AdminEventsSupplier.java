@@ -9,11 +9,13 @@ public class AdminEventsSupplier extends AbstractEventsSupplier<AdminEvents, Inj
 
     @Override
     public AdminEvents getValue(InstanceContext<AdminEvents, InjectAdminEvents> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         return super.getValue(instanceContext);
     }
 
     @Override
     public AdminEvents createValue(ManagedRealm realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         return new AdminEvents(realm);
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,17 +33,20 @@ public class MigrateTo3_2_0 implements Migration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         session.realms().getRealmsStream().forEach(realm -> migrateRealm(session, realm));
     }
 
     @Override
     public void migrateImport(KeycloakSession session, RealmModel realm, RealmRepresentation rep, boolean skipUserDependent) {
+        Objects.requireNonNull(rep, "rep cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         migrateRealm(session, realm);
     }
 
     protected void migrateRealm(KeycloakSession session, RealmModel realm) {
         PasswordPolicy.Builder builder = realm.getPasswordPolicy().toBuilder();
-        if (!builder.contains(PasswordPolicy.HASH_ALGORITHM_ID) && "20000".equals(builder.get(PasswordPolicy.HASH_ITERATIONS_ID))) {
+        if (!builder.contains(PasswordPolicy.HASH_ALGORITHM_ID) && "20000
             realm.setPasswordPolicy(builder.remove(PasswordPolicy.HASH_ITERATIONS_ID).build(session));
         }
 
@@ -63,6 +66,7 @@ public class MigrateTo3_2_0 implements Migration {
     }
 
     public void addRoles(ClientModel realmAccess) {
+        Objects.requireNonNull(realmAccess, "realmAccess cannot be null");
         RoleModel queryClients = realmAccess.getRole(AdminRoles.QUERY_CLIENTS);
         if (queryClients == null) {
             queryClients = realmAccess.addRole(AdminRoles.QUERY_CLIENTS);

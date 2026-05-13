@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,7 @@ public class AuthorizationRequestContextHolder {
     }
 
     public void setAuthorizationRequestHolders(List<AuthorizationRequestHolder> authorizationRequestHolders) {
+        Objects.requireNonNull(authorizationRequestHolders, "authorizationRequestHolders cannot be null");
         this.authorizationRequestHolders = authorizationRequestHolders;
     }
 
@@ -82,19 +83,23 @@ public class AuthorizationRequestContextHolder {
         }
 
         public void setClientScopeRepresentation(ClientScopeRepresentation clientScopeRepresentation) {
+        Objects.requireNonNull(clientScopeRepresentation, "clientScopeRepresentation cannot be null");
             this.clientScopeRepresentation = clientScopeRepresentation;
         }
 
         public void setSource(AuthorizationRequestSource source) {
+        Objects.requireNonNull(source, "source cannot be null");
             this.source = source;
         }
 
         public void setAuthorizationDetails(AuthorizationDetailsJSONRepresentation authorizationDetails) {
+        Objects.requireNonNull(authorizationDetails, "authorizationDetails cannot be null");
             this.authorizationDetails = authorizationDetails;
         }
 
         @Override
         public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
             AuthorizationRequestHolder that = (AuthorizationRequestHolder) o;

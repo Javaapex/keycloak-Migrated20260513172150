@@ -43,7 +43,7 @@ public class RemoveRequiredActionTest extends AbstractWorkflowTest {
                 .build()).close();
 
         Awaitility.await()
-                .timeout(Duration.ofSeconds(30))
+                .timeout(Duration.ofSeconds(30
                 .pollInterval(Duration.ofSeconds(1))
                 .untilAsserted(() -> {
                     var users = managedRealm.admin().users().search("testuser_remove");

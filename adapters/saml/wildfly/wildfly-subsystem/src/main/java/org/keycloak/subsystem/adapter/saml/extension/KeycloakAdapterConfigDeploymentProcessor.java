@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,7 +46,7 @@ import static org.keycloak.subsystem.adapter.saml.extension.Elytron.isElytronEna
 /**
  * Pass authentication data (keycloak.json) as a servlet context param so it can be read by the KeycloakServletExtension.
  *
- * @author Stan Silvert ssilvert@redhat.com (C) 2014 Red Hat Inc.
+ * @author Stan Silvert ssilvert@redhat.com (C) 2014
  */
 public class KeycloakAdapterConfigDeploymentProcessor implements DeploymentUnitProcessor {
 
@@ -104,7 +104,7 @@ public class KeycloakAdapterConfigDeploymentProcessor implements DeploymentUnitP
             }
             return new String(output.toByteArray(), Charset.forName("utf-8"));
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     private void addXMLData(String xml, WarMetaData warMetaData) {
@@ -129,6 +129,7 @@ public class KeycloakAdapterConfigDeploymentProcessor implements DeploymentUnitP
 
     @Override
     public void undeploy(DeploymentUnit du) {
+        Objects.requireNonNull(du, "du cannot be null");
 
     }
 

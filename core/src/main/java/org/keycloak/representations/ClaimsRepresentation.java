@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,6 +41,7 @@ public class ClaimsRepresentation {
     }
 
     public void setIdTokenClaims(Map<String, ClaimValue> idTokenClaims) {
+        Objects.requireNonNull(idTokenClaims, "idTokenClaims cannot be null");
         this.idTokenClaims = idTokenClaims;
     }
 
@@ -49,6 +50,7 @@ public class ClaimsRepresentation {
     }
 
     public void setUserinfoClaims(Map<String, ClaimValue> userinfoClaims) {
+        Objects.requireNonNull(userinfoClaims, "userinfoClaims cannot be null");
         this.userinfoClaims = userinfoClaims;
     }
 
@@ -61,6 +63,8 @@ public class ClaimsRepresentation {
      * @return true if claim is presented in the claims parameter either as "null" claim (See OIDC specification for definition of null claim) or claim with some value
      */
     public boolean isPresent(String claimName, ClaimContext ctx) {
+        Objects.requireNonNull(ctx, "ctx cannot be null");
+        Objects.requireNonNull(claimName, "claimName cannot be null");
         if (ctx == ClaimContext.ID_TOKEN) {
             return idTokenClaims != null && idTokenClaims.containsKey(claimName);
         } else if (ctx == ClaimContext.USERINFO){
@@ -96,7 +100,7 @@ public class ClaimsRepresentation {
      * @return Claim value
      */
     public <CLAIM_TYPE> ClaimValue<CLAIM_TYPE> getClaimValue(String claimName, ClaimContext ctx, Class<CLAIM_TYPE> claimType) {
-        if (!isPresent(claimName, ctx)) return null;
+        if (!isPresent(claimName, ctx)) return null; // TODO: Consider returning Optional.empty() instead
 
         if (ctx == ClaimContext.ID_TOKEN) {
             return (ClaimValue<CLAIM_TYPE>) idTokenClaims.get(claimName);
@@ -131,6 +135,7 @@ public class ClaimsRepresentation {
         }
 
         public void setEssential(Boolean essential) {
+        Objects.requireNonNull(essential, "essential cannot be null");
             this.essential = essential;
         }
 
@@ -139,6 +144,7 @@ public class ClaimsRepresentation {
         }
 
         public void setValue(CLAIM_TYPE value) {
+        Objects.requireNonNull(value, "value cannot be null");
             this.value = value;
         }
 
@@ -147,6 +153,7 @@ public class ClaimsRepresentation {
         }
 
         public void setValues(List<CLAIM_TYPE> values) {
+        Objects.requireNonNull(values, "values cannot be null");
             this.values = values;
         }
     }

@@ -37,6 +37,7 @@ public class KeycloakConfigurationBuilder implements Builder<KeycloakConfigurati
     }
 
     public KeycloakConfigurationBuilder setKeycloakSessionFactory(KeycloakSessionFactory keycloakSessionFactory) {
+        Objects.requireNonNull(keycloakSessionFactory, "keycloakSessionFactory cannot be null");
         attributes.attribute(KeycloakConfiguration.KEYCLOAK_SESSION_FACTORY).set(keycloakSessionFactory);
         return this;
     }

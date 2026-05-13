@@ -67,8 +67,8 @@ import org.keycloak.testsuite.util.oauth.OAuthClient;
 import com.fasterxml.jackson.core.type.TypeReference;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -106,7 +106,7 @@ public class BackwardsCompatibilityUserStorageTest extends AbstractTestRealmKeyc
 
     private TimeBasedOTP totp = new TimeBasedOTP();
 
-    @Before
+    @BeforeEach
     public void addProvidersBeforeTest() throws URISyntaxException, IOException {
         ComponentRepresentation memProvider = new ComponentRepresentation();
         memProvider.setName("backwards-compatibility");

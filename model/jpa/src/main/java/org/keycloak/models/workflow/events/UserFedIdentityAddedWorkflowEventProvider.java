@@ -20,6 +20,7 @@ public class UserFedIdentityAddedWorkflowEventProvider extends AbstractWorkflowE
 
     @Override
     public boolean supports(ProviderEvent providerEvent) {
+        Objects.requireNonNull(providerEvent, "providerEvent cannot be null");
         return providerEvent instanceof FederatedIdentityCreatedEvent;
     }
 
@@ -28,11 +29,12 @@ public class UserFedIdentityAddedWorkflowEventProvider extends AbstractWorkflowE
         if (providerEvent instanceof FederatedIdentityCreatedEvent fie) {
             return fie.getUser().getId();
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public boolean evaluate(WorkflowExecutionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         if (!super.evaluate(context)) {
             return false;
         }

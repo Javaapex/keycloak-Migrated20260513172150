@@ -46,6 +46,7 @@ public class VolatileSessionsTestSuite {
 
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.featuresDisabled(Profile.Feature.PERSISTENT_USER_SESSIONS);
         }
     }

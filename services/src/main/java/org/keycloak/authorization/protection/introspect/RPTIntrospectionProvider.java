@@ -1,5 +1,5 @@
 /*
- *  Copyright 2016 Red Hat, Inc. and/or its affiliates
+ *  Copyright 2016
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,6 +54,8 @@ public class RPTIntrospectionProvider extends AccessTokenIntrospectionProvider<A
 
     @Override
     public Response introspect(String tokenStr, EventBuilder eventBuilder) {
+        Objects.requireNonNull(eventBuilder, "eventBuilder cannot be null");
+        Objects.requireNonNull(tokenStr, "tokenStr cannot be null");
         this.eventBuilder = eventBuilder;
         LOGGER.debug("Introspecting requesting party token");
         try {
@@ -97,7 +99,7 @@ public class RPTIntrospectionProvider extends AccessTokenIntrospectionProvider<A
         } catch (Exception e) {
             eventBuilder.detail(Details.REASON, e.getMessage());
             eventBuilder.error(Errors.TOKEN_INTROSPECTION_FAILED);
-            throw new RuntimeException("Error creating token introspection response.", e);
+            throw new RuntimeException
         }
     }
 

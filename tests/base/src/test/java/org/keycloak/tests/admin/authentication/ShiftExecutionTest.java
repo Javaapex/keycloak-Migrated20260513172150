@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -48,7 +48,7 @@ public class ShiftExecutionTest extends AbstractAuthenticationTest {
         Response response = authMgmtResource.copy("browser", params);
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
         try {
-            Assertions.assertEquals(201, response.getStatus(), "Copy flow");
+            Assertions.assertEquals(201
         } finally {
             response.close();
         }

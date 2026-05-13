@@ -37,8 +37,8 @@ import org.keycloak.testsuite.pages.LoginPage;
 import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -145,7 +145,7 @@ public class CompositeRoleTest extends AbstractCompositeKeycloakTest {
         testRealms.add(realmBuilder.build());
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         if (testContext.isInitialized()) {
             return;

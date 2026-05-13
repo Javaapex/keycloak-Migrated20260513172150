@@ -35,7 +35,7 @@ public interface ClientTypeManager extends Provider {
     String STANDARD = "standard";
     String SERVICE_ACCOUNT = "service-account";
 
-    // TODO:client-types javadoc
+
     ClientTypesRepresentation getClientTypes(RealmModel realm) throws ClientTypeException;
 
     // Implementation is supposed also to validate clientTypes before persisting them

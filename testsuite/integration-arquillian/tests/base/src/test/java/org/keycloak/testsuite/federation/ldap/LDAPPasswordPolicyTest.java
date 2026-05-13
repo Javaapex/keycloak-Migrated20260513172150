@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,8 +27,7 @@ import org.keycloak.testsuite.util.LDAPTestConfiguration;
 import org.keycloak.testsuite.util.LDAPTestUtils;
 
 import org.junit.Rule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class LDAPPasswordPolicyTest extends AbstractLDAPTest {
 
     @Rule
@@ -50,7 +49,7 @@ public class LDAPPasswordPolicyTest extends AbstractLDAPTest {
             RealmModel appRealm = ctx.getRealm();
 
             LDAPObject user = LDAPTestUtils.addLDAPUser(ctx.getLdapProvider(), appRealm, "mustchange", "John", "Doe",
-                    "john_old@email.org", null, "1234");
+                    "john_old@email.org", null, "1234
             LDAPTestUtils.updateLDAPPassword(ctx.getLdapProvider(), user, "Password1");
         });
 

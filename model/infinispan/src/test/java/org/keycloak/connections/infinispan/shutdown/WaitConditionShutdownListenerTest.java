@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,9 +24,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -41,7 +39,7 @@ public class WaitConditionShutdownListenerTest {
     public void testNotInProgressReturnsImmediately() {
         var condition = new TestCondition(false);
         var listener = new WaitConditionShutdownListener(condition);
-        listener.onShutdown(Instant.now(), deadlineFromNow(5000));
+        listener.onShutdown(Instant.now(), deadlineFromNow(5000
 
         assertEquals(1, condition.completeCount.get());
         assertEquals(0, condition.timeoutCount.get());

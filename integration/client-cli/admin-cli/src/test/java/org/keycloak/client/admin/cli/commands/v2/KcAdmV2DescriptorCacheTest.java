@@ -12,11 +12,9 @@ import org.keycloak.client.admin.cli.v2.KcAdmV2CommandDescriptor.ResourceDescrip
 import org.keycloak.client.admin.cli.v2.KcAdmV2DescriptorCache;
 import org.keycloak.client.cli.config.FileConfigHandler;
 import org.keycloak.client.cli.util.ConfigUtil;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.client.admin.cli.v2.KcAdmV2DescriptorCache.DESCRIPTOR_PREFIX;
 
 import static org.junit.Assert.assertEquals;
@@ -30,7 +28,7 @@ public class KcAdmV2DescriptorCacheTest {
     private Path tempDir;
     private KcAdmV2DescriptorCache cache;
 
-    @Before
+    @BeforeEach
     public void setUp() throws IOException {
         ConfigUtil.setHandler(null);
         FileConfigHandler.setConfigFile(null);
@@ -38,7 +36,7 @@ public class KcAdmV2DescriptorCacheTest {
         cache = new KcAdmV2DescriptorCache(tempDir);
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws IOException {
         if (tempDir != null && Files.exists(tempDir)) {
             deleteRecursively(tempDir);

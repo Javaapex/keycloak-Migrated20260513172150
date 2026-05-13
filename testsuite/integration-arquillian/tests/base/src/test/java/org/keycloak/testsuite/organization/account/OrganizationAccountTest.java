@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -39,10 +39,10 @@ import org.keycloak.testsuite.util.TokenUtil;
 import com.fasterxml.jackson.core.type.TypeReference;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class OrganizationAccountTest extends AbstractOrganizationTest {
@@ -52,17 +52,17 @@ public class OrganizationAccountTest extends AbstractOrganizationTest {
 
     private CloseableHttpClient client;
 
-    @Before
+    @BeforeEach
     public void before() {
         client = HttpClientBuilder.create().build();
     }
 
-    @After
+    @AfterEach
     public void after() {
         try {
             client.close();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -127,7 +127,7 @@ public class OrganizationAccountTest extends AbstractOrganizationTest {
             if (account.getProviderAlias().equals(providerAlias)) return account;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     private List<OrganizationRepresentation> getOrganizations() throws IOException {

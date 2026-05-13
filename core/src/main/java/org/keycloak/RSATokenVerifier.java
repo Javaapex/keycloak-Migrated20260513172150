@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,11 +49,13 @@ public class RSATokenVerifier {
     }
 
     public RSATokenVerifier publicKey(PublicKey publicKey) {
+        Objects.requireNonNull(publicKey, "publicKey cannot be null");
         tokenVerifier.publicKey(publicKey);
         return this;
     }
 
     public RSATokenVerifier realmUrl(String realmUrl) {
+        Objects.requireNonNull(realmUrl, "realmUrl cannot be null");
         tokenVerifier.realmUrl(realmUrl);
         return this;
     }

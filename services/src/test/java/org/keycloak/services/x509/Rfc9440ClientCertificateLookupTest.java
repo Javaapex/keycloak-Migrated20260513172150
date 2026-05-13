@@ -18,9 +18,8 @@ import org.keycloak.services.resteasy.HttpRequestImpl;
 import com.google.common.base.Splitter;
 import org.apache.commons.io.IOUtils;
 import org.jboss.resteasy.mock.MockHttpRequest;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.CoreMatchers.nullValue;
@@ -50,7 +49,7 @@ public class Rfc9440ClientCertificateLookupTest {
         }
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void init() throws IOException {
         CryptoIntegration.init(Rfc9440ClientCertificateLookupTest.class.getClassLoader());
 

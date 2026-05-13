@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -59,10 +59,12 @@ public class LoginForm extends Form {
     private WebElement rememberMeLabel;
 
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         accountFields.setUsername(username);
     }
 
     public void setPassword(String password) {
+        Objects.requireNonNull(password, "password cannot be null");
         passwordFields.setPassword(password);
     }
 
@@ -173,6 +175,7 @@ public class LoginForm extends Form {
         private WebElement submit;
 
         public void setTotp(String value) {
+        Objects.requireNonNull(value, "value cannot be null");
             UIUtils.setTextInputValue(totpInputField, value);
         }
 

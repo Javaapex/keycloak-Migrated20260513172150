@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,6 +34,7 @@ class LessThanCondition extends NamedParameterCondition {
 
     @Override
     public void applyCondition(StringBuilder filter) {
+        Objects.requireNonNull(filter, "filter cannot be null");
         filter.append("(").append(getParameterName()).append(orEqual? "<=" : "<").append(escapeValue(value)).append(")");
     }
 }

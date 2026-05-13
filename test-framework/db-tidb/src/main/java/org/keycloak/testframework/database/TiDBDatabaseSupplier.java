@@ -14,6 +14,8 @@ public class TiDBDatabaseSupplier extends AbstractContainerDatabaseSupplier {
 
     @Override
     public KeycloakServerConfigBuilder intercept(KeycloakServerConfigBuilder serverConfig, InstanceContext<TestDatabase, InjectTestDatabase> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
+        Objects.requireNonNull(serverConfig, "serverConfig cannot be null");
         KeycloakServerConfigBuilder builder = super.intercept(serverConfig, instanceContext);
         builder.features(Profile.Feature.DB_TIDB);
         return builder;

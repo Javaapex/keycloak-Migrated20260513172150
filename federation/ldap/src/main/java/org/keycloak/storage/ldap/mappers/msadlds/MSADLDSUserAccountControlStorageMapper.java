@@ -93,7 +93,7 @@ public class MSADLDSUserAccountControlStorageMapper extends AbstractLDAPStorageM
         ldapUser.setSingleAttribute(LDAPConstants.PWD_LAST_SET, "-1");
 
         if (user.isEnabled()) {
-            // TODO: Use removeAttribute once available
+
             ldapUser.setSingleAttribute(LDAPConstants.MSDS_USER_ACCOUNT_DISABLED, "FALSE");
             logger.debugf("Removing %s of user '%s'",LDAPConstants.MSDS_USER_ACCOUNT_DISABLED, ldapUser.getDn().toString());
         }
@@ -199,7 +199,7 @@ public class MSADLDSUserAccountControlStorageMapper extends AbstractLDAPStorageM
             if (ldapProvider.getEditMode() == UserStorageProvider.EditMode.WRITABLE && getPwdLastSet() > 0) {
                 if (enabled) {
                     logger.debugf("Removing msDS-UserAccountDisabled of user '%s'", ldapUser.getDn().toString());
-                    // TODO: Use removeAttribute once available
+
                     ldapUser.setSingleAttribute(LDAPConstants.MSDS_USER_ACCOUNT_DISABLED, "FALSE");
                 } else {
                     logger.debugf("Setting msDS-UserAccountDisabled of user '%s' to value 'TRUE'", ldapUser.getDn().toString());

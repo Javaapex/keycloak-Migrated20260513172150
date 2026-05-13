@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,7 +49,7 @@ public class JSSETruststoreConfigurator {
 
     public javax.net.ssl.SSLSocketFactory getSSLSocketFactory() {
         if (provider == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         if (sslFactory == null) {
@@ -60,7 +60,7 @@ public class JSSETruststoreConfigurator {
                         sslctx.init(null, getTrustManagers(), null);
                         sslFactory = sslctx.getSocketFactory();
                     } catch (Exception e) {
-                        throw new RuntimeException("Failed to initialize SSLContext: ", e);
+                        throw new RuntimeException
                     }
                 }
             }
@@ -70,7 +70,7 @@ public class JSSETruststoreConfigurator {
 
     public TrustManager[] getTrustManagers() {
         if (provider == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         if (tm == null) {
@@ -82,7 +82,7 @@ public class JSSETruststoreConfigurator {
                         tmf.init(provider.getTruststore());
                         tm = tmf.getTrustManagers();
                     } catch (Exception e) {
-                        throw new RuntimeException("Failed to initialize TrustManager: ", e);
+                        throw new RuntimeException
                     }
                 }
             }

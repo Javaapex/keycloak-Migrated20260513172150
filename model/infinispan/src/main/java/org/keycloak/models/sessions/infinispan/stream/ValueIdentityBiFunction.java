@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -70,6 +70,8 @@ public final class ValueIdentityBiFunction<K, V> implements BiFunction<K, V, V> 
      */
     @Override
     public V apply(K k, V v) {
+        Objects.requireNonNull(v, "v cannot be null");
+        Objects.requireNonNull(k, "k cannot be null");
         return v;
     }
 }

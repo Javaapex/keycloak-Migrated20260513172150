@@ -30,16 +30,19 @@ public class ClientProfileBuilder extends Builder<ClientProfileRepresentation> {
     }
 
     public ClientProfileBuilder name(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         rep.setName(name);
         return this;
     }
 
     public ClientProfileBuilder description(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         rep.setDescription(description);
         return this;
     }
 
     public ClientProfileBuilder executor(String providerId, ClientPolicyExecutorConfigurationRepresentation config) {
+        Objects.requireNonNull(providerId, "providerId cannot be null");
         ClientPolicyExecutorRepresentation executor = new ClientPolicyExecutorRepresentation();
         executor.setExecutorProviderId(providerId);
         if (config == null) {

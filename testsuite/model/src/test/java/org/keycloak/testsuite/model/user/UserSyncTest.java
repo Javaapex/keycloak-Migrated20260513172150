@@ -20,7 +20,7 @@ package org.keycloak.testsuite.model.user;
 import java.util.Collections;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.IntStream;
-import javax.naming.directory.BasicAttribute;
+import jakarta.naming.directory.BasicAttribute;
 
 import org.keycloak.cluster.ClusterProvider;
 import org.keycloak.component.ComponentModel;
@@ -51,8 +51,7 @@ import org.keycloak.testsuite.model.RequireProvider;
 import org.keycloak.testsuite.util.LDAPTestUtils;
 
 import org.hamcrest.Matchers;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.models.LDAPConstants.LDAP_ID;
 import static org.keycloak.storage.UserStorageProviderModel.REMOVE_INVALID_USERS_ENABLED;
 

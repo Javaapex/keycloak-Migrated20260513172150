@@ -39,9 +39,9 @@ import org.keycloak.testsuite.util.SecondBrowser;
 
 import org.jboss.arquillian.drone.api.annotation.Drone;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 
@@ -73,7 +73,7 @@ public abstract class AbstractRequiredActionUpdateEmailTest extends AbstractTest
     @SecondBrowser
     protected WebDriver driver2;
 
-	@Before
+	@BeforeEach
 	public void beforeTest() {
         AdminApiUtil.enableRequiredAction(managedRealm.admin(), RequiredAction.UPDATE_EMAIL, true);
 		AdminApiUtil.removeUserByUsername(managedRealm.admin(), "test-user@localhost");

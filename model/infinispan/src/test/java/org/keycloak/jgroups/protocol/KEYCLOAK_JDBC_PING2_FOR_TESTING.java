@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ public class KEYCLOAK_JDBC_PING2_FOR_TESTING extends KEYCLOAK_JDBC_PING2 {
             return dataSource != null? dataSource.getConnection() :
                     DriverManager.getConnection(connection_url, connection_username, connection_password);
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

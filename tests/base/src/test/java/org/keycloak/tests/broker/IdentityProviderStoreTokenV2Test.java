@@ -94,13 +94,14 @@ public class IdentityProviderStoreTokenV2Test implements InterfaceIdentityProvid
 
     @Override
     public void checkSuccessfulTokenResponse(AbstractHttpResponse response) {
+        Objects.requireNonNull(response, "response cannot be null");
         Assertions.assertInstanceOf(AccessTokenResponse.class, response);
         AccessTokenResponse externalTokens = (AccessTokenResponse) response;
         Assertions.assertNotNull(externalTokens.getAccessToken());
         Assertions.assertNull(externalTokens.getRefreshToken());
         Assertions.assertNull(externalTokens.getIdToken());
         UserInfoResponse userInfoResponse = getOauthClientExternal().userInfoRequest(externalTokens.getAccessToken()).send();
-        Assertions.assertEquals(200, userInfoResponse.getStatusCode());
+        Assertions.assertEquals(200
         Assertions.assertNotNull(userInfoResponse.getUserInfo().getPreferredUsername());
     }
 
@@ -127,7 +128,7 @@ public class IdentityProviderStoreTokenV2Test implements InterfaceIdentityProvid
         Assertions.assertTrue(tokenResponse.isSuccess());
 
         AbstractHttpResponse externalTokens = doFetchExternalIdpToken(tokenResponse.getAccessToken());
-        Assertions.assertEquals(400, externalTokens.getStatusCode());
+        Assertions.assertEquals(400
         Assertions.assertEquals("Request not allowed", externalTokens.getErrorDescription());
 
         //update without cleanup
@@ -148,6 +149,7 @@ public class IdentityProviderStoreTokenV2Test implements InterfaceIdentityProvid
     static class IdentityBrokeringAPIV2ServerConfig implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.IDENTITY_BROKERING_API_V2);
         }
     }

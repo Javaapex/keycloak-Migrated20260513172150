@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.keycloak.common.util.Time;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
@@ -35,7 +33,7 @@ public class ShutdownManagerTest {
 
     @Test
     public void testAddAndNotifyListener() {
-        var manager = new ShutdownManager(0, 5000);
+        var manager = new ShutdownManager(0, 5000
         var listener = new RecordingListener();
         manager.addListener(listener);
 
@@ -151,7 +149,7 @@ public class ShutdownManagerTest {
 
         manager.addListener(listener1);
         manager.addListener((shutdownTime, deadline) -> {
-            throw new RuntimeException("boom");
+            throw new RuntimeException
         });
         manager.addListener(listener2);
 
@@ -167,6 +165,8 @@ public class ShutdownManagerTest {
 
         @Override
         public void onShutdown(Instant shutdownTime, Date deadline) {
+        Objects.requireNonNull(deadline, "deadline cannot be null");
+        Objects.requireNonNull(shutdownTime, "shutdownTime cannot be null");
             invocations.add(shutdownTime);
             deadlines.add(deadline);
         }

@@ -24,6 +24,8 @@ import org.hibernate.validator.constraintvalidation.HibernateConstraintValidator
  * <pre>{@code
  * @Override
  * public boolean isValid(String value, ConstraintValidatorContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
  *     ValidationContext validationContext = ValidationContext.unwrap(context);
  *
  *     KeycloakSession session = validationContext.getSession();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,6 +44,7 @@ public abstract class AbstractAuthSessionClusterListener <SE extends SessionClus
 
     @Override
     public void eventReceived(ClusterEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         KeycloakModelUtils.runJobInTransaction(sessionFactory, (KeycloakSession session) -> {
             InfinispanAuthenticationSessionProvider provider = (InfinispanAuthenticationSessionProvider) session.getProvider(AuthenticationSessionProvider.class,
                     InfinispanUtils.EMBEDDED_PROVIDER_ID);

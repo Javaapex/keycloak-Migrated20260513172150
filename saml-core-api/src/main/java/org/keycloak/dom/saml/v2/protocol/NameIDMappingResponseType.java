@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -66,6 +66,7 @@ public class NameIDMappingResponseType extends StatusResponseType {
      * @param value allowed object is {@link NameIDType }
      */
     public void setNameID(NameIDType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.nameID = value;
     }
 

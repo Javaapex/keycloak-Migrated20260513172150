@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="OrganizationType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:metadata}Extensions" minOccurs="0"/>
  *         &lt;element ref="{urn:oasis:names:tc:SAML:2.0:metadata}OrganizationName" maxOccurs="unbounded"/>
@@ -59,6 +59,7 @@ public class OrganizationType extends TypeWithOtherAttributes {
      * @param name
      */
     public void addOrganizationName(LocalizedNameType name) {
+        Objects.requireNonNull(name, "name cannot be null");
         this.organizationName.add(name);
     }
 
@@ -77,6 +78,7 @@ public class OrganizationType extends TypeWithOtherAttributes {
      * @param uri
      */
     public void addOrganizationURL(LocalizedURIType uri) {
+        Objects.requireNonNull(uri, "uri cannot be null");
         this.organizationURL.add(uri);
     }
 
@@ -122,6 +124,7 @@ public class OrganizationType extends TypeWithOtherAttributes {
      * @param value allowed object is {@link ExtensionsType }
      */
     public void setExtensions(ExtensionsType value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.extensions = value;
     }
 

@@ -17,10 +17,9 @@ import org.keycloak.testsuite.utils.tls.TLSUtils;
 
 import org.jboss.arquillian.container.test.api.ContainerController;
 import org.jboss.arquillian.test.api.ArquillianResource;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import static org.keycloak.testsuite.auth.page.AuthRealm.ADMIN;
 import static org.keycloak.testsuite.auth.page.AuthRealm.MASTER;
 import static org.keycloak.testsuite.util.WaitUtils.pause;
@@ -167,12 +166,12 @@ public abstract class AbstractClusterTest extends AbstractKeycloakTest {
         return testingClient;
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void enabled() {
         ContainerAssume.assumeClusteredContainer();
     }
 
-    @AfterClass
+    @AfterAll
     public static void closeClients() {
         backendAdminClients.values().forEach(Keycloak::close);
         backendAdminClients.clear();
@@ -182,7 +181,7 @@ public abstract class AbstractClusterTest extends AbstractKeycloakTest {
 
     }
 
-    @Before
+    @BeforeEach
     public void beforeClusterTest() {
         failback();
         logFailoverSetup();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -100,6 +100,7 @@ public class ResourceServerAdapter implements ResourceServer, CachedModel<Resour
 
     @Override
     public void setPolicyEnforcementMode(PolicyEnforcementMode enforcementMode) {
+        Objects.requireNonNull(enforcementMode, "enforcementMode cannot be null");
         getDelegateForUpdate();
         updated.setPolicyEnforcementMode(enforcementMode);
 
@@ -113,6 +114,7 @@ public class ResourceServerAdapter implements ResourceServer, CachedModel<Resour
 
     @Override
     public void setDecisionStrategy(DecisionStrategy decisionStrategy) {
+        Objects.requireNonNull(decisionStrategy, "decisionStrategy cannot be null");
         getDelegateForUpdate();
         updated.setDecisionStrategy(decisionStrategy);
     }
@@ -124,6 +126,7 @@ public class ResourceServerAdapter implements ResourceServer, CachedModel<Resour
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (!(o instanceof ResourceServer)) return false;
 

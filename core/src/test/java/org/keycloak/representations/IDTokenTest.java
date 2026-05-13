@@ -1,13 +1,11 @@
 package org.keycloak.representations;
 
 import java.util.Map;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author Pascal Knueppel
- * @since 28.11.2025
+ * @since 28
  */
 public class IDTokenTest {
 

@@ -173,7 +173,7 @@ public class SimpleUndertowLoadBalancer {
 
     private HttpHandler createHandler() throws Exception {
 
-        // TODO: configurable options if needed
+
         String[] sessionIds = {CookieType.AUTH_SESSION_ID.getName()};
         int connectionsPerThread = 20;
         int problemServerRetry = 5; // In case of unavailable node, we will try to ping him every 5 seconds to check if it's back

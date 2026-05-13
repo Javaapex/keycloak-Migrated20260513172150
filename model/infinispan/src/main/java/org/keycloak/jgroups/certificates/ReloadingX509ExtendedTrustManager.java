@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -106,6 +106,7 @@ class ReloadingX509ExtendedTrustManager extends X509ExtendedTrustManager {
     }
 
     public void setExceptionHandler(Runnable runnable) {
+        Objects.requireNonNull(runnable, "runnable cannot be null");
         this.onException = Objects.requireNonNullElse(runnable, () -> {
         });
     }

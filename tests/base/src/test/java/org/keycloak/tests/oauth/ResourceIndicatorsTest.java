@@ -138,6 +138,7 @@ public class ResourceIndicatorsTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
             realm.clients(ClientBuilder.create("theservice").attribute("resource_url", "https://theservice"));
             realm.clientRoles("theservice", "myrole");
 
@@ -160,6 +161,7 @@ public class ResourceIndicatorsTest {
 
         @Override
         public ClientBuilder configure(ClientBuilder client) {
+        Objects.requireNonNull(client, "client cannot be null");
             return super.configure(client).fullScopeEnabled(true);
         }
     }
@@ -167,6 +169,7 @@ public class ResourceIndicatorsTest {
     protected static final class ResourceIndicatorServerConfig implements KeycloakServerConfig {
         @Override
         public KeycloakServerConfigBuilder configure(KeycloakServerConfigBuilder config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return config.features(Profile.Feature.RESOURCE_INDICATORS);
         }
     }

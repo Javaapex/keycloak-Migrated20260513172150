@@ -44,7 +44,7 @@ public class WebAuthnErrorPage extends AbstractLoginPage {
         try {
             return errorMessage.getText();
         } catch (NoSuchElementException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

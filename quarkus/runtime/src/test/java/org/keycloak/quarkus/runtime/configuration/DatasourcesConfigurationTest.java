@@ -15,7 +15,7 @@ import org.h2.jdbcx.JdbcDataSource;
 import org.hibernate.dialect.H2Dialect;
 import org.hibernate.dialect.MariaDBDialect;
 import org.hibernate.dialect.PostgreSQLDialect;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mariadb.jdbc.MariaDbDataSource;
 import org.postgresql.ssl.DefaultJavaSSLFactory;
 import org.postgresql.xa.PGXADataSource;
@@ -564,9 +564,9 @@ public class DatasourcesConfigurationTest extends AbstractConfigurationTest {
                 "jdbc:oracle:thin:@//myhost:1521/keycloak",
                 Map.of("ssl_server_dn_match", "true"),
                 Map.of(),
-                "javax.net.ssl.trustStore",
-                "javax.net.ssl.trustStorePassword",
-                "javax.net.ssl.trustStoreType");
+                "jakarta.net.ssl.trustStore",
+                "jakarta.net.ssl.trustStorePassword",
+                "jakarta.net.ssl.trustStoreType");
     }
 
     @Test public void testDbConnectTimeout() {
@@ -716,9 +716,9 @@ public class DatasourcesConfigurationTest extends AbstractConfigurationTest {
     public void testOracleMTLSOptions() {
         var dbKind = "oracle";
         doDatabaseMtlsOptionTest(dbKind,
-                "javax.net.ssl.keyStore",
-                "javax.net.ssl.keyStorePassword",
-                "javax.net.ssl.keyStoreType");
+                "jakarta.net.ssl.keyStore",
+                "jakarta.net.ssl.keyStorePassword",
+                "jakarta.net.ssl.keyStoreType");
 
         // when TLS is disabled, mTLS properties should not be set on the named datasource
         var config = configNoMTLS(dbKind);

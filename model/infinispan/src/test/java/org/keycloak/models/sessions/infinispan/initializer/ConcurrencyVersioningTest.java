@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,17 +36,16 @@ import org.infinispan.manager.EmbeddedCacheManager;
 import org.infinispan.transaction.TransactionMode;
 import org.infinispan.transaction.lookup.EmbeddedTransactionManagerLookup;
 import org.infinispan.util.concurrent.IsolationLevel;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 /**
  * Unit tests to make sure our model caching concurrency model will work.
  *
  * @author <a href="mailto:bill@burkecentral.com">Bill Burke</a>
  * @version $Revision: 1 $
  */
-@Ignore
+@Disabled
 public class ConcurrencyVersioningTest {
 
     public static abstract class AbstractThread implements Runnable {
@@ -221,13 +220,13 @@ public class ConcurrencyVersioningTest {
     public static void startBatch(Cache<String, String> cache) {
         try {
             if (cache.getAdvancedCache().getTransactionManager().getStatus() == Status.STATUS_NO_TRANSACTION) {
-                System.out.println("begin");
+                System.out.println
                 cache.getAdvancedCache().getTransactionManager().begin();
             }
         } catch (NotSupportedException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         } catch (SystemException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
 
     }
@@ -245,7 +244,7 @@ public class ConcurrencyVersioningTest {
                 }
             }
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -261,7 +260,7 @@ public class ConcurrencyVersioningTest {
                 .transaction().transactionMode(TransactionMode.TRANSACTIONAL)
                 .transaction().transactionManagerLookup(new EmbeddedTransactionManagerLookup())
                 .locking().isolationLevel(IsolationLevel.REPEATABLE_READ);
-                // KEYCLOAK-13692 - Per ISPN-7613 Infinispan:
+                // KEYCLOAK-13692
                 // * Automatically enables versioning when needed,
                 // * writeSkewCheck automatically enabled for OPTIMISTIC and REPEATABLE_READ transactions
                 //.writeSkewCheck(true).versioning()

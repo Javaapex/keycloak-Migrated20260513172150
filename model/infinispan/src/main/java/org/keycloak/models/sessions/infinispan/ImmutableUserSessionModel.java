@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -123,16 +123,19 @@ record ImmutableUserSessionModel(
 
     @Override
     public void removeAuthenticatedClientSessions(Collection<String> removedClientUUIDS) {
+        Objects.requireNonNull(removedClientUUIDS, "removedClientUUIDS cannot be null");
         readOnly();
     }
 
     @Override
     public String getNote(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return notes.get(name);
     }
 
     @Override
     public void setNote(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         readOnly();
     }
 
@@ -153,11 +156,19 @@ record ImmutableUserSessionModel(
 
     @Override
     public void setState(State state) {
+        Objects.requireNonNull(state, "state cannot be null");
         readOnly();
     }
 
     @Override
     public void restartSession(RealmModel realm, UserModel user, String loginUsername, String ipAddress, String authMethod, boolean rememberMe, String brokerSessionId, String brokerUserId) {
+        Objects.requireNonNull(brokerUserId, "brokerUserId cannot be null");
+        Objects.requireNonNull(brokerSessionId, "brokerSessionId cannot be null");
+        Objects.requireNonNull(authMethod, "authMethod cannot be null");
+        Objects.requireNonNull(ipAddress, "ipAddress cannot be null");
+        Objects.requireNonNull(loginUsername, "loginUsername cannot be null");
+        Objects.requireNonNull(user, "user cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         readOnly();
     }
 }

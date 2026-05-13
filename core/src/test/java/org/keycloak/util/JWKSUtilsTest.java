@@ -26,8 +26,7 @@ import org.keycloak.jose.jwk.JWK;
 import org.keycloak.rule.CryptoInitRule;
 
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;

@@ -30,10 +30,9 @@ import org.keycloak.models.dblock.DBLockProviderFactory;
 import org.keycloak.models.utils.KeycloakModelUtils;
 
 import org.jboss.logging.Logger;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -53,7 +52,7 @@ public class DBLockTest extends KeycloakModelTest {
     private static final int LOCK_TIMEOUT_MILLIS = 240000; // Rather bigger to handle slow DB connections in testing env
     private static final int LOCK_RECHECK_MILLIS = 10;
 
-    @Before
+    @BeforeEach
     public void before() {
         inComittedTransaction(1, (session , i) -> {
             // Set timeouts for testing

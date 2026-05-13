@@ -24,8 +24,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
-import javax.xml.datatype.XMLGregorianCalendar;
-import javax.xml.namespace.QName;
+import jakarta.xml.datatype.XMLGregorianCalendar;
+import jakarta.xml.namespace.QName;
 
 import jakarta.ws.rs.core.Response.Status;
 
@@ -69,7 +69,7 @@ import org.keycloak.testsuite.util.saml.SamlBackchannelArtifactResolveReceiver;
 import org.apache.http.Header;
 import org.apache.http.HttpHeaders;
 import org.hamcrest.Matchers;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.w3c.dom.DOMException;
 import org.w3c.dom.Document;

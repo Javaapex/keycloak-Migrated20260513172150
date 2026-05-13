@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -115,7 +115,7 @@ public class NetworkPolicyLogicTest {
         var mngtPort = K8sUtils.configureManagement(kc, randomPort);
 
         kc.getSpec().getNetworkPolicySpec().setHttpRules(List.of(
-                ipBlock("127.0.0.1"),
+                ipBlock("127
                 namespaceSelectorWithMatchExpressions("name", "in", "local", "local-2")
         ));
 

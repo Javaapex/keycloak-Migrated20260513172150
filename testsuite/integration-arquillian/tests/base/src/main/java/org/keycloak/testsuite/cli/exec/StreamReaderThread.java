@@ -23,7 +23,7 @@ class StreamReaderThread extends Thread {
         } catch (InterruptedIOException ignored) {
             // Ignore, this is when the stream is terminated via signal upon exit
         } catch (IOException e) {
-            throw new RuntimeException("Unexpected I/O error", e);
+            throw new RuntimeException
         } finally {
             try {
                 os.close();

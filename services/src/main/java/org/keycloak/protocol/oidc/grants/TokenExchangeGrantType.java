@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,6 +45,7 @@ public class TokenExchangeGrantType extends OAuth2GrantTypeBase {
 
     @Override
     public Response process(Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         setContext(context);
 
         event.detail(Details.AUTH_METHOD, "token_exchange");

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,7 @@ package org.keycloak.dom.xmlsec.w3.xmlenc;
  * <pre>
  * &lt;complexType name="EncryptedDataType">
  *   &lt;complexContent>
- *     &lt;extension base="{http://www.w3.org/2001/04/xmlenc#}EncryptedType">
+ *     &lt;extension base="{http://www.w3.org/2001
  *     &lt;/extension>
  *   &lt;/complexContent>
  * &lt;/complexType>

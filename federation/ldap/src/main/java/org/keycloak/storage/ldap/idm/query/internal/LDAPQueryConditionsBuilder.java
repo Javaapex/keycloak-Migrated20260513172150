@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,10 +29,14 @@ import org.keycloak.storage.ldap.idm.query.Sort;
 public class LDAPQueryConditionsBuilder {
 
     public Condition equal(String parameter, Object value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(parameter, "parameter cannot be null");
         return new EqualCondition(parameter, value);
     }
 
     public Condition greaterThan(String paramName, Object x) {
+        Objects.requireNonNull(x, "x cannot be null");
+        Objects.requireNonNull(paramName, "paramName cannot be null");
         throwExceptionIfNotComparable(x);
         return new GreaterThanCondition(paramName, (Comparable) x, false);
     }
@@ -51,10 +55,12 @@ public class LDAPQueryConditionsBuilder {
     }
 
     public Condition between(String paramName, Comparable x, Comparable y) {
+        Objects.requireNonNull(y, "y cannot be null");
         return new BetweenCondition(paramName, x, y);
     }
 
     public Condition orCondition(Condition... conditions) {
+        Objects.requireNonNull(conditions, "conditions cannot be null");
         if (conditions == null || conditions.length == 0) {
             throw new ModelException("At least one condition should be provided to OR query");
         }
@@ -69,6 +75,7 @@ public class LDAPQueryConditionsBuilder {
     }
 
     public Condition addCustomLDAPFilter(String filter) {
+        Objects.requireNonNull(filter, "filter cannot be null");
         filter = filter.trim();
         return new CustomLDAPFilter(filter);
     }
@@ -82,6 +89,9 @@ public class LDAPQueryConditionsBuilder {
     }
 
     public Condition substring(String paramName, String start, String[] middle, String end) {
+        Objects.requireNonNull(end, "end cannot be null");
+        Objects.requireNonNull(middle, "middle cannot be null");
+        Objects.requireNonNull(start, "start cannot be null");
         if ((start == null || start.isEmpty())
                 && (end == null || end.isEmpty())
                 && (middle == null || middle.length == 0)) {

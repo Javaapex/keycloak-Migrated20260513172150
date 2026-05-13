@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,7 +38,7 @@ public class CacheControlUtil {
     public static CacheControl getDefaultCacheControl() {
         CacheControl cacheControl = new CacheControl();
         cacheControl.setNoTransform(false);
-        Integer maxAge = Config.scope("theme").getInt("staticMaxAge", 2592000);
+        Integer maxAge = Config.scope("theme").getInt("staticMaxAge", 2592000
         if (maxAge != null && maxAge > 0) {
             cacheControl.setMaxAge(maxAge);
         } else {

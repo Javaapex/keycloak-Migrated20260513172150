@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,11 +41,12 @@ public class JaxRsDistTest {
     @Test
     @TestProvider(TestFilterTestProvider.class)
     public void requestFilterTest(KeycloakDistribution dist) {
+        Objects.requireNonNull(dist, "dist cannot be null");
         CLIResult cliResult = dist.run("start-dev");
 
         cliResult.assertStartedDevMode();
 
-        assertEquals(200, when().get("/").getStatusCode());
+        assertEquals(200
 
         Awaitility.await().atMost(5, TimeUnit.SECONDS).untilAsserted(
                 () -> cliResult.assertMessage("Request GET / has context request true has keycloaksession true"));

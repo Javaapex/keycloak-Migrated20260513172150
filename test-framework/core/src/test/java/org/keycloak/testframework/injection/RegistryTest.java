@@ -349,7 +349,7 @@ public class RegistryTest {
             Method testMethod = testInstance.getClass().getMethod("test");
             registry.beforeEach(testInstance, testMethod);
         } catch (NoSuchMethodException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -410,7 +410,7 @@ public class RegistryTest {
     }
 
     public static final class RealmRefTest extends AbstractTest {
-        @MockParentAnnotation(ref = "123")
+        @MockParentAnnotation(ref = "123
         MockParentValue parent123;
 
         @MockChildAnnotation(ref = "123", parentRef = "123")

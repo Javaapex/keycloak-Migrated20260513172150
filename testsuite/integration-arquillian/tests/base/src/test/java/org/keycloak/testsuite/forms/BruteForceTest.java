@@ -65,10 +65,10 @@ import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 
 import org.hamcrest.MatcherAssert;
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -131,7 +131,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
         testRealm.getUsers().add(UserBuilder.create().username("user2").email("user2@localhost").password(generatePassword("user2")).build());
     }
 
-    @Before
+    @BeforeEach
     public void config() {
         try {
             testingClient.server().run(InfinispanTestUtil::setTestingTimeService);
@@ -152,7 +152,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
 
     }
 
-    @After
+    @AfterEach
     public void slowItDown() throws Exception {
         try {
             testingClient.server().run(InfinispanTestUtil::revertTimeService);
@@ -173,7 +173,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
         Thread.sleep(100);
     }
 
-    @Before
+    @BeforeEach
     public void before() throws MalformedURLException {
         totp = new TimeBasedOTP();
     }

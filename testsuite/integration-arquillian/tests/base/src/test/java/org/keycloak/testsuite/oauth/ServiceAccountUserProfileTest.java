@@ -42,9 +42,7 @@ import org.keycloak.testsuite.AbstractKeycloakTest;
 import org.keycloak.testsuite.events.TestEventsListenerProviderFactory;
 import org.keycloak.userprofile.UserProfileConstants;
 import org.keycloak.validate.validators.EmailValidator;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="PGPDataType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;choice>
  *         &lt;sequence>
  *           &lt;element name="PGPKeyID" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/>
@@ -52,6 +52,7 @@ public class PGPDataType {
     protected List<Object> content = new ArrayList<>();
 
     public void add(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         this.content.add(obj);
     }
 

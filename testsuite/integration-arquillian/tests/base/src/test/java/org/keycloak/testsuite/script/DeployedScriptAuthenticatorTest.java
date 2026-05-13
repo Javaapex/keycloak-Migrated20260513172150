@@ -59,9 +59,9 @@ import org.jboss.arquillian.graphene.page.Page;
 import org.jboss.shrinkwrap.api.ShrinkWrap;
 import org.jboss.shrinkwrap.api.asset.StringAsset;
 import org.jboss.shrinkwrap.api.spec.JavaArchive;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static org.keycloak.common.Profile.Feature.SCRIPTS;
@@ -78,7 +78,7 @@ public class DeployedScriptAuthenticatorTest extends AbstractFlowTest {
     public static final String EXECUTION_ID = "scriptAuth";
     private static final String SCRIPT_DEPLOYMENT_NAME = "scripts.jar";
 
-    // Managed to make sure that archive is deployed once in @BeforeClass stage and undeployed once in @AfterClass stage
+    // Managed to make sure that archive is deployed once in @BeforeAll stage and undeployed once in @AfterAll stage
     @Deployment(name = SCRIPT_DEPLOYMENT_NAME, managed = true, testable = false)
     @TargetsContainer(AUTH_SERVER_CURRENT)
     public static JavaArchive deploy() throws IOException {
@@ -92,7 +92,7 @@ public class DeployedScriptAuthenticatorTest extends AbstractFlowTest {
                 .addAsResource("scripts/authenticator-example.js", "authenticator-a.js");
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void verifyEnvironment() {
         ContainerAssume.assumeNotAuthServerUndertow();
     }

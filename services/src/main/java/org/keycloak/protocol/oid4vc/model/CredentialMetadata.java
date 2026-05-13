@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Format-specific mechanisms can overwrite the information in this object.
  *
  * @author <a href="https://github.com/forkimenjeckayang">Forkim Akwichek</a>
- * @see https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-16.html#name-credential-issuer-metadata-p
+ * @see https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-16
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CredentialMetadata {
@@ -70,7 +70,7 @@ public class CredentialMetadata {
             return metadata;
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public List<DisplayObject> getDisplay() {
@@ -78,6 +78,7 @@ public class CredentialMetadata {
     }
 
     public CredentialMetadata setDisplay(List<DisplayObject> display) {
+        Objects.requireNonNull(display, "display cannot be null");
         this.display = display;
         return this;
     }
@@ -87,6 +88,7 @@ public class CredentialMetadata {
     }
 
     public CredentialMetadata setClaims(Claims claims) {
+        Objects.requireNonNull(claims, "claims cannot be null");
         this.claims = claims;
         return this;
     }

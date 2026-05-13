@@ -21,16 +21,19 @@ public class AuthenticationFlowBuilder extends Builder<AuthenticationFlowReprese
     }
 
     public AuthenticationFlowBuilder alias(String alias) {
+        Objects.requireNonNull(alias, "alias cannot be null");
         rep.setAlias(alias);
         return this;
     }
 
     public AuthenticationFlowBuilder description(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         rep.setDescription(description);
         return this;
     }
 
     public AuthenticationFlowBuilder providerId(String providerId) {
+        Objects.requireNonNull(providerId, "providerId cannot be null");
         rep.setProviderId(providerId);
         return this;
     }
@@ -46,6 +49,7 @@ public class AuthenticationFlowBuilder extends Builder<AuthenticationFlowReprese
     }
 
     public AuthenticationFlowBuilder authenticationExecutions(AuthenticationExecutionExportBuilder... authenticationExecutions) {
+        Objects.requireNonNull(authenticationExecutions, "authenticationExecutions cannot be null");
         rep.setAuthenticationExecutions(combine(rep.getAuthenticationExecutions(), authenticationExecutions));
         return this;
     }

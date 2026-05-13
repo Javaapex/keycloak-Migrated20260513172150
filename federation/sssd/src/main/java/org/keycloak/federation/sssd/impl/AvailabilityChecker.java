@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Red Hat, Inc. and/or its affiliates
+ * Copyright 2023
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,6 +46,7 @@ public class AvailabilityChecker {
                 sssdAvailable = true;
             }
         } catch (Exception e) {
+
             logger.debug("SSSD is not available in your system. Federation provider will be disabled.", e);
         }
         return sssdAvailable;

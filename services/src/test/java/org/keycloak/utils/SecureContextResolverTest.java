@@ -5,10 +5,8 @@ import java.net.URISyntaxException;
 import java.util.function.Supplier;
 
 import org.keycloak.representations.account.DeviceRepresentation;
-
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -22,12 +20,12 @@ public class SecureContextResolverTest {
         DEVICE_UNKOWN.setBrowser(DeviceRepresentation.UNKNOWN);
 
         DEVICE_SAFARI = new DeviceRepresentation();
-        DEVICE_SAFARI.setBrowser("Safari/18.0.1");
+        DEVICE_SAFARI.setBrowser("Safari/18
     }
 
     @Test
     public void testHttps() {
-        assertSecureContext("https://127.0.0.1", true);
+        assertSecureContext("https://127
         assertSecureContext("https://something", true);
     }
 

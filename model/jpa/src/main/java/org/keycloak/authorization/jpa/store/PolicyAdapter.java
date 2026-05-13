@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -75,6 +75,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void setDecisionStrategy(DecisionStrategy decisionStrategy) {
+        Objects.requireNonNull(decisionStrategy, "decisionStrategy cannot be null");
         throwExceptionIfReadonly();
         entity.setDecisionStrategy(decisionStrategy);
 
@@ -87,6 +88,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void setLogic(Logic logic) {
+        Objects.requireNonNull(logic, "logic cannot be null");
         throwExceptionIfReadonly();
         entity.setLogic(logic);
     }
@@ -100,6 +102,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void setConfig(Map<String, String> config) {
+        Objects.requireNonNull(config, "config cannot be null");
         throwExceptionIfReadonly();
         if (entity.getConfig() == null) {
             entity.setConfig(new HashMap<>());
@@ -111,6 +114,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void removeConfig(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         throwExceptionIfReadonly();
         if (entity.getConfig() == null) {
             return;
@@ -120,6 +124,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void putConfig(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
         throwExceptionIfReadonly();
         if (entity.getConfig() == null) {
             entity.setConfig(new HashMap<>());
@@ -147,6 +152,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void setDescription(String description) {
+        Objects.requireNonNull(description, "description cannot be null");
         throwExceptionIfReadonly();
         entity.setDescription(description);
 
@@ -188,6 +194,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void addScope(Scope scope) {
+        Objects.requireNonNull(scope, "scope cannot be null");
         throwExceptionIfReadonly();
         entity.getScopes().add(ScopeAdapter.toEntity(em, scope));
     }
@@ -201,6 +208,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void addAssociatedPolicy(Policy associatedPolicy) {
+        Objects.requireNonNull(associatedPolicy, "associatedPolicy cannot be null");
         throwExceptionIfReadonly();
         entity.getAssociatedPolicies().add(toEntity(em, associatedPolicy));
     }
@@ -214,6 +222,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void addResource(Resource resource) {
+        Objects.requireNonNull(resource, "resource cannot be null");
         throwExceptionIfReadonly();
         entity.getResources().add(ResourceAdapter.toEntity(em, resource));
     }
@@ -226,6 +235,7 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
 
     @Override
     public void setOwner(String owner) {
+        Objects.requireNonNull(owner, "owner cannot be null");
         throwExceptionIfReadonly();
         entity.setOwner(owner);
     }

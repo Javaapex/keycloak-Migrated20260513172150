@@ -44,12 +44,12 @@ import org.keycloak.testsuite.util.userprofile.UserProfileUtil;
 import com.fasterxml.jackson.core.type.TypeReference;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.runners.MethodSorters;
 
@@ -71,12 +71,12 @@ public class LDAPAccountRestApiTest extends AbstractLDAPTest {
 
     protected CloseableHttpClient httpClient;
 
-    @Before
+    @BeforeEach
     public void before() {
         httpClient = HttpClientBuilder.create().build();
     }
 
-    @After
+    @AfterEach
     public void after() {
         try {
             httpClient.close();

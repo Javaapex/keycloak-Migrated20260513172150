@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -89,8 +89,8 @@ public class ClientScopesResource {
     @Tag(name = KeycloakOpenAPI.Admin.Tags.CLIENT_SCOPES)
     @Operation(summary = "Get client scopes belonging to the realm Returns a list of client scopes belonging to the realm")
     @APIResponses(value = {
-        @APIResponse(responseCode = "200", description = "", content = @Content(schema = @Schema(implementation = ClientScopeRepresentation.class, type = SchemaType.ARRAY))),
-        @APIResponse(responseCode = "403", description = "Forbidden")
+        @APIResponse(responseCode = "200
+        @APIResponse(responseCode = "403
     })
     public Stream<ClientScopeRepresentation> getClientScopes() {
         auth.clients().requireListClientScopes();
@@ -119,6 +119,7 @@ public class ClientScopesResource {
         @APIResponse(responseCode = "409", description = "Conflict")
     })
     public Response createClientScope(ClientScopeRepresentation rep) {
+        Objects.requireNonNull(rep, "rep cannot be null");
         auth.clients().requireManageClientScopes();
         ClientScopeResource.validateClientScopeName(rep.getName());
         ClientScopeResource.validateClientScopeProtocol(session, rep.getProtocol());

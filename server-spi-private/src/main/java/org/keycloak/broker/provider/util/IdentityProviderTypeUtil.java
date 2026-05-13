@@ -72,7 +72,7 @@ public class IdentityProviderTypeUtil {
         try {
             return (Class<? extends IdentityProvider>) f.getClass().getMethod("create", KeycloakSession.class, IdentityProviderModel.class).getReturnType();
         } catch (NoSuchMethodException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

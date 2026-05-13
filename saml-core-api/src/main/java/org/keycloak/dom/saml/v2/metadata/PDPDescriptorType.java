@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -60,6 +60,7 @@ public class PDPDescriptorType extends RoleDescriptorType {
      * @param endpt
      */
     public void addAuthZService(EndpointType endpt) {
+        Objects.requireNonNull(endpt, "endpt cannot be null");
         this.authzService.add(endpt);
     }
 
@@ -78,6 +79,7 @@ public class PDPDescriptorType extends RoleDescriptorType {
      * @param str
      */
     public void addNameIDFormat(String str) {
+        Objects.requireNonNull(str, "str cannot be null");
         this.nameIDFormat.add(str);
     }
 

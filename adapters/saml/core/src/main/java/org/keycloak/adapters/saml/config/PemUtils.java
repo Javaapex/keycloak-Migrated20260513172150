@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -69,7 +69,7 @@ public class PemUtils {
      */
     public static X509Certificate decodeCertificate(String cert) {
         if (cert == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         try {
@@ -91,7 +91,7 @@ public class PemUtils {
      */
     public static PublicKey decodePublicKey(String pem) {
         if (pem == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         try {
@@ -111,7 +111,7 @@ public class PemUtils {
      */
     public static PrivateKey decodePrivateKey(String pem){
         if (pem == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         try {
@@ -147,7 +147,7 @@ public class PemUtils {
     }
 
     private static X509Certificate decodeCertificate(InputStream is) throws Exception {
-        CertificateFactory cf = CertificateFactory.getInstance("X.509", CryptoConstants.BC_PROVIDER_ID);
+        CertificateFactory cf = CertificateFactory.getInstance("X.509
         X509Certificate cert = (X509Certificate) cf.generateCertificate(is);
         is.close();
         return cert;

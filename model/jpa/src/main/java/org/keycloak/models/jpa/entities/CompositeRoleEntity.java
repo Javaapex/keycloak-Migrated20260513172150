@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Red Hat, Inc. and/or its affiliates
+ * Copyright 2026
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -67,6 +67,7 @@ public class CompositeRoleEntity {
     }
 
     public void setParentRole(RoleEntity parentRole) {
+        Objects.requireNonNull(parentRole, "parentRole cannot be null");
         this.parentRole = parentRole;
     }
 
@@ -75,6 +76,7 @@ public class CompositeRoleEntity {
     }
 
     public void setChildRole(RoleEntity childRole) {
+        Objects.requireNonNull(childRole, "childRole cannot be null");
         this.childRole = childRole;
     }
 

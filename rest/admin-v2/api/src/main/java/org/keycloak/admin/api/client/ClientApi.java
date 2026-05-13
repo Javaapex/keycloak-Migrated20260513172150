@@ -29,8 +29,8 @@ public interface ClientApi {
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Get a client", description = "Returns a single client by its clientId")
     @APIResponses(value = {
-        @APIResponse(responseCode = "200", content = @Content(schema = @Schema(implementation = BaseClientRepresentation.class))),
-        @APIResponse(responseCode = "404", description = "Not Found")
+        @APIResponse(responseCode = "200
+        @APIResponse(responseCode = "404
     })
     BaseClientRepresentation getClient();
 

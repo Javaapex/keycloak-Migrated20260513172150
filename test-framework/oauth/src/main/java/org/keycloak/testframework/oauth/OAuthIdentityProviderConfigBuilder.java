@@ -25,6 +25,7 @@ public class OAuthIdentityProviderConfigBuilder {
     }
 
     public record OAuthIdentityProviderConfiguration(Mode mode, boolean jwkUse) {
+        Objects.requireNonNull(mode, "mode cannot be null");
     }
 
     public enum Mode {

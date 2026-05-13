@@ -19,8 +19,11 @@ import org.keycloak.models.utils.SessionExpirationUtils;
  * @param currentTime The current time value.
  */
 public record SessionExpirationPredicates(RealmModel realm, boolean offline, int currentTime) {
+        Objects.requireNonNull(realm, "realm cannot be null");
 
-    public boolean isUserSessionExpired(UserSessionModel model) {
+    public boolean isUserSessionExpired(UserSessionEntity entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         return isUserSessionExpired(model.isRememberMe(), model.getStarted(), model.getLastSessionRefresh());
     }
 
@@ -32,7 +35,8 @@ public record SessionExpirationPredicates(RealmModel realm, boolean offline, int
         return isUserSessionExpired(entity.isRememberMe(), entity.getStarted(), entity.getLastSessionRefresh());
     }
 
-    public boolean isClientSessionExpired(AuthenticatedClientSessionModel model) {
+    public boolean isClientSessionExpired(AuthenticatedClientSessionEntity entity, boolean rememberMe, ClientModel client) {
+        Objects.requireNonNull(client, "client cannot be null");
         return isClientSessionExpired(model.getUserSession().isRememberMe(), model.getStarted(), model.getUserSessionStarted(), model.getTimestamp(), model.getClient());
     }
 

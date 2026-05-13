@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -75,6 +75,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public void addRequiredAction(String action) {
+        Objects.requireNonNull(action, "action cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
@@ -133,6 +134,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public void joinGroup(GroupModel group) {
+        Objects.requireNonNull(group, "group cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
@@ -176,6 +178,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public boolean hasRole(RoleModel role) {
+        Objects.requireNonNull(role, "role cannot be null");
         return RoleUtils.hasRole(getRoleMappings().stream(), role)
           || RoleUtils.hasRoleFromGroup(getGroups().stream(), role, true);
     }
@@ -250,6 +253,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
      */
     @Override
     public void setFederationLink(String link) {
+        Objects.requireNonNull(link, "link cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
@@ -261,7 +265,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
      */
     @Override
     public String getServiceAccountClientLink() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**
@@ -271,6 +275,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
      */
     @Override
     public void setServiceAccountClientLink(String clientInternalId) {
+        Objects.requireNonNull(clientInternalId, "clientInternalId cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
@@ -292,6 +297,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public void setUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         throw new ReadOnlyException("user is read only for this update");
     }
 
@@ -304,12 +310,15 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public void setCreatedTimestamp(Long timestamp) {
+        Objects.requireNonNull(timestamp, "timestamp cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
 
     @Override
     public void setSingleAttribute(String name, String value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
@@ -322,6 +331,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public void setAttribute(String name, List<String> values) {
+        Objects.requireNonNull(values, "values cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
@@ -331,7 +341,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
         if (name.equals(UserModel.USERNAME)) {
             return getUsername();
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -358,33 +368,36 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public String getFirstName() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void setFirstName(String firstName) {
+        Objects.requireNonNull(firstName, "firstName cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
 
     @Override
     public String getLastName() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void setLastName(String lastName) {
+        Objects.requireNonNull(lastName, "lastName cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
 
     @Override
     public String getEmail() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public void setEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
         throw new ReadOnlyException("user is read only for this update");
 
     }
@@ -402,6 +415,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) return true;
         if (o == null || !(o instanceof UserModel)) return false;
 

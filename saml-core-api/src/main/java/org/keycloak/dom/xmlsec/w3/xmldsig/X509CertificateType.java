@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,6 +25,7 @@ public class X509CertificateType {
     }
 
     public void setEncodedCertificate(byte[] encodedCertificate) {
+        Objects.requireNonNull(encodedCertificate, "encodedCertificate cannot be null");
         this.encodedCertificate = encodedCertificate;
     }
 }

@@ -33,9 +33,8 @@ import org.keycloak.testsuite.admin.ApiUtil;
 import org.keycloak.testsuite.events.TestEventsListenerProviderFactory;
 import org.keycloak.testsuite.util.AdminEventPaths;
 import org.keycloak.testsuite.util.AssertAdminEvents;
-
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
 import org.junit.jupiter.api.Assertions;
 
@@ -57,7 +56,7 @@ public abstract class AbstractClientTest extends AbstractAuthTest {
         oauth.realm("test");
     }    
 
-    @Before
+    @BeforeEach
     public void setupAdminEvents() {
         RealmRepresentation realm = testRealmResource().toRepresentation();
         if (realm.getEventsListeners() == null || !realm.getEventsListeners().contains(TestEventsListenerProviderFactory.PROVIDER_ID)) {
@@ -66,7 +65,7 @@ public abstract class AbstractClientTest extends AbstractAuthTest {
         }
     }
 
-    @After
+    @AfterEach
     public void tearDownAdminEvents() {
         RealmRepresentation realm = RealmBuilder.update(testRealmResource().toRepresentation()).removeEventListeners(TestEventsListenerProviderFactory.PROVIDER_ID).build();
         testRealmResource().update(realm);

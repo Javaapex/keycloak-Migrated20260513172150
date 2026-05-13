@@ -90,10 +90,10 @@ import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
 import org.hamcrest.Matchers;
 import org.jboss.arquillian.container.test.api.ContainerController;
 import org.jboss.arquillian.test.api.ArquillianResource;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 
 import static org.hamcrest.CoreMatchers.containsString;
@@ -177,13 +177,13 @@ public class EntitlementAPITest extends AbstractAuthzTest {
         testingClient.testApp().oidcClientEndpoints().setSectorIdentifierRedirectUris(Arrays.asList("http://localhost/resource-server-test", "http://localhost/test-client"));
     }
 
-    @Before
+    @BeforeEach
     public void configureAuthorization() throws Exception {
         configureAuthorization(RESOURCE_SERVER_TEST);
         configureAuthorization(PAIRWISE_RESOURCE_SERVER_TEST);
     }
 
-    @After
+    @AfterEach
     public void removeAuthorization() throws Exception {
         removeAuthorization(RESOURCE_SERVER_TEST);
         removeAuthorization(PAIRWISE_RESOURCE_SERVER_TEST);

@@ -24,17 +24,15 @@ import org.keycloak.testsuite.pages.LoginPasswordResetPage;
 import org.keycloak.testsuite.util.FlowUtil;
 
 import org.jboss.arquillian.graphene.page.Page;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
-
-
+import org.junit.jupiter.api.Test;
 public class ErrorEventOnCustomRegistrationFlowTest extends AbstractFlowTest {
 
     @Override
     public void configureTestRealm(RealmRepresentation testRealm) {}
 
-    @Before
+    @BeforeEach
     public void setup() {
     }
 

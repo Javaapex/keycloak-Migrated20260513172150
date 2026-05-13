@@ -59,8 +59,8 @@ import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.DefaultHttpClient;
 import org.apache.http.message.BasicNameValuePair;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
@@ -73,7 +73,7 @@ public class OIDCJwksClientRegistrationTest extends AbstractClientRegistrationTe
         super.addTestRealms(testRealms);
     }
 
-    @Before
+    @BeforeEach
     public void before() throws Exception {
         super.before();
 

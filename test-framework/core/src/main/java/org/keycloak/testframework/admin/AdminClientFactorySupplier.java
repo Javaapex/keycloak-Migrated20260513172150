@@ -21,6 +21,7 @@ public class AdminClientFactorySupplier implements Supplier<AdminClientFactory, 
 
     @Override
     public AdminClientFactory getValue(InstanceContext<AdminClientFactory, InjectAdminClientFactory> instanceContext) {
+        Objects.requireNonNull(instanceContext, "instanceContext cannot be null");
         KeycloakServer server = instanceContext.getDependency(KeycloakServer.class);
         ManagedCertificates managedCert = instanceContext.getDependency(ManagedCertificates.class);
 
@@ -34,6 +35,8 @@ public class AdminClientFactorySupplier implements Supplier<AdminClientFactory, 
 
     @Override
     public boolean compatible(InstanceContext<AdminClientFactory, InjectAdminClientFactory> a, RequestedInstance<AdminClientFactory, InjectAdminClientFactory> b) {
+        Objects.requireNonNull(b, "b cannot be null");
+        Objects.requireNonNull(a, "a cannot be null");
         return true;
     }
 

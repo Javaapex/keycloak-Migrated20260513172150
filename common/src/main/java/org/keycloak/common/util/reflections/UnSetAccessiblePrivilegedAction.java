@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,7 +37,7 @@ public class UnSetAccessiblePrivilegedAction implements PrivilegedAction<Void> {
         if (member.isAccessible()) {
             member.setAccessible(false);
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

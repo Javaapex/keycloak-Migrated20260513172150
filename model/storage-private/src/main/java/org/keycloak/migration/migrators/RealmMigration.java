@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  *  and other contributors as indicated by the @author tags.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,6 +33,7 @@ public abstract class RealmMigration implements Migration {
 
     @Override
     public void migrate(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         session.realms().getRealmsStream().forEach(realm -> {
             // empty out the persistence context for each realm
             EntityManagers.flush(session, true);
@@ -54,6 +55,8 @@ public abstract class RealmMigration implements Migration {
     @Override
     public void migrateImport(KeycloakSession session, RealmModel realm, RealmRepresentation rep,
             boolean skipUserDependent) {
+        Objects.requireNonNull(rep, "rep cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         migrateRealm(session, realm);
     }
 

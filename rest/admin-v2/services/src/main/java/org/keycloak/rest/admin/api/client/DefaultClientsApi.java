@@ -52,13 +52,14 @@ public class DefaultClientsApi implements ClientsApi {
     @POST
     @Override
     public Response createClient(@Valid BaseClientRepresentation client) {
+        Objects.requireNonNull(client, "client cannot be null");
         return Response.status(Response.Status.CREATED)
                 .entity(clientService.createClient(realm, client))
                 .build();
     }
 
     /**
-     * When the path {@code clientId} does not resolve, return 403 if the caller cannot list clients
+     * When the path {@code clientId} does not resolve, return 403
      * (anti client-ID phishing), matching {@code ClientsResource#getClient} for Admin API v1.
      */
     private void enforceAntiPhishingIfClientMissing(String clientId) {

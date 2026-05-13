@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,6 +47,7 @@ public class ModelException extends RuntimeException {
     }
 
     public void setParameters(Object[] parameters) {
+        Objects.requireNonNull(parameters, "parameters cannot be null");
         this.parameters = parameters;
     }
 

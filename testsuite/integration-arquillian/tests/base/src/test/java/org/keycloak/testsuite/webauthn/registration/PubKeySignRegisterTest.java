@@ -29,7 +29,7 @@ import org.keycloak.testsuite.webauthn.utils.WebAuthnRealmData;
 
 import com.webauthn4j.data.attestation.authenticator.COSEKey;
 import com.webauthn4j.data.attestation.statement.COSEAlgorithmIdentifier;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
 import static org.keycloak.crypto.Algorithm.ES256;

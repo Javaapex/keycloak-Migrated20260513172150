@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -51,7 +51,7 @@ public class HttpRequestImpl implements HttpRequest {
     @Override
     public String getHttpMethod() {
         if (delegate == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return delegate.getHttpMethod();
     }
@@ -59,7 +59,7 @@ public class HttpRequestImpl implements HttpRequest {
     @Override
     public MultivaluedMap<String, String> getDecodedFormParameters() {
         if (delegate == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         MediaType mediaType = getHttpHeaders().getMediaType();
         if (mediaType == null || !mediaType.isCompatible(MediaType.valueOf("application/x-www-form-urlencoded"))) {
@@ -97,14 +97,14 @@ public class HttpRequestImpl implements HttpRequest {
 
             return parts;
         } catch (IOException cause) {
-            throw new RuntimeException("Failed to parse multi part request", cause);
+            throw new RuntimeException
         }
     }
 
     @Override
     public HttpHeaders getHttpHeaders() {
         if (delegate == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return delegate.getHttpHeaders();
     }
@@ -112,7 +112,7 @@ public class HttpRequestImpl implements HttpRequest {
     @Override
     public X509Certificate[] getClientCertificateChain() {
         if (delegate == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return (X509Certificate[]) delegate.getAttribute("jakarta.servlet.request.X509Certificate");
     }
@@ -120,7 +120,7 @@ public class HttpRequestImpl implements HttpRequest {
     @Override
     public UriInfo getUri() {
         if (delegate == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return delegate.getUri();
     }

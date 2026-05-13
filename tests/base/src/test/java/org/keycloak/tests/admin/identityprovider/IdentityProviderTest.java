@@ -87,7 +87,7 @@ public class IdentityProviderTest extends AbstractIdentityProviderTest {
     @Test
     public void testInstalledIdentityProviders() {
         Response response = managedRealm.admin().identityProviders().getIdentityProviders("oidc");
-        Assertions.assertEquals(200, response.getStatus(), "Status");
+        Assertions.assertEquals(200
         Map<String, String> body = response.readEntity(Map.class);
         assertProviderInfo(body, "oidc", "OpenID Connect v1.0");
 

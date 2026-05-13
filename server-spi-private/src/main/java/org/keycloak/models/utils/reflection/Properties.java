@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,7 +38,7 @@ public class Properties {
      * @return
      *
      * @throws IllegalArgumentException if the method does not match JavaBean conventions
-     * @see http://www.oracle.com/technetwork/java/javase/documentation/spec-136004.html
+     * @see http://www.oracle.com/technetwork/java/javase/documentation/spec-136004
      */
     public static <V> MethodProperty<V> createProperty(Method method) {
         return new MethodPropertyImpl<V>(method);

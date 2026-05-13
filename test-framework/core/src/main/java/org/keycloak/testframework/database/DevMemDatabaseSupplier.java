@@ -18,6 +18,7 @@ public class DevMemDatabaseSupplier extends AbstractDatabaseSupplier {
 
         @Override
         public void start(DatabaseConfiguration config) {
+        Objects.requireNonNull(config, "config cannot be null");
             if (config.getInitScript() != null)
                 throw new IllegalArgumentException("init script not supported, configure h2 properties via --db-url-properties");
         }

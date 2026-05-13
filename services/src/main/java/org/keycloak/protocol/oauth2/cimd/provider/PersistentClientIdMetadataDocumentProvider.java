@@ -44,11 +44,13 @@ public class PersistentClientIdMetadataDocumentProvider extends AbstractPersiste
 
     @Override
     public void setConfiguration(ClientIdMetadataDocumentExecutor.Configuration configuration) {
+        Objects.requireNonNull(configuration, "configuration cannot be null");
         this.configuration = configuration;
     }
 
     @Override
     public void augmentClientMetadata(ClientRepresentation clientRep) {
+        Objects.requireNonNull(clientRep, "clientRep cannot be null");
         clientRep.setConsentRequired(true);
         clientRep.setFullScopeAllowed(false);
 
@@ -63,7 +65,7 @@ public class PersistentClientIdMetadataDocumentProvider extends AbstractPersiste
 
         // The authorization server SHOULD display the hostname of the client_id on the authorization interface,
         // in addition to displaying the fetched client information if any.
-        // TODO: better show other information on a client but not determined what information should be shown.
+
         clientRep.getAttributes().put(CONSENT_SCREEN_TEXT, "The client's hostname is " + uri.getHost());
     }
 }

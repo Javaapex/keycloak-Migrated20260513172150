@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -31,7 +31,7 @@ import java.util.List;
  * <pre>
  * &lt;complexType name="EndpointType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;sequence>
  *         &lt;any/>
  *       &lt;/sequence>
@@ -64,6 +64,7 @@ public class EndpointType extends TypeWithOtherAttributes {
      * @param obj
      */
     public void addObject(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         this.any.add(obj);
     }
 
@@ -118,6 +119,7 @@ public class EndpointType extends TypeWithOtherAttributes {
      * @param value allowed object is {@link URI }
      */
     public void setResponseLocation(URI value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.responseLocation = value;
     }
 }

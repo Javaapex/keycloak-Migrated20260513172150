@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,9 +32,8 @@ import org.keycloak.quarkus.runtime.configuration.mappers.PropertyMappers;
 import io.smallrye.config.ConfigValue;
 import io.smallrye.config.ConfigValue.ConfigValueBuilder;
 import io.smallrye.config.SmallRyeConfig;
-import org.junit.After;
-import org.junit.BeforeClass;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
@@ -70,14 +69,14 @@ public abstract class AbstractConfigurationTest {
         }
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void resetConfiguration() {
         KeycloakMain.reset(SYSTEM_PROPERTIES);
         Environment.setHomeDir(Paths.get("src/test/resources/"));
         KcEnvConfigSource.ENV_OVERRIDE.clear();
     }
 
-    @After
+    @AfterEach
     public void onAfter() {
         resetConfiguration();
     }

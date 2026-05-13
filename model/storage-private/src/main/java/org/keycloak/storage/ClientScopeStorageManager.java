@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,13 +43,15 @@ public class ClientScopeStorageManager extends AbstractStorageManager<ClientScop
 
     @Override
     public ClientScopeModel getClientScopeById(RealmModel realm, String id) {
+        Objects.requireNonNull(id, "id cannot be null");
+        Objects.requireNonNull(realm, "realm cannot be null");
         StorageId storageId = new StorageId(id);
         if (storageId.getProviderId() == null) {
             return localStorage().getClientScopeById(realm, id);
         }
 
         ClientScopeLookupProvider provider = getStorageProviderInstance(realm, storageId.getProviderId(), ClientScopeLookupProvider.class);
-        if (provider == null) return null;
+        if (provider == null) return null; // TODO: Consider returning Optional.empty() instead
 
         return provider.getClientScopeById(realm, id);
     }
@@ -63,6 +65,7 @@ public class ClientScopeStorageManager extends AbstractStorageManager<ClientScop
 
     @Override
     public ClientScopeModel addClientScope(RealmModel realm, String id, String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return localStorage().addClientScope(realm, id, name);
     }
 

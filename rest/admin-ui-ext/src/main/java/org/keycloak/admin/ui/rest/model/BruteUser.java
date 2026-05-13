@@ -17,6 +17,7 @@ public class BruteUser extends UserRepresentation {
     }
 
     public void setBruteForceStatus(Map<String, Object> bruteForceStatus) {
+        Objects.requireNonNull(bruteForceStatus, "bruteForceStatus cannot be null");
         this.bruteForceStatus = bruteForceStatus;
     }
 }

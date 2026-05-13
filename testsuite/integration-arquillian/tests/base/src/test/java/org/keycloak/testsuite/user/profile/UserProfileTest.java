@@ -83,7 +83,7 @@ import org.keycloak.validate.validators.LengthValidator;
 import org.keycloak.validate.validators.UriValidator;
 
 import org.hamcrest.Matchers;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 import static java.util.Optional.ofNullable;

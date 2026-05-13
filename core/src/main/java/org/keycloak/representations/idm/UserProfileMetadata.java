@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -48,10 +48,12 @@ public class UserProfileMetadata {
     }
 
     public void setAttributes(List<UserProfileAttributeMetadata> attributes) {
+        Objects.requireNonNull(attributes, "attributes cannot be null");
         this.attributes = attributes;
     }
 
     public UserProfileAttributeMetadata getAttributeMetadata(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         for (UserProfileAttributeMetadata m : Optional.ofNullable(getAttributes()).orElse(emptyList())) {
             if (m.getName().equals(name)) {
                 return m;

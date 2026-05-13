@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -55,6 +55,9 @@ public class RealmCacheManager extends CacheManager {
 
 
     public void realmUpdated(String id, String name, Set<String> invalidations) {
+        Objects.requireNonNull(invalidations, "invalidations cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
         invalidations.add(id);
         invalidations.add(RealmCacheSession.getRealmByNameCacheKey(name));
     }
@@ -66,6 +69,8 @@ public class RealmCacheManager extends CacheManager {
     }
 
     public void roleAdded(String roleContainerId, String roleName, Set<String> invalidations) {
+        Objects.requireNonNull(roleName, "roleName cannot be null");
+        Objects.requireNonNull(roleContainerId, "roleContainerId cannot be null");
         invalidations.add(RealmCacheSession.getRolesCacheKey(roleContainerId));
         invalidations.add(RealmCacheSession.getRoleByNameCacheKey(roleContainerId, roleName));
     }
@@ -82,6 +87,7 @@ public class RealmCacheManager extends CacheManager {
     }
 
     public void clientScopeAdded(String realmId, Set<String> invalidations) {
+        Objects.requireNonNull(realmId, "realmId cannot be null");
         invalidations.add(RealmCacheSession.getClientScopesCacheKey(realmId));
     }
 
@@ -100,6 +106,7 @@ public class RealmCacheManager extends CacheManager {
     }
 
     public void groupNameInvalidations(String groupId, Set<String> invalidations) {
+        Objects.requireNonNull(groupId, "groupId cannot be null");
         addInvalidations(InGroupPredicate.create().group(groupId), invalidations);
     }
 
@@ -108,6 +115,8 @@ public class RealmCacheManager extends CacheManager {
     }
 
     public void clientUpdated(String realmId, String clientUuid, String clientId, Set<String> invalidations) {
+        Objects.requireNonNull(clientId, "clientId cannot be null");
+        Objects.requireNonNull(clientUuid, "clientUuid cannot be null");
         invalidations.add(RealmCacheSession.getClientByClientIdCacheKey(clientId, realmId));
         invalidations.add(RealmCacheSession.getClientScopesCacheKey(clientUuid, true));
         invalidations.add(RealmCacheSession.getClientScopesCacheKey(clientUuid, false));
@@ -115,6 +124,7 @@ public class RealmCacheManager extends CacheManager {
 
     // Client roles invalidated separately
     public void clientRemoval(String realmId, String clientUUID, String clientId, Set<String> invalidations) {
+        Objects.requireNonNull(clientUUID, "clientUUID cannot be null");
         invalidations.add(RealmCacheSession.getRealmClientsQueryCacheKey(realmId));
         invalidations.add(RealmCacheSession.getClientByClientIdCacheKey(clientId, realmId));
 

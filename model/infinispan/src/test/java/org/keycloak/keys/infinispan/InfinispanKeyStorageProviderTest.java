@@ -35,11 +35,10 @@ import org.infinispan.configuration.cache.ConfigurationBuilder;
 import org.infinispan.configuration.global.GlobalConfigurationBuilder;
 import org.infinispan.eviction.EvictionStrategy;
 import org.infinispan.manager.DefaultCacheManager;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -52,12 +51,12 @@ public class InfinispanKeyStorageProviderTest {
     int minTimeBetweenRequests = 10;
     int maxCacheTime = 600;
 
-    @Before
+    @BeforeEach
     public void before() {
         Time.setOffset(0);
     }
 
-    @After
+    @AfterEach
     public void after() {
         Time.setOffset(0);
     }

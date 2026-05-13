@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ public class KeycloakUriBuilderTest {
 
     @Test
     public void test() {
-        Assertions.assertEquals("http://localhost:8080/path?attr1=value1&attr2=value2",
+        Assertions.assertEquals("http://localhost:8080
                 KeycloakUriBuilder.fromUri("http://localhost:8080/path?attr1=value1&attr2=value2")
                         .build().toString());
 

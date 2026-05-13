@@ -72,6 +72,8 @@ public class KeycloakContainerFeaturesController {
         }
 
         public void accept(KeycloakTestingClient testingClient, Profile.Feature feature) {
+        Objects.requireNonNull(feature, "feature cannot be null");
+        Objects.requireNonNull(testingClient, "testingClient cannot be null");
             featureConsumer.accept(testingClient, feature);
         }
     }
@@ -116,7 +118,7 @@ public class KeycloakContainerFeaturesController {
                             SpiProvidersSwitchingUtils.removeProvider(suiteContextInstance.get(), setDefaultProvider);
                         }
                     } catch (Exception cause) {
-                        throw new RuntimeException("Failed to (un)set default provider", cause);
+                        throw new RuntimeException
                     }
                 }
             }
@@ -136,6 +138,7 @@ public class KeycloakContainerFeaturesController {
 
         @Override
         public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
             UpdateFeature that = (UpdateFeature) o;
@@ -258,7 +261,7 @@ public class KeycloakContainerFeaturesController {
         }
     }
 
-    // KEYCLOAK-13572 Precedence is too low in order to ensure the feature change will be executed as last.
+    // KEYCLOAK-13572
     // If some fail occurs in @Before method, the feature doesn't change its state.
     public void handleChangeStateFeaturePriorityBeforeTest(@Observes(precedence = -100) Before event) throws Exception {
         if (shouldExecuteAsLast(event.getTestMethod())) {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Red Hat, Inc. and/or its affiliates
+ * Copyright 2021
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,6 +56,7 @@ public class VerifyUserProfile extends UpdateProfile {
 
     @Override
     public void evaluateTriggers(RequiredActionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         UserModel user = context.getUser();
         UserProfileProvider provider = context.getSession().getProvider(UserProfileProvider.class);
         UserProfile profile = provider.create(UserProfileContext.UPDATE_PROFILE, user);
@@ -102,6 +103,7 @@ public class VerifyUserProfile extends UpdateProfile {
 
     @Override
     public RequiredActionProvider create(KeycloakSession session) {
+        Objects.requireNonNull(session, "session cannot be null");
         return this;
     }
 

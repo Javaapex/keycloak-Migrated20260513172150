@@ -142,6 +142,7 @@ public class OAuthClientTest {
 
         @Override
         public UserBuilder configure(UserBuilder user) {
+        Objects.requireNonNull(user, "user cannot be null");
             return user.username("myuser").name("First", "Last")
                     .email("test@local")
                     .password("password");

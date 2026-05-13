@@ -45,7 +45,7 @@ public class EventsTest {
 
     @Test
     public void testTimeOffset() {
-        timeOffSet.set(60);
+        timeOffSet.set(60
 
         oAuthClient.doClientCredentialsGrantAccessTokenRequest();
 

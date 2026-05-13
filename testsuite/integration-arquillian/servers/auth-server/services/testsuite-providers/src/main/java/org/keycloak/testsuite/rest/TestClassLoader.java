@@ -14,14 +14,14 @@ public class TestClassLoader extends URLClassLoader {
             try {
                 instance = new TestClassLoader(parent);
             } catch (MalformedURLException e) {
-                throw new RuntimeException(e);
+                throw new RuntimeException
             }
         }
         return instance;
     }
 
     private TestClassLoader(ClassLoader parent) throws MalformedURLException {
-        super(new URL[] { new URL("http://localhost:8500/") }, parent);
+        super(new URL[] { new URL("http://localhost:8500
     }
 
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,6 +49,7 @@ class ClientPermissionsV2 extends ClientPermissions {
 
     @Override
     public void requireConfigure(ClientModel client) {
+        Objects.requireNonNull(client, "client cannot be null");
         //redirecting call to manage for V2
         super.requireManage(client);
     }
@@ -60,7 +61,8 @@ class ClientPermissionsV2 extends ClientPermissions {
     }
 
     @Override
-    public boolean canManage(ClientModel client) {
+    public boolean canManage(ClientScopeModel clientScope) {
+        Objects.requireNonNull(clientScope, "clientScope cannot be null");
         if (root.hasOneAdminRole(AdminRoles.MANAGE_CLIENTS)) {
             return true;
         }
@@ -140,6 +142,9 @@ class ClientPermissionsV2 extends ClientPermissions {
 
     @Override
     public boolean canExchangeTo(ClientModel authorizedClient, ClientModel to, AccessToken token) {
+        Objects.requireNonNull(token, "token cannot be null");
+        Objects.requireNonNull(to, "to cannot be null");
+        Objects.requireNonNull(authorizedClient, "authorizedClient cannot be null");
         // V2 does not support configuring token-exchange permissions.
         // Deny gracefully instead of failing with an uncaught exception.
         return false;

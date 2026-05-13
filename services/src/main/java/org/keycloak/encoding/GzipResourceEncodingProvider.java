@@ -26,10 +26,12 @@ public class GzipResourceEncodingProvider implements ResourceEncodingProvider {
     }
 
     public InputStream getEncodedStream(StreamSupplier producer, String... path) {
+        Objects.requireNonNull(path, "path cannot be null");
+        Objects.requireNonNull(producer, "producer cannot be null");
         try {
             File encodedFile = ResourceLoader.getFile(cacheDir, String.join("/", path) +  ".gz");
             if (encodedFile == null) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             if (!encodedFile.exists()) {
@@ -38,8 +40,9 @@ public class GzipResourceEncodingProvider implements ResourceEncodingProvider {
 
             return encodedFile != null ? new FileInputStream(encodedFile) : null;
         } catch (Exception e) {
+
             logger.warn("Failed to encode resource", e);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -50,7 +53,7 @@ public class GzipResourceEncodingProvider implements ResourceEncodingProvider {
     private File createEncodedFile(StreamSupplier producer, File target) throws IOException {
         InputStream is = producer.getInputStream();
         if (is == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         File parent = target.getParentFile();
@@ -70,7 +73,7 @@ public class GzipResourceEncodingProvider implements ResourceEncodingProvider {
             return target;
         } catch (IOException io) {
             logger.warnf(io, "Fail to move temporary file to %s", target.toString());
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

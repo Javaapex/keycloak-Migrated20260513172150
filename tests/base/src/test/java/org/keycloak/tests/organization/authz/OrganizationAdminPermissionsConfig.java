@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,6 +28,7 @@ public class OrganizationAdminPermissionsConfig implements RealmConfig {
 
     @Override
     public RealmBuilder configure(RealmBuilder realm) {
+        Objects.requireNonNull(realm, "realm cannot be null");
         realm.users(UserBuilder.create("myadmin")
                 .name("My", "Admin")
                 .email("myadmin@localhost")

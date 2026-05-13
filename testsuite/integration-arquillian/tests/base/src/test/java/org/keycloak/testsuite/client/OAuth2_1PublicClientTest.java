@@ -47,11 +47,9 @@ import org.keycloak.testsuite.util.oauth.AccessTokenResponse;
 import org.keycloak.testsuite.util.oauth.AuthorizationEndpointResponse;
 import org.keycloak.testsuite.util.oauth.PkceGenerator;
 import org.keycloak.testsuite.util.oauth.UserInfoResponse;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.testsuite.util.ClientPoliciesUtil.createAnyClientConditionConfig;
 import static org.keycloak.testsuite.util.ClientPoliciesUtil.createEcJwk;
 import static org.keycloak.testsuite.util.ClientPoliciesUtil.generateEcdsaKey;
@@ -74,18 +72,18 @@ public class OAuth2_1PublicClientTest extends AbstractFAPITest {
 
     private PkceGenerator pkceGenerator;
 
-    @Before
+    @BeforeEach
     public void setupValidateRedirectUri() {
         validRedirectUri = AssertEvents.DEFAULT_REDIRECT_URI.replace("localhost", "127.0.0.1");
     }
 
-    @Before
+    @BeforeEach
     public void beforeDPoPTest() throws Exception {
         ecKeyPair = generateEcdsaKey("secp256r1");
         jwkEc = createEcJwk(ecKeyPair.getPublic());
     }
 
-    @After
+    @AfterEach
     public void revertPolicies() throws ClientPolicyException {
         oauth.openid(true);
         oauth.responseType(OIDCResponseType.CODE);

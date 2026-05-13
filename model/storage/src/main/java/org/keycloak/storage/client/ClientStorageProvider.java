@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,7 +25,7 @@ import org.keycloak.provider.Provider;
  * Base interface for components that want to provide an alternative storage mechanism for clients
  *
  * This is currently a private incomplete SPI.  Please discuss on dev list if you want us to complete it or want to do the work yourself.
- * This work is described in KEYCLOAK-6408 JIRA issue.
+ * This work is described in KEYCLOAK-6408
  *
  * @author <a href="mailto:bill@burkecentral.com">Bill Burke</a>
  * @version $Revision: 1 $

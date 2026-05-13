@@ -25,6 +25,7 @@ public class KeycloakOIDCClientRepresentation extends OIDCClientRepresentation {
         }
 
         public void setSecretRef(SecretKeySelector secretRef) {
+        Objects.requireNonNull(secretRef, "secretRef cannot be null");
             this.secretRef = secretRef;
         }
 

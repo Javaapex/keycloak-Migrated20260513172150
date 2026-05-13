@@ -34,10 +34,8 @@ import org.keycloak.testframework.realm.RealmBuilder;
 import org.keycloak.testframework.realm.UserBuilder;
 import org.keycloak.testsuite.AbstractClientTest;
 import org.keycloak.testsuite.ProfileAssume;
-
-import org.junit.After;
-import org.junit.BeforeClass;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import static org.keycloak.common.Profile.Feature.AUTHORIZATION;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -49,7 +47,7 @@ public abstract class AbstractAuthorizationTest extends AbstractClientTest {
 
     protected static final String RESOURCE_SERVER_CLIENT_ID = "resource-server-test";
 
-    @BeforeClass
+    @BeforeAll
     public static void enabled() {
         ProfileAssume.assumeFeatureEnabled(AUTHORIZATION);
     }
@@ -71,7 +69,7 @@ public abstract class AbstractAuthorizationTest extends AbstractClientTest {
         super.addTestRealms(testRealms);
     }
 
-    @After
+    @AfterEach
     public void onAfterReenableAuthorization() {
         enableAuthorizationServices(false);
         enableAuthorizationServices(true);

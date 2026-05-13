@@ -6,6 +6,7 @@ public record RestartWorkflowStepProvider(int position) implements WorkflowStepP
 
     @Override
     public void run(WorkflowExecutionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         if (context instanceof DefaultWorkflowExecutionContext) {
             Workflow workflow = ((DefaultWorkflowExecutionContext) context).getWorkflow();
             List<WorkflowStep> steps = workflow.getSteps().toList();

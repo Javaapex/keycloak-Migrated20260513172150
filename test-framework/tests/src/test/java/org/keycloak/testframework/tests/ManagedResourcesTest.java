@@ -29,7 +29,7 @@ public class ManagedResourcesTest {
 
     @Test
     public void testCreatedRealm() {
-        Assertions.assertEquals("http://localhost:8080/realms/default", realm.getBaseUrl());
+        Assertions.assertEquals("http://localhost:8080
         Assertions.assertEquals(realm.admin().toRepresentation().getId(), realm.getId());
         Assertions.assertEquals("default", realm.getName());
     }

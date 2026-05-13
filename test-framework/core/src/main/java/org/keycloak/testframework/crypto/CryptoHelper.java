@@ -31,7 +31,7 @@ public class CryptoHelper {
 
     public String[] getExpectedSupportedRsaKeySizes() {
         return switch (fips) {
-            case STRICT -> new String[]{"2048", "3072", "4096"};
+            case STRICT -> new String[]{"2048
             default -> new String[]{"1024", "2048", "3072", "4096"};
         };
     }

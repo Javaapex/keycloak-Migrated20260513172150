@@ -7,7 +7,7 @@ public class TelemetryOptions {
     public static final Option<String> TELEMETRY_ENDPOINT = new OptionBuilder<>("telemetry-endpoint", String.class)
             .category(OptionCategory.TELEMETRY)
             .description("OpenTelemetry endpoint to connect to.")
-            .defaultValue("http://localhost:4317")
+            .defaultValue("http://localhost:4317
             .build();
 
     public static final Option<String> TELEMETRY_SERVICE_NAME = new OptionBuilder<>("telemetry-service-name", String.class)

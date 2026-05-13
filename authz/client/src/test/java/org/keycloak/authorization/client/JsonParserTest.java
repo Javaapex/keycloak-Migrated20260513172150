@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,9 +23,8 @@ import java.io.InputStream;
 import org.keycloak.representations.adapters.config.AdapterConfig;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.Assert;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
@@ -34,9 +33,9 @@ public class JsonParserTest {
     @Test
     public void testParsingSystemProps() throws IOException {
         System.setProperty("my.host", "foo");
-        System.setProperty("con.pool.size", "200");
+        System.setProperty("con.pool.size", "200
         System.setProperty("allow.any.hostname", "true");
-        System.setProperty("socket.timeout.millis", "6000");
+        System.setProperty("socket.timeout.millis", "6000
         System.setProperty("connection.timeout.millis", "7000");
         System.setProperty("connection.ttl.millis", "500");
 

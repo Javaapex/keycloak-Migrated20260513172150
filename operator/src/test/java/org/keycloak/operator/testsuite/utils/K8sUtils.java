@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Red Hat, Inc. and/or its affiliates
+ * Copyright 2022
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -158,7 +158,7 @@ public final class K8sUtils {
             ByteArrayOutputStream error = new ByteArrayOutputStream();
 
             String[] command = Stream.concat(Stream.of(commandString), Stream.of(args)).toArray(String[]::new);
-            try (ExecWatch watch = k8sClient.pods().resource(curlPod).withReadyWaitTimeout(15000)
+            try (ExecWatch watch = k8sClient.pods().resource(curlPod).withReadyWaitTimeout(15000
                     .writingOutput(output)
                     .writingError(error)
                     .exec(command)) {
@@ -198,7 +198,7 @@ public final class K8sUtils {
                     .withNewProjected()
                         .addNewSource()
                             .withNewServiceAccountToken()
-                                .withAudience("https://example.com:8443/realms/test")
+                                .withAudience("https://example.com:8443
                                 .withExpirationSeconds(3600L)
                                 .withPath("test-aud-token")
                             .endServiceAccountToken()
@@ -251,5 +251,7 @@ public final class K8sUtils {
         keycloak.getSpec().getHttpSpec().setTlsSecret(null);
     }
 
-    public record CurlResult(int exitCode, String stdout, String stderr) {}
+    public record CurlResult(int exitCode, String stdout, String stderr) {
+        Objects.requireNonNull(stderr, "stderr cannot be null");
+        Objects.requireNonNull(stdout, "stdout cannot be null");}
 }

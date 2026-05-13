@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Red Hat, Inc. and/or its affiliates
+ * Copyright 2025
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @author <a href="mailto:francis.pouatcha@adorsys.com">Francis Pouatcha</a>
  * @author <a href="mailto:Ingrid.Kamga@adorsys.com">Ingrid Kamga</a>
- * @see <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-15.html#name-credential-issuer-metadata-p">
+ * @see <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-15
  * Credential Issuer Metadata Parameters</a>
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -49,6 +49,7 @@ public class ProofTypeMetadata {
     }
 
     public ProofTypeMetadata setProofSigningAlgValuesSupported(List<String> proofSigningAlgValuesSupported) {
+        Objects.requireNonNull(proofSigningAlgValuesSupported, "proofSigningAlgValuesSupported cannot be null");
         this.proofSigningAlgValuesSupported = proofSigningAlgValuesSupported;
         return this;
     }
@@ -58,12 +59,14 @@ public class ProofTypeMetadata {
     }
 
     public ProofTypeMetadata setKeyAttestationsRequired(KeyAttestationsRequired keyAttestationsRequired) {
+        Objects.requireNonNull(keyAttestationsRequired, "keyAttestationsRequired cannot be null");
         this.keyAttestationsRequired = keyAttestationsRequired;
         return this;
     }
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (o == null || getClass() != o.getClass()) return false;
         ProofTypeMetadata that = (ProofTypeMetadata) o;
         return Objects.equals(proofSigningAlgValuesSupported, that.proofSigningAlgValuesSupported) && Objects.equals(keyAttestationsRequired, that.keyAttestationsRequired);

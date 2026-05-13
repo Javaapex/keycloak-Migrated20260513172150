@@ -1,5 +1,5 @@
 /*
- * Copyright 2017 Red Hat, Inc. and/or its affiliates
+ * Copyright 2017
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,12 +45,16 @@ public abstract class SsoCacheSessionIdMapperUpdater implements SessionIdMapperU
 
     @Override
     public void clear(SessionIdMapper idMapper) {
+        Objects.requireNonNull(idMapper, "idMapper cannot be null");
         httpSessionToSsoCache.clear();
         this.delegate.clear(idMapper);
     }
 
     @Override
     public void map(SessionIdMapper idMapper, String sso, String principal, String httpSessionId) {
+        Objects.requireNonNull(httpSessionId, "httpSessionId cannot be null");
+        Objects.requireNonNull(principal, "principal cannot be null");
+        Objects.requireNonNull(sso, "sso cannot be null");
         LOG.debugf("Adding mapping (%s, %s, %s)", sso, principal, httpSessionId);
 
         httpSessionToSsoCache.put(httpSessionId, new String[] {sso, principal});

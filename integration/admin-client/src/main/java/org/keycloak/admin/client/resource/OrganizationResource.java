@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * Copyright 2024
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -45,7 +45,7 @@ public interface OrganizationResource {
     OrganizationMembersResource members();
 
     /**
-     * @since Keycloak server 26.5.0.
+     * @since Keycloak server 26
      * @return {@link OrganizationInvitationsResource} to manage organization invitations
      */
     @Path("invitations")

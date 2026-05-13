@@ -1,5 +1,5 @@
 /*
- * Copyright 2018 Red Hat, Inc. and/or its affiliates
+ * Copyright 2018
  * and other contributors as indicated by the @author tags.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,6 +38,7 @@ public class ProtocolMappersUpdater extends ServerResourceUpdater<ProtocolMapper
     }
 
     public ProtocolMappersUpdater add(ProtocolMapperRepresentation... representation) {
+        Objects.requireNonNull(representation, "representation cannot be null");
         rep.addAll(Arrays.asList(representation));
         return this;
     }
@@ -53,6 +54,7 @@ public class ProtocolMappersUpdater extends ServerResourceUpdater<ProtocolMapper
     }
 
     public ProtocolMappersUpdater removeById(String id) {
+        Objects.requireNonNull(id, "id cannot be null");
         for (Iterator<ProtocolMapperRepresentation> it = rep.iterator(); it.hasNext();) {
             ProtocolMapperRepresentation mapper = it.next();
             if (id.equals(mapper.getId())) {
@@ -64,6 +66,7 @@ public class ProtocolMappersUpdater extends ServerResourceUpdater<ProtocolMapper
     }
 
     public ProtocolMappersUpdater removeByName(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         for (Iterator<ProtocolMapperRepresentation> it = rep.iterator(); it.hasNext();) {
             ProtocolMapperRepresentation mapper = it.next();
             if (name.equals(mapper.getName())) {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Red Hat, Inc. and/or its affiliates
+ * Copyright 2016
  * and other contributors as indicated by the @author tags.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,7 +29,7 @@ import java.math.BigInteger;
  * <pre>
  * &lt;complexType name="LengthType">
  *   &lt;complexContent>
- *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *     &lt;restriction base="{http://www.w3.org/2001
  *       &lt;attribute name="min" use="required" type="{http://www.w3.org/2001/XMLSchema}integer" />
  *       &lt;attribute name="max" type="{http://www.w3.org/2001/XMLSchema}integer" />
  *     &lt;/restriction>
@@ -57,6 +57,7 @@ public class LengthType {
      * @param value allowed object is {@link BigInteger }
      */
     public void setMin(BigInteger value) {
+        Objects.requireNonNull(value, "value cannot be null");
         this.min = value;
     }
 

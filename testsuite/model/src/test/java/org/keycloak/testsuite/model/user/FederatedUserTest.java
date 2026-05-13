@@ -41,9 +41,7 @@ import org.keycloak.storage.user.ImportSynchronization;
 import org.keycloak.testsuite.model.KeycloakModelTest;
 import org.keycloak.testsuite.model.RequireProvider;
 import org.keycloak.testsuite.util.LDAPTestUtils;
-
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import static org.keycloak.models.LDAPConstants.LDAP_ID;
 
 import static org.hamcrest.MatcherAssert.assertThat;

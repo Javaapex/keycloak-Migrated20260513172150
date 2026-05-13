@@ -6,9 +6,8 @@ import java.util.Arrays;
 import org.keycloak.common.util.Environment;
 
 import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.keycloak.vault.SecretContains.secretContains;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -22,9 +21,9 @@ import static org.junit.Assert.assertThrows;
  */
 public class KeystoreVaultProviderTest {
 
-    @Before
+    @BeforeEach
     public void before() {
-        // TODO: improve when the supported keystore types for FIPS will be unified across the codebase
+
         Assume.assumeFalse("Java is in FIPS mode. Skipping the test.", Environment.isJavaInFipsMode());
     }
 

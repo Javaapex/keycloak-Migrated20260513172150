@@ -76,7 +76,7 @@ public class ScheduledWorkflowExecutionTest extends AbstractWorkflowTest {
             assertEquals(notifyStep.getId(), scheduledStep.stepId());
         });
 
-        // Simulate the user being 12 days old, making them eligible for both steps' time conditions.
+        // Simulate the user being 12
         runScheduledSteps(Duration.ofDays(12));
 
         runOnServer.run((RunOnServer) session -> {

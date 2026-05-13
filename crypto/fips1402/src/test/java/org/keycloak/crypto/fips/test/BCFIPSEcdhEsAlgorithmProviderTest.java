@@ -43,10 +43,9 @@ import org.bouncycastle.asn1.nist.NISTNamedCurves;
 import org.bouncycastle.asn1.x9.X9ECParameters;
 import org.bouncycastle.crypto.asymmetric.ECDomainParameters;
 import org.bouncycastle.jcajce.spec.ECDomainParameterSpec;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.ClassRule;
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 public class BCFIPSEcdhEsAlgorithmProviderTest {
     @ClassRule
     public static CryptoInitRule cryptoInitRule = new CryptoInitRule();
